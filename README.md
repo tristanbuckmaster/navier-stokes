@@ -47,3 +47,12 @@ cell-layer statements and to the library proofs that depend on them: the weight 
 $(|m|+\tfrac12)^2$ in place of $m^2+\tfrac14$, one constant of a cell may be zero, and the set of the harmonics
 of the model in a cell is restricted to those that do not vanish there. Appendix B of the paper states the
 conditions in this patched form. The patched package was not rebuilt when this repository was assembled.
+
+## Independent research notes
+
+The `research/` directory contains supplementary audit notes that do not alter the paper or Lean proofs:
+
+- `research/INTERFACE_JUMP_AUDIT.md` derives the distributional Hessian surface term for continuous piecewise-C2 multipliers and gives an explicit compactly supported divergence-free witness.
+- `research/FORMAL_JOIN_REQUIREMENTS.md` records the join predicates found in the Lean cell-layer input schema and lists the remaining paper/certificate/verifier reconciliation steps.
+
+These notes are diagnostics, not claims that the announced theorem is false or independently verified.
