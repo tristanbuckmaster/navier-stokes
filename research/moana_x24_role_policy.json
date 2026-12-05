@@ -1,0 +1,84 @@
+{
+  "schema": "moana.x24-role-policy",
+  "schema_version": 1,
+  "coordinator": "x48",
+  "pinned_roster": [
+    {
+      "id": "x24-01",
+      "role": "conditional-compute",
+      "compute_mode": "conditional",
+      "allowed_operations": ["observe", "compute-after-admission"],
+      "max_concurrent_jobs": 1,
+      "required_evidence": [
+        "signed_roster_binding",
+        "signed_worker_enrollment",
+        "fresh_health_snapshot",
+        "kukulu_admission_receipt",
+        "private_vpc_route_attestation",
+        "fenced_lease_receipt"
+      ]
+    },
+    {
+      "id": "x24-02",
+      "role": "observer-only",
+      "compute_mode": "never",
+      "allowed_operations": ["observe-telemetry"],
+      "max_concurrent_jobs": 0,
+      "required_evidence": []
+    },
+    {
+      "id": "x24-i8g",
+      "role": "repository-observation",
+      "compute_mode": "never",
+      "allowed_operations": ["read-only-repository-observation"],
+      "max_concurrent_jobs": 0,
+      "required_evidence": []
+    },
+    {
+      "id": "x24-original",
+      "role": "control-plane-witness",
+      "compute_mode": "never",
+      "allowed_operations": ["control-plane-witness"],
+      "max_concurrent_jobs": 0,
+      "required_evidence": []
+    }
+  ],
+  "auxiliary": [
+    {
+      "id": "lanai2",
+      "role": "auxiliary-coordinator-compute",
+      "in_pinned_roster": false,
+      "substitute_for_x24": false
+    }
+  ],
+  "identity_policy": {
+    "require_signed_roster_binding": true,
+    "hostname_or_ip_alias_is_identity": false,
+    "role_label_alone_grants_admission": false
+  },
+  "admission_policy": {
+    "scheduler": "Moana",
+    "compute_requires_all_evidence": true,
+    "build_admission": "Kūkülü",
+    "build_coordinator": "MauiMake",
+    "max_concurrent_builds": 1
+  },
+  "data_plane_policy": {
+    "direct_x24_x48_data_plane": "disabled-until-private-route-attested",
+    "private_vpc_route_required": true,
+    "github_payloads": "metadata-only",
+    "public_artifact_transfer": false
+  },
+  "subagent_policy": {
+    "supported_spawn_endpoint_required": true,
+    "claim_delegation_without_endpoint": false
+  },
+  "resource_ceilings": {
+    "max_concurrent_jobs_per_worker": 1,
+    "cpu_slots_per_job": 2,
+    "max_memory_gib": 4,
+    "max_cpu_seconds": 600,
+    "max_wall_seconds": 1800
+  },
+  "default_dispatch_allowed": false
+}
