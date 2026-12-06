@@ -216,3 +216,9 @@
 - Evidence status: conditional on the exact D19 profile, certificate, and profile-to-solution tracking theorem; the bound is a necessary singularity signature, not an existence proof.
 
 - Worker identity preflight: moana_worker_identity_v1.schema.json and moana_validate_worker_identity.py. The validator is offline/stdlib-only, enforces the private X24 identity/network contract and canonical digest, and explicitly does not replace X48's authenticated cloud-metadata and route verification.
+
+
+### 2026-12-06 logarithmic-density angular L3 tail criterion
+
+- `DSS_LOGARITHMIC_DENSITY_ANGULAR_L3_TAIL_20261206.md` weakens the pointwise angular-tail lower bound: positive lower logarithmic density of radii carrying angular L3 mass forces logarithmic divergence of the strong spatial L3 norm. Includes an exact-rational finite-window logarithmic-measure checker. Conditional obstruction only; it does not establish a profile or blow-up.
+- Regression: `check_dss_logarithmic_density_l3_tail.py`; exact-rational atanh-series lower bounds and interval validation pass.
