@@ -1,98 +1,180 @@
-# C19 half-period Floquet lattice: parity-resolved nonresonant gap
+# C19 half-period Floquet lattice: exact parity-resolved diagonal gap
 
 **Date:** 2026-12-06
-**Status:** exact Fourier arithmetic conditional on the C19 and half-period relative-return symmetries. This is a proof-audit refinement, not a profile-existence result or a Navier–Stokes blow-up proof.
 
-## Setup
+**Status:** Exact Fourier arithmetic conditional on the stated full-period and relative half-period symmetries. This is a symmetry/preconditioner audit, not a profile-existence theorem or a Navier–Stokes blow-up proof.
 
-Let (S>0) be the full similarity-time period, (L=S/2), and
+## 1. Symmetry compatibility
+
+Let (S>0) be the full similarity-time period, (L=S/2), and (alpha=pi/19). Write (U_phi) for the natural vector-field rotation about the (y_3)-axis. The profile symmetries under consideration are
+
 [
-\alpha=\frac{\pi}{19},\qquad
-\Omega=\frac{\alpha}{L}=\frac{2\pi}{19S}.
+W(s+L)=U_alpha W(s),qquad W(s+S)=W(s).
 ]
-Assume the relative half-period return
-[
-W(s+L)=U_\alpha W(s)
-]
-and C19 invariance, so the allowed angular weights are (n=19j), (j\in\mathbb Z). Here (U_\phi) denotes the natural vector-field rotation about the (y_3)-axis.
 
-Define the co-moving field
-[
-Z(s)=U_{-\Omega s}W(s).
-]
-Then (Z(s+L)=Z(s)). Expand in co-moving half-period modes:
-[
-Z(s)=\sum_{q,j}z_{q,j}
-  \exp\left(\frac{4\pi i q s}{S}\right)\Phi_{19j}.
-]
-Since (U_{\Omega s}\Phi_{19j}
-=\exp(2\pi i j s/S)\Phi_{19j}), the fixed-frame expansion is
-[
-W(s)=\sum_{q,j}z_{q,j}
-  \exp\left(\frac{2\pi i(2q+j)s}{S}\right)\Phi_{19j}.
-]
-Write (m=2q+j) for the fixed-frame full-period temporal index. The half-period return is exactly the parity condition (m\equiv j\pmod 2); it is automatic after the conversion (m=2q+j). It does **not** impose (q\equiv j\pmod 2).
+Applying the half-period relation twice gives
 
-## Shifted frequency and exact gap
-
-The co-moving derivative/rotation operator (D=\partial_s+\Omega A), with (A) the angular generator, has diagonal frequency
 [
-\omega_{q,j}=\frac{4\pi q}{S}+\frac{2\pi j}{S}
-=\frac{2\pi}{S}(2q+j)
-=\frac{2\pi}{S}m.
+W(s+S)=U_{2alpha}W(s)=U_{2pi/19}W(s).
 ]
-Resonance occurs exactly when (m=0), equivalently (q=-j/2); this is possible exactly for even (j).
 
-- For odd (j), (m) is odd. There is no resonance and (|\omega|\ge 2\pi/S), sharply.
-- For even (j), (m) is even. After removing the resonant mode (q=-j/2), every remaining (m) is a nonzero even integer, so (|\omega|\ge 4\pi/S), sharply.
+Consequently the full-period identity forces (U_{2pi/19}W=W). Every nonzero angular Fourier weight (n) therefore satisfies
 
-Thus the global nonresonant gap remains (2\pi/S), while the even-(j) nonresonant sector has twice that gap. Without C19 restriction, the frequencies are
 [
-\frac{2\pi}{S}\left(2q+\frac{n}{19}\right)
-=\frac{2\pi}{19S}(38q+n),
-\qquad n\in\mathbb Z.
+e^{2pi i n/19}=1,qquad n=19j,quad jinmathbb Z.
 ]
-Because \(\gcd(38,1)=1\), the unrestricted angular lattice has sharp nonzero gap (2\pi/(19S)). Restricting to (n=19j) gives the sharp gap (2\pi/S), an exact factor of 19 improvement.
 
-## Sectorwise inverse bounds
+Thus, in this exact symmetry setting, C19 invariance is implied by the combination of full (S)-periodicity and the relative half-period return. A certificate may impose both as convenient explicit constraints, but they are not independent restrictions on the exact profile. If the relative half-period relation is considered without full (S)-periodicity, this implication is unavailable.
 
-On the period cell with normalized (L^2) Fourier norm, let (P_{\rm odd}) project to odd (j), (P_{\rm even}) project to even (j), and (P_{\rm res}) project to (m=0). The diagonal multiplier gives
+## 2. Co-moving half-period modes
+
+Set
+
 [
-\|D^{-1}P_{\rm odd}\|_{L^2\to L^2}
-\le \frac{S}{2\pi},
-\qquad
-\|D^{-1}P_{\rm even}(I-P_{\rm res})\|_{L^2\to L^2}
-\le \frac{S}{4\pi}.
+Omega=rac{alpha}{L}=rac{2pi}{19S},
+qquad Z(s)=U_{-Omega s}W(s).
 ]
-Both constants are sharp: the first is attained at (|m|=1) in an odd-(j) mode, and the second at (|m|=2) in an even-(j) nonresonant mode.
 
-The resonant projection cannot be included in either inverse estimate. The resonant subspace of (D) is infinite-dimensional:
-[
-\ker(D)=\overline{\operatorname{span}}
-\left\{
-e^{-2\pi i j s/S}\Phi_{19j}:j\in2\mathbb Z
-\right\}.
-]
-It is the fixed-frame stationary sector (m=0), with angular weights (n\in38\mathbb Z). It must be treated by the remaining spatial/angular profile operator; it is not removed by the nonresonant gap.
+Then (Z(s+L)=Z(s)). Expand the co-moving field in half-period Fourier modes and C19 angular modes:
 
-## Reflection pairing
+[
+Z(s)=sum_{q,j}z_{q,j}
+  e^{4pi iqs/S}Phi_{19j}.
+]
 
-Let (J) be the \(\pi\)-rotation about (e_1), with
+Choose the angular-generator convention so that
+
 [
-J U_\phi J^{-1}=U_{-\phi}.
+U_{Omega s}Phi_{19j}
+=e^{2pi ijs/S}Phi_{19j}.
 ]
-If (JW=W), then the co-moving reflection (R_s=U_{-2\Omega s}J) fixes (Z) and pairs Fourier modes by
+
+Since (W=U_{Omega s}Z),
+
 [
-(q,j)\longleftrightarrow(q+j,-j).
+W(s)=sum_{q,j}z_{q,j}
+  e^{2pi i(2q+j)s/S}Phi_{19j}.
 ]
-The fixed-frame index is unchanged:
+
+The fixed-frame full-period temporal index is therefore
+
+[
+m=2q+j.
+]
+
+The half-period return gives ((-1)^m=(-1)^j), equivalently (mequiv jpmod 2). This parity condition is automatic after the conversion (m=2q+j); it does **not** impose an additional condition (qequiv jpmod 2).
+
+## 3. Exact shifted frequency and parity-resolved gap
+
+The co-moving derivative/rotation operator is
+
+[
+D=partial_s+Omega A,
+]
+
+where (A) is the angular generator in the convention above. Its diagonal Fourier multiplier is
+
+[
+iomega_{q,j},qquad
+omega_{q,j}
+=rac{4pi q}{S}+rac{2pi j}{S}
+=rac{2pi}{S}(2q+j)
+=rac{2pi}{S}m.
+]
+
+Resonance occurs exactly when
+
+[
+m=0,qquad q=-j/2.
+]
+
+This is possible precisely for even (j).
+
+- **Odd (j):** (m) is odd, so every mode is nonresonant and (|omega_{q,j}|ge 2pi/S). The bound is sharp at (|m|=1).
+- **Even (j):** (m) is even. After removing the unique resonant temporal index (q=-j/2), every remaining mode has (|m|ge2), so (|omega_{q,j}|ge4pi/S). This bound is sharp at (|m|=2).
+
+On the period cell with normalized (L^2) Fourier norm, let (P_{m odd}) and (P_{m even}) project to odd and even (j), respectively, and let (P_{m res}) project to (m=0). For the diagonal multiplier only,
+
+[
+|D^{-1}P_{m odd}|_{L^2	o L^2}
+le rac{S}{2pi},
+qquad
+|D^{-1}P_{m even}(I-P_{m res})|_{L^2	o L^2}
+le rac{S}{4pi}.
+]
+
+Both constants are sharp. These are (L^2)-multiplier estimates on the nonresonant subspaces; the inverse maps into the domain of (D).
+
+For comparison only, if one formally allows arbitrary integer angular weights (n) in the same diagonal multiplier, the frequency lattice is
+
+[
+omega_{q,n}=rac{2pi}{19S}(38q+n),
+]
+
+whose formal nonzero integer-lattice gap is (2pi/(19S)), since (gcd(38,1)=1). This is **not** an additional admissible mode sector for a profile satisfying both exact symmetries in Section 1: those symmetries already force (nin19mathbb Z). It should not be described as an independent factor-19 improvement on the exact profile space.
+
+## 4. Resonant subspace
+
+The kernel of (D) is infinite-dimensional:
+
+[
+ker D=
+overline{operatorname{span}}
+left{
+e^{-2pi ijs/S}Phi_{19j}:jin2mathbb Z
+ight}.
+]
+
+It is the fixed-frame stationary sector (m=0), with angular weights (n=19jin38mathbb Z). The diagonal gap does not control this subspace. It must be treated by the remaining spatial/angular profile operator, with its own domain, range and solvability conditions.
+
+In particular, the resonant modes cannot be included in either inverse estimate in Section 3.
+
+## 5. Reflection pairing
+
+Let (J) be the (pi)-rotation about (e_1), with
+
+[
+J U_phi J^{-1}=U_{-phi}.
+]
+
+If the profile satisfies (JW=W), then the time-dependent co-moving reflection
+
+[
+R_s=U_{-2Omega s}J
+]
+
+fixes (Z) and pairs Fourier labels by
+
+[
+(q,j)longleftrightarrow(q+j,-j).
+]
+
+The fixed-frame temporal index is unchanged:
+
 [
 2(q+j)+(-j)=2q+j.
 ]
-This is the correct co-moving pairing; pairing ((q,j)) with ((q,-j)) at fixed (q) generally changes the frequency.
 
-## What this estimate does and does not prove
+The pairing is an involution and preserves resonance/nonresonance. Pairing ((q,j)) with ((q,-j)) at fixed (q) is generally incorrect because it changes (m). This is only a Fourier-mode pairing for a symmetry-invariant profile; no invariant block decomposition of the full linearized Navier–Stokes operator is asserted.
 
-The gap and reflection pairing are exact for the diagonal derivative/rotation operator. The profile-dependent terms in the full linearized Navier–Stokes operator can couple (q) and (j). Therefore these constants justify a diagonal preconditioner and modewise denominator bounds; they do not prove a full operator inverse, monodromy spectral gap, profile existence, or nonlinear stability.
+## 6. Scope and limitations
 
-The calculation is conditional on the stated C19 and half-period symmetries. It does not verify that the numerical certificate produces a profile with those symmetries.
+The frequency gaps and reflection pairing are exact for the diagonal derivative/rotation operator under the stated symmetries. Profile-dependent terms in the full linearized operator can couple temporal and angular modes. Therefore the estimates justify exact diagonal denominators and a symmetry-aware preconditioner, but do not by themselves prove:
+
+- invertibility of the full profile linearization;
+- a Fredholm or monodromy spectral gap;
+- existence of the exact DSS profile;
+- the computer-assisted certificate inequalities;
+- nonlinear stability or finite-time blowup.
+
+Any use in a certificate must separately verify the coefficient symmetries, operator domains, coupling bounds, and treatment of the infinite-dimensional resonant sector.
+
+## 7. Reproducibility
+
+Run:
+
+```sh
+python3 -B research/check_dss_c19_half_period_floquet_20261206.py
+```
+
+The checker uses exact integer arithmetic and finite exhaustive windows as regression tests. The all-integer gap and resonance statements follow from the parity identities above, not from finite enumeration.
