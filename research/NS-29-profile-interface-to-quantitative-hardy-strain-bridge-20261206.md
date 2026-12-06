@@ -32,15 +32,16 @@ The equality in (3) is the divergence-free whole-space identity, with the decay 
 
 ## 2. Explicit constants inherited from the interface
 
-For a matrix \(A\in\mathbb R^{3\times3}\),
+For the Jacobian \(A=DW\), the skew matrix \(A-A^T\) is the cross-product matrix of \(\Omega=\operatorname{curl}W\). Its operator norm is exactly \(|\Omega|\), while
 \[
-|\operatorname{curl} A|^2\le2|A|_F^2\le6\|A\|_{op}^2.
+\|A-A^T\|_{op}\le\|A\|_{op}+\|A^T\|_{op}=2\|A\|_{op}.
 \]
-Consequently (1) gives
+Consequently (1) gives the sharp matrix-norm estimate
 \[
-|\Omega(s,y)|\le \sqrt6 C(1+|y|)^{-2}.
+|\Omega(s,y)|\le 2C(1+|y|)^{-2}.
 \tag{4}
 \]
+Sharpness follows by taking \(A\) purely skew-symmetric.
 
 For the full Hessian tensor, its Frobenius norm is the sum over the nine ordered input pairs \((e_j,e_k)\) of the squared output-vector norms. Each output vector is bounded by the bilinear operator norm, so
 \[
@@ -67,11 +68,12 @@ This supplies finite enstrophy dissipation uniformly in similarity time.
 Set \(b_*=c_*^2\). From (4),
 \[
 \int_{|y|>R}|\Omega|^2
-\le\frac{24\pi C^2}{R}.
+\le16\pi C^2\int_R^\infty\frac{r^2}{(1+r)^4}\,dr
+\le\frac{16\pi C^2}{R}.
 \]
 Using \(\pi<22/7\), the rational radius
 \[
-R_*:=\max\left\{1,\frac{1056}{7}\frac{C^2}{c_*^2}\right\}
+R_*:=\max\left\{1,\frac{704}{7}\frac{C^2}{c_*^2}\right\}
 \tag{6}
 \]
 makes the tail at most \(c_*^2/2\). Hence at least half the enstrophy lies in \(B_{R_*}\). The three-dimensional Hardy inequality then yields
@@ -121,10 +123,10 @@ These are period-integrated, enstrophy-weighted statements; they do not assert a
 
 ## 4. Proof checks and constant audit
 
-- The factor \(\sqrt6\) in (4) comes from three-dimensional operator-to-Frobenius conversion and the two-term curl difference.
+- The factor 2 in (4) is sharp: the antisymmetric part of a matrix has operator norm at most the matrix operator norm, and the cross-product matrix of curl has norm exactly the curl magnitude.
 - The factor 9 in (5) counts the nine ordered input pairs; each Hessian output is a vector whose Euclidean norm is bounded by the bilinear operator norm. The divergence-free curl identity avoids the extra factor 2 from the generic pointwise curl bound.
 - \(\int_0^\infty r^2(1+r)^{-6}dr=B(3,3)=1/30\), giving \(6\pi C^2/5\).
-- The rational radius in (6) is conservative: \(8\pi(\sqrt6 C)^2/c_*^2=48\pi C^2/c_*^2 < 1056 C^2/(7c_*^2)\).
+- The rational radius in (6) is conservative: \(32\pi C^2/c_*^2 < 704 C^2/(7c_*^2)\).
 - Hardy's constant in dimension three is \(1/4\); localization to a ball of radius \(R_*\) and half-mass retention gives \(\gamma_*=1/(8R_*^2)\).
 - \(S\) is the symmetric part of \(DW\), so its operator norm does not exceed \(\|DW\|_{op}\).
 
