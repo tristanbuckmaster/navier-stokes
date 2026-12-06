@@ -37,7 +37,7 @@ The constants are sharp on the corresponding mode lattices.
 
 ## 2. Bounded perturbation hypothesis and block majorant
 
-Let \(\mathcal H=\mathcal H_o\oplus\mathcal H_e^0\oplus\mathcal H_r\) be a Hilbert space on which the Fourier projections are orthogonal and \(D_Q=QDQ\) is invertible on \(Q\mathcal H\). Suppose the non-diagonal remainder \(B\) is a bounded operator on this chosen space. Decompose its nonresonant block as
+Let \(\mathcal H=\mathcal H_o\oplus\mathcal H_e^0\oplus\mathcal H_r\) be a Hilbert space on which the Fourier projections are orthogonal, the diagonal inverse bounds in Section 1 hold in this same norm, and \(D_Q=QDQ\) is invertible on \(Q\mathcal H\). Suppose the non-diagonal remainder \(B\) is a bounded operator on this chosen space. Decompose its nonresonant block as
 
 \[
 QBQ=
