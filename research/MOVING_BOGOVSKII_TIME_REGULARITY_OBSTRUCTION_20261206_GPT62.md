@@ -13,11 +13,11 @@ There is no constant C such that, for all smooth compactly supported-in-space ve
 +\|E\|_{L^\infty(I;L^6(A))}\right),
 \qquad 1<p'<\infty.
 \]
-The failure already occurs for a one-dimensional temporal oscillation multiplying a fixed spatial test field.
+The failure already occurs for a one-dimensional temporal oscillation multiplying a fixed spatial test field. It persists even when the spatial test field is divergence-free.
 
 ## Construction and proof
 
-Choose nonzero \(\phi\in C_c^\infty(A)^3\), and set
+Choose a nonzero vector potential \(a\in C_c^\infty(A)^3\) whose curl is nonzero, and set \(\phi=\nabla\times a\). Then \(\phi\in C_c^\infty(A)^3\), \(\operatorname{div}\phi=0\), and \(\phi\ne0\). Define
 \[
 E_N(s,y)=N^{-1/2}\sin(Ns)\phi(y),\qquad N=1,2,\ldots.
 \]
@@ -41,7 +41,7 @@ so
 \]
 Since \(\phi\ne0\), the last spatial norm is positive. The ratio of the derivative norm to the sum of the two energy-class norms is bounded below by a positive constant times N. It is therefore unbounded.
 
-This is an exact functional counterexample on a fixed bounded annulus. It does not solve the PDE and does not disprove any estimate that uses additional information from the projected error equation.
+This is an exact functional counterexample on a fixed bounded annulus, within the divergence-free class. It does not solve the PDE and does not disprove any estimate that uses additional information from the projected error equation.
 
 ## Consequence for the moving-annulus argument
 
@@ -70,4 +70,4 @@ The moving-test route remains viable if the actual equation yields sufficient te
 
 ## Disposition
 
-The energy-class-only inference is rigorously false. The first remaining task is to write the complete distributional projected error equation and prove each term belongs to the exact dual space required by the chosen moving test. This result narrows the proof obligation; it does not establish a candidate profile, certificate, or blow-up.
+The energy-class-only inference is rigorously false, even on divergence-free fields. The first remaining task is to write the complete distributional projected error equation and prove each term belongs to the exact dual space required by the chosen moving test. This result narrows the proof obligation; it does not establish a candidate profile, certificate, or blow-up.
