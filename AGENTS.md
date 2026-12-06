@@ -15,6 +15,21 @@
 4. Claim one task ID in the task ledger or coordinate with the master chat before editing overlapping files.
 5. Use an isolated worktree and a unique branch. Never work in another chat's checkout or branch.
 
+### Resuming from a handoff
+
+Treat saved checkpoints and chat handoffs as historical context. Before
+carrying forward a hold or release, identify the exact project, resource,
+operation, governing authority, and fresh observation. A newer copy or
+multiple notes citing one another do not supply fresh evidence.
+
+Check Git publication against the intended GitHub repository and exact PR,
+target branch, and reviewed head. Respect a current operator restriction
+that explicitly covers that action. Use the live authenticated scheduler or
+tracker for fleet claims and shared record changes. If one authority is
+unavailable, defer the operations that require it and continue independent
+work through its normal checks. Record current restrictions separately from
+historical notes in the next handoff.
+
 Branch convention:
 research/NS-XX-short-topic-YYYYMMDD
 
