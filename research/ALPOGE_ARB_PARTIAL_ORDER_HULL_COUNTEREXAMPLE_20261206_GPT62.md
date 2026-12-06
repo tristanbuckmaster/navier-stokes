@@ -5,7 +5,7 @@
 
 ## Finding
 
-The public `JCMax1A/ns-cert-verifier` source audit found an interval multiplication helper that forms four Arb endpoint products and selects the lower and upper candidates with Python `min()` and `max()` directly on Arb balls.
+The public [`JCMax1A1/ns-cert-verifier`](https://github.com/JCMax1A1/ns-cert-verifier) source currently implements `Iv.__mul__` in `verify_certificate.py:45-48` by forming four Arb endpoint products and selecting the lower and upper candidates with Python `min()` and `max()` directly on Arb balls. Its `Iv.__lt__` and `Iv.__gt__` methods at lines 33-36 use definite interval ordering.
 
 Arb balls are not totally ordered. A definite comparison (A<B) is true only when the entire ball (A) lies below the entire ball (B). Overlapping balls are unordered: both comparisons can be false. Python's `min`/`max` nevertheless return one of the candidates, which is not the hull of the candidate set.
 
