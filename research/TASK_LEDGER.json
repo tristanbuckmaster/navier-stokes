@@ -650,13 +650,15 @@
       "id": "NS-10-S12",
       "priority": "P1",
       "title": "Derive a diffusive-time Duhamel commutator persistence criterion",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-10-S12-diffusive-commutator-persistence-20261206",
       "base_sha": "7f8da6a1670fbdadd6dac96e8592387a4f2b5a12",
       "evidence_level": "R1",
       "artifact": "research/NS-10-S12-diffusive-commutator-persistence-criterion-20261206.md",
       "checker": "research/check_ns10_s12_commutator_persistence.py",
-      "notes": "Abstract Hilbert-space Duhamel lemma: if the source derivative is bounded by N and the evolution-generator graph norm on the source family is bounded by M, then ||C(t)-tK(0)|| <= (M+N)t^2/2. At t_diff=epsilon^2/nu, S11 scaling reduces persistence to M_epsilon+N_epsilon <= nu*kappa*epsilon^(-13/2). The criterion is conditional; the same-trajectory PDE bounds remain unproved."
+      "notes": "Abstract Hilbert-space Duhamel lemma: if the source derivative is bounded by N and the evolution-generator graph norm on the source family is bounded by M, then ||C(t)-tK(0)|| <= (M+N)t^2/2. At t_diff=epsilon^2/nu, S11 scaling reduces persistence to M_epsilon+N_epsilon <= nu*kappa*epsilon^(-13/2). The criterion is conditional; the same-trajectory PDE bounds remain unproved.",
+      "pr": 1108,
+      "head_sha": "2dd5a747accecf0b38e24d6dd99aa61aac9cbf71"
     }
   ],
   "evidence_levels": [
@@ -668,5 +670,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T20:08:00Z"
+  "last_updated": "2026-12-06T20:09:00Z"
 }
