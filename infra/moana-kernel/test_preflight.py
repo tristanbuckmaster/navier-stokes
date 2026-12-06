@@ -494,7 +494,12 @@ class MoanaPreflightTests(unittest.TestCase):
 
 
     def test_non_rfc1918_private_special_addresses_are_rejected(self):
-        for address in ("169.254.1.1", "198.18.0.1", "fc00::1"):
+        for address in (
+            "127.0.0.1", "169.254.1.1", "0.0.0.0", "224.0.0.1",
+            "255.255.255.255", "192.0.2.1", "198.18.0.1",
+            "198.51.100.1", "203.0.113.1", "100.64.0.1",
+            "::1", "::", "fe80::1", "ff02::1", "fc00::1",
+        ):
             with self.subTest(address=address):
                 manifest = ready_manifest()
                 manifest["coordinator"]["private_ip"] = address
