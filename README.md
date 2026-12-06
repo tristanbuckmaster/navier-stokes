@@ -212,3 +212,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - `research/NS-10-S12-diffusive-commutator-persistence-criterion-20261206.md` proves an abstract Duhamel Taylor-remainder criterion: a same-trajectory generator graph-norm bound and source time-variation bound preserve at least half the initial commutator impulse through a target time. For the critical diffusive scale, the sufficient budget is (M_\varepsilon+N_\varepsilon\le\nu k_*\varepsilon^{-13/2}). The PDE bounds remain unproved; this is not a blow-up result. Exact-rational regression: `research/check_ns10_s12_commutator_persistence.py`.
+
+
+- research/NS-07-S21_ASYMPTOTIC_BKM_TRACKING_LIMIT_20261206.md sharpens the NS-07-S20 compact-core BKM estimate: strong homogeneous-H1 tracking yields the full profile vorticity mass in the liminf, doubling the optimized asymptotic coefficient. research/check_ns07_s21_asymptotic_bkm_tracking.py checks optimizer identities and tracking-loss ratios with explicit exceptions active under optimized Python. This remains conditional on the unproved DSS profile and same-trajectory tracking theorem; it is not an unconditional blow-up proof.

@@ -190,6 +190,18 @@
         {
           "id": "quantitative_enstrophy_weighted_strain_superlevel_obstruction",
           "status": "conditional_R1_NS-29"
+        },
+        {
+          "id": "optimized_compact_core_vorticity_mass_lower_bound",
+          "status": "conditional_R1_NS-07-S20"
+        },
+        {
+          "id": "same_trajectory_strong_H1_tracking",
+          "status": "unproved"
+        },
+        {
+          "id": "asymptotically_sharp_BKM_liminf_from_strong_H1_tracking",
+          "status": "conditional_R1_NS-07-S21"
         }
       ],
       "edges": [
@@ -228,6 +240,26 @@
         [
           "tail_localized_hardy_gap_from_profile_constants",
           "quantitative_enstrophy_weighted_strain_superlevel_obstruction"
+        ],
+        [
+          "nonzero_exact_profile_existence",
+          "optimized_compact_core_vorticity_mass_lower_bound"
+        ],
+        [
+          "optimized_compact_core_vorticity_mass_lower_bound",
+          "asymptotically_sharp_BKM_liminf_from_strong_H1_tracking"
+        ],
+        [
+          "actual_solution_reconstruction",
+          "same_trajectory_strong_H1_tracking"
+        ],
+        [
+          "same_trajectory_strong_H1_tracking",
+          "asymptotically_sharp_BKM_liminf_from_strong_H1_tracking"
+        ],
+        [
+          "asymptotically_sharp_BKM_liminf_from_strong_H1_tracking",
+          "finite_time_breakdown"
         ]
       ]
     },
