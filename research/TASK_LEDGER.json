@@ -700,7 +700,7 @@
       "id": "NS-30",
       "priority": "P0",
       "title": "Derive a C19 parity-weighted block-Schur criterion for the DSS profile linearization",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-30-c19-block-schur-criterion-20261206",
       "base_sha": "b5b19db6b8addd74920d65933f87875147ef234e",
       "evidence_level": "R1",
@@ -712,7 +712,11 @@
       ],
       "artifact": "research/NS-30-C19-PARITY-WEIGHTED-BLOCK-SCHUR-CRITERION-20261206.md",
       "checker": "research/check_ns30_c19_block_schur.py",
-      "notes": "Conditional abstract operator lemma using the exact C19 parity-resolved diagonal gap merged in PR #1110. A 2x2 nonnegative block norm majorant with a<1, d<1, and bc<(1-a)(1-d) yields a weighted-max Neumann inverse for the nonresonant block; the infinite-dimensional resonant sector is isolated by an exact Schur complement. Requires B to be bounded on a domain-compatible Hilbert/graph space or a certified preconditioned finite-dimensional realization with uniform tail control. Does not verify actual profile block norms, invert the resonant operator, establish the DSS profile, or prove blow-up."
+      "notes": "Conditional abstract operator lemma using the exact C19 parity-resolved diagonal gap merged in PR #1110. A 2x2 nonnegative block norm majorant with a<1, d<1, and bc<(1-a)(1-d) yields a weighted-max Neumann inverse for the nonresonant block; the infinite-dimensional resonant sector is isolated by an exact Schur complement. Requires B to be bounded on a domain-compatible Hilbert/graph space or a certified preconditioned finite-dimensional realization with uniform tail control. Does not verify actual profile block norms, invert the resonant operator, establish the DSS profile, or prove blow-up.",
+      "pr": 1113,
+      "submitted_head_sha": "0fe764c8c4d634a309b827f21cb4caaed118b937",
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1113",
+      "integration_note": "PR #1113 opened against main b5b19db6b8addd74920d65933f87875147ef234e; exact submitted research commit 0fe764c8c4d634a309b827f21cb4caaed118b937. Subsequent ledger-only updates may advance the PR head."
     }
   ],
   "evidence_levels": [
@@ -724,5 +728,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T20:28:27Z"
+  "last_updated": "2026-12-06T20:30:42Z"
 }
