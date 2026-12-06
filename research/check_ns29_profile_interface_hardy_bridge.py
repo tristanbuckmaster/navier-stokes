@@ -10,7 +10,7 @@ HESSIAN_A_COEFFICIENT = Q(6, 5) * PI_UPPER
 def radius(C: Q, c_star: Q) -> Q:
     if C <= 0 or c_star <= 0:
         raise ValueError("C and c_star must be positive")
-    return max(Q(1), Q(1056, 7) * C * C / (c_star * c_star))
+    return max(Q(1), Q(704, 7) * C * C / (c_star * c_star))
 
 
 def gamma(C: Q, c_star: Q) -> Q:
@@ -26,7 +26,7 @@ def strain_fraction(C: Q, c_star: Q, nu: Q, threshold: Q) -> Q:
 
 def check_case(C: Q, c_star: Q, nu: Q) -> None:
     R = radius(C, c_star)
-    tail_upper = 24 * PI_UPPER * C * C / R
+    tail_upper = 16 * PI_UPPER * C * C / R
     assert tail_upper <= c_star * c_star / 2
     assert gamma(C, c_star) > 0
     assert HESSIAN_A_COEFFICIENT == Q(132, 35)

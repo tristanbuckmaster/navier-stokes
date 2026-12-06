@@ -632,16 +632,17 @@
       "title": "Map formal DSS profile derivative bounds into quantitative Hardy and strain obstruction",
       "status": "in_review",
       "branch": "research/NS-29-profile-interface-hardy-bridge-20261206",
-      "base_sha": "f58888082915730995c49af51fba25a3f2bac22b",
+      "base_sha": "e73aa74cfad3ed984272e900f63fbf8e43731841",
       "evidence_level": "R1",
       "artifact": "research/NS-29-profile-interface-to-quantitative-hardy-strain-bridge-20261206.md",
       "checker": "research/check_ns29_profile_interface_hardy_bridge.py",
-      "notes": "Combines the j=1,2 derivative envelopes in IsSimilarityProfile with curl/Frobenius constants, an explicit rational tail radius, the 3D Hardy gap, and an enstrophy-weighted strain superlevel obstruction. Conditional on nontrivial relative-periodic profile, the justified averaged enstrophy identity, and exact correspondence of the formal profile interface to the intended theorem. Exact-rational checker is arithmetic only; no certificate values, profile existence, or blow-up are established. Follow-up sharpens the Hessian-to-vorticity dissipation bound using the exact divergence-free identity ||grad curl W||_2^2=||D^2W||_{L2,F}^2, improving the coefficient from 12 pi/5 to 6 pi/5; the exact-rational regression is updated.",
+      "notes": "Combines the j=1,2 derivative envelopes in IsSimilarityProfile with curl/Frobenius constants, an explicit rational tail radius, the 3D Hardy gap, and an enstrophy-weighted strain superlevel obstruction. Conditional on nontrivial relative-periodic profile, the justified averaged enstrophy identity, and exact correspondence of the formal profile interface to the intended theorem. Exact-rational checker is arithmetic only; no certificate values, profile existence, or blow-up are established. Follow-ups sharpen the vorticity-tail constant to 2C using the antisymmetric Jacobian/cross-product identity and sharpen the Hessian-to-vorticity dissipation bound to 6 pi/5 using ||grad curl W||_2^2=||D^2W||_{L2,F}^2. The rational Hardy radius improves to (704/7) C^2/c_*^2; exact-rational regression is updated.",
       "related_prs": [
         1102,
-        1103
+        1103,
+        1104
       ],
-      "pr": 1103,
+      "pr": 1104,
       "head_sha": "pending"
     }
   ],
@@ -654,5 +655,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T20:00:00Z"
+  "last_updated": "2026-12-06T20:05:00Z"
 }
