@@ -77,3 +77,20 @@ Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` an
 **Classification:** conditional abstract persistence criterion. The same-trajectory bounds on the generator graph norm and source time derivative are not established for the unforced Navier–Stokes evolution. This does not prove a positive Duhamel lower bound for an actual NS solution or finite-time blow-up. See `NS-10-S12-diffusive-commutator-persistence-criterion-20261206.md`.
 
 **Integration:** NS-29 was merged through PRs #1102, #1103, and #1105; the final integration commit is `7f8da6a1670fbdadd6dac96e8592387a4f2b5a12`. The sharpened constants are `|curl W| <= 2 C (1+|y|)^(-2)`, `||grad curl W||_2^2 <= (6 pi/5) C^2`, and `R_* = max(1,(704/7) C^2/c_*^2).
+
+
+## 2026-12-06 — NS-07-S20/S21 compact-core BKM constants
+
+**NS-07-S20 — established conditionally (R1):** the exact radial tail integral and global radius optimization improve the prior fixed-radius compact-core vorticity lower bound for every beta>0. The high-beta optimizer admits the equivalent form F_opt=beta*(1-r_*)^4. Merged in PR #1100. The result remains conditional on the DSS profile, positive enstrophy floor, uniform decay, and same-trajectory homogeneous-H1 tracking.
+
+**NS-07-S21 — established conditionally (R1):** strong homogeneous-H1 tracking gives
+\[
+\liminf_{s\to\infty}\|\nabla\times U(s)\|_{L^2(B_R)}
+\ge m\sqrt{1-\beta(1-r^3)}
+\]
+for every fixed admissible radius. After similarity scaling and optimization,
+\[
+\liminf_{t\uparrow T}(T-t)\|\omega(t)\|_\infty
+\ge 2c_{\rm S20}.
+\]
+The fixed half-loss is removed without a quantitative tracking rate. The checker verifies exact-rational optimizer identities and coefficient ratios, not the PDE tracking theorem. Profile existence, same-trajectory tracking, and finite-energy solution reconstruction remain unproved; no unconditional blow-up result is claimed.

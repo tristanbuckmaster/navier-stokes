@@ -164,3 +164,18 @@ X48 is the coordinator. The four connected X24 hosts were inspected read-only. A
   Appendix B certificate, physical sigma map, within-side spline join
   verification, external interval replay, exact profile, or blow-up theorem
   is established.
+
+
+## 2026-12-06 — NS-07-S20/S21 compact-core BKM refinement
+
+- Fresh canonical base for NS-07-S21: c15cb89cc20d7618ccb4b98a3847ac020bae3b77.
+- NS-07-S20 / PR #1100 merged at eab88dd387ab4faa05c7fa307f464e41b25089d0 (submitted head 435fb8fc403c1c8274690d51cc315fce63379c44). The exact radial tail integral and optimized core radius strictly improve the previous fixed-radius BKM coefficient for every beta>0.
+- The S20 high-beta optimizer has the equivalent closed form F_opt=beta*(1-r_*)^4, now present on current main.
+- NS-07-S21 proves that ||grad(U-W)||_2 -> 0 removes the fixed 1/2 loss asymptotically: for each fixed admissible R, liminf_{s->infinity} ||curl U(s)||_{L2(B_R)} >= m*sqrt(1-beta*(1-r^3)).
+- After similarity scaling and radius optimization, the conditional liminf coefficient in (T-t)||omega(t)||_infinity is 2*c_S20. For every epsilon>0, the corresponding (1-epsilon) lower bound holds eventually; no convergence rate is assumed.
+- New artifact: research/NS-07-S21_ASYMPTOTIC_BKM_TRACKING_LIMIT_20261206.md; checker: research/check_ns07_s21_asymptotic_bkm_tracking.py. The checker uses explicit exceptions, so checks remain active under python -O and python -OO.
+- Evidence is R1 conditional analytic refinement. The DSS profile, same-trajectory strong-H1 tracking, stable-manifold persistence, and exact finite-energy solution remain unproved. No unconditional blow-up theorem follows.
+- Immediate mathematical bottleneck: prove the same-trajectory strong-H1 tracking estimate from the unforced PDE, or replace it with a weaker solution-to-profile transfer theorem retaining the local vorticity lower bound.
+
+
+- PR #1112 opened for NS-07-S21: https://github.com/MatthewUtzig/navier-stokes/pull/1112. Submitted mathematical commit: 5ab44b3aa5bb5a3d693570b0137d6ff3dee0491a. The task ledger records the PR and submission head; merge is pending independent review and repository policy.

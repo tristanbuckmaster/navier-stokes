@@ -659,6 +659,42 @@
       "notes": "Abstract Hilbert-space Duhamel lemma: if the source derivative is bounded by N and the evolution-generator graph norm on the source family is bounded by M, then ||C(t)-tK(0)|| <= (M+N)t^2/2. At t_diff=epsilon^2/nu, S11 scaling reduces persistence to M_epsilon+N_epsilon <= nu*kappa*epsilon^(-13/2). The criterion is conditional; the same-trajectory PDE bounds remain unproved.",
       "pr": 1108,
       "head_sha": "2dd5a747accecf0b38e24d6dd99aa61aac9cbf71"
+    },
+    {
+      "id": "NS-07-S20",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Optimize the compact-core DSS-to-BKM lower bound",
+      "status": "merged_R1",
+      "branch": "research/ns07-s20-optimized-core-bkm-20261206-gpt62",
+      "base_sha": "435fb8fc403c1c8274690d51cc315fce63379c44",
+      "evidence_level": "R1",
+      "artifact": "research/NS-07-S20_OPTIMIZED_COMPACT_CORE_BKM_CONSTANT_20261206_GPT62.md",
+      "checker": "research/test_dss_compact_core_bkm_optimization_20261206.py",
+      "pr": 1100,
+      "head_sha": "435fb8fc403c1c8274690d51cc315fce63379c44",
+      "merge_sha": "eab88dd387ab4faa05c7fa307f464e41b25089d0",
+      "merged_at": "2026-12-06T19:55:53Z",
+      "notes": "Merged in PR #1100. The exact radial tail integral and global radius optimization strictly improve the prior fixed-radius compact-core BKM coefficient for every beta>0. Conditional on the DSS profile bounds, positive enstrophy floor, and same-trajectory homogeneous-H1 tracking; it does not construct the profile or prove tracking. The equivalent beta*(1-r_*)^4 closed form is present on current main."
+    },
+    {
+      "id": "NS-07-S21",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Sharpen the asymptotic compact-core BKM coefficient using strong H1 tracking",
+      "status": "in_review",
+      "branch": "research/NS-07-S21-asymptotic-bkm-tracking-20261206-r2",
+      "base_sha": "c15cb89cc20d7618ccb4b98a3847ac020bae3b77",
+      "evidence_level": "R1",
+      "depends_on": [
+        "NS-07-S20"
+      ],
+      "artifact": "research/NS-07-S21_ASYMPTOTIC_BKM_TRACKING_LIMIT_20261206.md",
+      "checker": "research/check_ns07_s21_asymptotic_bkm_tracking.py",
+      "notes": "Strong homogeneous-H1 tracking implies a liminf local-curl lower bound with the full profile mass, removing the fixed 1/2 loss in NS-07-S20. The optimized asymptotic BKM coefficient is exactly 2*c_S20; any (1-epsilon) fraction holds eventually without a quantitative tracking rate. Exact-rational checker covers optimizer identities and coefficient ratios only. Conditional on the unproved same-trajectory tracking theorem and DSS profile assumptions; no profile, exact solution, or unconditional blow-up is established.",
+      "pr": 1112,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1112",
+      "submitted_head_sha": "5ab44b3aa5bb5a3d693570b0137d6ff3dee0491a"
     }
   ],
   "evidence_levels": [
@@ -670,5 +706,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T20:09:00Z"
+  "last_updated": "2026-12-06T20:31:00Z"
 }
