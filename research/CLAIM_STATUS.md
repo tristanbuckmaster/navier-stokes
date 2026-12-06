@@ -68,3 +68,12 @@ Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` an
 **Established conditionally:** the `j=1,2` derivative envelopes in `IsSimilarityProfile` imply explicit bounds `|curl W| <= 2 C (1+|y|)^(-2)` and `||grad curl W||_2^2 <= (6 pi/5) C^2`. Combined with a certified nontriviality floor `||curl W||_2 >= c_*`, these give the rational radius `R_* = max(1, (704/7) C^2/c_*^2)`, Hardy gap `gamma_*=1/(8 R_*^2)`, and the period-integrated strain superlevel lower bound `F_(1/4) >= nu gamma_*/(C-1/4)` whenever the averaged enstrophy identity holds and `C > 1/4 + nu gamma_*`.
 
 **Classification:** R1 conditional analytic bridge plus exact-rational constant regression. The Lean interface states the derivative envelopes, but the complete theorem-level correspondence, nontriviality floor, averaged identity, and numerical certificate values remain separate obligations. No profile existence or blow-up theorem is proved. See `NS-29-profile-interface-to-quantitative-hardy-strain-bridge-20261206.md`.
+
+
+## 2026-12-06 — NS-10-S12 diffusive-time commutator persistence criterion
+
+**Established abstractly (R1):** for a non-autonomous Hilbert-space evolution family and source (K(t)), if (|K'(t)|_2\le N) and (|L(s)U(s,\tau)K(\tau)|_2\le M), then the Duhamel commutator satisfies (|C(t)-tK(0)|_2\le(M+N)t^2/2). Thus ((M+N)t\le\|K(0)\|_2) guarantees (|C(t)\|_2\ge t\|K(0)\|_2/2). Under the S11 critical scaling, the sufficient diffusive-time budget is (M_\varepsilon+N_\varepsilon\le\nu k_*\varepsilon^{-13/2}).
+
+**Classification:** conditional abstract persistence criterion. The same-trajectory bounds on the generator graph norm and source time derivative are not established for the unforced Navier–Stokes evolution. This does not prove a positive Duhamel lower bound for an actual NS solution or finite-time blow-up. See `NS-10-S12-diffusive-commutator-persistence-criterion-20261206.md`.
+
+**Integration:** NS-29 was merged through PRs #1102, #1103, and #1105; the final integration commit is `7f8da6a1670fbdadd6dac96e8592387a4f2b5a12`. The sharpened constants are `|curl W| <= 2 C (1+|y|)^(-2)`, `||grad curl W||_2^2 <= (6 pi/5) C^2`, and `R_* = max(1,(704/7) C^2/c_*^2).

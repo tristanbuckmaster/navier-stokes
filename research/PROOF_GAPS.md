@@ -80,3 +80,8 @@ No blow-up conclusion follows from the scaling classification.
 ## NS-29 — quantitative profile-interface strain obstruction (2026-12-06)
 
 The formal `IsSimilarityProfile.decay` interface bounds first and second spatial derivatives with one constant `C`. NS-29 maps these to explicit vorticity and Hessian constants and a rational Hardy radius, but the resulting obstruction cannot be numerically evaluated until the profile construction supplies certified `C` and a nontriviality lower bound `c_*`. Remaining obligations: (1) verify the paper-to-Lean profile hypothesis correspondence; (2) certify `c_*` uniformly over relative-periodic phases; (3) justify the global averaged enstrophy identity for the exact profile; (4) obtain certificate enclosures for `C,c_*`; (5) evaluate the strain-superlevel lower bound with outward-rounded arithmetic. This is a necessary conditional constraint, not a profile construction or blow-up proof.
+
+
+## Q4 — NS-10-S12 Duhamel persistence budget (2026-12-06)
+
+NS-10-S12 reduces persistence of the initial commutator impulse to the sufficient budget (M_\varepsilon+N_\varepsilon\le\nu k_*\varepsilon^{-13/2}), where (M_\varepsilon) controls the generator graph norm of the evolving source and (N_\varepsilon) controls its time derivative along the same trajectory. Both are unproved. They must be estimated from the coupled axisymmetric meridional/swirl equations, including pressure, viscosity, and the evolution of (V) and (g=\eta^2). The initial-time S11 lower bound does not imply either estimate.
