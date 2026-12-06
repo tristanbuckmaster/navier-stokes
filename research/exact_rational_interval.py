@@ -283,5 +283,3 @@ def interval_matrix_certifiably_invertible(matrix):
     """True only when the exact determinant enclosure excludes zero."""
     determinant = interval_matrix_determinant(matrix)
     return determinant.hi < 0 or determinant.lo > 0
-
-[executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]
