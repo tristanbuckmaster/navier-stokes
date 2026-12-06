@@ -17,7 +17,8 @@ from pathlib import Path
 from typing import Any
 
 ROSTER_SCHEMA = "moana-x24-fleet-v1"
-PROBE_SCHEMA = "moana-x24-probe-v1"
+PROBE_SCHEMA = "moana-x24-probe-v2"
+MIN_SHM_FREE_MIB = 2048
 
 
 class FleetAdmissionError(ValueError):
@@ -239,6 +240,7 @@ def _parse_probe(data: Any) -> tuple[datetime, dict[str, dict[str, Any]]]:
         "d_state_processes",
         "available_memory_mib",
         "scratch_free_mib",
+        "shm_free_mib",
     }
     for index, raw in enumerate(raw_nodes):
         item = _exact_keys(raw, expected, f"probe.nodes[{index}]")
@@ -261,6 +263,9 @@ def _parse_probe(data: Any) -> tuple[datetime, dict[str, dict[str, Any]]]:
             ),
             "scratch_free_mib": _strict_int(
                 item["scratch_free_mib"], f"{device_id}.scratch_free_mib"
+            ),
+            "shm_free_mib": _strict_int(
+                item["shm_free_mib"], f"{device_id}.shm_free_mib"
             ),
         }
     return timestamp, nodes
@@ -354,6 +359,8 @@ def validate_fleet(
                 local_reasons.append("available_memory_below_minimum")
             if probe["scratch_free_mib"] < policy["min_scratch_free_mib"]:
                 local_reasons.append("scratch_space_below_minimum")
+            if probe["shm_free_mib"] < MIN_SHM_FREE_MIB:
+                local_reasons.append("shared_memory_below_minimum")
         if node["max_cpu_threads"] != 1:
             local_reasons.append("worker_cpu_threads_must_equal_one")
         if node["max_concurrency"] != 1:
