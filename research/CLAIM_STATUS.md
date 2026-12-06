@@ -108,3 +108,10 @@ The fixed half-loss is removed without a quantitative tracking rate. The checker
 **Quantitative corollary:** for an exact identity-periodic DSS profile, Barker--Prange Corollary 1.1 gives Gamma_BP >= S/exp(exp(M^1025)). Period conversion, |F|<=C_W, and the log-cylinder Hodge/Fourier gap imply Gamma_omega >= 8S/(3 C_W exp(exp(M^1025))). A C1 log-cylinder interpolation using only first and second spatial derivatives gives a parameter-explicit fixed-shell radius and a local shrinking-shell vorticity lower bound on the entire critical line 2/p+3/q=2, including BKM.
 
 **Classification:** conditional analytic corollary only. The exact profile, its identity/half-period symmetries, certified constants, the BP norm-convention conversion, and the missing numerical certificate remain separate obligations. No profile existence or unconditional blow-up theorem is proved. Companion note and 10-test exact-algebra/scaling regression are indexed in research/README.md.
+
+
+## 2026-12-06 — quantitative logarithmic critical-vorticity divergence
+
+**Established conditionally:** the D19 fixed-shell lower bound and finite-measure Holder imply, for every critical pair 2/p+3/q=2 with 2<=q<=infinity, a moving-shell estimate ||omega(t)||_Lq(E_t) >= c_q (T-t)^(-1+3/(2q)). Integrating gives integral_{t0}^{T-epsilon} ||omega(t)||_Lq(E_t)^p dt >= c_q^p log((T-t0)/epsilon). The global-space integral is at least as large.
+
+**Classification:** conditional on the exact profile, D19 symmetries, certified constants, and profile-to-solution tracking. The result quantifies the necessary divergence required by continuation criteria; it does not prove the profile exists.

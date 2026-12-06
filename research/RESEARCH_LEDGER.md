@@ -69,3 +69,11 @@ Companion files: \`DSS_D19_BILINEAR_HIGH_HIGH_SPECTRAL_TAIL_20261206.md\`, \`che
 - Derived a parameter-explicit fixed-shell radius and local shrinking-shell lower bounds for vorticity on every critical pair 2/p+3/q=2.
 - Added a 10-test exact-rational/algebraic/scaling regression; it passes in normal, -O, and -OO Python modes. git diff --check passes.
 - Classification: conditional analytic corollary only. The actual profile certificate, exact profile symmetries, certified constants, and independent audit of the imported theorem hypotheses remain outstanding. No blow-up theorem is claimed.
+
+
+## 2026-12-06 — quantitative logarithmic critical-vorticity divergence
+
+- From the D19 fixed-shell estimate, used finite-measure Holder on the shrinking parabolic shell to obtain the full critical-line lower bound ||omega||_Lq(E_t) >= c_q (T-t)^(-1+3/(2q)).
+- Used 2/p+3/q=2 to verify p(1-3/(2q))=1, then integrated the tau^-1 lower bound to obtain the explicit logarithmic divergence coefficient c_q^p.
+- The statement includes the BKM endpoint (1,infinity), enstrophy endpoint (4,2), and (2,3); global-space norms dominate the shell norms.
+- Added a 9-test rational/exponent/log-integration regression. Classification remains conditional on the exact profile and tracked solution.

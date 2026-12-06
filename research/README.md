@@ -206,3 +206,11 @@
 - The Moana Kernel roadmap keeps Navier--Stokes as the priority domain and defines later math/physics modules behind a versioned ABI; module replacement occurs only at task boundaries, with Zig acceleration gated by profiling.
 
 - Machine-readable Moana topology contract: moana_four_x24_contract_v1.json; regression: check_moana_four_x24_contract_v1.py. The manifest contains no live identifiers or secrets and must be paired with fresh authenticated worker observations before admission.
+
+
+## 2026-12-06 D19 critical-vorticity logarithmic lower bound
+
+- NS_DSS_D19_CRITICAL_VORTICITY_LOG_DIVERGENCE_20261206_GPT62.md converts the D19 shrinking-shell L2 vorticity lower bound into an explicit lower bound for every critical pair 2/p+3/q=2, 2<=q<=infinity.
+- For the moving parabolic shell E_t, the result is ||omega(t)||_{Lq(E_t)} >= c_q (T-t)^(-1+3/(2q)); hence the time integral from t_0 to T-epsilon is at least c_q^p log((T-t_0)/epsilon). The global-space critical integral is no smaller.
+- The endpoints include BKM (p,q)=(1,infinity) and enstrophy (4,2). Regression: check_ns_dss_d19_critical_vorticity_log_divergence_20261206.py.
+- Evidence status: conditional on the exact D19 profile, certificate, and profile-to-solution tracking theorem; the bound is a necessary singularity signature, not an existence proof.

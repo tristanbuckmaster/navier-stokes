@@ -113,3 +113,16 @@ The conditional shell estimate now has a positive analytic lower bound, but its 
 7. Independently verify that the paper's profile-to-solution tracking theorem applies to the same exact profile and that all time/space normalizations match.
 
 The 10 regression tests check only algebra, exponents, and scaling. They do not certify any of these analytic or numerical inputs. The missing profile certificate remains the primary existence gate.
+
+
+## 2026-12-06 — constants for the critical-vorticity log lower bound
+
+To turn the symbolic coefficient c_q into a numerical certificate, still obtain and outward-certify:
+
+1. The D19 leading curl floor m_D19 and the profile constants C_W, S and admissible Barker--Prange parameter M.
+2. The C1 tail constants C_tail and R_tail and the resulting fixed shell radius R_0.
+3. The profile-to-solution tracking constants C_tr, kappa and s_0, which determine the time threshold t_0.
+4. The exact shell volume factor V_A R_0^3 and the coefficient c_q for the desired critical pair.
+5. The exact D^Gamma symmetry and the missing interval certificate.
+
+The logarithmic integration and critical exponent identity are elementary; the unresolved work is certification of their analytic inputs.
