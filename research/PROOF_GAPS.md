@@ -75,3 +75,8 @@ The S6 heat-only response is small for the subcritical alpha=3/2 family, which i
 4. Identify a large-data critical profile outside the known small-data regime and prove that its exact unforced evolution develops a singularity.
 
 No blow-up conclusion follows from the scaling classification.
+
+
+## NS-29 — quantitative profile-interface strain obstruction (2026-12-06)
+
+The formal `IsSimilarityProfile.decay` interface bounds first and second spatial derivatives with one constant `C`. NS-29 maps these to explicit vorticity and Hessian constants and a rational Hardy radius, but the resulting obstruction cannot be numerically evaluated until the profile construction supplies certified `C` and a nontriviality lower bound `c_*`. Remaining obligations: (1) verify the paper-to-Lean profile hypothesis correspondence; (2) certify `c_*` uniformly over relative-periodic phases; (3) justify the global averaged enstrophy identity for the exact profile; (4) obtain certificate enclosures for `C,c_*`; (5) evaluate the strain-superlevel lower bound with outward-rounded arithmetic. This is a necessary conditional constraint, not a profile construction or blow-up proof.

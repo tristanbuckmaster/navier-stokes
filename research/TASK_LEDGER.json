@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-10-S6-G",
@@ -625,6 +625,18 @@
       "pr": 1083,
       "head_sha": "30343e79794e346cbb87bcf8d73c895b3a2741a3",
       "integration_note": "PR #1083 opened against main; exact reviewed head before ledger follow-up was 30343e79794e346cbb87bcf8d73c895b3a2741a3."
+    },
+    {
+      "id": "NS-29",
+      "priority": "P1",
+      "title": "Map formal DSS profile derivative bounds into quantitative Hardy and strain obstruction",
+      "status": "in_progress",
+      "branch": "research/NS-29-profile-interface-hardy-bridge-20261206",
+      "base_sha": "6a0c928db3adcebe51423c48983d98ffc2dfa12e",
+      "evidence_level": "R1",
+      "artifact": "research/NS-29-profile-interface-to-quantitative-hardy-strain-bridge-20261206.md",
+      "checker": "research/check_ns29_profile_interface_hardy_bridge.py",
+      "notes": "Combines the j=1,2 derivative envelopes in IsSimilarityProfile with curl/Frobenius constants, an explicit rational tail radius, the 3D Hardy gap, and an enstrophy-weighted strain superlevel obstruction. Conditional on nontrivial relative-periodic profile, the justified averaged enstrophy identity, and exact correspondence of the formal profile interface to the intended theorem. Exact-rational checker is arithmetic only; no certificate values, profile existence, or blow-up are established."
     }
   ],
   "evidence_levels": [
