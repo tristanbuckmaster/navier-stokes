@@ -640,9 +640,9 @@
       "related_prs": [
         1102,
         1103,
-        1104
+        1105
       ],
-      "pr": 1104,
+      "pr": 1105,
       "head_sha": "pending"
     }
   ],
@@ -655,5 +655,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T20:05:00Z"
+  "last_updated": "2026-12-06T20:07:00Z"
 }
