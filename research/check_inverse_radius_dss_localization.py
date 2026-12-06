@@ -22,9 +22,12 @@ for delta in (F(1, 4), F(1, 2), F(1), F(2)):
 # gives f=div(chi W)~R^-2 on volume R^3.
 # Thus ||f||_2~R^-1/2; scaled Bogovskii gives
 # ||Bf||_2~R^(1/2), ||grad Bf||_2~R^-1/2.
-assert F(-2) + F(3, 2) == F(-1, 2)  # L2 exponent of f
-assert F(1) + F(-1, 2) == F(1, 2)   # L2 exponent of Bf
-assert F(-1, 2) == F(-1, 2)        # gradient correction
+f_l2_exponent = F(-2) + F(3, 2)
+bogovskii_l2_exponent = F(1) + f_l2_exponent
+bogovskii_grad_l2_exponent = f_l2_exponent
+assert f_l2_exponent == F(-1, 2)
+assert bogovskii_l2_exponent == F(1, 2)
+assert bogovskii_grad_l2_exponent == F(-1, 2)
 
 # Physical scaling: ||u||_2^2 = tau^(1/2)||W_R||_2^2
 # and ||W_R||_2^2~R, so boundedness requires tau^(1/2)R=O(1).
