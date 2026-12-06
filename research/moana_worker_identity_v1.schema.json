@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Moana X24 worker identity manifest v1",
+  "description": "Sanitized per-worker identity and private-path evidence. Live identifiers are supplied by authenticated provisioning, never inferred.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "worker_id", "coordinator_id", "instance_id",
+    "instance_type", "identity_source", "region", "availability_zone", "vpc_id",
+    "coordinator_vpc_id", "coordinator_region", "subnet_id",
+    "route_table_id", "private_ipv4", "public_ipv4", "network_path_kind",
+    "private_route_verified", "public_egress_enabled",
+    "direct_cross_vpc_ec2_sync", "cross_region_sync",
+    "heartbeat_at", "heartbeat_age_seconds", "agent_version",
+    "max_cpu_slots", "max_active_jobs", "observation_timestamp",
+    "manifest_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "worker_id": {"enum": ["x24-1", "x24-2", "x24-3", "x24-4"]},
+    "coordinator_id": {"const": "x48"},
+    "instance_id": {"type": "string", "pattern": "^i-[0-9a-f]{8,17}$"},
+    "instance_type": {"type": "string", "pattern": "^[a-z0-9]+\\.24xlarge$"},
+    "identity_source": {"const": "imds-v2+aws-describe-instances"},
+    "region": {"type": "string", "pattern": "^[a-z]{2}(-[a-z]+)+-[0-9]+$"},
+    "availability_zone": {"type": "string", "pattern": "^[a-z]{2}(-[a-z]+)+-[0-9]+[a-z]$"},
+    "vpc_id": {"type": "string", "pattern": "^vpc-[0-9a-f]{8,17}$"},
+    "coordinator_vpc_id": {"type": "string", "pattern": "^vpc-[0-9a-f]{8,17}$"},
+    "coordinator_region": {"type": "string", "pattern": "^[a-z]{2}(-[a-z]+)+-[0-9]+$"},
+    "subnet_id": {"type": "string", "pattern": "^subnet-[0-9a-f]{8,17}$"},
+    "route_table_id": {"type": "string", "pattern": "^rtb-[0-9a-f]{8,17}$"},
+    "private_ipv4": {"type": "string", "format": "ipv4"},
+    "public_ipv4": {"type": "null"},
+    "network_path_kind": {"enum": ["same_vpc_private", "regional_s3_gateway_mailbox"]},
+    "private_route_verified": {"const": true},
+    "public_egress_enabled": {"const": false},
+    "direct_cross_vpc_ec2_sync": {"const": false},
+    "cross_region_sync": {"const": false},
+    "s3_gateway_endpoint_id": {"type": "string", "pattern": "^vpce-[0-9a-f]{8,17}$"},
+    "bucket_region": {"type": "string", "pattern": "^[a-z]{2}(-[a-z]+)+-[0-9]+$"},
+    "iam_policy_verified": {"type": "boolean"},
+    "encryption_verified": {"type": "boolean"},
+    "heartbeat_at": {"type": "string", "format": "date-time"},
+    "heartbeat_age_seconds": {"type": "number", "minimum": 0, "maximum": 60},
+    "agent_version": {"type": "string", "minLength": 1},
+    "max_cpu_slots": {"type": "integer", "minimum": 1, "maximum": 2},
+    "max_active_jobs": {"const": 1},
+    "observation_timestamp": {"type": "string", "format": "date-time"},
+    "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"network_path_kind": {"const": "regional_s3_gateway_mailbox"}}},
+      "then": {
+        "required": ["s3_gateway_endpoint_id", "bucket_region", "iam_policy_verified", "encryption_verified"],
+        "properties": {"iam_policy_verified": {"const": true}, "encryption_verified": {"const": true}}
+      }
+    }
+  ]
+}

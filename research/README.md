@@ -214,3 +214,5 @@
 - For the moving parabolic shell E_t, the result is ||omega(t)||_{Lq(E_t)} >= c_q (T-t)^(-1+3/(2q)); hence the time integral from t_0 to T-epsilon is at least c_q^p log((T-t_0)/epsilon). The global-space critical integral is no smaller.
 - The endpoints include BKM (p,q)=(1,infinity) and enstrophy (4,2). Regression: check_ns_dss_d19_critical_vorticity_log_divergence_20261206.py.
 - Evidence status: conditional on the exact D19 profile, certificate, and profile-to-solution tracking theorem; the bound is a necessary singularity signature, not an existence proof.
+
+- Worker identity preflight: moana_worker_identity_v1.schema.json and moana_validate_worker_identity.py. The validator is offline/stdlib-only, enforces the private X24 identity/network contract and canonical digest, and explicitly does not replace X48's authenticated cloud-metadata and route verification.

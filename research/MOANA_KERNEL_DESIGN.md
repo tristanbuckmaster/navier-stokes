@@ -145,3 +145,8 @@ The current example policy supports same-VPC transport or cross-VPC VPC peering/
 The machine-readable topology and no-egress rules are maintained in moana_four_x24_contract_v1.json. The current readiness snapshot and worker-recovery checklist are in MOANA_FLEET_READINESS_AND_KERNEL_ROADMAP_20261206.md. These documents codify the existing fail-closed admission model: X48 coordinates; all four X24 workers must be verified; direct cross-VPC EC2 synchronization and public egress are denied; a same-region S3 gateway mailbox is the only approved cross-VPC artifact path after endpoint, route, IAM and encryption verification.
 
 The Moana Kernel remains a supporting platform for the Navier--Stokes objective. Its Zig/C-ABI modules are versioned and replaceable only at task boundaries. Python remains the orchestration/search layer; AArch64 assembly is considered only after profiling. The current four-worker fleet is not admitted until live identity, storage, pressure, heartbeat and private-route evidence all pass.
+
+
+## 2026-12-06 worker identity preflight
+
+Every X24 worker manifest must validate against moana_worker_identity_v1.schema.json and moana_validate_worker_identity.py before it is passed to the live Moana admission/resource-governor path. The validator is offline and checks consistency only; X48 must independently authenticate the instance and network facts through cloud metadata and route/endpoint inspection. A manifest hash is an integrity checksum, not an identity signature.

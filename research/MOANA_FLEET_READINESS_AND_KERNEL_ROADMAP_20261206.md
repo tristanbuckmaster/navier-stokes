@@ -126,3 +126,14 @@ This report documents the required topology and current blockers. It does not au
 The companion file moana_four_x24_contract_v1.json is the versioned, sanitized contract for this topology. It deliberately contains no instance IDs, private IPs, VPC IDs, credentials or live heartbeat values; those belong in authenticated per-worker observations and must be refreshed at admission time.
 
 Run check_moana_four_x24_contract_v1.py to validate the static contract. The test enforces the exact four-worker roster, two CPU slots and one active job per worker, fail-closed admission, identity evidence, private-only network paths, immutable content-addressed artifacts, and task-boundary-only Zig module replacement. It does not claim that the live fleet is currently admitted.
+
+
+## 10. Worker identity manifest schema
+
+The worker identity contract is now machine-checkable:
+
+- moana_worker_identity_v1.schema.json defines the JSON Schema for the four X24 worker identities, authenticated identity-source declaration, VPC/route evidence, private-only path, heartbeat, concurrency cap and canonical SHA-256 manifest digest.
+- moana_validate_worker_identity.py is a standard-library-only offline validator. It checks format, private IPv4, same-VPC equality or same-region S3 gateway requirements, no public/direct-cross-VPC/cross-region synchronization, heartbeat freshness, worker concurrency and canonical digest.
+- test_moana_worker_identity.py exercises valid same-VPC and regional S3 mailbox manifests plus negative cases.
+
+The validator makes no AWS calls. The identity_source field and SHA-256 digest are not authentication: X48 must independently compare the instance ID/type, VPC, subnet, route table, endpoint, region and IAM/encryption evidence against authenticated cloud metadata before admission. A syntactically valid manifest alone never admits a worker.
