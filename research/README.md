@@ -152,3 +152,21 @@
 
 - \`DSS_D19_FIRST_JET_FULL_SPHERE_NORMALIZATION_20261206_GPT62.md\` derives the normalized full-sphere projection for the first \((\ell,m)=(39,38)\) zero-frequency pressure channel, including the smooth pole factor, D19 half-turn parity, real/complex Fourier-pair conversion, and the screw-periodic boundary cancellation that equates the first-jet and stress-Hessian formulas. It explicitly separates a one-sided complex model coefficient from the real-sine coefficient of the complete invariant source.
 - Regression: \`check_dss_d19_first_jet_full_sphere_normalization_20261206.py\` verifies 16 exact beta moments, the recurrence, full-versus-northern hemisphere normalization, polynomial projections, Fourier-pair conversion, D19 parity, and homogeneous boundary/radial exponents. It does not evaluate the unpublished profile certificate or prove blow-up.
+
+
+### 2026-12-06 16:59 UTC — NS-28 exact half-space coefficient jets
+
+- HALFSPACE_COEFFICIENT_JET_JOIN_THEOREM_NS28_20261206.md proves the
+  conditional cross-plane jet criterion for upper/lower eta-polynomial
+  multipliers in one common physical sigma coordinate:
+  J0=c0+-c0-, J1=c1++c1-, J2=c2+-c2-.
+- halfspace_coefficient_jet_audit.py reconstructs these defects on the
+  common refinement of different upper/lower sigma partitions using exact
+  rational polynomial coefficients. It distinguishes a value jump,
+  a Hessian surface measure, and a C2-only trace mismatch.
+- Regression: test_halfspace_coefficient_jet_audit.py; 17 tests pass,
+  including the Appendix B.20 D-term jump, different partitions, and
+  rational differences invisible to binary64.
+- Status: R1 conditional criterion only. The actual certificate, physical
+  sigma map, within-side spline joins, and interval-arithmetic replay remain
+  unavailable/unverified; full_certificate_verified is always false.

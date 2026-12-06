@@ -59,3 +59,18 @@ Distributionally, a continuous piecewise-C1 scalar has a first weak derivative g
 This is a scoped source audit, not a complete paper/certificate equivalence proof. Before upgrading the conclusion, reconcile the corresponding Appendix-B estimates and the external verifier's certificate fields, and ensure no omitted generated or external proof artifact differentiates these weights twice.
 
 **Updated conclusion:** the earlier auxiliary-weight concern is narrowed: within the checked-in Lean source, epsilon/mu weights are used with at most their first derivative, while the second-order multiplier fields `convD`/`convZ` separately carry global `ContDiff ℝ 2` hypotheses. No interface-jump counterexample to the encoded hypotheses has been found.
+
+
+## 2026-12-06 16:59 UTC — NS-28 coefficient-level refinement
+
+The new HALFSPACE_COEFFICIENT_JET_JOIN_THEOREM_NS28_20261206.md strengthens
+the earlier trace-array audit. For upper/lower coefficients in a common
+physical sigma coordinate and global monomial basis, it derives the exact
+C0/C1/C2 identities c0+=c0-, c1+=-c1-, c2+=c2+. The checker forms the
+common refinement of distinct upper/lower partitions and uses exact rational
+polynomials. Its 17 tests include CLI parsing, the B.20 D-term jump J1=1/2, a C2-only
+mismatch, and a sub-binary64 rational difference.
+
+This remains an R1 conditional precheck. It does not verify the actual
+certificate, physical sigma-map transcription, internal spline joins,
+interval enclosures, or the full Appendix B predicate set.

@@ -146,3 +146,21 @@ X48 is the coordinator. The four connected X24 hosts were inspected read-only. A
 - Initial exact head: `90488d4128e1250dd291d7ddf5162b71d99e40d7`; task ledger records the PR and R1 evidence level.
 - Seven exact-rational scaling tests pass in normal, `-O`, and `-OO` Python modes; JSON validation and `git diff --check` pass. GitHub reported no configured checks and no reviews at this snapshot.
 - Result remains R1: exact scaling and initial-acceleration identity only. The first-order impulse is not a full-trajectory drift estimate and no blow-up theorem follows.
+
+
+## 2026-12-06 16:59 UTC — NS-28 Appendix B coefficient-jet join refinement
+
+- Fresh canonical base: a5d95efe152c6efb5731e7856187fe027caf2499; isolated branch: research/NS-28-appendix-b-halfspace-jet-joins-20261206.
+- Added the conditional exact half-space coefficient-jet theorem and a
+  reference checker that compares upper/lower coefficient polynomials on
+  their common-refined sigma partition. The exact identities are
+  J0=c0+-c0-, J1=c1++c1-, and J2=c2+-c2-.
+- The B.20 D-term fixture recovers J1=1/2 and the surface coefficient
+  1/(2 rho). Different partitions are handled without same-index cell
+  comparison. Binary64-colliding rational values remain distinguishable.
+- Validation: 17 exact-rational unit tests pass; Python byte-compilation and
+  git diff --check pass.
+- Evidence: R1 conditional analytic criterion/checker only. No actual
+  Appendix B certificate, physical sigma map, within-side spline join
+  verification, external interval replay, exact profile, or blow-up theorem
+  is established.

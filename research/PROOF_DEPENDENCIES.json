@@ -34,6 +34,10 @@
         {
           "id": "V_matrix_companion_adapter",
           "status": "merged_PR744_adapter"
+        },
+        {
+          "id": "plane_join_coefficient_jet_criterion",
+          "status": "R1_exact_rational_common_refinement_checker; actual_certificate_mapping_unavailable"
         }
       ],
       "edges": [
@@ -60,6 +64,10 @@
         [
           "V_matrix_companion_adapter",
           "interval_verifier_soundness"
+        ],
+        [
+          "plane_join_coefficient_jet_criterion",
+          "appendix_B_predicate_coverage"
         ]
       ]
     },

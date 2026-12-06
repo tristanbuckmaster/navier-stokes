@@ -608,6 +608,23 @@
       "pr": 1072,
       "head_sha": "90488d4128e1250dd291d7ddf5162b71d99e40d7",
       "integration_note": "PR #1072 opened against current main; exact head 90488d4128e1250dd291d7ddf5162b71d99e40d7."
+    },
+    {
+      "id": "NS-28",
+      "priority": "P0",
+      "title": "Derive and test exact half-space coefficient-jet joins for Appendix B plane fields",
+      "status": "in_review",
+      "branch": "research/NS-28-appendix-b-halfspace-jet-joins-20261206",
+      "base_sha": "a5d95efe152c6efb5731e7856187fe027caf2499",
+      "related_tasks": [
+        "NS-02",
+        "NS-04"
+      ],
+      "evidence_level": "R1",
+      "notes": "Conditional coefficient-jet theorem for upper/lower eta-polynomial fields in one common physical sigma coordinate and global monomial basis: J0=c0+-c0-, J1=c1++c1-, J2=c2+-c2-. Added exact-rational checker using common refinement of different sigma partitions and adversarial tests. R1 only: actual certificate bytes, sigma-map transcription, within-side spline joins, and external interval replay remain unverified.",
+      "pr": 1083,
+      "head_sha": "30343e79794e346cbb87bcf8d73c895b3a2741a3",
+      "integration_note": "PR #1083 opened against main; exact reviewed head before ledger follow-up was 30343e79794e346cbb87bcf8d73c895b3a2741a3."
     }
   ],
   "evidence_levels": [
