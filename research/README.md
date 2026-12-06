@@ -228,3 +228,13 @@
 
 - `DSS_EXPANDING_WINDOW_L3_TRACKING_TRANSFER_20261206.md` proves a conditional transfer theorem: a logarithmically growing profile L3 mass on the expanding similarity annulus yields physical local L3 divergence if the tracking error is little-o of the logarithmic mass scale. It makes explicit why fixed-ball profile convergence is insufficient. This is a stability obligation, not a blow-up construction.
 - Regression: `check_dss_expanding_window_l3_transfer.py` checks the exact rational L3 similarity exponent and positive residual coefficient.
+
+
+### 2026-12-06 moving DSS annular residual and weak-form audit
+
+- `DSS_ANNULAR_RESIDUAL_DECAY_THRESHOLD_20261206_GPT62.md` derives the exact decay threshold for a residual paired with an expanding solenoidal annulus: the infinite similarity-time tail is integrable for decay exponent beta>1, and negligible relative to an R0^-1/2 signal only for beta>3/2. The candidate beta=2 tail is sufficient only after uniform cancellation of the full r^-1 coefficient and outward-rounded control of the remainder. The unpublished certificate has not been verified.
+- `check_dss_annular_residual_threshold.py` covers five exact-rational exponent cases.
+- `MOVING_BOGOVSKII_TIME_REGULARITY_OBSTRUCTION_20261206_GPT62.md` records a divergence-free temporal-oscillation counterexample: energy-class norms do not control the time derivative in a negative Sobolev space. The result does not rule out a weak formulation that transfers the derivative to the test.
+- `MOVING_ANNULAR_TEST_WEAK_FORM_PAIRING_REPAIR_20261206_GPT62.md` derives the latter weak-form repair. For the moving test, the time, viscous, cross-convection and quadratic-convection terms admit pairings using the energy-class norms and exact dilation exponents, without estimating partial_s E. Residual control, weak-test justification, endpoint traces, signal certification and the final contradiction remain open.
+- `check_moving_annular_weak_form_scaling.py` verifies the q=1,2,3 geometric-time integrals with exact rational arithmetic.
+- These are conditional analytic estimates and falsifiable proof-chain refinements, not a verified certificate or a Navier–Stokes blow-up theorem.
