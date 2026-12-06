@@ -176,3 +176,6 @@ X48 is the coordinator. The four connected X24 hosts were inspected read-only. A
 - New artifact: research/NS-07-S21_ASYMPTOTIC_BKM_TRACKING_LIMIT_20261206.md; checker: research/check_ns07_s21_asymptotic_bkm_tracking.py. The checker uses explicit exceptions, so checks remain active under python -O and python -OO.
 - Evidence is R1 conditional analytic refinement. The DSS profile, same-trajectory strong-H1 tracking, stable-manifold persistence, and exact finite-energy solution remain unproved. No unconditional blow-up theorem follows.
 - Immediate mathematical bottleneck: prove the same-trajectory strong-H1 tracking estimate from the unforced PDE, or replace it with a weaker solution-to-profile transfer theorem retaining the local vorticity lower bound.
+
+
+- PR #1112 opened for NS-07-S21: https://github.com/MatthewUtzig/navier-stokes/pull/1112. Submitted mathematical commit: 5ab44b3aa5bb5a3d693570b0137d6ff3dee0491a. The task ledger records the PR and submission head; merge is pending independent review and repository policy.

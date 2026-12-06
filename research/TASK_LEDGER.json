@@ -691,7 +691,10 @@
       ],
       "artifact": "research/NS-07-S21_ASYMPTOTIC_BKM_TRACKING_LIMIT_20261206.md",
       "checker": "research/check_ns07_s21_asymptotic_bkm_tracking.py",
-      "notes": "Strong homogeneous-H1 tracking implies a liminf local-curl lower bound with the full profile mass, removing the fixed 1/2 loss in NS-07-S20. The optimized asymptotic BKM coefficient is exactly 2*c_S20; any (1-epsilon) fraction holds eventually without a quantitative tracking rate. Exact-rational checker covers optimizer identities and coefficient ratios only. Conditional on the unproved same-trajectory tracking theorem and DSS profile assumptions; no profile, exact solution, or unconditional blow-up is established."
+      "notes": "Strong homogeneous-H1 tracking implies a liminf local-curl lower bound with the full profile mass, removing the fixed 1/2 loss in NS-07-S20. The optimized asymptotic BKM coefficient is exactly 2*c_S20; any (1-epsilon) fraction holds eventually without a quantitative tracking rate. Exact-rational checker covers optimizer identities and coefficient ratios only. Conditional on the unproved same-trajectory tracking theorem and DSS profile assumptions; no profile, exact solution, or unconditional blow-up is established.",
+      "pr": 1112,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1112",
+      "submitted_head_sha": "5ab44b3aa5bb5a3d693570b0137d6ff3dee0491a"
     }
   ],
   "evidence_levels": [
@@ -703,5 +706,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T20:25:00Z"
+  "last_updated": "2026-12-06T20:31:00Z"
 }
