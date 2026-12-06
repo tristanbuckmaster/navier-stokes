@@ -33,11 +33,12 @@ A fresh probe must exist for every rostered node. Default hard limits:
 | D-state processes | 0 |
 | Available memory | >= 1024 MiB |
 | Scratch free | >= 2048 MiB |
+| Shared memory (/dev/shm) free | >= 2048 MiB |
 | Probe age | <= 300 seconds |
 | Worker CPU threads | 1 |
 | Worker concurrency | 1 |
 
-The roster may choose stricter limits, but cannot weaken these ceilings.
+The roster may choose stricter limits, but cannot weaken these ceilings. Probe schema v2 requires `shm_free_mib`; missing or malformed shared-memory telemetry fails closed. The 2048 MiB floor is a capacity guard, not an attestation that `/dev/shm` is a distinct mount or that the probe is authenticated.
 
 ## Run
 

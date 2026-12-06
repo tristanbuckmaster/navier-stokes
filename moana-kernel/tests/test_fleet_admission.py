@@ -67,7 +67,7 @@ def make_probe(roster=None):
     roster = roster or make_roster()
     nodes = [roster["hub"], *roster["workers"]]
     return {
-        "schema_version": "moana-x24-probe-v1",
+        "schema_version": "moana-x24-probe-v2",
         "timestamp_utc": "2026-12-05T19:00:00Z",
         "nodes": [
             {
@@ -81,6 +81,7 @@ def make_probe(roster=None):
                 "d_state_processes": 0,
                 "available_memory_mib": 4096,
                 "scratch_free_mib": 8192,
+                "shm_free_mib": 8192,
             }
             for node in nodes
         ],
@@ -294,6 +295,28 @@ class FleetAdmissionTests(unittest.TestCase):
     def test_non_timezone_aware_now_is_rejected(self):
         with self.assertRaisesRegex(ADMISSION.FleetAdmissionError, "timezone-aware"):
             ADMISSION.validate_fleet(make_roster(), make_probe(), now=datetime(2026, 12, 5, 19, 0))
+
+    def test_shared_memory_below_hard_floor_rejects_node(self):
+        probe = make_probe()
+        probe["nodes"][1]["shm_free_mib"] = 2047
+        report = self.validate(probe=probe)
+        self.assertFalse(report["preflight_passed"])
+        self.assertIn(
+            "shared_memory_below_minimum",
+            report["node_reports"][1]["reasons"],
+        )
+
+    def test_shared_memory_at_hard_floor_is_accepted(self):
+        probe = make_probe()
+        for node in probe["nodes"]:
+            node["shm_free_mib"] = 2048
+        self.assertTrue(self.validate(probe=probe)["preflight_passed"])
+
+    def test_missing_shared_memory_probe_field_is_malformed(self):
+        probe = make_probe()
+        del probe["nodes"][0]["shm_free_mib"]
+        with self.assertRaises(ADMISSION.FleetAdmissionError):
+            self.validate(probe=probe)
 
     def test_example_roster_is_deliberately_not_admitted(self):
         root = Path(__file__).resolve().parents[1]
