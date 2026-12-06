@@ -222,3 +222,9 @@
 
 - `DSS_LOGARITHMIC_DENSITY_ANGULAR_L3_TAIL_20261206.md` weakens the pointwise angular-tail lower bound: positive lower logarithmic density of radii carrying angular L3 mass forces logarithmic divergence of the strong spatial L3 norm. Includes an exact-rational finite-window logarithmic-measure checker. Conditional obstruction only; it does not establish a profile or blow-up.
 - Regression: `check_dss_logarithmic_density_l3_tail.py`; exact-rational atanh-series lower bounds and interval validation pass.
+
+
+### 2026-12-06 expanding-window DSS L3 tracking transfer
+
+- `DSS_EXPANDING_WINDOW_L3_TRACKING_TRANSFER_20261206.md` proves a conditional transfer theorem: a logarithmically growing profile L3 mass on the expanding similarity annulus yields physical local L3 divergence if the tracking error is little-o of the logarithmic mass scale. It makes explicit why fixed-ball profile convergence is insufficient. This is a stability obligation, not a blow-up construction.
+- Regression: `check_dss_expanding_window_l3_transfer.py` checks the exact rational L3 similarity exponent and positive residual coefficient.
