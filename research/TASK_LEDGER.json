@@ -717,6 +717,18 @@
       "submitted_head_sha": "0fe764c8c4d634a309b827f21cb4caaed118b937",
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1113",
       "integration_note": "PR #1113 opened against main b5b19db6b8addd74920d65933f87875147ef234e; exact submitted research commit 0fe764c8c4d634a309b827f21cb4caaed118b937. Subsequent ledger-only updates may advance the PR head."
+    },
+    {
+      "id": "NS-07-S17",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Derive sharp logarithmic correction threshold for finite-energy DSS outer tails",
+      "status": "in_review",
+      "branch": "research/NS-07-S17-log-modulated-tail-20261206",
+      "base_sha": "9df5bd7cab8e9ceb1688786485cbf057715dc9b1",
+      "evidence_level": "R1",
+      "pr": 872,
+      "notes": "Sharp radial Lp criterion for two-sided r^-alpha(log r)^-beta tails: at p alpha=3, integrability iff p beta>1. No logarithmic correction makes a nonzero r^-1 tail finite-energy in L2, while beta>1/3 can make it strong-L3; the L2 borderline r^-3/2 requires beta>1/2. Five exact/algebraic regression tests pass. Conditional asymptotic lemma only; it does not construct a PDE profile or close time-dependent solenoidal gluing."
     }
   ],
   "evidence_levels": [
