@@ -176,3 +176,10 @@
 - `DSS_CRITICAL_VORTICITY_NORM_LOWER_BOUNDS_20261206.md` derives a uniform compact-core curl floor from the profile's `\dot H^1` lower bound and derivative tail, transfers it through Theorem 1.1 tracking, and obtains `\|\omega(t)\|_q \gtrsim (T-t)^{-1+3/(2q)}` for every `2\le q\le\infty`. Consequently every critical vorticity pair `2/p+3/q=2` in this range has a divergent time norm, including the BKM endpoint `L^1_tL^\infty_x`.
 - `check_dss_critical_vorticity_norm_lower_bounds.py` checks the radial tail integral, rational core radius, Hodge/transfer constants, similarity exponents, and critical-line algebra with exact fractions. It does not verify the PDE profile, stability theorem, or missing numerical certificate.
 - Evidence status: conditional corollary only; profile existence and Appendix B certificate verification remain separate obligations.
+
+## Proposition 7.11 smoothing bootstrap audit
+
+- `NSU01_PROP711_GENERAL_INTERMEDIATE_EXPONENT_BOOTSTRAP_AUDIT_20261206.md` generalizes the paper's `L^6\to L^{12}\to L^\infty` smoothing argument to every finite intermediate exponent `r>6`. It derives the two Stokes-kernel exponents `1-3/(2r)` and `1/2+3/r`, the resulting `L^r` and `L^\infty` time rates, and the precise integrability conditions.
+- The balanced choice `r=9` makes both kernel singularities `5/6`, both time-integral coefficients `6`, and both convolution exponents `9/7`. It minimizes the worst time singularity and worst integral coefficient within this two-step family. This does not automatically minimize the full heat/Stokes operator constants.
+- `check_nsu01_prop711_general_bootstrap_exponents_20261206.py` checks the Young relations and all exponent identities with exact rational arithmetic, including the paper's `r=12` choice and the direct nonintegrable endpoint.
+- Evidence status: exponent audit only. The weak-profile-to-mild-solution transform, bounded-mild regularity theorem, Chae–Wolf decay theorem, and pressure recovery remain separate analytic/formalization obligations.
