@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "fleet_id": "navier-stokes-x48-four-x24",
+  "primary_objective": "unforced-3d-navier-stokes-blowup",
+  "coordinator": {
+    "worker_id": "x48",
+    "role": "coordinator",
+    "dispatch_research_jobs": false,
+    "reserved_functions": [
+      "queue-construction",
+      "worker-admission",
+      "result-validation",
+      "proof-and-certificate-audit",
+      "git-integration"
+    ]
+  },
+  "workers": [
+    {"worker_id": "x24-1", "required": true, "instance_size_suffix": ".24xlarge", "max_cpu_slots": 2, "max_active_jobs": 1},
+    {"worker_id": "x24-2", "required": true, "instance_size_suffix": ".24xlarge", "max_cpu_slots": 2, "max_active_jobs": 1},
+    {"worker_id": "x24-3", "required": true, "instance_size_suffix": ".24xlarge", "max_cpu_slots": 2, "max_active_jobs": 1},
+    {"worker_id": "x24-4", "required": true, "instance_size_suffix": ".24xlarge", "max_cpu_slots": 2, "max_active_jobs": 1}
+  ],
+  "admission": {
+    "all_workers_required": true,
+    "fail_closed": true,
+    "require_live_heartbeat": true,
+    "require_verified_instance_identity": true,
+    "require_verified_private_network_path": true,
+    "identity_fields": [
+      "instance_id",
+      "instance_type",
+      "region",
+      "availability_zone",
+      "vpc_id",
+      "subnet_id",
+      "private_ipv4",
+      "agent_heartbeat"
+    ],
+    "resource_policy": "moana_resource_governor.py",
+    "do_not_relax_resource_thresholds": true
+  },
+  "network": {
+    "public_egress": "deny",
+    "nat_gateway_sync": "deny",
+    "internet_gateway_sync": "deny",
+    "direct_cross_vpc_ec2_sync": "deny",
+    "cross_region_sync": "deny",
+    "allowed_private_paths": [
+      {
+        "kind": "same_vpc_private",
+        "requires_verified_vpc_id": true,
+        "requires_verified_route": true
+      },
+      {
+        "kind": "regional_s3_gateway_mailbox",
+        "requires_same_region": true,
+        "requires_gateway_endpoint": true,
+        "requires_private_route": true,
+        "requires_iam_policy": true,
+        "requires_encryption": true
+      }
+    ]
+  },
+  "artifact_protocol": {
+    "immutable": true,
+    "content_addressed": true,
+    "hash_algorithm": "sha256",
+    "chunked_transfer": true,
+    "whole_worktree_sync": false
+  },
+  "kernel": {
+    "core_language": "Zig",
+    "plugin_abi": "versioned-c-compatible-v1",
+    "python_role": "orchestration-and-research-search",
+    "module_replacement": "task-boundary-only",
+    "runtime_code_mutation": false,
+    "aarch64_assembly": "only-after-profiling",
+    "deterministic_task_manifest": true
+  },
+  "priority_domains": [
+    "dss-profile-and-certificate-audit",
+    "interval-arithmetic-verification",
+    "spectral-and-linearized-operator-analysis",
+    "formal-proof-audit"
+  ]
+}

@@ -138,3 +138,10 @@ The planner coordinates deterministic compute-task manifests; it does not expose
 The later read-only identity refresh supersedes the earlier three-candidate count in section 9: only two connected physical m8gd.24xlarge ARM64 X24 candidates were identified. The other connected ARM64 hosts are r8gd.16xlarge and i4g.16xlarge; the x86 host is m7i.4xlarge. Four logical X24 slots remain the requested policy, not the observed fleet size. No signed enrollment maps the two physical candidates to canonical worker IDs.
 
 The current example policy supports same-VPC transport or cross-VPC VPC peering/Transit Gateway only with private route, private application handshake, no NAT/IGW data path, public route disabled, same-AZ, and explicit transfer-cost evidence. Dispatch and operator approval remain false. The X48-to-X24 private route is still unverified; no worker task or bulk transfer is authorized.
+
+
+## 2026-12-06 four-X24 operational contract
+
+The machine-readable topology and no-egress rules are maintained in moana_four_x24_contract_v1.json. The current readiness snapshot and worker-recovery checklist are in MOANA_FLEET_READINESS_AND_KERNEL_ROADMAP_20261206.md. These documents codify the existing fail-closed admission model: X48 coordinates; all four X24 workers must be verified; direct cross-VPC EC2 synchronization and public egress are denied; a same-region S3 gateway mailbox is the only approved cross-VPC artifact path after endpoint, route, IAM and encryption verification.
+
+The Moana Kernel remains a supporting platform for the Navier--Stokes objective. Its Zig/C-ABI modules are versioned and replaceable only at task boundaries. Python remains the orchestration/search layer; AArch64 assembly is considered only after profiling. The current four-worker fleet is not admitted until live identity, storage, pressure, heartbeat and private-route evidence all pass.

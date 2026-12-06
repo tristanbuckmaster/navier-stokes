@@ -196,3 +196,13 @@
 - A log-cylinder C1 interpolation using only j=0,1,2 spatial bounds gives |E|+|grad E|=O(r^-3), an explicit sufficiently-large fixed-shell radius formula, and quantitative vorticity lower bounds on a parabolically shrinking shell. The same shell carries every critical vorticity pair 2/p+3/q=2, including BKM (1,infinity).
 - Regression: check_ns_dss_quantitative_fixed_shell_vorticity_floor_20261206.py; 10 exact-rational/algebraic/scaling tests pass in normal, -O, and -OO modes. These checks do not verify the PDE estimates, the imported Barker--Prange theorem hypotheses for a certified profile, profile existence, or the external interval certificate.
 - Evidence status: conditional analytic corollary only. The profile certificate and the Alpöge--Buckmaster existence argument remain separate proof gates.
+
+
+## 2026-12-06 Moana four-X24 readiness and kernel roadmap
+
+- MOANA_FLEET_READINESS_AND_KERNEL_ROADMAP_20261206.md records the X48 + four-X24 topology, private-only synchronization contract, all-or-nothing admission, worker recovery checklist, and versioned Zig/C-ABI Moana Kernel roadmap.
+- The last read-only fleet inspection found only X24-1 and X24-4 reachable; both had full root filesystems, X24-1 also had high I/O pressure, X24-4 scratch was heavily used, X24-2/X24-3 were offline, and the expected worker identity capture was incomplete. No four-worker roster or verified VPC/AZ topology was available, so zero jobs were dispatched.
+- The existing Moana admission/resource-governor policy is intentionally fail-closed. Do not relax it to force dispatch. Recover worker health and identity, prove same-VPC private routing or the approved same-region S3 gateway mailbox path, then rerun admission.
+- The Moana Kernel roadmap keeps Navier--Stokes as the priority domain and defines later math/physics modules behind a versioned ABI; module replacement occurs only at task boundaries, with Zig acceleration gated by profiling.
+
+- Machine-readable Moana topology contract: moana_four_x24_contract_v1.json; regression: check_moana_four_x24_contract_v1.py. The manifest contains no live identifiers or secrets and must be paired with fresh authenticated worker observations before admission.
