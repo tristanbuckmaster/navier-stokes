@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-10-S6-G",
@@ -695,6 +695,24 @@
       "pr": 1112,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1112",
       "submitted_head_sha": "5ab44b3aa5bb5a3d693570b0137d6ff3dee0491a"
+    },
+    {
+      "id": "NS-30",
+      "priority": "P0",
+      "title": "Derive a C19 parity-weighted block-Schur criterion for the DSS profile linearization",
+      "status": "in_progress",
+      "branch": "research/NS-30-c19-block-schur-criterion-20261206",
+      "base_sha": "b5b19db6b8addd74920d65933f87875147ef234e",
+      "evidence_level": "R1",
+      "depends_on": [
+        "NS-04"
+      ],
+      "related_prs": [
+        1110
+      ],
+      "artifact": "research/NS-30-C19-PARITY-WEIGHTED-BLOCK-SCHUR-CRITERION-20261206.md",
+      "checker": "research/check_ns30_c19_block_schur.py",
+      "notes": "Conditional abstract operator lemma using the exact C19 parity-resolved diagonal gap merged in PR #1110. A 2x2 nonnegative block norm majorant with a<1, d<1, and bc<(1-a)(1-d) yields a weighted-max Neumann inverse for the nonresonant block; the infinite-dimensional resonant sector is isolated by an exact Schur complement. Requires B to be bounded on a domain-compatible Hilbert/graph space or a certified preconditioned finite-dimensional realization with uniform tail control. Does not verify actual profile block norms, invert the resonant operator, establish the DSS profile, or prove blow-up."
     }
   ],
   "evidence_levels": [
@@ -706,5 +724,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T20:31:00Z"
+  "last_updated": "2026-12-06T20:28:27Z"
 }

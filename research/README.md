@@ -183,3 +183,9 @@
 - The balanced choice `r=9` makes both kernel singularities `5/6`, both time-integral coefficients `6`, and both convolution exponents `9/7`. It minimizes the worst time singularity and worst integral coefficient within this two-step family. This does not automatically minimize the full heat/Stokes operator constants.
 - `check_nsu01_prop711_general_bootstrap_exponents_20261206.py` checks the Young relations and all exponent identities with exact rational arithmetic, including the paper's `r=12` choice and the direct nonintegrable endpoint.
 - Evidence status: exponent audit only. The weak-profile-to-mild-solution transform, bounded-mild regularity theorem, Chae–Wolf decay theorem, and pressure recovery remain separate analytic/formalization obligations.
+
+
+### 2026-12-06 NS-30 C19 parity-weighted block-Schur reduction
+
+- `NS-30-C19-PARITY-WEIGHTED-BLOCK-SCHUR-CRITERION-20261206.md` extends the merged PR #1110 C19 parity-resolved diagonal gap to a conditional two-sector Neumann criterion. A nonnegative 2x2 block norm majorant with a<1, d<1, and bc<(1-a)(1-d) gives an explicit weighted-max contraction for the nonresonant block; the infinite-dimensional m=0 sector is isolated by an exact Schur complement.
+- Regression: `check_ns30_c19_block_schur.py`; five exact-rational tests pass in normal, `-O`, and `-OO` modes. This is R1 abstract operator algebra only. The actual profile graph-space boundedness, four certificate-backed coupling-block bounds, and infinite-dimensional resonant Schur-tail control remain unproved; no blow-up theorem follows.
