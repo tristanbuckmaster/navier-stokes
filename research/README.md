@@ -242,3 +242,9 @@
 
 - `MOVING_ANNULUS_QUANTITATIVE_SIGNAL_MARGIN_20261206_GPT62.md` combines the weak-form moving-annulus identity with the finite-energy endpoint and a certified initial signal. It gives an explicit contradiction criterion with the time-pairing smallness condition and a separate beta-dependent residual margin; it remains conditional on the profile-to-finite-energy tracking error, test admissibility, residual enclosure, and signal certificate.
 - Regression: `check_moving_annulus_signal_margin.py`; exact-rational beta=3/2, 7/4 and 2 exponents pass.
+
+
+### 2026-12-06 Moana Kernel pinned four-X24 admission
+
+- `MOANA_PINNED_FOUR_X24_ADMISSION_20261206_GPT62.md` records the current role-specific roster and fail-closed deployment gates. Only x24-01 is conditional compute; x24-02 is observer-only, x24-i8g is repository observation, and x24-original is a control-plane witness. lanai2 is auxiliary, not a substitute X24. The staging package is not deployed; no identity/route/resource/lease/reservation gates were opened, and no worker dispatch, build, transfer, or VPC change was performed.
+- Moana Kernel remains a user-space modular runtime: Python orchestration, versioned C ABI, optional Zig compute plugins, task-boundary switching, canary and rollback. No privileged OS kernel module or live hot patch is planned.
