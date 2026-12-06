@@ -47,15 +47,19 @@ For the full Hessian tensor, its Frobenius norm is the sum over the nine ordered
 |D^2W|_F^2=\sum_{j,k=1}^3|D^2W[e_j,e_k]|^2
 \le9 C^2(1+|y|)^{-6}.
 \]
-Applying the curl estimate to each first derivative,
+Use the divergence-free identity
 \[
-|\nabla\Omega|_F^2\le2|D^2W|_F^2,
+\|\nabla\times v\|_2^2=\|\nabla v\|_2^2-\|\nabla\cdot v\|_2^2
 \]
-and integrating exactly,
+on each \(v=\partial_k W\). Since \(\nabla\cdot W=0\), summing over \(k\) gives the exact whole-space identity
+\[
+\|\nabla\Omega(s)\|_2^2=\|D^2W(s)\|_{L^2_F}^2.
+\]
+The decay in (1) justifies the integration-by-parts boundary limit. Therefore
 \[
 A(s):=\|\nabla\Omega(s)\|_2^2
-\le18C^2\,4\pi\int_0^\infty\frac{r^2}{(1+r)^6}\,dr
-=\frac{12\pi}{5}C^2.
+\le9C^2\,4\pi\int_0^\infty\frac{r^2}{(1+r)^6}\,dr
+=\frac{6\pi}{5}C^2.
 \tag{5}
 \]
 This supplies finite enstrophy dissipation uniformly in similarity time.
@@ -118,8 +122,8 @@ These are period-integrated, enstrophy-weighted statements; they do not assert a
 ## 4. Proof checks and constant audit
 
 - The factor \(\sqrt6\) in (4) comes from three-dimensional operator-to-Frobenius conversion and the two-term curl difference.
-- The factor 9 in (5) counts the nine ordered input pairs; each Hessian output is a vector whose Euclidean norm is bounded by the bilinear operator norm.
-- \(\int_0^\infty r^2(1+r)^{-6}dr=B(3,3)=1/30\), giving \(12\pi C^2/5\).
+- The factor 9 in (5) counts the nine ordered input pairs; each Hessian output is a vector whose Euclidean norm is bounded by the bilinear operator norm. The divergence-free curl identity avoids the extra factor 2 from the generic pointwise curl bound.
+- \(\int_0^\infty r^2(1+r)^{-6}dr=B(3,3)=1/30\), giving \(6\pi C^2/5\).
 - The rational radius in (6) is conservative: \(8\pi(\sqrt6 C)^2/c_*^2=48\pi C^2/c_*^2 < 1056 C^2/(7c_*^2)\).
 - Hardy's constant in dimension three is \(1/4\); localization to a ball of radius \(R_*\) and half-mass retention gives \(\gamma_*=1/(8R_*^2)\).
 - \(S\) is the symmetric part of \(DW\), so its operator norm does not exceed \(\|DW\|_{op}\).

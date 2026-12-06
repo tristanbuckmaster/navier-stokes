@@ -630,13 +630,19 @@
       "id": "NS-29",
       "priority": "P1",
       "title": "Map formal DSS profile derivative bounds into quantitative Hardy and strain obstruction",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-29-profile-interface-hardy-bridge-20261206",
-      "base_sha": "6a0c928db3adcebe51423c48983d98ffc2dfa12e",
+      "base_sha": "f58888082915730995c49af51fba25a3f2bac22b",
       "evidence_level": "R1",
       "artifact": "research/NS-29-profile-interface-to-quantitative-hardy-strain-bridge-20261206.md",
       "checker": "research/check_ns29_profile_interface_hardy_bridge.py",
-      "notes": "Combines the j=1,2 derivative envelopes in IsSimilarityProfile with curl/Frobenius constants, an explicit rational tail radius, the 3D Hardy gap, and an enstrophy-weighted strain superlevel obstruction. Conditional on nontrivial relative-periodic profile, the justified averaged enstrophy identity, and exact correspondence of the formal profile interface to the intended theorem. Exact-rational checker is arithmetic only; no certificate values, profile existence, or blow-up are established."
+      "notes": "Combines the j=1,2 derivative envelopes in IsSimilarityProfile with curl/Frobenius constants, an explicit rational tail radius, the 3D Hardy gap, and an enstrophy-weighted strain superlevel obstruction. Conditional on nontrivial relative-periodic profile, the justified averaged enstrophy identity, and exact correspondence of the formal profile interface to the intended theorem. Exact-rational checker is arithmetic only; no certificate values, profile existence, or blow-up are established. Follow-up sharpens the Hessian-to-vorticity dissipation bound using the exact divergence-free identity ||grad curl W||_2^2=||D^2W||_{L2,F}^2, improving the coefficient from 12 pi/5 to 6 pi/5; the exact-rational regression is updated.",
+      "related_prs": [
+        1102,
+        1103
+      ],
+      "pr": 1103,
+      "head_sha": "pending"
     }
   ],
   "evidence_levels": [
@@ -648,5 +654,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T15:02:00Z"
+  "last_updated": "2026-12-06T20:00:00Z"
 }
