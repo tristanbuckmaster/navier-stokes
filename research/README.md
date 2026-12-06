@@ -238,3 +238,7 @@
 - `MOVING_ANNULAR_TEST_WEAK_FORM_PAIRING_REPAIR_20261206_GPT62.md` derives the latter weak-form repair. For the moving test, the time, viscous, cross-convection and quadratic-convection terms admit pairings using the energy-class norms and exact dilation exponents, without estimating partial_s E. Residual control, weak-test justification, endpoint traces, signal certification and the final contradiction remain open.
 - `check_moving_annular_weak_form_scaling.py` verifies the q=1,2,3 geometric-time integrals with exact rational arithmetic.
 - These are conditional analytic estimates and falsifiable proof-chain refinements, not a verified certificate or a Navier–Stokes blow-up theorem.
+
+
+- `MOVING_ANNULUS_QUANTITATIVE_SIGNAL_MARGIN_20261206_GPT62.md` combines the weak-form moving-annulus identity with the finite-energy endpoint and a certified initial signal. It gives an explicit contradiction criterion with the time-pairing smallness condition and a separate beta-dependent residual margin; it remains conditional on the profile-to-finite-energy tracking error, test admissibility, residual enclosure, and signal certificate.
+- Regression: `check_moving_annulus_signal_margin.py`; exact-rational beta=3/2, 7/4 and 2 exponents pass.
