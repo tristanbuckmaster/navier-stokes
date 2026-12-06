@@ -209,3 +209,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - `research/NS-29-profile-interface-to-quantitative-hardy-strain-bridge-20261206.md` maps the formal DSS profile's first/second derivative decay constant to explicit vorticity-tail, finite-enstrophy-dissipation, Hardy-gap, and strain-superlevel constants; its exact-rational regression is `research/check_ns29_profile_interface_hardy_bridge.py`. This is conditional on profile nontriviality and the averaged enstrophy identity, and does not prove profile existence or blow-up.
+
+
+- `research/NS-10-S12-diffusive-commutator-persistence-criterion-20261206.md` proves an abstract Duhamel Taylor-remainder criterion: a same-trajectory generator graph-norm bound and source time-variation bound preserve at least half the initial commutator impulse through a target time. For the critical diffusive scale, the sufficient budget is (M_\varepsilon+N_\varepsilon\le\nu k_*\varepsilon^{-13/2}). The PDE bounds remain unproved; this is not a blow-up result. Exact-rational regression: `research/check_ns10_s12_commutator_persistence.py`.

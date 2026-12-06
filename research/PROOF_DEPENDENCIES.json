@@ -666,6 +666,22 @@
         {
           "id": "subcritical_swirl_family_small_data_globality",
           "status": "derived_R1"
+        },
+        {
+          "id": "initial_commutator_generator_lower_bound",
+          "status": "open_PR1094_NS-10-S11"
+        },
+        {
+          "id": "uniform_Duhamel_generator_graph_norm_bound",
+          "status": "unproved"
+        },
+        {
+          "id": "uniform_commutator_source_time_variation_bound",
+          "status": "unproved"
+        },
+        {
+          "id": "abstract_Duhamel_commutator_persistence_criterion",
+          "status": "conditional_R1_NS-10-S12"
         }
       ],
       "edges": [
@@ -720,6 +736,22 @@
         [
           "critical_swirl_scaling_and_drift_onset",
           "same_trajectory_critical_source_control"
+        ],
+        [
+          "abstract_Duhamel_commutator_persistence_criterion",
+          "same_trajectory_critical_source_control"
+        ],
+        [
+          "initial_commutator_generator_lower_bound",
+          "abstract_Duhamel_commutator_persistence_criterion"
+        ],
+        [
+          "uniform_Duhamel_generator_graph_norm_bound",
+          "abstract_Duhamel_commutator_persistence_criterion"
+        ],
+        [
+          "uniform_commutator_source_time_variation_bound",
+          "abstract_Duhamel_commutator_persistence_criterion"
         ]
       ]
     },
