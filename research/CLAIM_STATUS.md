@@ -94,3 +94,10 @@ for every fixed admissible radius. After similarity scaling and optimization,
 \ge 2c_{\rm S20}.
 \]
 The fixed half-loss is removed without a quantitative tracking rate. The checker verifies exact-rational optimizer identities and coefficient ratios, not the PDE tracking theorem. Profile existence, same-trajectory tracking, and finite-energy solution reconstruction remain unproved; no unconditional blow-up result is claimed.
+
+
+## 2026-12-06 — NS-30 C19 parity-weighted block-Schur criterion
+
+**Established abstractly (R1):** starting from the exact C19/half-period Floquet lattice in PR #1110, split the nonresonant space into odd-j and even-j sectors with sharp diagonal inverse bounds S/(2π) and S/(4π). For a bounded perturbation B on a domain-compatible Hilbert space, the nonnegative block majorant M=[[a,b],[c,d]] yields a weighted-max Neumann inverse whenever a<1, d<1, and bc<(1-a)(1-d). The resonant modes are then isolated by the exact Schur complement PBP−PBQ(D_Q+QBQ)^(-1)QBP.
+
+**Classification:** R1 conditional operator criterion. The full DSS profile linearization is not automatically a bounded L2 perturbation of the diagonal derivative/rotation operator. A graph-space/preconditioner with verified domain compatibility, actual certificate-backed block norms, and an infinite-dimensional resonant-tail estimate remain unproved. The resonant sector is infinite-dimensional (q=−j/2, j even, angular n in 38Z). No profile-existence, full linearized-invertibility, stable-manifold, or blow-up theorem follows. See `NS-30-C19-PARITY-WEIGHTED-BLOCK-SCHUR-CRITERION-20261206.md`.

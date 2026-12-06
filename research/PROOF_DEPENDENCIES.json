@@ -157,7 +157,7 @@
         },
         {
           "id": "Floquet_spectrum",
-          "status": "partial"
+          "status": "partial_R1_C19_diagonal_gap_PR1110; full_profile_linearized_operator_unproved"
         },
         {
           "id": "stable_manifold",
@@ -202,6 +202,30 @@
         {
           "id": "asymptotically_sharp_BKM_liminf_from_strong_H1_tracking",
           "status": "conditional_R1_NS-07-S21"
+        },
+        {
+          "id": "exact_profile_C19_half_period_symmetry",
+          "status": "paper_hypothesis; exact_profile_inheritance_and_certificate_mapping_unverified"
+        },
+        {
+          "id": "C19_parity_resolved_diagonal_gap",
+          "status": "merged_R1_PR1110"
+        },
+        {
+          "id": "bounded_preconditioned_profile_coupling_blocks",
+          "status": "unproved"
+        },
+        {
+          "id": "nonresonant_parity_weighted_block_inverse",
+          "status": "conditional_R1_NS-30"
+        },
+        {
+          "id": "resonant_Schur_complement_identity",
+          "status": "derived_R1_NS-30"
+        },
+        {
+          "id": "infinite_dimensional_resonant_Schur_tail_control",
+          "status": "unproved"
         }
       ],
       "edges": [
@@ -260,6 +284,34 @@
         [
           "asymptotically_sharp_BKM_liminf_from_strong_H1_tracking",
           "finite_time_breakdown"
+        ],
+        [
+          "nonzero_exact_profile_existence",
+          "exact_profile_C19_half_period_symmetry"
+        ],
+        [
+          "exact_profile_C19_half_period_symmetry",
+          "C19_parity_resolved_diagonal_gap"
+        ],
+        [
+          "C19_parity_resolved_diagonal_gap",
+          "nonresonant_parity_weighted_block_inverse"
+        ],
+        [
+          "bounded_preconditioned_profile_coupling_blocks",
+          "nonresonant_parity_weighted_block_inverse"
+        ],
+        [
+          "nonresonant_parity_weighted_block_inverse",
+          "resonant_Schur_complement_identity"
+        ],
+        [
+          "resonant_Schur_complement_identity",
+          "infinite_dimensional_resonant_Schur_tail_control"
+        ],
+        [
+          "infinite_dimensional_resonant_Schur_tail_control",
+          "stable_manifold"
         ]
       ]
     },

@@ -85,3 +85,18 @@ The formal `IsSimilarityProfile.decay` interface bounds first and second spatial
 ## Q4 — NS-10-S12 Duhamel persistence budget (2026-12-06)
 
 NS-10-S12 reduces persistence of the initial commutator impulse to the sufficient budget (M_\varepsilon+N_\varepsilon\le\nu k_*\varepsilon^{-13/2}), where (M_\varepsilon) controls the generator graph norm of the evolving source and (N_\varepsilon) controls its time derivative along the same trajectory. Both are unproved. They must be estimated from the coupled axisymmetric meridional/swirl equations, including pressure, viscosity, and the evolution of (V) and (g=\eta^2). The initial-time S11 lower bound does not imply either estimate.
+
+
+## NS-30 — Apply the C19 parity-weighted Schur criterion to the actual profile operator (2026-12-06)
+
+PR #1110 supplies the exact diagonal parity gaps; NS-30 gives a conditional block-Neumann/Schur-complement criterion. The following remain open before this helps the Alpöge–Buckmaster profile proof:
+
+1. Verify that the exact profile inherits the full-period and relative half-period C19 symmetries used in the Fourier decomposition, with exact paper/certificate correspondence.
+2. Specify a closed operator domain and Hilbert/graph norm, or a domain-compatible preconditioner, in which the profile-dependent remainder is bounded. The full spatial differential and pressure terms are not automatically bounded on L2.
+3. Recover or certify interval upper bounds for all four nonresonant coupling blocks B_oo, B_oe, B_eo, B_ee in that same norm.
+4. Verify a<1, d<1, and bc<(1-a)(1-d) with outward-rounded arithmetic. If the test fails, improve the preconditioner or use a sharper operator estimate; failure of the sufficient test is not a singularity result.
+5. Analyze the infinite-dimensional resonant sector q=−j/2, j even, n=19j in 38Z. Prove the spatial/elliptic tail estimate and isolate all neutral or symmetry-generated kernel/cokernel modes.
+6. Certify the resonant Schur complement, including the PBQ and QBP coupling tails, or prove an appropriate Fredholm alternative on the quotient space.
+7. Only after the full linearized inverse is established should the result feed the nonlinear stability/stable-manifold and finite-energy initial-data steps.
+
+The exact-rational checker verifies only the scalar majorant and finite-dimensional Schur algebra. It does not supply any of the profile-specific operator bounds above.
