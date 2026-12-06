@@ -42,9 +42,10 @@ Consequently (1) gives
 \tag{4}
 \]
 
-For the full Hessian tensor, there are 27 Cartesian entries, each bounded by the bilinear operator norm. Thus
+For the full Hessian tensor, its Frobenius norm is the sum over the nine ordered input pairs \((e_j,e_k)\) of the squared output-vector norms. Each output vector is bounded by the bilinear operator norm, so
 \[
-|D^2W|_F^2\le27 C^2(1+|y|)^{-6}.
+|D^2W|_F^2=\sum_{j,k=1}^3|D^2W[e_j,e_k]|^2
+\le9 C^2(1+|y|)^{-6}.
 \]
 Applying the curl estimate to each first derivative,
 \[
@@ -53,8 +54,8 @@ Applying the curl estimate to each first derivative,
 and integrating exactly,
 \[
 A(s):=\|\nabla\Omega(s)\|_2^2
-\le54C^2\,4\pi\int_0^\infty\frac{r^2}{(1+r)^6}\,dr
-=\frac{36\pi}{5}C^2.
+\le18C^2\,4\pi\int_0^\infty\frac{r^2}{(1+r)^6}\,dr
+=\frac{12\pi}{5}C^2.
 \tag{5}
 \]
 This supplies finite enstrophy dissipation uniformly in similarity time.
@@ -117,8 +118,8 @@ These are period-integrated, enstrophy-weighted statements; they do not assert a
 ## 4. Proof checks and constant audit
 
 - The factor \(\sqrt6\) in (4) comes from three-dimensional operator-to-Frobenius conversion and the two-term curl difference.
-- The factor 27 in (5) counts the three output components and nine second-derivative entries.
-- \(\int_0^\infty r^2(1+r)^{-6}dr=B(3,3)=1/30\), giving \(36\pi C^2/5\).
+- The factor 9 in (5) counts the nine ordered input pairs; each Hessian output is a vector whose Euclidean norm is bounded by the bilinear operator norm.
+- \(\int_0^\infty r^2(1+r)^{-6}dr=B(3,3)=1/30\), giving \(12\pi C^2/5\).
 - The rational radius in (6) is conservative: \(8\pi(\sqrt6 C)^2/c_*^2=48\pi C^2/c_*^2 < 1056 C^2/(7c_*^2)\).
 - Hardy's constant in dimension three is \(1/4\); localization to a ball of radius \(R_*\) and half-mass retention gives \(\gamma_*=1/(8R_*^2)\).
 - \(S\) is the symmetric part of \(DW\), so its operator norm does not exceed \(\|DW\|_{op}\).

@@ -4,7 +4,7 @@ from fractions import Fraction as Q
 
 
 PI_UPPER = Q(22, 7)
-HESSIAN_A_COEFFICIENT = Q(36, 5) * PI_UPPER
+HESSIAN_A_COEFFICIENT = Q(12, 5) * PI_UPPER
 
 
 def radius(C: Q, c_star: Q) -> Q:
@@ -29,7 +29,7 @@ def check_case(C: Q, c_star: Q, nu: Q) -> None:
     tail_upper = 24 * PI_UPPER * C * C / R
     assert tail_upper <= c_star * c_star / 2
     assert gamma(C, c_star) > 0
-    assert HESSIAN_A_COEFFICIENT == Q(792, 35)
+    assert HESSIAN_A_COEFFICIENT == Q(264, 35)
     # The pointwise strain cap and averaged identity require C >= m_*.
     m = Q(1, 4) + nu * gamma(C, c_star)
     if C >= m:
