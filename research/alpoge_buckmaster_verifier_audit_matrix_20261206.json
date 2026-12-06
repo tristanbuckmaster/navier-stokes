@@ -1,0 +1,89 @@
+{
+  "audit_date": "2026-12-06",
+  "evidence_class": "source_inventory_and_static_code_audit",
+  "author_repository": {
+    "repo": "tristanbuckmaster/navier-stokes",
+    "branch": "main",
+    "inspected_commit": "ad53419de079eb8f95f60313473374624a348546",
+    "inspected_commit_date": "2026-11-20",
+    "numerical_certificate_payload_in_main": false,
+    "releases_in_inspected_snapshot": [],
+    "tags_in_inspected_snapshot": [],
+    "manifest_files": [
+      {
+        "path": "lean/comparator-certificate.json",
+        "size_bytes": 696,
+        "git_blob_sha": "6e4907e580e0e620b11cb3d498aba81eb608faf0",
+        "classification": "formal_comparator_manifest"
+      },
+      {
+        "path": "lean/comparator-fractional-certificate.json",
+        "size_bytes": 280,
+        "git_blob_sha": "3534acad585bb7ae7ffa724f9e1e83b3c162ff7d",
+        "classification": "formal_comparator_manifest"
+      }
+    ],
+    "author_documented_gaps": [
+      "numerical certificate data are not included",
+      "external Arb/FLINT interval computation is not part of Lean package",
+      "patched Lean package had not been rebuilt when repository was assembled",
+      "13 differences between paper and formal certificate predicates are documented",
+      "Theorem 7.1 formal statement stops at weak profile and omits the paper's closeness/smoothness conclusion from Proposition 7.11"
+    ]
+  },
+  "candidate_verifier": {
+    "repo": "JCMax1A1/ns-cert-verifier",
+    "status": "candidate scaffold; not demonstrated against real certificate bytes",
+    "interval_backend": "python-flint Arb, 128-bit mode",
+    "test_data": "synthetic certificate fixtures",
+    "checks": [
+      {
+        "name": "B1 symmetry",
+        "observed": "parameter and generator-label checks",
+        "missing": "reconstruct matrices, verify group relations and field action"
+      },
+      {
+        "name": "B1 field form",
+        "observed": "required-key checks",
+        "missing": "evaluate field and verify divergence/decay/form"
+      },
+      {
+        "name": "B2 multiplier",
+        "observed": "positivity of supplied fields",
+        "missing": "recompute multiplier from raw interval data"
+      },
+      {
+        "name": "B3 cell bounds",
+        "observed": "checks supplied lower <= value <= upper",
+        "missing": "recompute cell expression from raw coefficients"
+      },
+      {
+        "name": "B3 tree condition",
+        "observed": "checks N_matrix field presence",
+        "missing": "matrix dimensions, invertibility and complete tree coverage"
+      },
+      {
+        "name": "B4 norm bounds",
+        "observed": "interval inequalities among supplied constants",
+        "missing": "derive constants from raw operators/functions"
+      },
+      {
+        "name": "B4 adjoint bounds",
+        "observed": "interval inequalities among supplied fields",
+        "missing": "recompute adjoint/operator norms"
+      },
+      {
+        "name": "B4 signs and weights",
+        "observed": "trusts V_invertible boolean and checks supplied signs/weights",
+        "missing": "certified determinant/inverse and recomputed weights"
+      }
+    ],
+    "adversarial_tests_needed": [
+      "self-consistent but mathematically unrelated cell interval",
+      "empty or singular N_matrix",
+      "singular V with V_invertible=true",
+      "positive multiplier lower bound inconsistent with raw expression"
+    ]
+  },
+  "disposition": "reproducibility_blocker_and_verifier_gap_inventory; no theorem validity conclusion"
+}
