@@ -58,3 +58,14 @@ Companion files: \`DSS_D19_BILINEAR_HIGH_HIGH_SPECTRAL_TAIL_20261206.md\`, \`che
 - Verified the degree-40-by-degree-3 stress-Hessian interaction is nonzero and the degree-40-by-degree-1 interaction vanishes.
 - Independently evaluated all four component-pair contractions. The complete vector contraction is nonzero, and the entire omitted high tail paired with the full second field equals the nonzero degree-3 partner term.
 - This proves the uniform angular shift 37 cannot be narrowed to 36 using only D19/Floquet symmetry and incompressibility. It remains a model witness, not an actual-profile coefficient or blow-up proof.
+
+
+## 2026-12-06 — quantitative DSS fixed-shell vorticity floor
+
+- Used g=div(W tensor W) to move derivatives onto the off-support Leray kernel in the interior/exterior regions; the middle region is controlled after scaling in C^alpha. This removes the generic logarithmic loss and gives the projected nonlinear tail O(r^-3).
+- Fixed the canonical pressure gauge by integrating the harmonic pressure difference over an arbitrary finite profile-time interval and applying Liouville to the resulting decaying entire harmonic field.
+- Integrated the characteristic equation to obtain W=r^-1 F+O(r^-3). A log-cylinder C1 interpolation, using only j=0,1,2 spatial bounds, gives |E|+|grad E|=O(r^-3).
+- Imported Barker--Prange Corollary 1.1 for the exact identity-periodic DSS profile to obtain Gamma_BP >= S/exp(exp(M^1025)). Combined it with half-period moment conversion, |F|<=C_W, and the Hodge/Fourier spectral gap Gamma_omega >= (4/3) Gamma_2 to obtain Gamma_omega >= 8S/(3 C_W exp(exp(M^1025))).
+- Derived a parameter-explicit fixed-shell radius and local shrinking-shell lower bounds for vorticity on every critical pair 2/p+3/q=2.
+- Added a 10-test exact-rational/algebraic/scaling regression; it passes in normal, -O, and -OO Python modes. git diff --check passes.
+- Classification: conditional analytic corollary only. The actual profile certificate, exact profile symmetries, certified constants, and independent audit of the imported theorem hypotheses remain outstanding. No blow-up theorem is claimed.

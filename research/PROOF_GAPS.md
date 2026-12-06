@@ -100,3 +100,16 @@ PR #1110 supplies the exact diagonal parity gaps; NS-30 gives a conditional bloc
 7. Only after the full linearized inverse is established should the result feed the nonlinear stability/stable-manifold and finite-energy initial-data steps.
 
 The exact-rational checker verifies only the scalar majorant and finite-dimensional Schur algebra. It does not supply any of the profile-specific operator bounds above.
+## 2026-12-06 — quantitative fixed-shell vorticity constants
+
+The conditional shell estimate now has a positive analytic lower bound, but its application to the claimed profile still needs certified inputs:
+
+1. Confirm from the exact certificate/profile that S is an identity-isometry period and that the half-period rotational covariance used to make H_m L-periodic holds exactly.
+2. Recover outward-certified C_W, C_1, and C_2 in the pointwise decay envelopes, uniformly over the full period.
+3. Independently review the divergence-form Calderón--Zygmund decomposition and the time-averaged harmonic pressure-gauge identity for the actual profile function spaces.
+4. Verify the precise weak-L3 norm convention in Barker--Prange Corollary 1.1, establish the profile solution's C_t L6 property, and select a certified admissible M.
+5. Extract a certified C_tail and R_tail from the log-cylinder C1 interpolation; evaluate the fixed radius R_0=max(R_tail,2 C_tail/m_BP) with outward-rounded arithmetic.
+6. Extract the exact tracking constants C_tr, kappa, and s_0 from the profile-to-solution theorem; evaluate s_* and the physical-shell constants.
+7. Independently verify that the paper's profile-to-solution tracking theorem applies to the same exact profile and that all time/space normalizations match.
+
+The 10 regression tests check only algebra, exponents, and scaling. They do not certify any of these analytic or numerical inputs. The missing profile certificate remains the primary existence gate.
