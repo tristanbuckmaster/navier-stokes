@@ -174,6 +174,22 @@
         {
           "id": "finite_time_breakdown",
           "status": "unproved"
+        },
+        {
+          "id": "formal_profile_first_second_derivative_envelopes",
+          "status": "stated_in_IsSimilarityProfile_interface"
+        },
+        {
+          "id": "finite_enstrophy_dissipation_from_uniform_hessian_tail",
+          "status": "conditional_R1_NS-29"
+        },
+        {
+          "id": "tail_localized_hardy_gap_from_profile_constants",
+          "status": "conditional_R1_NS-29"
+        },
+        {
+          "id": "quantitative_enstrophy_weighted_strain_superlevel_obstruction",
+          "status": "conditional_R1_NS-29"
         }
       ],
       "edges": [
@@ -200,6 +216,18 @@
         [
           "actual_solution_reconstruction",
           "finite_time_breakdown"
+        ],
+        [
+          "finite_enstrophy_dissipation_from_uniform_hessian_tail",
+          "tail_localized_hardy_gap_from_profile_constants"
+        ],
+        [
+          "formal_profile_first_second_derivative_envelopes",
+          "finite_enstrophy_dissipation_from_uniform_hessian_tail"
+        ],
+        [
+          "tail_localized_hardy_gap_from_profile_constants",
+          "quantitative_enstrophy_weighted_strain_superlevel_obstruction"
         ]
       ]
     },

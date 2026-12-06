@@ -61,3 +61,10 @@ Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` an
 **Classification:** exact scaling and initial-acceleration results (R1). The diffusive-time impulse is a first-order Taylor diagnostic, not an estimate of the actual drift at t_diff. No full-trajectory commutator estimate, large-data singularity, or blow-up theorem follows. See NS-10-S10-critical-scaling-drift-onset-20261206.md.
 
 **Merged dependencies reconciled:** NS-10-S5 / PR #866, NS-10-S6-G / PR #946, and NS-10-S9 / PR #1008 are merged; the task ledger and Q4 proof graph now record their merge commits.
+
+
+## 2026-12-06 — NS-29 formal-profile-to-Hardy/strain constant bridge
+
+**Established conditionally:** the `j=1,2` derivative envelopes in `IsSimilarityProfile` imply explicit bounds `|curl W| <= sqrt(6) C (1+|y|)^(-2)` and `||grad curl W||_2^2 <= (36 pi/5) C^2`. Combined with a certified nontriviality floor `||curl W||_2 >= c_*`, these give the rational radius `R_* = max(1, (1056/7) C^2/c_*^2)`, Hardy gap `gamma_*=1/(8 R_*^2)`, and the period-integrated strain superlevel lower bound `F_(1/4) >= nu gamma_*/(C-1/4)` whenever the averaged enstrophy identity holds and `C > 1/4 + nu gamma_*`.
+
+**Classification:** R1 conditional analytic bridge plus exact-rational constant regression. The Lean interface states the derivative envelopes, but the complete theorem-level correspondence, nontriviality floor, averaged identity, and numerical certificate values remain separate obligations. No profile existence or blow-up theorem is proved. See `NS-29-profile-interface-to-quantitative-hardy-strain-bridge-20261206.md`.
