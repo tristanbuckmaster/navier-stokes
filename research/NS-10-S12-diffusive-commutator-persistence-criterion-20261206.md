@@ -85,7 +85,7 @@ No contraction assumption on \(U\) is needed: the generator graph-norm bound (1)
 
 ## 3. Critical diffusive-scale specialization
 
-For the S11 critical rescaling, the initial-generator lower bound has the form
+Conditional on the initial-generator lower bound in the still-open S11 PR #1094, the critical rescaling has the form
 \[
 \|K_\varepsilon(0)\|_2\ge k_*\varepsilon^{-9/2},
 \qquad
