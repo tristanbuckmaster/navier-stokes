@@ -296,5 +296,3 @@ class IntervalMatrixRandomizedTests(unittest.TestCase):
                 exact = self.exact_determinant(sample)
                 self.assertLessEqual(enclosure.lo, exact)
                 self.assertGreaterEqual(enclosure.hi, exact)
-
-[executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]
