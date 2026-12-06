@@ -1,7 +1,7 @@
 # Weak DSS: direct solenoidal time-derivative estimate and its local kernel
 
 **Date:** 2026-12-06  
-**Branch:** `research/weak-dss-local-hminus2-compactness-20261206`  
+**Publication:** committed directly to `main` (2026-12-06); this note is a follow-on to the separate review branch.  
 **Status:** conditional functional estimate directly from the formal weak predicate; compactness bridge remains open.
 
 ## 1. Test-space definition
