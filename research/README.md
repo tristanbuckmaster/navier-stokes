@@ -170,3 +170,9 @@
 - Status: R1 conditional criterion only. The actual certificate, physical
   sigma map, within-side spline joins, and interval-arithmetic replay remain
   unavailable/unverified; full_certificate_verified is always false.
+
+## Critical vorticity norm transfer
+
+- `DSS_CRITICAL_VORTICITY_NORM_LOWER_BOUNDS_20261206.md` derives a uniform compact-core curl floor from the profile's `\dot H^1` lower bound and derivative tail, transfers it through Theorem 1.1 tracking, and obtains `\|\omega(t)\|_q \gtrsim (T-t)^{-1+3/(2q)}` for every `2\le q\le\infty`. Consequently every critical vorticity pair `2/p+3/q=2` in this range has a divergent time norm, including the BKM endpoint `L^1_tL^\infty_x`.
+- `check_dss_critical_vorticity_norm_lower_bounds.py` checks the radial tail integral, rational core radius, Hodge/transfer constants, similarity exponents, and critical-line algebra with exact fractions. It does not verify the PDE profile, stability theorem, or missing numerical certificate.
+- Evidence status: conditional corollary only; profile existence and Appendix B certificate verification remain separate obligations.
