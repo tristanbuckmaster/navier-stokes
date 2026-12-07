@@ -1,0 +1,83 @@
+{
+  "D19_and_screw_symmetry_verified": true,
+  "actual_profile_coefficients_used": false,
+  "basis_symmetry_checks": 6,
+  "blowup_claim": false,
+  "cases": {
+    "exact_cancellation": {
+      "amplitudes": {
+        "P19": "1",
+        "P20": "663600/337",
+        "P21": "29337/25631",
+        "T19": "1",
+        "T20": "1",
+        "T21": "1"
+      },
+      "certificate_sha256": "2a1bfd04408c278e0a454881f67ca114edbade31de7cbca7069b45b87c9290f4",
+      "finite_pair_coverage_verified": true,
+      "inventory_sha256": "8eed08e4640a9acb1657791c7e6dc2ceca309a187b23a8abbd842840f3d738e7",
+      "mean_positive_m_complex_coefficient": {
+        "imag": "0",
+        "real": "0"
+      },
+      "mean_real_sine_coefficient": "0",
+      "mode_count": 24,
+      "pair_count": 16,
+      "positive_m_phase_coefficients": {
+        "-2": {
+          "imag": "0",
+          "real": "0"
+        },
+        "0": {
+          "imag": "0",
+          "real": "0"
+        },
+        "2": {
+          "imag": "0",
+          "real": "0"
+        }
+      }
+    },
+    "unit_amplitudes": {
+      "amplitudes": {
+        "P19": "1",
+        "P20": "1",
+        "P21": "1",
+        "T19": "1",
+        "T20": "1",
+        "T21": "1"
+      },
+      "certificate_sha256": "883beb83bf49ccf1a924a8f326e9e0abcfcfec406759a71d266f61527a49f3a3",
+      "finite_pair_coverage_verified": true,
+      "inventory_sha256": "aa81b27f6c8e71ef1065284c9e0224c42943c21958024c9c6336ad9d6cc0202e",
+      "mean_positive_m_complex_coefficient": {
+        "imag": "-6890467/220",
+        "real": "0"
+      },
+      "mean_real_sine_coefficient": "6890467/110",
+      "mode_count": 24,
+      "pair_count": 16,
+      "positive_m_phase_coefficients": {
+        "-2": {
+          "imag": "-6890467/440",
+          "real": "0"
+        },
+        "0": {
+          "imag": "-6890467/220",
+          "real": "0"
+        },
+        "2": {
+          "imag": "-6890467/440",
+          "real": "0"
+        }
+      }
+    }
+  },
+  "dependency_sha256": "d5f09824f4fa5ca6a15abcaa76a73d04c043594bfb898fea3dae0898cd29e9ff",
+  "direct_gradient_and_pair_sum_agree": true,
+  "finite_energy_initial_data": false,
+  "model": "real-D19-screw-symmetric-independent-phase-homogeneous-PT",
+  "navier_stokes_solution_verified": false,
+  "phase_is_independent_of_radius": true,
+  "real_valued_fields_verified": true
+}
