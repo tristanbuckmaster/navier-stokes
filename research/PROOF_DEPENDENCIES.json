@@ -1297,6 +1297,10 @@
         {
           "id": "unforced_finite_time_blowup",
           "status": "unproved"
+        },
+        {
+          "id": "L2_inverse_domain_condition",
+          "status": "R1_NS-105_explicit_counterexample; actual_Navier_Stokes_source_integrability_unproved"
         }
       ],
       "edges": [
@@ -1335,6 +1339,14 @@
         [
           "smooth_finite_energy_profile_reconstruction",
           "unforced_finite_time_blowup"
+        ],
+        [
+          "candidate_unitary_monodromy_eigenphase_spectrum",
+          "L2_inverse_domain_condition"
+        ],
+        [
+          "L2_inverse_domain_condition",
+          "nonlinear_pressure_source_Sobolev_control"
         ]
       ]
     },
