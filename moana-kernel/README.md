@@ -194,3 +194,21 @@ theorem; the current `PassesPivotCount` development still uses the raw count.
 ## X48/X24 worker-fleet admission
 
 `fleet_admission.py` is a fail-closed physical-device preflight inherited from the earlier four-compute topology. It validates declarations and fresh probes only; `preflight_passed` is diagnostic and all dispatch authorization fields remain false/empty. The current logical roles are defined separately by `moana/fleet/pinned_roster.py`; only x24-01 is a conditional compute candidate, and authenticated control-plane admission plus a fenced lease remain mandatory. See `FLEET_ADMISSION.md`.
+
+
+## D19 order-19 pressure-resonance aggregation pack
+
+packs/navier_stokes/d19_order19_resonance computes an exact Gaussian-rational
+sum of supplied, already-symmetrized mode-pair couplings for the D19 target
+(radial_order, ell, m, n) = (19, 39, 38, 0). It checks radial-order,
+azimuthal, log-frequency and D19 screw-selection rules, then compares the
+finite sum with a supplied absolute tail-error bound. A conditional nonzero
+result requires a declared complete mode list and a strict modulus/tail gap.
+
+The pack does not derive angular couplings, validate profile coefficients,
+verify completeness or tail-bound evidence, or establish blow-up. Its bundled
+model-pair fixture is synthetic. The manifest is unsigned-development,
+one-thread/low-priority, with network, native build, runtime execution and
+remote dispatch disabled; the Zig backend is disabled pending profiling and
+differential parity. Run the focused tests with
+python3 -B -m unittest moana-kernel/tests/test_d19_order19_resonance.py -v.

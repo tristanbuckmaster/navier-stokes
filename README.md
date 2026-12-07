@@ -232,3 +232,19 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - `research/NS-77_LANDAU_WEAK_L3_PROFILE_CLASSIFICATION_20261207.md` gives the exact radial integrability thresholds and the distribution function of any nonzero degree-minus-one profile: it is weak-L3 with exact quasi-norm cubed `M3/3`, but not strong L3 or global L2. This clarifies why the Landau field is critical weak-L3 data, not an admissible finite-energy unforced solution. Checker: `research/test_ns77_landau_weak_l3_classification.py`.
+
+
+## 2026-12-07 — Q5 independent-route status
+
+Q5 remains an active independent research direction; it is not being treated as dependent on the Alpöge–Buckmaster DSS construction or its Appendix B certificate. That literature is retained only as a comparative track. The Q5 objective is a direct argument for an actual smooth, divergence-free, finite-energy solution of the unforced 3D Navier–Stokes equations.
+
+Current findings and limits:
+
+- The symmetric equal-width/equal-amplitude two-Gaussian pure-swirl launch family with zero meridional velocity is a rigorously excluded launch ansatz: its Q5 initial compression functional is strictly negative for every lobe separation. This is a family-specific no-go result, not a no-go theorem for Q5 or for pure-swirl data generally.
+- A separate Hodge/Laplace-sector analysis establishes strict positivity of the relevant pairing for finite nonzero positive compactly supported mixtures of sheared Gaussians with one common real shear. Its analytic point-pair positivity result removes the earlier restriction on radial-exponent support ratios; 1,452 exact-rational regression cases are reported as passing.
+- The common-shear mixture result is a functional/initial-profile positivity result only. It does not show that the Navier–Stokes flow preserves that mixture class, nor does it close pressure, variance, circulation, meridional-strain, viscosity, or same-trajectory source estimates. Mixtures with different shear parameters are not covered by that theorem.
+- The central Q5 gap remains converting favorable launch geometry or Hodge positivity into sustained amplification on the same actual unforced Navier–Stokes trajectory, with pressure, transport, viscosity, boundary terms, and meridional feedback all controlled.
+
+Next priorities: (1) construct and test a more general smooth divergence-free seed with nonzero meridional strain and swirl; (2) derive same-trajectory pressure and source bounds; (3) close variance and circulation evolution with the full viscous debit; (4) establish a valid differential inequality on the actual trajectory; and (5) prove finite-time breakdown and verify incompatibility with smooth continuation. Abandon individual ansätze when their inequalities fail; do not confuse launch-time positivity, model identities, or scalar Riccati comparisons with a Navier–Stokes blow-up theorem.
+
+Evidence boundary: Q5 has useful analytic and exact-rational subresults, but no verified finite-time blow-up proof. The primary project objective is an independent solution; comparative DSS work is optional and non-prerequisite.

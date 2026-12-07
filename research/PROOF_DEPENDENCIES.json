@@ -38,6 +38,10 @@
         {
           "id": "plane_join_coefficient_jet_criterion",
           "status": "R1_exact_rational_common_refinement_checker; actual_certificate_mapping_unavailable"
+        },
+        {
+          "id": "arb_endpoint_order_zero_exclusion",
+          "status": "in_progress_NS-13-S2_exact_rational_reference_only"
         }
       ],
       "edges": [
@@ -68,6 +72,10 @@
         [
           "plane_join_coefficient_jet_criterion",
           "appendix_B_predicate_coverage"
+        ],
+        [
+          "arb_endpoint_order_zero_exclusion",
+          "interval_verifier_soundness"
         ]
       ]
     },
@@ -230,6 +238,30 @@
         {
           "id": "axisymmetric_toroidal_resonance_cancellation_functional",
           "status": "conditional_R1_NS-56; actual_candidate_angular_coefficients_unverified"
+        },
+        {
+          "id": "rotation_twisted_periodicity_NS85",
+          "status": "conditional_assumption_from_merged_NS78"
+        },
+        {
+          "id": "laboratory_average_fourier_multiplier_NS85",
+          "status": "proved_R1_NS85"
+        },
+        {
+          "id": "candidate_profile_source_Fourier_tail_bounds_NS85",
+          "status": "unproved"
+        },
+        {
+          "id": "candidate_profile_source_Hs_bound_NS86",
+          "status": "unproved"
+        },
+        {
+          "id": "Sobolev_improved_laboratory_Fourier_tail_NS86",
+          "status": "proved_R1_NS86"
+        },
+        {
+          "id": "exact_twisted_fourier_tail_operator_norm_NS87",
+          "status": "R1_exact_series_and_sharp_asymptotic; actual_source_Hs_bound_unproved"
         }
       ],
       "edges": [
@@ -320,6 +352,34 @@
         [
           "axisymmetric_toroidal_resonance_cancellation_functional",
           "pressure_reconstruction"
+        ],
+        [
+          "nonzero_exact_profile_existence",
+          "rotation_twisted_periodicity_NS85"
+        ],
+        [
+          "rotation_twisted_periodicity_NS85",
+          "laboratory_average_fourier_multiplier_NS85"
+        ],
+        [
+          "laboratory_average_fourier_multiplier_NS85",
+          "candidate_profile_source_Fourier_tail_bounds_NS85"
+        ],
+        [
+          "candidate_profile_source_Fourier_tail_bounds_NS85",
+          "pressure_reconstruction"
+        ],
+        [
+          "candidate_profile_source_Hs_bound_NS86",
+          "Sobolev_improved_laboratory_Fourier_tail_NS86"
+        ],
+        [
+          "Sobolev_improved_laboratory_Fourier_tail_NS86",
+          "candidate_profile_source_Fourier_tail_bounds_NS85"
+        ],
+        [
+          "Sobolev_improved_laboratory_Fourier_tail_NS86",
+          "exact_twisted_fourier_tail_operator_norm_NS87"
         ]
       ]
     },
@@ -642,6 +702,14 @@
         {
           "id": "candidate_profile_logperiodic_radial_moment_evaluation",
           "status": "unproved"
+        },
+        {
+          "id": "actual_solution_weighted_local_stress_tail_bounds",
+          "status": "unproved_NS-54-S1_counterexample_shows_energy_plus_first_moment_insufficient"
+        },
+        {
+          "id": "noncompact_pressure_quadrupole_moment_local_tail_criterion",
+          "status": "conditional_R1_NS-54-S1"
         }
       ],
       "edges": [
@@ -707,6 +775,14 @@
         ],
         [
           "candidate_profile_logperiodic_radial_moment_evaluation",
+          "transition_annulus_nonlinear_matching"
+        ],
+        [
+          "actual_solution_weighted_local_stress_tail_bounds",
+          "noncompact_pressure_quadrupole_moment_local_tail_criterion"
+        ],
+        [
+          "noncompact_pressure_quadrupole_moment_local_tail_criterion",
           "transition_annulus_nonlinear_matching"
         ]
       ]
@@ -1232,6 +1308,102 @@
         [
           "landau_not_energy_class",
           "smooth_finite_energy_matching"
+        ]
+      ]
+    },
+    {
+      "id": "DSS-momentum-tail-compatibility",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "divergence_free_degree_minus_three_endpoint",
+          "status": "merged_PR1377_NS-60-S1"
+        },
+        {
+          "id": "periodic_logradial_moment_obstruction",
+          "status": "open_PR1396_NS-70"
+        },
+        {
+          "id": "finite_energy_nonperiodic_radial_moment_criterion",
+          "status": "R1_NS-60-S2"
+        },
+        {
+          "id": "smooth_energy_class_derivative_counterexample",
+          "status": "R1_NS-60-S2_R2_structural_regression"
+        },
+        {
+          "id": "candidate_profile_radial_moment_control",
+          "status": "unproved"
+        },
+        {
+          "id": "core_transition_momentum_matching",
+          "status": "unproved"
+        },
+        {
+          "id": "actual_unforced_finite_time_blowup",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "divergence_free_degree_minus_three_endpoint",
+          "finite_energy_nonperiodic_radial_moment_criterion"
+        ],
+        [
+          "periodic_logradial_moment_obstruction",
+          "finite_energy_nonperiodic_radial_moment_criterion"
+        ],
+        [
+          "finite_energy_nonperiodic_radial_moment_criterion",
+          "candidate_profile_radial_moment_control"
+        ],
+        [
+          "smooth_energy_class_derivative_counterexample",
+          "candidate_profile_radial_moment_control"
+        ],
+        [
+          "candidate_profile_radial_moment_control",
+          "core_transition_momentum_matching"
+        ],
+        [
+          "core_transition_momentum_matching",
+          "actual_unforced_finite_time_blowup"
+        ]
+      ]
+    },
+    {
+      "id": "moving-shell-local-energy-defect",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "C4_moving_filter_L1_kernel",
+          "status": "R1_NS-84"
+        },
+        {
+          "id": "time_dependent_filter_strong_Lp_convergence",
+          "status": "R1_NS-84"
+        },
+        {
+          "id": "moving_shell_flux_to_local_energy_defect",
+          "status": "conditional_NS-81_with_NS-84_cutoff"
+        },
+        {
+          "id": "positive_local_energy_defect_from_smooth_initial_data",
+          "status": "open"
+        }
+      ],
+      "edges": [
+        [
+          "C4_moving_filter_L1_kernel",
+          "time_dependent_filter_strong_Lp_convergence"
+        ],
+        [
+          "time_dependent_filter_strong_Lp_convergence",
+          "moving_shell_flux_to_local_energy_defect"
+        ],
+        [
+          "moving_shell_flux_to_local_energy_defect",
+          "positive_local_energy_defect_from_smooth_initial_data"
         ]
       ]
     }

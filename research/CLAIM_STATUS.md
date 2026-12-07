@@ -124,3 +124,16 @@ The fixed half-loss is removed without a quantitative tracking rate. The checker
 **Literature normalization issue:** Korolev–Šverák (2011), Eq. (3.1), as printed in the accessible PDF, displays the opposite pressure sign while the same paper states the + grad P PDE and force coefficient. Šverák's intrinsic sphere equations and the exact radial/flux checks support the positive sign for the convention used here. Treat this as an apparent printed sign/convention conflict pending author clarification, not as a theorem about the paper's intent.
 
 **Classification:** exact one-parameter-point normalization check only. No new profile, core matching, or blow-up theorem is proved. See DSS_LANDAU_PRESSURE_SIGN_AND_FORCE_FLUX_AUDIT_20261207.md.
+
+
+## 2026-12-07 — NS-54-S1 moment/local-tail pressure quadrupole
+
+**Established conditionally (R1):** for symmetric \(C^2\) stress \(T\), a finite first moment \(\int(1+|y|)|T|<\infty\), the trace bound \(|\operatorname{tr}T(x)|=O(|x|^{-4})\), and the Hessian bound \(|D^2T(x)|=O(|x|^{-6})\), the canonical pressure has the quadrupole expansion
+\[
+p(r\omega)=\frac{3\omega^TS^\circ\omega}{4\pi r^3}+O(r^{-4}),\qquad S=\int T.
+\]
+The proof does not require a pointwise tail bound on the full tensor or a first-derivative tail bound. The near-kernel constant and linear Taylor terms cancel by spherical mean and parity.
+
+**Explicit obstruction (R1):** a locally finite sum of separated, shrinking, smooth divergence-free pure-swirl bumps gives a smooth finite-energy field with finite first weighted energy moment but pressure bounded away from zero at the bump centers. Its global stress moment is finite, so the predicted quadrupole term decays there. Thus energy plus a first moment alone cannot provide the far-field expansion.
+
+**Classification:** R1 conditional pressure theorem and field-space counterexample; R2 exact-rational structural/scaling regression. This is not a Navier–Stokes trajectory. The \(r^{-1}\) DSS velocity tail does not meet the trace/Hessian tail hypotheses. No actual-solution tail propagation, finite-energy gluing, candidate-profile verification, or blow-up theorem follows.
