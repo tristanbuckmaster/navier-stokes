@@ -4,7 +4,7 @@ from __future__ import annotations
 import contextlib
 import ctypes
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 ABI_VERSION = 1
@@ -14,6 +14,26 @@ MAX_BUFFER_BYTES = 256 * 1024 * 1024
 
 class KernelError(RuntimeError):
     pass
+
+
+class KernelBusyError(KernelError):
+    """A native operation already owns this manager's single execution slot."""
+
+
+class _NativeCallGate:
+    """One nonblocking slot shared by every generation of one manager."""
+
+    def __init__(self):
+        self._lock = threading.Lock()
+
+    @contextlib.contextmanager
+    def enter(self):
+        if not self._lock.acquire(blocking=False):
+            raise KernelBusyError("kernel native operation already in progress")
+        try:
+            yield
+        finally:
+            self._lock.release()
 
 
 class KernelContextV1(ctypes.Structure):
@@ -50,10 +70,22 @@ class KernelHandle:
     inflight: int = 0
     retired: bool = False
     max_buffer_bytes: int = DEFAULT_BUFFER_BYTES
+    _call_gate: _NativeCallGate = field(
+        default_factory=_NativeCallGate, repr=False, compare=False,
+    )
 
     def run(
         self, payload: bytes | bytearray | memoryview,
         output_capacity: int | None = None,
+    ) -> bytes:
+        # ctypes releases the GIL around native calls. A lease pins a module's
+        # lifetime but does not prevent other threads from executing it.
+        with self._call_gate.enter():
+            return self._run(payload, output_capacity)
+
+    def _run(
+        self, payload: bytes | bytearray | memoryview,
+        output_capacity: int | None,
     ) -> bytes:
         # Validate before copying. bytes(an_integer) allocates that many bytes;
         # custom __bytes__ / __int__ protocols can execute arbitrary code.
@@ -105,6 +137,11 @@ class KernelManager:
 
     max_buffer_bytes caps host-side input/output buffers only. It is not an
     execution sandbox and does not constrain allocations made inside native code.
+
+    One run or candidate initialization may execute at a time, including runs
+    through retained old handles. Contention raises KernelBusyError immediately;
+    the caller must schedule a later retry. This per-manager gate does not cap
+    threads spawned inside a plugin or operations in other managers/processes.
     """
 
     def __init__(
@@ -130,6 +167,7 @@ class KernelManager:
             (lambda _path: False) if manifest_verifier is None else manifest_verifier
         )
         self._max_buffer_bytes = max_buffer_bytes
+        self._call_gate = _NativeCallGate()
         self._lock = threading.RLock()
         self._current: KernelHandle | None = None
         self._retired: list[KernelHandle] = []
@@ -174,18 +212,23 @@ class KernelManager:
             api=api,
             name=name,
             max_buffer_bytes=self._max_buffer_bytes,
+            _call_gate=self._call_gate,
         )
 
     def swap(self, path: str) -> str:
-        candidate = self._load_candidate(path)
-        with self._lock:
-            old = self._current
-            self._current = candidate
-            if old is not None:
-                old.retired = True
-                if old.inflight:
-                    self._retired.append(old)
-        return candidate.name
+        # Loading can execute library constructors; entry and self-test are also
+        # native calls. Reserve the slot before any candidate work, and retain
+        # it through publication so two swaps cannot initialize concurrently.
+        with self._call_gate.enter():
+            candidate = self._load_candidate(path)
+            with self._lock:
+                old = self._current
+                self._current = candidate
+                if old is not None:
+                    old.retired = True
+                    if old.inflight:
+                        self._retired.append(old)
+            return candidate.name
 
     @contextlib.contextmanager
     def lease(self):
