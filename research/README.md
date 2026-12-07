@@ -109,3 +109,9 @@
 
 - `NS-54_NONCOMPACT_WEIGHTED_PRESSURE_QUADRUPOLE_20261207.md` extends the compact-stress quadrupole expansion to smooth noncompact stress satisfying explicit weighted C2 decay. The near-singular Newtonian kernel is handled by subtracting constant and linear Taylor terms, which cancel by spherical parity; the quadratic remainder is `O(r^-4-epsilon)`.
 - Regression: `python3 research/test_ns54_noncompact_weighted_pressure_quadrupole.py -v`; five exact-rational tail and scaling checks pass. The hypotheses are stronger than finite energy alone and are not claimed for arbitrary positive-time NS.
+
+
+### 2026-12-07 NS-56 axisymmetric toroidal resonance functional
+
+- `NS-56_AXISYMMETRIC_TOROIDAL_RESONANCE_FUNCTIONAL_20261207.md` derives the exact degree-ell pressure-resonance functional for a general axisymmetric toroidal correction to an inverse-radius swirl tail. Only the P_ell and P_(ell-2) Legendre coefficients contribute; the necessary-and-sufficient cancellation relation is f_ell=((2ell+1)/(2ell-3))f_(ell-2). It also gives the sharp L2(-1,1) operator norm and recovers the NS-46/NS-47 model families.
+- Regression: `test_ns56_axisymmetric_resonance_functional.py`; exact-rational checks for ell=2,...,24 pass in normal, `-O`, and `-OO` modes. This is a one-channel conditional tail result; the actual candidate coefficients, other pressure-source channels, global pressure/core matching, finite-energy gluing and blow-up remain unproved.

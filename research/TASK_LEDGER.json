@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-10-S6-G",
@@ -768,7 +768,7 @@
       "submitted_math_sha": "0ee876ca15e41cc1fa896d93901b4b0dab77d8ea",
       "branch_update_commit": "bc5affbe8b3f880be6796879d9c61b16f5c8bd10",
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1189",
-      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2\u222bQ=-\u222b|A_t|\u00b2 and \u222bg=\u222b|A_t|\u00b2. This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
+      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2∫Q=-∫|A_t|² and ∫g=∫|A_t|². This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
     },
     {
       "id": "NS-38",
@@ -876,13 +876,16 @@
       "id": "NS-42",
       "priority": "P1",
       "title": "Establish all-degree radial pressure resolvent and resonance-ladder bounds",
-      "status": "in_review",
+      "status": "merged_R1",
       "base_sha": "c92f28bc67d2bceaf8f4069dfa85453dc0876c79",
       "branch": "research/NS-42-all-degree-radial-pressure-resolvent-20261207",
       "evidence_level": "R1",
       "artifact": "research/NS-42_ALL_DEGREE_RADIAL_PRESSURE_RESOLVENT_20261207.md",
       "checker": "research/check_ns42_all_degree_radial_pressure_resolvent.py",
-      "notes": "Conditional homogeneous pressure theorem: factorizes the radial denominator, identifies delta=ell-1 resonance ladder, proves H^s(S2)->H^(s+2)(S2) away from resonance, and derives logarithmic resonant particular solution. Exact-rational regression passes. Actual nonlinear source bounds, global harmonic pressure, core matching, profile existence and blow-up remain open."
+      "notes": "Conditional homogeneous pressure theorem: factorizes the radial denominator, identifies delta=ell-1 resonance ladder, proves H^s(S2)->H^(s+2)(S2) away from resonance, and derives logarithmic resonant particular solution. Exact-rational regression passes. Actual nonlinear source bounds, global harmonic pressure, core matching, profile existence and blow-up remain open. Merged via PR #1266 at d43ee780e690b69a48f972a3f63d237969b138ad; reconciles the stale in_review ledger state.",
+      "pr": 1266,
+      "merge_sha": "d43ee780e690b69a48f972a3f63d237969b138ad",
+      "merged_at": "2026-12-07T01:57:47Z"
     },
     {
       "id": "NS-43",
@@ -951,7 +954,7 @@
         1241,
         1248
       ],
-      "notes": "Representation-theoretic criterion for eliminating the ell=1,k=0 Stokeslet equality mode in the sharp 4/3 curl/gradient quotient. The Stokeslet angular field is V_a=(a+(a\u00b7omega)omega)/2, with projection coefficient a_i=<V_i+(V\u00b7omega)omega_i>. Under polar-vector equivariance T_R V=V, this coefficient lies in the common fixed space of all certified orthogonal generators. A nontrivial k-fold rotation fixes only its axis; a second generator removes the equality mode iff it moves that axis. A vertical reflection or same-axis rotation does not. The Stokeslet is antipodally even and its nonlinear global pressure dipole is identically zero, so the NS-38/39 dipole cannot detect it; a separate linear projection or symmetry check is required. Exact Fraction regression verifies projection, zero dipole, and fixed-space ranks. R1 theorem/R2 sample matrices only; actual Appendix B generators and equivariance must be checked before applying to the candidate."
+      "notes": "Representation-theoretic criterion for eliminating the ell=1,k=0 Stokeslet equality mode in the sharp 4/3 curl/gradient quotient. The Stokeslet angular field is V_a=(a+(a·omega)omega)/2, with projection coefficient a_i=<V_i+(V·omega)omega_i>. Under polar-vector equivariance T_R V=V, this coefficient lies in the common fixed space of all certified orthogonal generators. A nontrivial k-fold rotation fixes only its axis; a second generator removes the equality mode iff it moves that axis. A vertical reflection or same-axis rotation does not. The Stokeslet is antipodally even and its nonlinear global pressure dipole is identically zero, so the NS-38/39 dipole cannot detect it; a separate linear projection or symmetry check is required. Exact Fraction regression verifies projection, zero dipole, and fixed-space ranks. R1 theorem/R2 sample matrices only; actual Appendix B generators and equivariance must be checked before applying to the candidate."
     },
     {
       "id": "NS-47",
@@ -1040,7 +1043,7 @@
         "NS-40",
         "NS-50"
       ],
-      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S\u00b0 omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result.",
+      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S° omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result.",
       "merge_sha": "ad1cad5ac8e3edea8e44decbfc95b410aeee08e7",
       "pr": 1315,
       "merged_at": "2026-12-07T02:15:05Z"
@@ -1100,7 +1103,30 @@
         "NS-52",
         "NS-53"
       ],
-      "notes": "For symmetric C2 stress with |D^k T(y)|<=C_k(1+|y|)^(-4-eps-k), prove the noncompact whole-space pressure expansion p=3 omega^T S\u00b0 omega/(4pi r^3)+O(r^-4). Handles near singular kernel by subtracting constant and linear Taylor terms, both cancel by parity; quadratic remainder is O(r^-4-eps). Five exact-rational scaling checks pass. Assumptions stronger than finite energy alone; no claim for arbitrary positive-time NS."
+      "notes": "For symmetric C2 stress with |D^k T(y)|<=C_k(1+|y|)^(-4-eps-k), prove the noncompact whole-space pressure expansion p=3 omega^T S° omega/(4pi r^3)+O(r^-4). Handles near singular kernel by subtracting constant and linear Taylor terms, both cancel by parity; quadratic remainder is O(r^-4-eps). Five exact-rational scaling checks pass. Assumptions stronger than finite energy alone; no claim for arbitrary positive-time NS."
+    },
+    {
+      "id": "NS-56",
+      "priority": "P1",
+      "title": "Characterize the exact axisymmetric toroidal pressure-resonance functional and cancellation kernel",
+      "status": "in_progress",
+      "base_sha": "b30125444c40ca931fecad901b89bf9c1c9437db",
+      "branch": "research/NS-56-axisymmetric-resonance-functional-20261207",
+      "evidence_level": "R1",
+      "artifact": "research/NS-56_AXISYMMETRIC_TOROIDAL_RESONANCE_FUNCTIONAL_20261207.md",
+      "checker": "research/test_ns56_axisymmetric_resonance_functional.py",
+      "related_tasks": [
+        "NS-42",
+        "NS-45",
+        "NS-47",
+        "NS-49",
+        "NS-50",
+        "NS-51",
+        "NS-52",
+        "NS-53",
+        "NS-54"
+      ],
+      "notes": "For V=a/r^2 and U_ell=a F(c)/r^(ell+1), a=(-y,x,0), c=z/r, derive the exact cross-source angular functional h_ell[F]=2 ell(ell-1)/(2ell-1)*(f_ell-(2ell+1)/(2ell-3)f_(ell-2)). Only P_ell and P_(ell-2) coefficients contribute; cancellation is necessary and sufficient iff f_ell=(2ell+1)/(2ell-3) f_(ell-2). Derives the sharp L2(-1,1) operator norm and recovers NS-46/NS-47 witness families. Exact-rational polynomial regression passes ell=2..24 in normal/-O/-OO. R1 conditional one-channel result; actual profile coefficients, all other pressure-source channels, core matching, finite-energy reconstruction and blow-up remain open."
     }
   ],
   "evidence_levels": [
