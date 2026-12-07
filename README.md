@@ -229,3 +229,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - `research/NS-76_LANDAU_POINT_FORCE_POSITIVE_SERIES_20261207.md` rewrites the classical Landau point-force coefficient as a strictly positive exact power series in `1/A`, proves two-sided elementary bounds, and supplies exact-rational truncation-tail enclosures. Checker: `research/test_ns76_landau_point_force_series.py`. This quantifies the nonzero distributional forcing carried by the stationary Landau profile; it does not construct an unforced smooth finite-energy solution.
+
+
+- `research/NS-77_LANDAU_WEAK_L3_PROFILE_CLASSIFICATION_20261207.md` gives the exact radial integrability thresholds and the distribution function of any nonzero degree-minus-one profile: it is weak-L3 with exact quasi-norm cubed `M3/3`, but not strong L3 or global L2. This clarifies why the Landau field is critical weak-L3 data, not an admissible finite-energy unforced solution. Checker: `research/test_ns77_landau_weak_l3_classification.py`.

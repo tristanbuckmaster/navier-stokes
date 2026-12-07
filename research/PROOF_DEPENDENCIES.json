@@ -1198,6 +1198,42 @@
           "smooth_unforced_profile_matching"
         ]
       ]
+    },
+    {
+      "id": "landau-critical-weak-l3-energy-class-obstruction",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "degree_minus_one_radial_integrability",
+          "status": "R1_exact_polar_coordinate_identity_R2_exponent_regression"
+        },
+        {
+          "id": "degree_minus_one_weak_l3_distribution",
+          "status": "R1_exact_distribution_formula_R2_rational_regression"
+        },
+        {
+          "id": "landau_not_energy_class",
+          "status": "follows_from_linear_L2_exterior_growth"
+        },
+        {
+          "id": "smooth_finite_energy_matching",
+          "status": "open"
+        }
+      ],
+      "edges": [
+        [
+          "degree_minus_one_radial_integrability",
+          "landau_not_energy_class"
+        ],
+        [
+          "degree_minus_one_weak_l3_distribution",
+          "landau_not_energy_class"
+        ],
+        [
+          "landau_not_energy_class",
+          "smooth_finite_energy_matching"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."

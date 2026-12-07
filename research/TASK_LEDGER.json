@@ -1524,6 +1524,25 @@
       ],
       "validation": "Six exact-rational tests pass in normal, -O and -OO modes; JSON parsing and staged git diff --check pass.",
       "notes": "For x=1/A in (0,1), beta(A)/(16pi)=sum_{n>=1}(4/3-1/(2n+1))x^(2n-1). This proves strict positivity and yields 16pi/A < beta(A) < 64pi A/(3(A^2-1)), with exact geometric tail enclosures. Quantifies the Landau distributional point-force defect; does not remove forcing or construct an unforced smooth finite-energy profile."
+    },
+    {
+      "id": "NS-77",
+      "priority": "P1",
+      "title": "Classify the Landau homogeneous profile in strong and weak Lorentz spaces",
+      "status": "in_review",
+      "branch": "research/NS-77-landau-weak-l3-profile-classification-20261207",
+      "base_sha": "ee3a83c59bb931e3363fd0e9199179151b86c55a",
+      "evidence_level": "R1 analytic radial/Lorentz identities / R2 exact-rational scaling regression",
+      "artifact": "research/NS-77_LANDAU_WEAK_L3_PROFILE_CLASSIFICATION_20261207.md",
+      "checker": "research/test_ns77_landau_weak_l3_classification.py",
+      "related_tasks": [
+        "NS-75",
+        "NS-76",
+        "NS-07-S17",
+        "NS-43"
+      ],
+      "validation": "Six exact-rational tests pass in normal, -O and -OO modes; task ledger and proof graph parse as JSON.",
+      "notes": "For U=r^-1 V(omega), radial integration gives local Lp iff p<3 at zero and exterior Lp iff p>3 at infinity; strong L3 diverges logarithmically and L2 diverges linearly at infinity. Exact distribution function is |{|U|>lambda}|=M3/(3lambda^3), so the weak-L3 quasi-norm cubed is M3/3. This classifies the Landau base, not an unforced blow-up solution."
     }
   ],
   "evidence_levels": [
@@ -1535,5 +1554,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:46:00Z"
+  "last_updated": "2026-12-07T03:51:00Z"
 }
