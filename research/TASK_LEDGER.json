@@ -1927,13 +1927,68 @@
       "merged_at": "2026-12-07T05:09:03Z"
     },
     {
+      "id": "NS-11-SIGNED",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Retain signed source credit in variable-coefficient exact Picone witnesses",
+      "status": "in_review",
+      "branch": "research/NS-11-SIGNED-variable-picone-20261207",
+      "base_sha": "5be3ccc09245ff6a6ba1b3ab4ba327e141d00aae",
+      "source_base_sha": "eac072c6536f7c567d8b5c12815bd68cc04f792a",
+      "evidence_level": "R1 conditional scalar theorem; exact-rational finite-dimensional regression",
+      "artifact": "research/NS-11-SIGNED_VARIABLE_COEFFICIENT_PICONE_20261207.md",
+      "checker": "research/test_ns11_signed_picone.py",
+      "validation": "12 tests pass in normal, -O and -OO; independent 140-case rational dense-matrix comparison agrees with tridiagonal LDL. Variable-a attainment explicitly requires L2. Same-trajectory Q5 source envelopes remain unproved.",
+      "notes": "Retains favorable signed source terms; variable positive coefficient has no derivative debt. Exact P1 optimizer requires positive LDL pivots and never infers continuum coercivity. Synthetic cost 343/528, strict margin 53/528; no PDE blowup claim."
+    },
+    {
+      "id": "NS-PNP-S1",
+      "priority": "P0",
+      "title": "Verify finite D19 typed mode-pair coverage independently of candidate search",
+      "status": "merged",
+      "pr": 1514,
+      "merge_sha": "a03326b1e04761705d1fc358560347aaaf044069",
+      "reviewed_head_sha": "4b8c7bca346176448f1362b49a7846332d23211b",
+      "artifact": "research/NS-PNP-S1_D19_FINITE_INVENTORY_COVERAGE_20261207.md",
+      "checker": "research/test_d19_finite_inventory.py",
+      "validation": "17 tests independently replayed; all three published blobs match reviewed files.",
+      "notes": "Coverage relative to a supplied finite typed inventory only. Does not verify profile completeness, basis semantics, couplings, tail bounds, or blow-up. No separate P=NP result was located or assumed."
+    },
+    {
+      "id": "NS-12-S5-VPC",
+      "parent": "NS-12",
+      "priority": "P0",
+      "title": "Constrain read-only Moana IMDS metadata transport to bounded direct link-local requests",
+      "status": "merged",
+      "pr": 1515,
+      "merge_sha": "127bee1870d65d5d2b6a7ab39c72e8c438470e2a",
+      "reviewed_head_sha": "b16d28466640429c4e726c353c9d560db66d6972",
+      "artifact": "research/NS-12-S5-IMDS_PRIVATE_TRANSPORT_20261207.md",
+      "validation": "17 targeted tests on X48 normal/-O/-OO; independent 12 transport tests and exact-blob review.",
+      "notes": "Environment proxies and redirects disabled, metadata paths/methods allowlisted, responses bounded. Read-only preflight never admits or dispatches workers."
+    },
+    {
+      "id": "NS-12-S4-AGG",
+      "parent": "NS-12",
+      "priority": "P0",
+      "title": "Account atomically for aggregate live Moana lease CPU and memory reservations",
+      "status": "merged",
+      "pr": 1517,
+      "merge_sha": "5be3ccc09245ff6a6ba1b3ab4ba327e141d00aae",
+      "reviewed_head_sha": "39a4fb7c472f4d8e6c40eadb4af7510a3e4ecd8d",
+      "artifact": "research/NS-12-S4-AGG_RUNTIME_RESOURCE_BUDGETS_20261207.md",
+      "checker": "moana-kernel/tests/test_runtime_aggregate_resources.py",
+      "validation": "21 runtime tests pass; independent review and exact four-blob match.",
+      "notes": "Fixes per-lease-only overbooking under raised concurrency. Expiry reclaims accounting capacity, not physical process resources. No dispatch or native hot swap enabled."
+    },
+    {
       "id": "NS-11-S6",
       "parent_task": "NS-11",
       "priority": "P1",
       "title": "Rewrite the Q5 quartic Riccati mixed-viscous term using the radial-strain equation",
       "status": "in_review",
       "branch": "research/NS-11-S6-material-pressure-rewrite-20261207",
-      "base_sha": "7ff7db8d90680028458d58414adeb97ca882bf84",
+      "base_sha": "10e59b0243f6c1e54509aa3feed940b26783f0b9",
       "evidence_level": "R1 exact PDE bookkeeping identity / R2 exact-rational algebra regression",
       "artifact": "research/NS-11-S6_QUARTIC_MATERIAL_PRESSURE_REWRITE_20261207.md",
       "checker": "research/test_ns11_s6_quartic_material_pressure_rewrite.py",
@@ -1958,5 +2013,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T05:10:47Z"
+  "last_updated": "2026-12-07T05:12:12Z"
 }

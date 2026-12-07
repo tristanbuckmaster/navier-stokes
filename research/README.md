@@ -261,3 +261,8 @@ Q5 is an independent primary research route. The Alpöge–Buckmaster DSS constr
 ## 2026-12-07 — NS-11-S5 quartic viscous debt sign audit
 
 The Q5 quartic Riccati identity contains the combined viscous contribution (\nu Z^{-1}\int(8\eta^3\nabla A\cdot\nabla\eta+12(A+m)\eta^2|\nabla\eta|^2)\). The new NS-11-S5 note proves its pointwise quadratic form is indefinite for every value of (A+m): the aligned matrix determinant is exactly (-16), and an exact rational witness gives a negative value (-8) for every real coefficient. Thus positivity of (A+m) alone cannot close this term pointwise. The result is only an algebraic diagnostic; a coupled PDE integration-by-parts identity or same-trajectory gradient estimate may still close it. See `NS-11-S5_QUARTIC_VISCOUS_COVARIANCE_POINTWISE_OBSTRUCTION_20261207.md`; checker: `test_ns11_s5_quartic_viscous_covariance_obstruction.py` (4 tests, normal/-O/-OO). No blow-up theorem is established.
+
+
+## NS-11-SIGNED: signed variable-coefficient Picone receiver
+
+[Conditional theorem](NS-11-SIGNED_VARIABLE_COEFFICIENT_PICONE_20261207.md) and exact rational P1 witnesses retain favorable source credit. Positive-pivot tridiagonal minimization refuses indefinite matrices; explicit witnesses remain valid. The scalar two-cell fixture gives cost 343/528 and strict margin 53/528. Actual same-trajectory Q5 source envelopes remain unproved.
