@@ -804,7 +804,7 @@
       "id": "NS-39",
       "priority": "P1",
       "title": "Derive the degree-one pressure-source remainder from a C2 differentiated homogeneous solenoidal tail",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-39-c2-tail-pressure-source-remainder-20261207",
       "base_sha": "90dfb796a73f6e75a1754376e30d81f74ba85ccf",
       "evidence_level": "R1",
@@ -814,7 +814,26 @@
         1241,
         1248
       ],
-      "notes": "Conditional analytic lemma: for W=r^-1 V+R with divergence-free homogeneous W0 and |nabla^k R|<=C_k r^(-1-delta-k), k<=2, the leading convective coefficient N0=r^-3 G has zero angular vector mean by an annular tensor-flux identity. The degree-one projection of div N0 therefore vanishes; the C2 remainder gives div(N-N0)=O(r^(-4-delta)), yielding h_a(r)=O(r^(-4-delta)) required by the global Green dipole formula. Exact-rational non-axisymmetric witnesses with nonzero radial component verify the angular mean cancellation. R1 theorem/R2 explicit regression only; the candidate profile C2 tail remains unproved."
+      "notes": "Conditional analytic lemma: for W=r^-1 V+R with divergence-free homogeneous W0 and |nabla^k R|<=C_k r^(-1-delta-k), k<=2, the leading convective coefficient N0=r^-3 G has zero angular vector mean by an annular tensor-flux identity. The degree-one projection of div N0 therefore vanishes; the C2 remainder gives div(N-N0)=O(r^(-4-delta)), yielding h_a(r)=O(r^(-4-delta)) required by the global Green dipole formula. Exact-rational non-axisymmetric witnesses with nonzero radial component verify the angular mean cancellation. R1 theorem/R2 explicit regression only; the candidate profile C2 tail remains unproved.",
+      "merge_sha": "eac1bed756998bf19679bdbd7c2f7745050a37e1",
+      "pr": 1254,
+      "merged_at": "2026-12-07T01:46:31Z"
+    },
+    {
+      "id": "NS-40",
+      "priority": "P1",
+      "title": "Propagate C2 pressure-source tail bounds uniformly through relative-periodic DSS twists",
+      "status": "in_review",
+      "branch": "research/NS-40-relative-dss-uniform-pressure-tail-20261207",
+      "base_sha": "eac1bed756998bf19679bdbd7c2f7745050a37e1",
+      "evidence_level": "R1",
+      "artifact": "research/NS-40_RELATIVE_DSS_PHASE_UNIFORM_C2_TAIL_20261207.md",
+      "checker": "research/test_dss_relative_c2_tail_isometry.py",
+      "related_prs": [
+        1246,
+        1254
+      ],
+      "notes": "Conditional relative-DSS corollary: if W(s+P,y)=QW(s,Q^T y), W0 shares the recurrence, and the C2 differentiated remainder bounds hold uniformly on one base period, orthogonal tensor isometry propagates exactly the same constants to every similarity phase. NS-39 then gives a phase-uniform h_a(s,r)=O(r^(-4-delta)) pressure-source tail; the degree-one vector coefficient has the covariance law established in PR #1246. Exact rational quarter-turn regression checks tensor Frobenius norm invariance for derivative orders 0,1,2. R1 conditional theorem/R2 algebraic regression only; the actual candidate one-period C2 tail remains unproved."
     }
   ],
   "evidence_levels": [
@@ -826,5 +845,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T01:48:00Z"
+  "last_updated": "2026-12-07T01:50:00Z"
 }
