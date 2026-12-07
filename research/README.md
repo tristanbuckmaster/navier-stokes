@@ -266,3 +266,6 @@
 
 - `DSS_CRITICAL_GRADIENT_LORENTZ_LADDER_20261207.md` derives the Lorentz `L^{q,r}` secondary-index criterion from similarity-time amplitude decay, under an explicit monotone-rearrangement hypothesis. It recovers strong `L^q` at `r=q` and weak `L^{q,infinity}` from bounded amplitude; conditional only.
 - Regression: `check_dss_critical_lorentz_ladder.py` checks the scaling line and power/log thresholds with exact rational arithmetic.
+
+
+- [Summable DSS recurrence defects at the critical gradient endpoint](DSS_SUMMABLE_RECURRENCE_CRITICAL_ENDPOINT_20261207.md) — derives strong cellwise convergence from summable successive recurrence defects and a nonzero limit; distinguishes this from approximate recurrence without summability and records the zero-limit counterexample. Exact-rational regression included.
