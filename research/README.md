@@ -230,3 +230,16 @@
 - `NS-86_TWISTED_DSS_SOBOLEV_FOURIER_TAIL_20261207.md` proves that a phase-periodic transverse coefficient in homogeneous H^s, s>=0, has a laboratory-frame multiplier tail bounded by an explicit constant times N^(-s-1/2). The exponent is sharp for the H^s-to-tail operator norm; s=0 recovers NS-85.
 - `check_ns86_twisted_dss_sobolev_tail_20261207.py` checks finite-mode instances and the predicted block scaling. These floating-point regressions are not interval arithmetic or PDE computations.
 - Evidence: R1 conditional Fourier estimate. A phase-uniform H^s bound for the actual nonlinear-plus-pressure source remains unproved; no profile or blow-up theorem is claimed.
+
+
+### 2026-12-07 — Q5 independent-route status and proof obligations
+
+Q5 is an independent primary research route. The Alpöge–Buckmaster DSS construction and its Appendix B certificate are comparative literature only, not prerequisites for Q5.
+
+- **Negative launch result:** the symmetric equal-width/equal-amplitude two-Gaussian pure-swirl family with zero meridional velocity has strictly negative Q5 initial compression for every separation. This excludes that specific launch ansatz only.
+- **Positive Hodge result:** the common-shear positive Gaussian-mixture analysis proves strict point-pair Hodge positivity for all positive radial exponents and hence positivity for finite nonzero positive compactly supported mixtures in the stated common-shear class. The earlier radial-exponent ratio restriction is unnecessary. The reported exact-rational regression covers 1,452 pair cases. This is not a trajectory estimate.
+- **Scope limitation:** the common-shear result does not establish invariance of the mixture class under Navier–Stokes evolution and does not close the full pressure, variance, circulation, meridional-strain, viscosity, or Picone/source ledger. Different shear parameters are outside its present scope.
+- **Main unresolved bridge:** turn favorable initial geometry and Hodge positivity into a sustained same-trajectory estimate for an actual smooth, divergence-free, finite-energy solution of unforced 3D Navier–Stokes, retaining all pressure, transport, viscous, and boundary terms.
+- **Next work:** seek a more general seed with nonzero meridional strain and swirl; derive same-trajectory pressure/source estimates; close variance and circulation evolution; prove a trajectory-valid differential inequality; and establish finite-time breakdown. Treat each failed ansatz as a scoped obstruction, not as a no-go for Q5 as a whole.
+
+**Status:** active and promising analytical program, but no finite-time Navier–Stokes blow-up theorem has been established. Scalar Riccati comparisons, launch-time positivity, exact-rational checks, and model Hodge identities must not be presented as a PDE blow-up proof.
