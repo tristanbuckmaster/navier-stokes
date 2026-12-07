@@ -756,9 +756,10 @@
       "artifact": "research/NS32_LOGPERIODIC_MEAN_PRESSURE_SOURCE_IDENTITY_20261207.md",
       "checker": "research/check_ns32_logperiodic_mean_pressure_source_20261207.py",
       "pr": 1189,
-      "head_sha": "0ee876ca15e41cc1fa896d93901b4b0dab77d8ea",
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1189",
-      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2\u222bQ=-\u222b|A_t|\u00b2 and \u222bg=\u222b|A_t|\u00b2. This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
+      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2\u222bQ=-\u222b|A_t|\u00b2 and \u222bg=\u222b|A_t|\u00b2. This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up.",
+      "submitted_math_sha": "0ee876ca15e41cc1fa896d93901b4b0dab77d8ea",
+      "branch_update_commit": "bc5affbe8b3f880be6796879d9c61b16f5c8bd10"
     }
   ],
   "evidence_levels": [
