@@ -1343,6 +1343,27 @@
         "NS-63"
       ],
       "notes": "The NS-65 field has nonzero azimuthal vector Laplacian \u0394u=a[-2r^-4-r^-5(45c^3-21c)] while its convective acceleration is purely cylindrical-radial. Therefore it is not a steady unforced NS solution with axisymmetric pressure. Its energy also diverges at infinity and at the origin. This audits the test field and identifies missing dynamical/core conditions."
+    },
+    {
+      "id": "NS-07-S24",
+      "priority": "P0",
+      "title": "Derive the exact integrated finite-energy cost of a DSS inverse-radius inner tail",
+      "status": "in_review",
+      "branch": "research/NS-07-S24-exact-dss-tail-energy-envelope-20261207",
+      "base_sha": "cd9e80cff232d0adfb1f5d606ff02c59a8d41b99",
+      "evidence_level": "R1 sharp annular lower-envelope theorem; exact-rational regression, not independently reviewed",
+      "artifact": "research/NS-07-S24_EXACT_DSS_INNER_TAIL_ENERGY_ENVELOPE_20261207.md",
+      "checker": "research/test_ns07_s24_exact_dss_inner_tail_energy_envelope.py",
+      "related_tasks": [
+        "NS-04",
+        "NS-07",
+        "NS-50"
+      ],
+      "related_prs": [
+        1348
+      ],
+      "pr": 1368,
+      "notes": "Sharpens the coarse threshold estimate for W=r^-1 A+R with ||R(r)||L2(S2)<=C r^(-1-delta): the exact annular mass floor is a^2 integral_b^L(1-(rc/r)^delta)^2 dr, rc=(C/a)^(1/delta), b=max(R0,rc). Gives explicit delta=1/2, delta=1, and delta=2 formulas, an exact-rational atanh enclosure for the logarithm, the cubic lower corollary, and the type-I energy-scaling exponent. Equality is attained by a tangential surface-divergence-free angular mode on an annulus. This constrains but does not construct the transition solution or prove blow-up. PR #1348 contains the coarser threshold version but currently collides with the already-merged NS-57 task ID; that separate ledger issue must be reconciled before merging PR #1348. The earlier global NS-62 PR #1366 was closed after a concurrent task claimed NS-62."
     }
   ],
   "evidence_levels": [
@@ -1354,5 +1375,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:41:34Z"
+  "last_updated": "2026-12-07T02:52:07Z"
 }
