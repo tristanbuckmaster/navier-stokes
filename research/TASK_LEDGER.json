@@ -2795,13 +2795,16 @@
       "id": "NS-105",
       "priority": "P1",
       "title": "Prove the sharp L2 inverse-domain obstruction for unitary Floquet operators with spectrum accumulating at phase zero",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-105-floquet-inverse-domain-obstruction-20261207",
       "base_sha": "cc98af01ac7c15e974cd477c48376a6aba55cbba",
       "evidence_level": "R1",
       "artifact": "research/NS-47_FLOQUET_INVERSE_DOMAIN_OBSTRUCTION_20261207.md",
       "checker": "research/test_ns47_floquet_inverse_domain_obstruction.py",
-      "notes": "Explicit diagonal unitary on ell2 with eigenphases 2^-j and forcing coefficients h_j=lambda_j: H is L2 but the coefficientwise solution Q is not L2, while Q-prime and Q-double-prime are L2. Exact-rational finite truncation tests pass normal/-O/-OO. This proves the inverse-integrability condition is necessary in general; it does not identify a Navier-Stokes nonlinear source or construct a profile/blow-up."
+      "notes": "Explicit diagonal unitary on ell2 with eigenphases 2^-j and forcing coefficients h_j=lambda_j: H is L2 but the coefficientwise solution Q is not L2, while Q-prime and Q-double-prime are L2. Exact-rational finite truncation tests pass normal/-O/-OO. This proves the inverse-integrability condition is necessary in general; it does not identify a Navier-Stokes nonlinear source or construct a profile/blow-up.",
+      "pr": 1639,
+      "head_sha": "e92bf1d5b386a320c16e9012a00637783b8ce3c0",
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1639"
     }
   ],
   "evidence_levels": [
@@ -2813,5 +2816,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T06:35:00Z"
+  "last_updated": "2026-12-07T06:37:00Z"
 }
