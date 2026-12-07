@@ -1169,7 +1169,7 @@
       "id": "NS-58",
       "priority": "P1",
       "title": "Derive the rational-rotation Floquet spectral gap and full angular gain for the pressure value resolvent",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-58-rational-twist-resolvent-gap-20261207",
       "base_sha": "c9a23bf60000a845a3d7dc2304fad9f8ce6c9e5b",
       "evidence_level": "R1 conditional theorem / R2 exact-rational regression",
@@ -1180,7 +1180,27 @@
         "NS-53",
         "NS-57"
       ],
-      "notes": "For a rotation by 2pi p/q, nonzero Floquet frequencies are bounded below by omega_1/q after compatibility removes all exact invariant modes n+mp/q=0. Combining this gap with NS-57 yields a full one-derivative H^s -> H^(s+1) estimate for the pressure value resolvent Q, with constant at most q C_1/omega_1. The actual nonlinear source compatibility on every invariant angular mode remains to be established."
+      "notes": "For a rotation by 2pi p/q, nonzero Floquet frequencies are bounded below by omega_1/q after compatibility removes all exact invariant modes n+mp/q=0. Combining this gap with NS-57 yields a full one-derivative H^s -> H^(s+1) estimate for the pressure value resolvent Q, with constant at most q C_1/omega_1. The actual nonlinear source compatibility on every invariant angular mode remains to be established.",
+      "pr": 1352,
+      "merge_sha": "c53b26dc4664836abd71913cda86eb1faafb27ec",
+      "merged_at": "2026-12-07T02:32:54Z"
+    },
+    {
+      "id": "NS-59",
+      "priority": "P1",
+      "title": "Characterize the exact irrational-rotation small-divisor criterion for DSS pressure-value regularity",
+      "status": "in_progress",
+      "branch": "research/NS-59-irrational-twist-small-divisor-criterion-20261207",
+      "base_sha": "c53b26dc4664836abd71913cda86eb1faafb27ec",
+      "evidence_level": "R1 necessary-and-sufficient scalar criterion / R2 algebraic and high-precision regression",
+      "artifact": "research/NS-59_IRRATIONAL_ROTATION_SMALL_DIVISOR_CRITERION_20261207.md",
+      "checker": "research/test_ns59_irrational_rotation_small_divisor.py",
+      "related_tasks": [
+        "NS-53",
+        "NS-57",
+        "NS-58"
+      ],
+      "notes": "For irrational rotation rho, define D_l=min_{1<=m<=l}||m rho||. Derives exact operator norm formula for Q and equivalence to sup_l l^(sigma-1)/D_l. Dirichlet implies no positive angular gain for Q; sigma=0 is bounded iff rho is badly approximable. Golden-ratio example has D_l >= 1/(3l), hence H^s->H^s but no positive gain. Liouville rotations can require arbitrary negative loss. Scalar resolvent only; nonlinear source/profile implications remain open."
     }
   ],
   "evidence_levels": [
