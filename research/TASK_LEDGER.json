@@ -1227,7 +1227,7 @@
       "parent": "NS-12",
       "priority": "P1",
       "title": "Require two fresh independent resource snapshots before Moana X24 fleet planning",
-      "status": "in_review",
+      "status": "merged_R2",
       "branch": "research/moana-stable-window-mainline-20261207",
       "base_sha": "476e4df64dba26dbca8d6391fff9d4c7701ac135",
       "evidence_level": "R2",
@@ -1238,7 +1238,10 @@
         "NS-33",
         "NS-38"
       ],
-      "notes": "Pure planner wrapper requires exactly four pinned X24 worker IDs in two independent snapshots 5\u201315 seconds apart, both fresh and independently admissible. Stable identity/route/scratch/ABI/kernel bindings must match; telemetry snapshot hashes must differ. Any missing, stale, replayed, unhealthy, or identity-drifted sample rejects the whole plan. Calls existing evaluate_worker on both samples and plan_dispatch on the latest. Planning-only: no signature verification, scheduler lease, network transfer, or dispatch. Focused 9 stability tests and 68 existing admission tests pass; no live dispatch authorized. Independent master review added malformed-second-digest and future-second-sample rejection tests."
+      "notes": "Pure planner wrapper requires exactly four pinned X24 worker IDs in two independent snapshots 5\u201315 seconds apart, both fresh and independently admissible. Stable identity/route/scratch/ABI/kernel bindings must match; telemetry snapshot hashes must differ. Any missing, stale, replayed, unhealthy, or identity-drifted sample rejects the whole plan. Calls existing evaluate_worker on both samples and plan_dispatch on the latest. Planning-only: no signature verification, scheduler lease, network transfer, or dispatch. Focused 9 stability tests and 68 existing admission tests pass; no live dispatch authorized. Independent master review added malformed-second-digest and future-second-sample rejection tests. Merged via PR #1362 at 1d144b0a727a20a693ee40fdd92fa544a1684b3d after master review. 11 focused stability/admission assertions and 68 existing admission tests pass in normal, -O, and -OO modes. This planner does not authorize live dispatch.",
+      "pr": 1362,
+      "merge_sha": "1d144b0a727a20a693ee40fdd92fa544a1684b3d",
+      "merged_at": "2026-12-07T02:41:00Z"
     }
   ],
   "evidence_levels": [
@@ -1250,5 +1253,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:40:33Z"
+  "last_updated": "2026-12-07T02:41:34Z"
 }
