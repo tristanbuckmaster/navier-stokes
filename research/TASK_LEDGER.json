@@ -2600,9 +2600,9 @@
       "parent": "NS-11",
       "priority": "P1",
       "title": "Audit Q5 logarithmic-moment Riccati normalization, Picone identity, and first-passage sign",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-11-RICCATI-AUDIT-01-mainline-20261207",
-      "base_sha": "1a20f0ae12073d84f805e3367ea30b0b51ba29b9",
+      "base_sha": "e142fc8ba4b2a6d7d6acdbbd55d1aa7ce8b744f1",
       "evidence_level": "R1 conditional scalar criterion; R2 exact-rational regression",
       "artifact": "research/NS-11_Q5_RICCATI_NORMALIZATION_FIRST_PASSAGE_AUDIT_20261207.md",
       "checker": "research/check_ns11_q5_riccati_normalization.py",
@@ -2616,8 +2616,8 @@
         "NS-11-INTEGRATED-GLOBAL",
         "NS-83"
       ],
-      "validation": "Normal, -O, and -OO exact-rational checker runs pass; Python AST and task/proof JSON parsing pass; SHA256SUMS verification and git diff --check pass.",
-      "notes": "Audits the normalized log-moment Riccati equation, increasing-deficit first-passage orientation, optimal Picone identity, and signed-source envelope. Explicit hypotheses S_plus>=0 and D_minus>=0 are stated; the scalar bound is sharp only under the envelope relaxation. Actual same-trajectory Q5 source bounds, p365 deficit provenance, smooth finite-energy reconstruction, and PDE blow-up remain unproved."
+      "validation": "Exact-rational checker passes in normal, -O and -OO modes on X48; py_compile passes. Artifact/checker SHA-256 recorded in session receipt; git diff --check pending.",
+      "notes": "Audits the normalized log-moment Riccati equation, increasing-deficit first-passage orientation, optimal Picone identity, and signed-source envelope. Explicit hypotheses S_plus>=0 and D_minus>=0 are stated; the scalar bound is sharp only under the envelope relaxation. Actual same-trajectory Q5 source bounds, p365 deficit provenance, smooth finite-energy reconstruction, and PDE blow-up remain unproved. Rebased as an isolated mainline contribution on 2026-12-07 main e142fc8b; no changes to the dirty depot checkout."
     },
     {
       "id": "NS-12-S6-AFF",
