@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Moana D19 order-19 pressure resonance certificate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "certificate_id", "domain_id", "target", "pair_contributions", "tail_error_bound", "complete_mode_set", "evidence", "example_only"],
+  "properties": {
+    "schema_version": {"const": "moana.kernel.certificate.v1"},
+    "certificate_id": {"const": "ns.dss.d19-order19-pressure-resonance.v1"},
+    "domain_id": {"const": "pde.navier-stokes"},
+    "target": {"const": {"radial_order": 19, "ell": 39, "m": 38, "n": 0}},
+    "pair_contributions": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["pair_id", "a", "b", "mode_a", "mode_b", "coupling", "amplitude_a", "amplitude_b"],
+        "properties": {
+          "pair_id": {"type": "string", "minLength": 1},
+          "a": {"type": "integer", "minimum": 0},
+          "b": {"type": "integer", "minimum": 0},
+          "mode_a": {"$ref": "#/$defs/mode"},
+          "mode_b": {"$ref": "#/$defs/mode"},
+          "coupling": {"$ref": "#/$defs/gaussian"},
+          "amplitude_a": {"$ref": "#/$defs/gaussian"},
+          "amplitude_b": {"$ref": "#/$defs/gaussian"}
+        }
+      }
+    },
+    "tail_error_bound": {"$ref": "#/$defs/rational"},
+    "complete_mode_set": {"type": "boolean"},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile_coefficients_sha256", "angular_couplings_sha256", "tail_bound_sha256", "method", "precision_bits"],
+      "properties": {
+        "profile_coefficients_sha256": {"$ref": "#/$defs/sha256"},
+        "angular_couplings_sha256": {"$ref": "#/$defs/sha256"},
+        "tail_bound_sha256": {"$ref": "#/$defs/sha256"},
+        "method": {"enum": ["synthetic-example", "exact-rational"]},
+        "precision_bits": {"type": "integer", "minimum": 1}
+      }
+    },
+    "example_only": {"type": "boolean"}
+  },
+  "$defs": {
+    "rational": {"type": "string", "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "gaussian": {
+      "type": "object", "additionalProperties": false,
+      "required": ["real", "imag"],
+      "properties": {"real": {"$ref": "#/$defs/rational"}, "imag": {"$ref": "#/$defs/rational"}}
+    },
+    "mode": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ell", "m", "n"],
+      "properties": {
+        "ell": {"type": "integer", "minimum": 0},
+        "m": {"type": "integer"},
+        "n": {"type": "integer"}
+      }
+    }
+  }
+}
