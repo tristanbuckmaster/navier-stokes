@@ -1,24 +1,38 @@
 # Exact-rational reference interval kernel for certificate verification
 
-**Date:** 2026-12-06
-**Status:** reference arithmetic component only; not a full Navier–Stokes certificate verifier.
+**Status:** R1 reference arithmetic component; not a complete certificate verifier.
+**Updated:** 2026-12-07.
 
-## Purpose
+## Supported semantics
 
-Extend the repository's existing exact rational interval reference implementation with outward-rounded square roots. The goal is to provide an independent reference for the rational and algebraic operations used in future certificate verification, avoiding Python floats and ambiguous interval ordering.
+- Closed intervals with exact `Fraction` endpoints; floats and booleans are rejected.
+- Exact rational addition, subtraction, multiplication, division and integer powers.
+- Three-valued interval ordering; ambiguous equality and truthiness fail closed.
+- Outward-rounded square-root enclosures using integer square roots.
+- Exact Arb endpoint conversion from dyadic mantissa/exponent pairs.
+- Exact interval-product hulls for Arb endpoint balls.
+- Exact-rational determinant enclosures for small interval matrices.
+- P-significant-bit outward dyadic rounding and exact midpoint-radius ball encoding (`DyadicContext`, `RationalBall`).
 
-## Arithmetic contract
+The p-bit operations are an independent reference model. They are not a bit-for-bit reproduction of Arb's internal midpoint-radius rounding algorithm.
 
-- Endpoints are exact Fraction values; float and bool endpoints are rejected.
-- Addition, subtraction, multiplication, division and integer powers use exact rational endpoint arithmetic.
-- Division rejects any denominator interval containing zero.
-- Square roots use integer square root to construct outward-rounded dyadic endpoints at a requested bit precision (128 bits by default).
-- Interval comparisons remain explicit and three-valued; equality and truthiness are rejected unless a named predicate is used.
+## Validation
 
-## Verification
+The test suite contains **34 deterministic tests**. Direct execution and unittest module discovery run the same complete suite. Normal, optimized (`-O`) and docstring-stripped (`-OO`) runs are required. Tests include exact arithmetic, zero-crossing rejection, float-collision protection, Arb endpoint adapters, determinant enclosures, outward p-bit rounding, ties-to-even, square-root bounds and midpoint-radius containment.
 
-The suite now has 12 tests, including exact arithmetic, zero-crossing rejection, outward/tight 128-bit square-root bounds, exact square roots, and binary64-collision protection.
+## Scope limitations
 
-## Limitations
+This is not a replacement for Arb/FLINT and does not implement the full Arb API, transcendental functions, interval quadrature, eigenvalue isolation or the complete analytic inequalities in Appendix B. The exact determinant enclosure can be conservative because interval dependency is not removed. A determinant enclosure containing zero is inconclusive, not a proof of singularity.
 
-This is not a replacement for Arb/FLINT and does not implement transcendental functions, matrix norms, eigenvalue enclosures, polynomial root isolation, or the certificate's full analytic inequalities. It is a small independent reference oracle for rational and square-root operations. Before integration with the published certificate, compare it against a pinned python-flint version and add cross-library enclosure tests.
+The reference does **not** ingest or replay the Alpöge–Buckmaster certificate. It does not establish that the paper's published 128-bit computation has been reproduced. Before certificate replay, pin the exact FLINT/Arb version, inspect its endpoint and midpoint-radius rounding semantics, and differential-test each operation against that version.
+
+## Related audit
+
+`NS-41_INDEPENDENT_CERTIFICATE_VERIFIER_SOUNDNESS_AUDIT_20261207.md` records the binary64 endpoint-equality defect in the public verifier and its incomplete predicate coverage. The rational reference is intended to provide independent exact-endpoint checks; it does not itself repair the external verifier.
+
+## References
+
+- Arb documentation: https://flintlib.org/doc/arb.html
+- Arf documentation: https://flintlib.org/doc/arf.html
+- Fredrik Johansson, “Arb: efficient arbitrary-precision midpoint-radius interval arithmetic,” ACM Transactions on Mathematical Software (2017), https://doi.org/10.1145/3110260.3110270
+- Alpöge–Buckmaster source repository: https://github.com/tristanbuckmaster/navier-stokes

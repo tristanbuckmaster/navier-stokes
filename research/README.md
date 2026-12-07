@@ -177,3 +177,9 @@
 ### 2026-12-07 NS-78 Floquet averaging gauge equivalence
 
 - `NS-78_FLOQUET_AVERAGING_GAUGE_EQUIVALENCE_20261207.md` reconciles the unweighted laboratory-frame endpoint defect `(Q-I)F(0)/P` with the weighted co-rotating generator term `Omega*Ftilde_bar`. They arise from distinct averages of the full projected equation; neither may be substituted for the other, and nonlinear/pressure coefficients must be transformed together. R1 exact conditional identity only; no profile or blow-up theorem.
+
+### 2026-12-07 NS-13-S1 p-significant-bit interval reference hardening
+
+- NS-13-S1_PBIT_DYADIC_ROUNDING_20261207.md proves outward p-significant-bit dyadic rounding and midpoint-radius interval containment over exact rationals. It explicitly rejects float/bool endpoints and distinguishes the reference model from Arb's implementation.
+- exact_rational_interval.py adds DyadicContext and RationalBall; test_exact_rational_interval.py runs all 34 tests in direct, module, -O and -OO modes. The test-runner guard follows every test class.
+- Evidence: R1 reference-arithmetic theorem and regression suite only. The Appendix B certificate remains unavailable; no certificate replay, exact DSS profile, or Navier–Stokes blow-up is established.
