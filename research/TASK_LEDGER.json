@@ -1221,6 +1221,24 @@
         "NS-59"
       ],
       "notes": "Combines NS-56 toroidal cross-stress functional with rational-twist zero-frequency compatibility. Requiring every invariant axisymmetric resonance coefficient h_l[F] to vanish gives f_l=(2l+1)/(2l-3)f_(l-2), whose even/odd solutions grow linearly in l. Legendre Parseval then forces F=0 for F in L2. This excludes nontrivial cancellation within this isolated cross-stress family, not cancellation by other nonlinear channels."
+    },
+    {
+      "id": "NS-12-S1",
+      "parent": "NS-12",
+      "priority": "P1",
+      "title": "Require two fresh independent resource snapshots before Moana X24 fleet planning",
+      "status": "in_review",
+      "branch": "research/moana-stable-window-mainline-20261207",
+      "base_sha": "476e4df64dba26dbca8d6391fff9d4c7701ac135",
+      "evidence_level": "R2",
+      "artifact": "research/moana_stability.py",
+      "checker": "research/test_moana_stability.py",
+      "related_tasks": [
+        "NS-12",
+        "NS-33",
+        "NS-38"
+      ],
+      "notes": "Pure planner wrapper requires exactly four pinned X24 worker IDs in two independent snapshots 5\u201315 seconds apart, both fresh and independently admissible. Stable identity/route/scratch/ABI/kernel bindings must match; telemetry snapshot hashes must differ. Any missing, stale, replayed, unhealthy, or identity-drifted sample rejects the whole plan. Calls existing evaluate_worker on both samples and plan_dispatch on the latest. Planning-only: no signature verification, scheduler lease, network transfer, or dispatch. Focused 9 stability tests and 68 existing admission tests pass; no live dispatch authorized. Independent master review added malformed-second-digest and future-second-sample rejection tests."
     }
   ],
   "evidence_levels": [
@@ -1232,5 +1250,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:30:00Z"
+  "last_updated": "2026-12-07T02:40:33Z"
 }
