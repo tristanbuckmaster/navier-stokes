@@ -51,6 +51,16 @@ def norm_sq(x):
     return sum((v*v for v in flatten(x)), F(0))
 
 
+
+def c2_source_constant(k0, k1, k2, m0, m1, m2):
+    """Return C1 in the explicit NS-39/NS-40 pressure-tail bound."""
+    values = tuple(map(F, (k0, k1, k2, m0, m1, m2)))
+    if any(value < 0 for value in values):
+        raise ValueError("seminorm bounds must be nonnegative")
+    k0, k1, k2, m0, m1, m2 = values
+    return 2*k1*m1 + k2*m0 + k0*m2 + m1*m1 + m0*m2
+
+
 def main():
     q = [[F(0), F(-1), F(0)],
          [F(1), F(0), F(0)],
@@ -58,6 +68,13 @@ def main():
     qt = transpose(q)
     if matmul(qt, q) != eye(3) or matmul(q, qt) != eye(3):
         raise ArithmeticError("quarter-turn matrix is not orthogonal")
+    # Exact-rational evaluation of the differentiated C2 remainder constant.
+    c1 = c2_source_constant(F(2), F(3), F(5), F(7), F(11), F(13))
+    expected = 2*F(3)*F(11) + F(5)*F(7) + F(2)*F(13) + F(11)**2 + F(7)*F(13)
+    if c1 != expected or c1 <= 0:
+        raise ArithmeticError("incorrect explicit C2 pressure-tail constant")
+    if c2_source_constant(0, 0, 0, 0, 0, 0) != 0:
+        raise ArithmeticError("zero seminorms must give zero source constant")
     for rank in range(3):
         original = tensor_values(rank)
         rotated = q_action_tensor(original, rank, q)
@@ -65,6 +82,7 @@ def main():
             raise ArithmeticError(f"rank-{rank} tensor norm changed under Q")
     print("PASS: exact orthogonality of the relative-DSS quarter-turn")
     print("PASS: Frobenius norms preserved for derivative tensor ranks 0, 1, 2")
+    print("PASS: explicit rational C2 source-tail constant")
     print("LIMIT: finite algebraic regression; general covariance follows from tensor isometry")
 
 
