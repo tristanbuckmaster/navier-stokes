@@ -1,0 +1,72 @@
+{
+  "parameters": {
+    "nu": "1",
+    "beta": "1",
+    "b": "128",
+    "c": "512"
+  },
+  "initial_field": {
+    "eta": "b*exp(-beta*(r^2+z^2))",
+    "streamfunction": "(c/2)*r^2*z*exp(-beta*(r^2+z^2))",
+    "velocity_convention": "ur=-psi_z/r, uz=psi_r/r, utheta=r*eta"
+  },
+  "sqrt5_bracket": {
+    "lower": "2236067977499/1000000000000",
+    "upper": "894427191/400000000"
+  },
+  "sqrt6_bracket": {
+    "lower": "2449489742783/1000000000000",
+    "upper": "38273277231/15625000000"
+  },
+  "mean_compression": {
+    "lower": "17888543819992/152587890625",
+    "upper": "28621670112/244140625"
+  },
+  "mean_square": "1073741824/78125",
+  "strain_second_moment": {
+    "lower": "39191835884528/2197265625",
+    "upper": "4354648431616/244140625"
+  },
+  "strain_variance": {
+    "lower": "8992847084528/2197265625",
+    "upper": "999205231616/244140625"
+  },
+  "canonical_pressure_average": {
+    "lower": "-651953079476224/32958984375",
+    "upper": "-41073044006985344/2076416015625"
+  },
+  "swirl_square_average": {
+    "lower": "39191835884528/6591796875",
+    "upper": "4354648431616/732421875"
+  },
+  "pressure_swirl_source": {
+    "lower": "-847912258898944/32958984375",
+    "upper": "-53418472310611664/2076416015625"
+  },
+  "full_viscous_term": {
+    "lower": "-400703381568/244140625",
+    "upper": "-250439613479888/152587890625"
+  },
+  "mean_compression_derivative": {
+    "lower": "31199273309305216/2076416015625",
+    "upper": "61903320058315024/4119873046875"
+  },
+  "riccati_excess_derivative_minus_mean_square": {
+    "lower": "2661228893305216/2076416015625",
+    "upper": "5280216058315024/4119873046875"
+  },
+  "quartic_log_mass_derivative": {
+    "lower": "102753626201202/152587890625",
+    "upper": "164405801922/244140625"
+  },
+  "fisher_ratio": "5/2",
+  "kinetic_energy_over_pi_over_2beta_to_3halves": "32768",
+  "positive_mean_from_formula": true,
+  "positive_growth_from_formula": true,
+  "positive_riccati_excess_from_formula": true,
+  "evidence_scope": "exact analytic launch formula with directed radical arithmetic",
+  "local_persistence": "qualitative from high-Sobolev continuity; no duration supplied",
+  "quantitative_persistence_time_verified": false,
+  "global_gaussian_ansatz_asserted": false,
+  "navier_stokes_blowup_proved": false
+}
