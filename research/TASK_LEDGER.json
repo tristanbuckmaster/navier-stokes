@@ -1270,7 +1270,7 @@
       "id": "NS-63",
       "priority": "P1",
       "title": "Derive the exact Legendre coefficient formula for every toroidal cross-stress radial resonance",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-63-general-toroidal-resonance-functional-20261207",
       "base_sha": "4815fb9c09386ff33d450f3ea7137085d5ecdb16",
       "evidence_level": "R1 exact analytic identity / R2 exact-rational polynomial regression",
@@ -1281,7 +1281,27 @@
         "NS-61",
         "NS-62"
       ],
-      "notes": "For toroidal modes with radial indices j,k and angular product S=F_jF_k, the resonant degree L=j+k-1 pressure coefficient is exactly 2L(L-1)/(2L-1)*(s_L-(2L+1)/(2L-3)*s_(L-2)). This generalizes NS-56 and subsumes NS-62 parity cancellation; it gives the exact compatibility functional for mixed-parity cross channels."
+      "notes": "For toroidal modes with radial indices j,k and angular product S=F_jF_k, the resonant degree L=j+k-1 pressure coefficient is exactly 2L(L-1)/(2L-1)*(s_L-(2L+1)/(2L-3)*s_(L-2)). This generalizes NS-56 and subsumes NS-62 parity cancellation; it gives the exact compatibility functional for mixed-parity cross channels.",
+      "pr": 1367,
+      "merge_sha": "1bc595cc695ec8c52db1d50a49029d80cf729832",
+      "merged_at": "2026-12-07T02:45:40Z"
+    },
+    {
+      "id": "NS-64",
+      "priority": "P1",
+      "title": "Separate shared-angular-profile resonance obstruction from radial-dependent profile compatibility",
+      "status": "in_progress",
+      "branch": "research/NS-64-radial-profile-scope-compatibility-20261207",
+      "base_sha": "1bc595cc695ec8c52db1d50a49029d80cf729832",
+      "evidence_level": "R1 exact compatibility classification / R2 exact-rational regression",
+      "artifact": "research/NS-64_RADIAL_PROFILE_RESONANCE_SCOPE_20261207.md",
+      "checker": "research/test_ns64_radial_profile_resonance_scope.py",
+      "related_tasks": [
+        "NS-56",
+        "NS-61",
+        "NS-63"
+      ],
+      "notes": "Clarifies NS-61: the Parseval no-go requires the same angular profile F to satisfy h_L[F]=0 for every radial resonance L. If each radial shell has an independent profile F_L, each shell imposes only one two-coefficient constraint and has an infinite-dimensional smooth kernel. Supplies explicit nonzero polynomial witnesses."
     }
   ],
   "evidence_levels": [
