@@ -63,7 +63,7 @@ All powers of r cancel. The formula is valid for any smooth degree -1 divergence
 
 ## 3. Consequences for matching
 
-For a smooth force-free extension through the origin, the distributional momentum equation has no point mass. The divergence theorem on shrinking balls therefore forces \(\mathcal F=0\). Equation (1) separates the flux into:
+For a globally smooth *steady* force-free extension satisfying the same steady momentum equation in the interior, the full stress flux through the matching sphere is zero by the divergence theorem. To infer \(\mathcal F=0\) for an *asymptotic leading tail*, one must additionally prove that the stress-flux contribution of the remainder tends to zero on the matching spheres. Without that remainder estimate, only the full-field flux vanishes; the leading homogeneous coefficient may have a nonzero flux balanced by subleading terms. For an exact homogeneous exterior field, a nonzero \(\mathcal F\) is precisely the point-force defect in its distributional extension across the origin. Equation (1) separates the tail flux into:
 - convective contribution \(\int aA\);
 - pressure contribution \(\int qn\);
 - viscous contribution \(2\nu\int b\).
