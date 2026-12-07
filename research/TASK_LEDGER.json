@@ -1885,13 +1885,31 @@
       "merged_at": "2026-12-07T04:42:02Z"
     },
     {
+      "id": "NS-07-S39",
+      "parent": "NS-07",
+      "priority": "P1",
+      "title": "Rule out unrestricted full-space L2 coercivity and derive a forced gradient-retaining criterion",
+      "status": "in_progress",
+      "branch": "research/NS-07-S39-global-L2-coercivity-obstruction-20261207",
+      "base_sha": "8b20f95b9c9a4f9a37e6c49d80c2e06f3dbe8c1a",
+      "evidence_level": "R1 analytic energy identity and low-frequency no-go / R2 exact-rational scaling regression",
+      "artifact": "research/NS-07-S39_GLOBAL_L2_COERCIVITY_OBSTRUCTION_20261207.md",
+      "checker": "research/test_ns07_s39_global_l2_coercivity_obstruction_20261207.py",
+      "related_tasks": [
+        "NS-07-S15",
+        "NS-07-S18",
+        "NS-07-S38"
+      ],
+      "notes": "Derives the exact forced similarity-time perturbation energy identity and a conditional gradient-retaining coercivity criterion which would make the BKM tracking error integrable when the exact H^-1 residual is square-integrable. Proves a low-frequency dilation-sequence obstruction: if S(W) is L2 and the admissible class contains all dilates of one compactly supported divergence-free seed, then the full-space spectral infimum is <= -1/4. Thus the global L2 gap in PR #1006 cannot hold on the unrestricted L2_sigma intersect dot-H1_sigma class for finite-enstrophy W. The obstruction does not apply to a precisely restricted Floquet/symmetry/weighted class or a trajectory-specific estimate. Also records why e^{-s/2}-weighted physical dissipation does not imply the unweighted BKM tracking average. No blow-up theorem is established."
+    },
+    {
       "id": "NS-11-S5",
       "parent_task": "NS-11",
       "priority": "P1",
       "title": "Establish sharp pointwise obstruction and debt receiver for Q5 quartic viscous term",
       "status": "in_review",
       "branch": "research/NS-11-S5-quartic-viscous-covariance-obstruction-20261207-rebase",
-      "base_sha": "3bc86ab3e82646508193232ded31953a04d51703",
+      "base_sha": "5be3ccc09245ff6a6ba1b3ab4ba327e141d00aae",
       "evidence_level": "R1 pointwise algebraic obstruction / R2 exact-rational regression",
       "artifact": "research/NS-11-S5_QUARTIC_VISCOUS_COVARIANCE_POINTWISE_OBSTRUCTION_20261207.md",
       "checker": "research/test_ns11_s5_quartic_viscous_covariance_obstruction.py",
@@ -1916,5 +1934,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T05:07:02Z"
+  "last_updated": "2026-12-07T05:08:26Z"
 }
