@@ -1506,6 +1506,24 @@
       ],
       "validation": "Five exact-rational regression tests pass in normal, -O and -OO modes; git diff --check passes.",
       "notes": "For a smooth stationary axisymmetric degree -1 profile, the angular-momentum equation and axis regularity force swirl to vanish. The meridional profile equation has no nonzero finite polynomial angular solution by a leading-degree mismatch. The Landau family supplies an exact rational infinite-mode stationary profile on R3\\{0}, but carries a nonzero point force distributionally and is not smooth at the origin or finite-energy. This is a restricted stationary-ansatz obstruction, not an exclusion of time-dependent DSS profiles and not a blow-up construction."
+    },
+    {
+      "id": "NS-76",
+      "priority": "P1",
+      "title": "Derive a positive exact series and rational enclosures for the Landau point-force coefficient",
+      "status": "in_review",
+      "branch": "research/NS-76-landau-point-force-series-20261207",
+      "base_sha": "3db0c4c8aec39d4bfce0d461c26f38624af9b49a",
+      "evidence_level": "R1 analytic identity and bounds / R2 exact-rational enclosure regression",
+      "artifact": "research/NS-76_LANDAU_POINT_FORCE_POSITIVE_SERIES_20261207.md",
+      "checker": "research/test_ns76_landau_point_force_series.py",
+      "related_tasks": [
+        "NS-75",
+        "NS-67",
+        "NS-41"
+      ],
+      "validation": "Six exact-rational tests pass in normal, -O and -OO modes; JSON parsing and staged git diff --check pass.",
+      "notes": "For x=1/A in (0,1), beta(A)/(16pi)=sum_{n>=1}(4/3-1/(2n+1))x^(2n-1). This proves strict positivity and yields 16pi/A < beta(A) < 64pi A/(3(A^2-1)), with exact geometric tail enclosures. Quantifies the Landau distributional point-force defect; does not remove forcing or construct an unforced smooth finite-energy profile."
     }
   ],
   "evidence_levels": [
@@ -1517,5 +1535,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:40:00Z"
+  "last_updated": "2026-12-07T03:46:00Z"
 }

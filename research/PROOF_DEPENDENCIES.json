@@ -1154,6 +1154,50 @@
           "time_dependent_DSS_or_core_outer_matching"
         ]
       ]
+    },
+    {
+      "id": "landau-point-force-positive-series",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "landau_distributional_force_formula",
+          "status": "classical_formula_from_Korolev_Sverak_2011"
+        },
+        {
+          "id": "landau_force_positive_series",
+          "status": "R1_exact_artanh_series_identity"
+        },
+        {
+          "id": "landau_force_two_sided_bounds",
+          "status": "R1_strict_bounds_R2_fraction_regression"
+        },
+        {
+          "id": "landau_force_zero_at_finite_parameter",
+          "status": "excluded_by_strict_positive_lower_bound"
+        },
+        {
+          "id": "smooth_unforced_profile_matching",
+          "status": "open"
+        }
+      ],
+      "edges": [
+        [
+          "landau_distributional_force_formula",
+          "landau_force_positive_series"
+        ],
+        [
+          "landau_force_positive_series",
+          "landau_force_two_sided_bounds"
+        ],
+        [
+          "landau_force_two_sided_bounds",
+          "landau_force_zero_at_finite_parameter"
+        ],
+        [
+          "landau_force_zero_at_finite_parameter",
+          "smooth_unforced_profile_matching"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."

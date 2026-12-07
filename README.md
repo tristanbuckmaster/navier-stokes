@@ -226,3 +226,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 ## 2026-12-07 research continuation — stationary axisymmetric profile obstruction
 
 - `research/NS-75_FINITE_HARMONIC_OBSTRUCTION_AND_LANDAU_BASE_20261207.md` proves that a smooth stationary axisymmetric degree-minus-one profile must have zero swirl and that its meridional angular profile cannot be a nonzero finite polynomial. The exact Landau family gives an infinite-mode comparison profile on the punctured space, but it is singular at the origin and carries a point force distributionally. Exact-rational regression: `research/test_ns75_landau_profile_harmonic_obstruction.py` (5 tests, normal/-O/-OO). This rules out a restricted stationary finite-harmonic ansatz only; time-dependent DSS profiles, smooth core matching, and unforced blow-up remain open.
+
+
+- `research/NS-76_LANDAU_POINT_FORCE_POSITIVE_SERIES_20261207.md` rewrites the classical Landau point-force coefficient as a strictly positive exact power series in `1/A`, proves two-sided elementary bounds, and supplies exact-rational truncation-tail enclosures. Checker: `research/test_ns76_landau_point_force_series.py`. This quantifies the nonzero distributional forcing carried by the stationary Landau profile; it does not construct an unforced smooth finite-energy solution.
