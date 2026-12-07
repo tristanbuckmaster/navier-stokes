@@ -77,7 +77,7 @@ Since \(m(\log r)=r^3c_E(r)\), changing variables \(s=\log r\) gives the sharp w
 =\int_{r_0}^{\infty}r^2|c_E(r)|^2\,dr
 \le\frac{4\pi}{3}\int_{|x|>r_0}|E(x)|^2\,dx<\infty.}
 \]
-The constant \(4\pi/3\) is sharp: equality holds for a radial field \(E(r\omega)=f(r)(a\cdot\omega)\omega\).
+The constant \(4\pi/3\) is sharp even within the divergence-free exterior class: equality holds for \(E(r\omega)=Cr^{-2}(a\cdot\omega)\omega\), since \(f'(r)+2f(r)/r=0\) for \(f(r)=Cr^{-2}\). Section 5 realizes this tail by a smooth global divergence-free curl field after a radial cutoff near the origin.
 
 Now suppose \(q(s)\to q_\infty\). The ODE \(m'-2m=q\) has the representation
 \[

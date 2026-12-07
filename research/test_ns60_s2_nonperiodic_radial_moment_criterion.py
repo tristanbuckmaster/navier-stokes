@@ -60,12 +60,24 @@ class RadialMomentCriterionTests(unittest.TestCase):
         # Integral_S2 omega (a.omega) d omega = 4*pi*a/3.
         self.assertEqual(Fraction(2) * Fraction(4, 3), Fraction(8, 3))
 
-    def test_sharp_angular_cauchy_constant(self):
-        # For E=f(a.omega)omega, |c_E|^2 / ||E||_L2(S2)^2 = 4*pi/3.
-        # Strip the common pi factor and check the exact rational coefficient.
-        c_coefficient = Fraction(4, 3)
-        energy_coefficient = Fraction(4, 3)
-        self.assertEqual(c_coefficient * c_coefficient / energy_coefficient, Fraction(4, 3))
+    def test_sharp_angular_cauchy_constant_has_divfree_witness(self):
+        # Set a=e_3 and E=f(r)*omega_3*omega. The exact spherical moment is
+        # integral omega_3^2 d omega = 4*pi/3, so |c_E|^2 / ||E||_2^2
+        # equals (4*pi/3)^2/(4*pi/3) = 4*pi/3.
+        # Strip pi: the moment-square coefficient is (4/3)^2 and the
+        # angular energy coefficient is 4/3.
+        angular_second_moment_over_pi = Fraction(4, 3)
+        ratio_over_pi = (
+            angular_second_moment_over_pi**2 / angular_second_moment_over_pi
+        )
+        self.assertEqual(ratio_over_pi, Fraction(4, 3))
+
+        # The equality witness is divergence-free on the exterior when
+        # f(r)=r^-2: div(f(r)*omega_3*omega)=(f'+2*f/r)*omega_3.
+        radius = Fraction(5, 2)
+        f = radius**-2
+        fp = -2 * radius**-3
+        self.assertEqual(fp + 2 * f / radius, Fraction(0))
 
     def test_curl_witness_divergence_cancellation(self):
         # E=A(r)*a + B(r)*(a.omega)*omega, with
