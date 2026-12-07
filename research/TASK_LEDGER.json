@@ -1189,7 +1189,7 @@
       "id": "NS-59",
       "priority": "P1",
       "title": "Characterize the exact irrational-rotation small-divisor criterion for DSS pressure-value regularity",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-59-irrational-twist-small-divisor-criterion-20261207",
       "base_sha": "c53b26dc4664836abd71913cda86eb1faafb27ec",
       "evidence_level": "R1 necessary-and-sufficient scalar criterion / R2 algebraic and high-precision regression",
@@ -1200,7 +1200,27 @@
         "NS-57",
         "NS-58"
       ],
-      "notes": "For irrational rotation rho, define D_l=min_{1<=m<=l}||m rho||. Derives exact operator norm formula for Q and equivalence to sup_l l^(sigma-1)/D_l. Dirichlet implies no positive angular gain for Q; sigma=0 is bounded iff rho is badly approximable. Golden-ratio example has D_l >= 1/(3l), hence H^s->H^s but no positive gain. Liouville rotations can require arbitrary negative loss. Scalar resolvent only; nonlinear source/profile implications remain open."
+      "notes": "For irrational rotation rho, define D_l=min_{1<=m<=l}||m rho||. Derives exact operator norm formula for Q and equivalence to sup_l l^(sigma-1)/D_l. Dirichlet implies no positive angular gain for Q; sigma=0 is bounded iff rho is badly approximable. Golden-ratio example has D_l >= 1/(3l), hence H^s->H^s but no positive gain. Liouville rotations can require arbitrary negative loss. Scalar resolvent only; nonlinear source/profile implications remain open.",
+      "pr": 1355,
+      "merge_sha": "017ffb94e015fc129c806fb532d82b89b194055c",
+      "merged_at": "2026-12-07T02:35:45Z"
+    },
+    {
+      "id": "NS-61",
+      "priority": "P1",
+      "title": "Prove the L2 obstruction to cancelling all invariant pressure resonances in the axisymmetric toroidal cross-stress family",
+      "status": "in_progress",
+      "branch": "research/NS-61-axisymmetric-rational-resonance-compatibility-20261207",
+      "base_sha": "017ffb94e015fc129c806fb532d82b89b194055c",
+      "evidence_level": "R1 analytic recurrence obstruction / R2 exact-rational regression",
+      "artifact": "research/NS-61_AXISYMMETRIC_RATIONAL_RESONANCE_COMPATIBILITY_20261207.md",
+      "checker": "research/test_ns61_axisymmetric_rational_resonance_compatibility.py",
+      "related_tasks": [
+        "NS-56",
+        "NS-58",
+        "NS-59"
+      ],
+      "notes": "Combines NS-56 toroidal cross-stress functional with rational-twist zero-frequency compatibility. Requiring every invariant axisymmetric resonance coefficient h_l[F] to vanish gives f_l=(2l+1)/(2l-3)f_(l-2), whose even/odd solutions grow linearly in l. Legendre Parseval then forces F=0 for F in L2. This excludes nontrivial cancellation within this isolated cross-stress family, not cancellation by other nonlinear channels."
     }
   ],
   "evidence_levels": [
