@@ -83,3 +83,8 @@ field, not a solution of the stationary similarity profile equation.
 It neither proves nor disproves existence of an unforced DSS blow-up
 profile. The pressure monopole, quadrupole, higher multipoles, interior
 harmonic part, and full PDE residual remain separate obligations.
+
+
+## Interpretation clarification
+
+The computed \(J_z\) is the annular stress-cutoff functional, not the l=1 projection of the pressure source. The latter vanishes for every smooth divergence-free degree -1 velocity by the identity in `DSS_DIVERGENCE_FREE_HOMOGENEOUS_TAIL_NO_L1_PRESSURE_RESONANCE_20261207_GPT62.md`. A nonzero \(J_z\) records a boundary stress contribution; annular integration by parts must retain both boundary fluxes.

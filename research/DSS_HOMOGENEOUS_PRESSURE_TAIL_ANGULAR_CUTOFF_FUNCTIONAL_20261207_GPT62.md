@@ -86,3 +86,8 @@ contribution in the pressure coefficient identity.
 - No certificate verification and no blow-up conclusion.
 - For a tail \(r^{-2}A+o(r^{-2})\), passing to the same limit requires
   sufficient uniform control of the remainder on the expanding annuli.
+
+
+## Interpretation clarification
+
+The annular quantity above is a stress-cutoff boundary functional, not by itself the degree-one projection of the pressure source \(\partial_i\partial_jT_{ij}\). For a smooth divergence-free degree -1 velocity \(U\), the l=1 projection of its homogeneous quadratic pressure source vanishes identically; see `DSS_DIVERGENCE_FREE_HOMOGENEOUS_TAIL_NO_L1_PRESSURE_RESONANCE_20261207_GPT62.md`. A nonzero annular stress pairing is compatible with that cancellation because annular integration by parts has inner and outer boundary fluxes. Do not identify the two quantities or discard those fluxes.
