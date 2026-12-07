@@ -85,3 +85,9 @@
 
 - `NS-51_FINITE_ENERGY_PRESSURE_QUADRUPOLE_20261207.md` expands the Newtonian pressure kernel for compactly supported stress and proves that the first possible far-field term is the degree-two quadrupole `3 omega^T S° omega/(4 pi r^3)`, where `S=int(u tensor u)`. The isotropic part cancels; the coefficient is fixed by anisotropic integrated kinetic stress.
 - Regression: `python3 research/test_ns51_finite_energy_pressure_quadrupole.py -v`; four exact-rational tensor checks pass. The O(r^-4) remainder is claimed only for compactly supported stress (or future stronger weighted-tail hypotheses), not arbitrary L1 stress.
+
+
+### 2026-12-07 quantitative finite-cycle relative-periodic DSS averaging
+
+- `DSS_RELATIVE_PERIODIC_QUANTITATIVE_CESARO_BOUND_20261207.md` gives a sharp finite-cycle transverse averaging bound in terms of the twist angle, retaining the invariant-axis and instantaneous defects explicitly.
+- `check_dss_relative_periodic_quantitative_cesaro.py` verifies the rational rotation projector and the exact Frobenius Cesàro bound for 1–100 periods. This is a conditional symmetry estimate, not a profile construction or blow-up proof.
