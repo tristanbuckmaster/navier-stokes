@@ -1310,7 +1310,7 @@
       "id": "NS-65",
       "priority": "P1",
       "title": "Construct a nontrivial divergence-free toroidal field satisfying all quadratic pressure resonance compatibility conditions",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-65-nontrivial-toroidal-resonance-compatible-field-20261207",
       "base_sha": "50c27900cf5d5bc59f734f65dd0f62c6f897089d",
       "evidence_level": "R1 exact exterior pressure construction / R2 exact-rational polynomial regression",
@@ -1323,7 +1323,26 @@
         "NS-63",
         "NS-64"
       ],
-      "notes": "Explicitly take u=a r^-2 + a P3(z/r) r^-3. It is divergence-free on R3\\{0}; the V-V, V-U and U-U quadratic stress terms have resonant pressure projections at degrees 1,2,3 respectively, all zero by parity/orthogonality. Every nonresonant angular coefficient admits an exact power-law pressure solution, giving a finite no-log exterior pressure. This is a Poisson/resonance witness, not a Navier-Stokes solution."
+      "notes": "Explicitly take u=a r^-2 + a P3(z/r) r^-3. It is divergence-free on R3\\{0}; the V-V, V-U and U-U quadratic stress terms have resonant pressure projections at degrees 1,2,3 respectively, all zero by parity/orthogonality. Every nonresonant angular coefficient admits an exact power-law pressure solution, giving a finite no-log exterior pressure. This is a Poisson/resonance witness, not a Navier-Stokes solution.",
+      "pr": 1370,
+      "merge_sha": "aa2a9d8f4152489e878194fc32fa6c9fc9d9ea73",
+      "merged_at": "2026-12-07T02:48:45Z"
+    },
+    {
+      "id": "NS-66",
+      "priority": "P1",
+      "title": "Audit the full momentum residual and energy class of the NS-65 pressure-compatible toroidal test field",
+      "status": "in_progress",
+      "branch": "research/NS-66-toroidal-momentum-residual-audit-20261207",
+      "base_sha": "aa2a9d8f4152489e878194fc32fa6c9fc9d9ea73",
+      "evidence_level": "R1 exact residual identity / R2 exact-rational regression",
+      "artifact": "research/NS-66_TOROIDAL_MOMENTUM_RESIDUAL_AUDIT_20261207.md",
+      "checker": "research/test_ns66_toroidal_momentum_residual_audit.py",
+      "related_tasks": [
+        "NS-65",
+        "NS-63"
+      ],
+      "notes": "The NS-65 field has nonzero azimuthal vector Laplacian \u0394u=a[-2r^-4-r^-5(45c^3-21c)] while its convective acceleration is purely cylindrical-radial. Therefore it is not a steady unforced NS solution with axisymmetric pressure. Its energy also diverges at infinity and at the origin. This audits the test field and identifies missing dynamical/core conditions."
     }
   ],
   "evidence_levels": [
