@@ -1,0 +1,216 @@
+{
+  "affinity": [
+    0
+  ],
+  "available_disk_bytes": 35275237883904,
+  "checkout_used": false,
+  "cpu_count": 192,
+  "exact_commit": "966f670d4a07e538b20a5cc96c2cd62b5f8c0d33",
+  "export_bytes": 135676,
+  "export_path": "/srv/x48/scratch/ns-hour-verification-966f670d-20261207T0540Z",
+  "files": {
+    "research/q5_curvature_debt.py": {
+      "bytes": 3834,
+      "git_blob_sha": "bc8882ce54690e6fd79c91bde1e143cb4ae464c3",
+      "sha256": "efbad9206cb12049f6353c2f93b13bc17f1bf213d4fb8c3ccaf1e4cd4f11364a"
+    },
+    "research/q5_curvature_hessian.py": {
+      "bytes": 1832,
+      "git_blob_sha": "be30c01cc4c1933ae30154fefadc5a8e598bf0c7",
+      "sha256": "9ebb07ee17f25114747cdd46be41bbfecd6f95a0229ebed66436d9432caae8ed"
+    },
+    "research/q5_power_curvature.py": {
+      "bytes": 6244,
+      "git_blob_sha": "3a6dedc75692c7ef0e6d8981d6869a926e06b2a9",
+      "sha256": "b368b1089b96d431932ee27b73e7c5ac98e6f42de8c7830f655d4e4c0ab96531"
+    },
+    "research/signed_picone.py": {
+      "bytes": 6371,
+      "git_blob_sha": "0e800f22ceb5c033582cf45e6f5eae0008131025",
+      "sha256": "9d5a265fadc118040d8de56cff612292956d55ddde2ad0006538476e67653f66"
+    },
+    "research/signed_picone_direction.py": {
+      "bytes": 6955,
+      "git_blob_sha": "f4552377ae4de590636a694687fee06ea444faee",
+      "sha256": "6145f56998188bdff65604915033859544945c5695184e7fc047f8b9d439120c"
+    },
+    "research/signed_picone_frontier.py": {
+      "bytes": 7867,
+      "git_blob_sha": "044e78f4edf9f1e568defb952e8db9506d6c2f45",
+      "sha256": "c919fd3abca0bd4f2f5537cec7887d9f07a1d4314bd16acb875e682343e01be6"
+    },
+    "research/signed_picone_global.py": {
+      "bytes": 7373,
+      "git_blob_sha": "6387cce7eadaa416a5ec46e95eb1719da03f5741",
+      "sha256": "fc4e3f3fa2fcef5cebff03a70f9e0d85007524aafdd3cfa2f9bfce54db4c4dd9"
+    },
+    "research/signed_picone_integrated.py": {
+      "bytes": 4147,
+      "git_blob_sha": "03a94161b3981acdb54c97d9e3c6ae59fa6d8cd4",
+      "sha256": "c6e72442e9124067ddbf176c92caf33d6d68485dc9e0839ff3dc90494e042369"
+    },
+    "research/signed_picone_split_debt.py": {
+      "bytes": 6117,
+      "git_blob_sha": "9e69414903a703e265179d76ffb7a998b5c232cf",
+      "sha256": "0ad43266b79533e04630cf5ed89ea9146cd3c32b68ca8af5a520eb5a7facbfd6"
+    },
+    "research/signed_picone_zero_integrated.py": {
+      "bytes": 4003,
+      "git_blob_sha": "087ff701c41b37ff996dd7ee7362b8b85a61e8df",
+      "sha256": "3f5215495a082d72917b9c3a0eee74e623c8f52f7d2f803889deb3467d85c073"
+    },
+    "research/signed_picone_zero_trace.py": {
+      "bytes": 3095,
+      "git_blob_sha": "69183409a2ebc920d3ab32373720b408619b5af6",
+      "sha256": "0c47cb41e7f4575529d3aba385c19be30970afc71ce3e20348c70c1779c04efb"
+    },
+    "research/test_ns11_global_frontier.py": {
+      "bytes": 9872,
+      "git_blob_sha": "b3fc851d5b282e6b3cdef817ddd07aad31c5d79f",
+      "sha256": "78d34a5c277ec26b281307ed1faf567d2122bce0ff8dd27f4f07dc6bbcbc9150"
+    },
+    "research/test_ns11_integrated_global.py": {
+      "bytes": 10216,
+      "git_blob_sha": "42ea3e6e4af3bbdee846948062cab93e2b096b41",
+      "sha256": "6e75d432dee9380fa85f52484f2d004d8a8f7ad7b42d67fac41fe9a222d0b032"
+    },
+    "research/test_ns11_integrated_picone.py": {
+      "bytes": 5130,
+      "git_blob_sha": "14ab5d698ae42c83ec8f2b0a9c7f40d3ace3782e",
+      "sha256": "5a55dd32124583b7d5d52d999bce1fc02f0d7ab44618bf7925d4b80ef4b1a136"
+    },
+    "research/test_ns11_signed_picone.py": {
+      "bytes": 5762,
+      "git_blob_sha": "c648ee079b94cc394f8b99f124a180a2644cb0bf",
+      "sha256": "dad298074d281c66a90a89ec3f78d28b302f4597a086cb6004c43c2fd10d56ee"
+    },
+    "research/test_ns11_signed_picone_direction.py": {
+      "bytes": 10238,
+      "git_blob_sha": "e3250eeee49155f26990586c368cc49fea81adfa",
+      "sha256": "814cb1cb750c5f8564a942eda614255d1f3dd217888fe9e59257260e0f5d6f46"
+    },
+    "research/test_ns11_signed_picone_zero_trace.py": {
+      "bytes": 6192,
+      "git_blob_sha": "ef6022bc623304fc34327a070710bfeeadcc223b",
+      "sha256": "c68f83c9f0be6b79a42e396e7f21b576a18ccba2e5df35d667c0106bcc68c255"
+    },
+    "research/test_ns11_split_debt.py": {
+      "bytes": 6750,
+      "git_blob_sha": "b06cd98509ef7c0cecca095348a7acfe6dee6942",
+      "sha256": "30e79180cf255684473975db35906ddd39635ba139cb4d189c667f9aa220189c"
+    },
+    "research/test_ns11_zero_integrated.py": {
+      "bytes": 8021,
+      "git_blob_sha": "64e048c85e4440c6c0a9a45625ae55853c4e3b6f",
+      "sha256": "82a640a193a13e6152c63c1f350c8c2d78519c6b5ecd7c96b05b5d1661cba843"
+    },
+    "research/test_q5_curvature_debt.py": {
+      "bytes": 4998,
+      "git_blob_sha": "a095219fad8c734c277533a9306531b7754648f8",
+      "sha256": "3679bb0e7bb043601de3a477ad5b7e6f40db223073649dae396a5902c2e0444e"
+    },
+    "research/test_q5_curvature_hessian.py": {
+      "bytes": 3704,
+      "git_blob_sha": "26dcf346d4bb9ac21749cbf55fd2038a015fbb3f",
+      "sha256": "6d3a3fe8630f75408c3c8b853bce4462968398d22e06778be54653057ae396ea"
+    },
+    "research/test_q5_power_curvature.py": {
+      "bytes": 6955,
+      "git_blob_sha": "d3be1595b462a5f55197f052a9fcbd3eab3b5123",
+      "sha256": "92042687a6801d26fc993d2906aadcdf0a25412d5195283d56b3396c4e23802e"
+    }
+  },
+  "finished_utc": "2026-12-07T05:40:28.578689+00:00",
+  "git_object_source": "/srv/x48/worktrees/ns-hour-root-integration-20261207",
+  "initial_load": [
+    161.87060546875,
+    169.81689453125,
+    167.32470703125
+  ],
+  "nice": 19,
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "schema": "bounded_exact_git_export_verification_v1",
+  "started_utc": "2026-12-07T05:40:24.484563+00:00",
+  "status": "passed",
+  "suites": [
+    {
+      "elapsed_seconds": 0.129311,
+      "exit_code": 0,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.009s\n\nOK\n",
+      "suite": "test_ns11_signed_picone",
+      "test_count": 12
+    },
+    {
+      "elapsed_seconds": 0.152847,
+      "exit_code": 0,
+      "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.009s\n\nOK\n",
+      "suite": "test_ns11_integrated_picone",
+      "test_count": 10
+    },
+    {
+      "elapsed_seconds": 0.209481,
+      "exit_code": 0,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.056s\n\nOK\n",
+      "suite": "test_ns11_signed_picone_direction",
+      "test_count": 12
+    },
+    {
+      "elapsed_seconds": 0.340814,
+      "exit_code": 0,
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.182s\n\nOK\n",
+      "suite": "test_ns11_integrated_global",
+      "test_count": 13
+    },
+    {
+      "elapsed_seconds": 0.211947,
+      "exit_code": 0,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.067s\n\nOK\n",
+      "suite": "test_ns11_signed_picone_zero_trace",
+      "test_count": 12
+    },
+    {
+      "elapsed_seconds": 0.178262,
+      "exit_code": 0,
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.103s\n\nOK\n",
+      "suite": "test_ns11_global_frontier",
+      "test_count": 11
+    },
+    {
+      "elapsed_seconds": 0.088815,
+      "exit_code": 0,
+      "output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.016s\n\nOK\n",
+      "suite": "test_ns11_split_debt",
+      "test_count": 8
+    },
+    {
+      "elapsed_seconds": 0.113202,
+      "exit_code": 0,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.038s\n\nOK\n",
+      "suite": "test_ns11_zero_integrated",
+      "test_count": 12
+    },
+    {
+      "elapsed_seconds": 0.070715,
+      "exit_code": 0,
+      "output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n",
+      "suite": "test_q5_curvature_debt",
+      "test_count": 8
+    },
+    {
+      "elapsed_seconds": 0.078749,
+      "exit_code": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nOK\n",
+      "suite": "test_q5_curvature_hessian",
+      "test_count": 5
+    },
+    {
+      "elapsed_seconds": 0.072621,
+      "exit_code": 0,
+      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nOK\n",
+      "suite": "test_q5_power_curvature",
+      "test_count": 7
+    }
+  ],
+  "test_count": 110,
+  "unrelated_processes_modified": false
+}
