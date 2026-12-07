@@ -634,6 +634,14 @@
         {
           "id": "exact_integrated_inner_tail_energy_envelope_NS07S24",
           "status": "R1_NS-07-S24_exact_integrated_envelope; exact-rational regression only"
+        },
+        {
+          "id": "log_periodic_critical_tail_radial_moment_compatibility",
+          "status": "derived_R1_NS-70"
+        },
+        {
+          "id": "candidate_profile_logperiodic_radial_moment_evaluation",
+          "status": "unproved"
         }
       ],
       "edges": [
@@ -692,6 +700,14 @@
         [
           "exact_integrated_inner_tail_energy_envelope_NS07S24",
           "smooth_finite_energy_reconstruction"
+        ],
+        [
+          "log_periodic_critical_tail_radial_moment_compatibility",
+          "candidate_profile_logperiodic_radial_moment_evaluation"
+        ],
+        [
+          "candidate_profile_logperiodic_radial_moment_evaluation",
+          "transition_annulus_nonlinear_matching"
         ]
       ]
     },

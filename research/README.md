@@ -158,3 +158,9 @@
 - `NS-67_DIVFREE_PRESSURE_QUADRUPOLE_SHARPNESS_20261207.md` constructs smooth compactly supported divergence-free oscillatory streamfunction fields whose fixed-energy integrated stresses converge to a rank-one PSD tensor. It proves the NS-52 pressure coefficient and NS-53 gradient coefficient are sharp suprema even in the smooth compactly supported solenoidal class; rank-one equality is not attained by a nonzero such field.
 - Regression: `python3 -B -W error research.test_ns67_divfree_pressure_quadrupole_sharpness -v`; five exact-rational algebraic checks cover the normalized stress limit and both sharp coefficients. The checker does not replace the analytic oscillatory integration-by-parts argument.
 - This is a kinematic sharpness result, not a Navier–Stokes trajectory or blow-up result. It shows energy, incompressibility, smoothness and compact support alone cannot improve these far-field constants; any improvement must use additional PDE dynamics.
+
+
+### 2026-12-07 NS-70 log-periodic critical-tail moment obstruction
+
+- `NS-70_LOGPERIODIC_CRITICAL_TAIL_MOMENT_OBSTRUCTION_20261207.md` proves that for an exact log-periodic degree-minus-three solenoidal tail, the exterior momentum defect converges if and only if its degree-one radial moment is constant. It constructs an explicit curl-generated divergence-free log-periodic witness with nonconstant moment and an oscillatory, nonconvergent defect, even though the exterior tail belongs to L6 with gradient in L2.
+- Regression: `python3 -B -W error -m unittest research/test_ns70_logperiodic_critical_tail_moment.py -v`; exact-rational Fourier multipliers and moment identities pass in normal, `-O`, and `-OO` modes. The criterion is an exterior-tail compatibility condition, not a profile or blow-up theorem.
