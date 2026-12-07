@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "runtime_policy": {
+    "primary_objective": "unforced-3d-navier-stokes-blowup",
+    "swap_policy": "task-boundary-only",
+    "native_execution_requires_signature": true,
+    "native_execution_requires_sandbox": true,
+    "target_architecture": "aarch64",
+    "enabled_domains": ["navier-stokes"]
+  },
+  "domains": [
+    {"domain_id": "navier-stokes", "state": "enabled", "priority": 0},
+    {"domain_id": "mathematics", "state": "gated", "priority": 1},
+    {"domain_id": "physics", "state": "gated", "priority": 2}
+  ],
+  "plugins": [
+    {"plugin_id": "ns.dss-profile-audit", "domain": "navier-stokes", "status": "planned", "enabled": false},
+    {"plugin_id": "math.symbolic-algebra", "domain": "mathematics", "status": "planned", "enabled": false},
+    {"plugin_id": "phys.pde-solvers", "domain": "physics", "status": "planned", "enabled": false}
+  ]
+}
