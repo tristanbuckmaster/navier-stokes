@@ -961,6 +961,18 @@
       "artifact": "research/NS-47_GENERAL_SOLENOIDAL_PRESSURE_RESONANCE_FAMILY_20261207.md",
       "checker": "research/test_ns47_general_resonance_family.py",
       "notes": "For every ell>=2, construct divergence-free homogeneous fields V=a/r^2 and U_ell=a P_{ell-1}(z/r)/r^{ell+1}; their cross-stress source has degree-ell coefficient h_ell=-2 ell(ell-1)(2ell+1)/(2ell-1) at delta=ell-1, and forces q_res coefficient -2 ell(ell-1)/(2ell-1). Legendre identity and exact-rational projection checks pass ell=2..14. R1 exterior model family only: no candidate DSS profile, smooth finite-energy reconstruction, global pressure matching or blow-up."
+    },
+    {
+      "id": "NS-49",
+      "priority": "P1",
+      "title": "Reconcile the octupole example with the all-degree solenoidal resonance family",
+      "status": "in_progress",
+      "base_sha": "9ce2e77",
+      "branch": "research/NS-49-octupole-family-reconciliation-20261207",
+      "evidence_level": "R1",
+      "artifact": "research/NS-49_OCTUPOLE_FAMILY_RECONCILIATION_20261207.md",
+      "checker": "research/test_ns49_octupole_family_reconciliation.py",
+      "notes": "Exact identity: NS-48 is the rotated ell=3 NS-47 family with subleading amplitude 1/3; its P3 source and log-pressure coefficients follow by |b|^3/3 scaling. Prevents double-counting an independent resonance mechanism. The actual DSS profile coefficient, cancellations, global pressure/core matching, finite-energy gluing and blow-up remain open."
     }
   ],
   "evidence_levels": [
@@ -972,5 +984,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:27:00Z"
+  "last_updated": "2026-12-07T02:10:00Z"
 }
