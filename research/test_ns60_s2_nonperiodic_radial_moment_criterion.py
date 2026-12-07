@@ -78,6 +78,17 @@ class RadialMomentCriterionTests(unittest.TestCase):
         self.assertLess(-16, -1)
         self.assertLess(-4, -1)
 
+    def test_energy_class_does_not_bound_critical_moment(self):
+        # h=r^-2 gives E=O(r^-2), grad E=O(r^-3): L2, L6 and grad-L2
+        # radial powers are -2, -10 and -4, all integrable at infinity.
+        for power in (-2, -10, -4):
+            self.assertLess(power, -1)
+        # m=C*r has m'=m and q=m'-2m=-m, so H=-q/2=m/2 grows.
+        C, r = Fraction(8, 3), Fraction(7, 5)
+        m, dm = C * r, C * r
+        q = dm - 2 * m
+        self.assertEqual(-q / 2, m / 2)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

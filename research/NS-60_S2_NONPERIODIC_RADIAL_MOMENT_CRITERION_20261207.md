@@ -132,7 +132,33 @@ has two distinct subsequential limits separated by \((8\pi/3)a\).
 
 For \(r\ge r_0\), \(\mu,\mu'\) are bounded, so \(E=O(r^{-3})\). The derivative satisfies \(\nabla E=O(r^{-3})\) (the second logarithmic derivative of \(\mu\) grows at most like \(r\)). Thus \(E\in L^6(\mathbb R^3)\) and \(\nabla E\in L^2(\mathbb R^3)\); the cutoff makes the field smooth at the origin. This is an energy-class counterexample to the inference that convergence of the critical radial moment alone implies convergence of the momentum trace.
 
-## 5. Consequence for DSS tail matching
+## 5. The bounded-moment hypothesis is not implied by energy-class control
+
+The boundedness assumption in the theorem is substantive. Finite kinetic energy and finite enstrophy do not by themselves bound \(m(s)\).
+
+For \(r\ge r_0\), take \(h(r)=r^{-2}\) in the same curl construction
+\[
+E=\nabla\times(h(r)(a\times x)).
+\]
+The explicit formula reduces to
+\[
+E(r\omega)=2r^{-2}(a\cdot\omega)\omega,
+\qquad
+c_E(r)=\frac{8\pi}{3}r^{-2}a,
+\qquad
+m(\log r)=\frac{8\pi}{3}r\,a.
+\]
+A smooth radial cutoff near the origin preserves divergence-freeness. The tail satisfies
+\[
+E=O(r^{-2}),\qquad \nabla E=O(r^{-3}),
+\]
+so \(E\in L^2\cap L^6\) and \(\nabla E\in L^2\). Nevertheless \(m\) grows linearly and
+\[
+H_R(E)=\frac{4\pi}{3}R\,a
+\]
+for all sufficiently large \(R\). Thus the energy class does not supply the bounded critical-moment hypothesis needed by the convergence theorem. A candidate-profile argument must prove that hypothesis (or use a different control of the unstable \(e^{2s}\) ODE mode); it cannot infer it from the standard energy bounds alone.
+
+## 6. Consequence for DSS tail matching
 
 For a critical tail written as
 \[
