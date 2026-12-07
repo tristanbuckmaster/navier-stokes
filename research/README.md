@@ -158,3 +158,10 @@
 - `NS-67_DIVFREE_PRESSURE_QUADRUPOLE_SHARPNESS_20261207.md` constructs smooth compactly supported divergence-free oscillatory streamfunction fields whose fixed-energy integrated stresses converge to a rank-one PSD tensor. It proves the NS-52 pressure coefficient and NS-53 gradient coefficient are sharp suprema even in the smooth compactly supported solenoidal class; rank-one equality is not attained by a nonzero such field.
 - Regression: `python3 -B -W error research.test_ns67_divfree_pressure_quadrupole_sharpness -v`; five exact-rational algebraic checks cover the normalized stress limit and both sharp coefficients. The checker does not replace the analytic oscillatory integration-by-parts argument.
 - This is a kinematic sharpness result, not a Navier–Stokes trajectory or blow-up result. It shows energy, incompressibility, smoothness and compact support alone cannot improve these far-field constants; any improvement must use additional PDE dynamics.
+
+
+### 2026-12-07 NS-07-S4 profile-equation Bogovskii time-decay closure
+
+- DSS_PROFILE_EQUATION_BOGOVSKII_TIME_DECAY_20261206.md derives the canonical Riesz pressure-gradient tail by a four-region kernel split, then uses the unforced DSS profile equation and moving-scale differentiation to obtain annular derivative O(R^-2 log R) and Bogovskii similarity residual O(R^-3/2 log R).
+- The implication is conditional on uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), profile regularity, canonical Riesz pressure, and a uniform core L1 bound for grad(W tensor W). It closes the moving-corrector time-decay implication, not profile existence, transition matching, stable-manifold persistence, finite-energy reconstruction, or blow-up.
+- Regression: test_ns07_s4_profile_equation_bogovskii_time_decay.py passes six exact-rational scaling checks in normal, -O, and -OO modes; the original scaling checker passes in normal mode. The checks do not verify the singular-integral proof.
