@@ -79,9 +79,8 @@ def main() -> None:
         if delta < 2:
             assert momentum_defect(alpha, a, Q(8)) > momentum_defect(alpha, a, Q(4))
 
-    # The exact source needed for a vanishing trace must satisfy R^3 S -> 0.
-    # For delta<2, the drift contribution scales as R^(2-delta) and cannot
-    # be discarded merely from the bulk condition delta>1/2.
+    # The profile-required source carries the same growing/constant scale
+    # as the trace defect when delta<=2; this is not a cancellation.
     for delta in (Q(3, 4), Q(1), Q(2)):
         alpha = -1 - delta
         vals = [Q(r)**3 * required_source(nu, alpha, a, Q(r)) for r in (4, 8)]

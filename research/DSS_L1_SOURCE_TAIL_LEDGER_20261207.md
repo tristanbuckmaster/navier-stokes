@@ -1,7 +1,7 @@
 # DSS degree-one poloidal source/trace ledger
 
-**Date:** 2026-12-07  
-**Status:** exact conditional mode calculation with a rational regression; no profile existence or blow-up claim.  
+**Date:** 2026-12-07
+**Status:** exact conditional mode calculation with a rational regression; no profile existence or blow-up claim.
 **Parent:** `DSS_L1_PERIOD_AVERAGED_PROFILE_SOURCE_IDENTITY_20261207_GPT62.md`.
 
 ## 1. Exact radial mode identity
@@ -78,7 +78,7 @@ S_{m req}=
 u(1+delta)(delta-2)a r^{-3-delta}
 +rac{delta}{2}a r^{-1-delta}.
 ]
-The leading source needed to cancel the trace defect is consequently of order (r^{-1-delta}), unless a separate angular, pressure, or coefficient cancellation is proved.
+The source required by the profile equation therefore has a leading drift-matching term of order (r^{-1-delta}). For this fixed power tail, that term reproduces the nonvanishing or growing trace defect; it does not cancel it. A vanishing full-ball defect still requires delta>2, or a separately proved cancellation in the complete trace identity involving other modes and flux terms.
 
 ## 3. Two different decay gates
 
