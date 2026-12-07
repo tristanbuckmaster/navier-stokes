@@ -196,3 +196,10 @@
 - `NS-07-S26_LOGPERIODIC_MOVING_CUTOFF_20261207.md` extends the scale-covariant Bogovskii cancellation from stationary homogeneous tails to the log-periodic transport form `W0=r^-1 G(log r-s/2,omega)`. Along a fixed physical radius, the leading scaled annular field is exactly stationary even when `G` is nonconstant in log radius.
 - The conditional corrector estimate is `O(R^(1/2-sigma))` in similarity L2 for a differentiated moving-frame remainder `O(R^-sigma)`. After conversion to physical L2, the threshold is `sigma>2`; the existing `R^-3/2 log R` estimate is borderline and does not vanish physically.
 - Regression: `test_ns07_s26_logperiodic_moving_cutoff.py` passes in normal, `-O`, and `-OO` modes. This is a conditional kinematic/corrector result, not a profile construction or blow-up theorem.
+
+
+### 2026-12-07 NS-07-S27 signed angular mean and pressure-gradient tail
+
+- `NS-07-S27_PRESSURE_SIGNED_ANGULAR_MEAN_20261207.md` derives the exact identity `int_S2 r^3 partial_k(W_i W_j) d omega = partial_logr int_S2 omega_k r^2 W_i W_j d omega`. The angular moment is bounded by the `W=O(r^-1)` envelope, so the signed inner integral is uniformly bounded and removes the logarithm in the canonical double-Riesz pressure-gradient estimate under the S4 derivative bounds.
+- The resulting conditional estimate is `grad p=O(r^-3)` rather than `O(r^-3 log r)`. It improves the moving-cutoff similarity residual to `O(R^-3/2)`, but physical L2 remains only `O(1)`; leading-order cancellation or stronger decay is still required.
+- Regression: `test_ns07_s27_pressure_signed_angular_mean.py` checks the angular identity and radial telescoping with exact rational sphere moments in normal, `-O`, and `-OO` modes. The singular-integral estimate is analytic, not numerically certified.
