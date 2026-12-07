@@ -1,0 +1,11 @@
+{
+  "classification": "exact_finite_energy_front_persistence_obstruction",
+  "statement": "If A=u_r/r<=-theta*b on an annular cylinder r0<=r<=Rf over an axial interval of length L, then (pi/4)*L*theta^2*b^2*(Rf^4-r0^4)<=E0.",
+  "scaling_condition": "4*alpha+gamma>=2 when b~(T-t)^-1, L~(T-t)^gamma and Rf^4-r0^4~(T-t)^(4*alpha)",
+  "consequence": "A fixed positive radial extension cannot persist on a fixed positive axial interval while b diverges like (T-t)^-1.",
+  "compatible_regime": "A shrinking radial core, a quadratically collapsing axial slab, or another multiscale transfer mechanism.",
+  "full_blowup_established": false,
+  "checker": "check_q5_pressure_pump_energy_front_obstruction.py",
+  "checker_validation": "normal/-O/-OO byte-identical; exact Fraction arithmetic",
+  "scope": "Finite-energy necessary condition for a one-sided radial-strain annular cylinder; not a blow-up theorem."
+}

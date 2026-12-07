@@ -1,0 +1,7 @@
+PASS: normal/-O/-OO exact checker outputs byte-identical.
+PASS: radial kinetic-energy integral coefficient pi/4.
+PASS: annular factorization R^4-r0^4 >= 4*r0^3*(R-r0).
+PASS: necessary scaling condition 4*alpha+gamma >= 2.
+Scope: finite-energy obstruction for a one-sided radial-strain annular cylinder; not a blow-up theorem.
+
+[executed on device: ip-10-74-16-72 (f5ddb279-0888-4d7c-b4b9-6027a8226ea8)]
