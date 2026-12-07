@@ -97,9 +97,9 @@ class Generation:
     error: str | None = None
 
     def snapshot(self, now: float) -> dict[str, Any]:
-        active = sum(
-            lease.state is LeaseState.ACTIVE and lease.expires_at > now
-            for lease in self.leases.values()
+        active = tuple(
+            lease for lease in self.leases.values()
+            if lease.state is LeaseState.ACTIVE and lease.expires_at > now
         )
         return {
             "generation_id": self.generation_id,
@@ -107,7 +107,9 @@ class Generation:
             "domain_id": self.domain_id,
             "manifest_sha256": self.manifest_sha256,
             "state": self.state.value,
-            "active_leases": active,
+            "active_leases": len(active),
+            "active_cpu_threads": sum(lease.cpu_threads for lease in active),
+            "active_memory_mib": sum(lease.memory_mib for lease in active),
             "resource_profile": dict(self.resource_profile),
             "error": self.error,
         }
@@ -331,8 +333,33 @@ class MoanaKernelRuntime:
                 maximum = limits.get(name)
                 if type(maximum) is not int or value > maximum:
                     raise AdmissionError(f"task exceeds pack resource limit {name}")
-            if self._active_lease_count(generation) >= self._max_inflight:
+            active_leases = tuple(
+                lease for lease in generation.leases.values()
+                if lease.state is LeaseState.ACTIVE
+            )
+            if len(active_leases) >= self._max_inflight:
                 raise AdmissionError("generation reached its in-flight lease limit")
+
+            # The signed profile bounds the generation's total live reservation,
+            # not just each request separately. Keep check and insertion under
+            # the same lock so concurrent callers cannot overbook either budget.
+            totals = {
+                "max_cpu_threads": cpu_threads + sum(
+                    lease.cpu_threads for lease in active_leases
+                ),
+                "max_memory_mib": memory_mib + sum(
+                    lease.memory_mib for lease in active_leases
+                ),
+            }
+            exceeded = [
+                name for name, total in totals.items()
+                if total > limits[name]
+            ]
+            if exceeded:
+                raise AdmissionError(
+                    "aggregate live leases exceed pack resource limits: "
+                    + ", ".join(exceeded)
+                )
 
             now = self._clock()
             lease = TaskLease(
