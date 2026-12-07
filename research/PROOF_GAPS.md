@@ -126,3 +126,18 @@ To turn the symbolic coefficient c_q into a numerical certificate, still obtain 
 5. The exact D^Gamma symmetry and the missing interval certificate.
 
 The logarithmic integration and critical exponent identity are elementary; the unresolved work is certification of their analytic inputs.
+
+
+## NS-54-S1 — pressure quadrupole under moment/local-tail hypotheses (2026-12-07)
+
+The pressure expansion is now available under a finite first stress moment plus local far-field controls on \(\operatorname{tr}T\) and \(D^2T\), without a first-derivative tail bound. The explicit separated-bump construction proves that finite energy and the first moment alone cannot replace these local controls.
+
+Remaining obligations before this helps the unforced DSS construction:
+
+1. Derive the \(M_1\), \(M_0\), and \(M_2\) bounds for the actual positive-time Navier–Stokes trajectory, with constants uniform on the time interval required for matching.
+2. Do not apply the theorem to the unlocalized \(r^{-1}\) DSS velocity tail: its stress has order \(r^{-2}\), so the trace hypothesis fails.
+3. Establish an outer finite-energy transition where the weighted/local tail hypotheses hold, and prove compatibility with the inner DSS core.
+4. Propagate the pressure estimate, including its differentiated version if needed, through the moving transition annulus.
+5. Couple the pressure remainder to the nonlinear and viscous residual estimates and close the same-trajectory stability argument.
+
+The theorem supplies a conditional pressure interface, not the missing outer solution or a blow-up construction.

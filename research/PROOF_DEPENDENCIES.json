@@ -626,6 +626,14 @@
         {
           "id": "canonical_pressure_gradient_tail_constant",
           "status": "in_progress_NS-07-S5"
+        },
+        {
+          "id": "actual_solution_weighted_local_stress_tail_bounds",
+          "status": "unproved_NS-54-S1_counterexample_shows_energy_plus_first_moment_insufficient"
+        },
+        {
+          "id": "noncompact_pressure_quadrupole_moment_local_tail_criterion",
+          "status": "conditional_R1_NS-54-S1"
         }
       ],
       "edges": [
@@ -672,6 +680,14 @@
         [
           "profile_equation_Bogovskii_time_decay",
           "Bogovskii_corrector_time_derivative"
+        ],
+        [
+          "actual_solution_weighted_local_stress_tail_bounds",
+          "noncompact_pressure_quadrupole_moment_local_tail_criterion"
+        ],
+        [
+          "noncompact_pressure_quadrupole_moment_local_tail_criterion",
+          "transition_annulus_nonlinear_matching"
         ]
       ]
     },

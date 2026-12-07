@@ -132,3 +132,13 @@
 - `NS-63_GENERAL_TOROIDAL_RESONANCE_FUNCTIONAL_20261207.md` derives the exact two-Legendre-coefficient formula for every axisymmetric toroidal cross-stress radial resonance. It recovers NS-56, subsumes the NS-62 parity selection rule, and exposes the only two angular product coefficients that can participate in mixed-parity cancellation.
 - `NS-64_RADIAL_PROFILE_RESONANCE_SCOPE_20261207.md` clarifies the scope of NS-61. The Parseval obstruction requires one shared angular profile across all radial resonance indices; an independently chosen profile at each shell has only one two-coefficient constraint and an infinite-dimensional smooth kernel. Explicit nonzero polynomial witnesses are provided.
 - `NS-65_TOROIDAL_RESONANCE_COMPATIBLE_FIELD_20261207.md` gives a nonzero divergence-free exterior toroidal field `u=a r^-2 + a P3(z/r)r^-3` for which all three quadratic stress channels (base/base, base/correction, correction/correction) have zero radial-resonant pressure projection. It constructs the exact finite power-law pressure for every nonresonant harmonic. This is a pressure-Poisson compatibility witness, not a solution of the Navier–Stokes momentum equation.
+
+
+
+### 2026-12-07 NS-54-S1 moment/local-tail pressure quadrupole
+
+- NS-54-S1 sharpens the noncompact whole-space pressure expansion. It assumes only a finite first stress moment, a pointwise \(r^{-4}\) bound on \(\operatorname{tr}T\) for the distributional delta term, and a pointwise \(r^{-6}\) bound on \(D^2T\) near the far-field observation point. No pointwise bound on the full stress tensor and no first-derivative tail bound are needed.
+- The proof splits the Newtonian double-Riesz kernel into core, far, and near-singular regions. The constant Taylor term vanishes by the spherical mean of the kernel; the linear term vanishes by parity. The remaining Hessian term is \(O(r^{-4})\).
+- It also constructs a smooth divergence-free finite-energy field \(u\) with \(\int(1+|x|)|u|^2<\infty\) whose pressure fails even an \(o(r^{-3})\) quadrupole remainder along a sequence of remote localized swirl bumps. Thus finite energy plus a first moment alone does not imply a uniform pressure far-field expansion.
+- Regression: test_ns54_s1_moment_local_pressure_quadrupole.py; exact-rational structural checks pass in normal, -O, and -OO modes. The parent NS-54 checker also passes in all three modes.
+- Evidence: R1 conditional pressure theorem and explicit field-space obstruction; R2 exact-rational structural/scaling checks. The candidate \(r^{-1}\) DSS velocity tail does not satisfy these outer-tail hypotheses. Actual-solution weighted bounds, transition matching, profile existence, and blow-up remain open.
