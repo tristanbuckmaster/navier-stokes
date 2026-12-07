@@ -2286,14 +2286,14 @@
       "id": "NS-103",
       "priority": "P1",
       "title": "Extend the co-rotating DSS Floquet average to orientation-reversing O(3) monodromy",
-      "status": "in_progress",
-      "branch": "research/NS-103-orthogonal-floquet-double-period-20261207",
-      "base_sha": "85373c911de6fbb10792f95026923fd7cfb31323",
-      "evidence_level": "R1 conditional identity / R2 exact algebraic regression target",
+      "status": "correction_in_review",
+      "branch": "research/NS-103-antifloquet-correction-20261207",
+      "base_sha": "556a739fa643e8718b6c6e21dcc1522cb39788ce",
+      "evidence_level": "R1 conditional one-period anti-Floquet identity / R2 exact-rational algebraic regression",
       "related_tasks": ["NS-78", "NS-40"],
       "artifact": "research/NS-103_ORIENTATION_REVERSING_FLOQUET_DOUBLE_PERIOD_20261207.md",
       "checker": "research/test_ns103_orientation_reversing_floquet.py",
-      "notes": "New extension target: for Q in O(3) with det(Q)=-1, factor Q=-R where R=-Q is in SO(3), choose A in so(3) with exp(PA)=R, and define co-rotating degree-one coefficients by exp(-sA). The transformed coefficients are anti-periodic over P and periodic over 2P; averaging the transformed projected equation over 2P yields the same generator-corrected identity as NS-78. Must verify velocity/nonlinearity/pressure coefficient covariance and distinguish this coefficient-level argument from a full spatially co-rotating field transform. No candidate profile or blow-up result is claimed."
+      "notes": "Correction to merged PR #1602: anti-periodic co-rotating coefficients have exactly zero unweighted 2P mean, so the doubled-period average is vacuous. The useful identity is the one-period anti-Floquet average: (r fbar_P)'=2 nu L1 fbar_P-2(nbar_P+qbar'_P)-2A fbar_P+4 ftilde(0)/P. Exact-rational regression now checks the zero 2P mean, endpoint sign and equation rearrangement. The coefficient-level result is conditional; no candidate profile, source-tail closure, or blow-up theorem is established."
     }
   ],
   "evidence_levels": [
@@ -2305,5 +2305,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T06:10:00Z"
+  "last_updated": "2026-12-07T06:20:00Z"
 }

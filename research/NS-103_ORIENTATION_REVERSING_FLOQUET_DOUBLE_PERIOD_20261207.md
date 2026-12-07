@@ -1,98 +1,95 @@
-# Orientation-reversing DSS monodromy: co-rotating double-period identity
+# Orientation-reversing DSS monodromy: anti-Floquet one-period identity
 
-**Task:** NS-103  
-**Base:** `85373c911de6fbb10792f95026923fd7cfb31323`  
-**Related:** NS-78 (orientation-preserving co-rotating average), NS-40 (orthogonal relative-DSS covariance)  
-**Evidence target:** R1 conditional identity, with R2 exact algebraic regression  
-**Scope:** coefficient-level identity only; no profile, certificate, or blow-up solution is constructed.
+**Task:** NS-103 (correction to the merged first version)
+**Base:** `556a739fa643e8718b6c6e21dcc1522cb39788ce`
+**Related:** NS-78 (proper-rotation co-rotating average), NS-40 (orthogonal relative-DSS covariance)
+**Evidence:** R1 conditional coefficient identity; R2 exact-rational algebraic regression
+**Scope:** no profile, certificate, or blow-up solution is constructed.
 
-## 1. Problem
+## 1. Correction to the first version
 
-The NS-78 co-rotating average assumes the degree-one monodromy (Q\in SO(3)), so a real skew generator (A\in\mathfrak{so}(3)) can be chosen with (e^{PA}=Q). The actual relative-DSS interface permits (Q\in O(3)), including orientation-reversing isometries. Such a (Q) cannot itself be the exponential of a real skew-symmetric matrix because (det(e^{PA})=1).
+For an orientation-reversing monodromy, the co-rotating coefficients are anti-periodic over (P). Their ordinary average over (2P) is therefore exactly zero. The (2P)-averaged equation is (0=0) and supplies no source closure. The useful identity is the one-period anti-Floquet average, which retains the nonzero endpoint defect.
 
-In three dimensions, the orientation-reversing case has a simple factorization that avoids a complex logarithm.
+This note supersedes the earlier claim that the ordinary doubled-period average retained a nontrivial generator identity.
 
 ## 2. Factorization and anti-periodicity
 
 Assume
 [
-Q\in O(3),\qquad \det Q=-1.
+Qin O(3),qquad det Q=-1.
 ]
-Set
-[
-R=-Q.
-]
-Since the dimension is three,
-[
-R^TR=I,\qquad \det R=(-1)^3\det Q=1,
-]
-so (R\in SO(3)). Choose (A\in\mathfrak{so}(3)) such that
+In three dimensions set (R=-Q). Then (Rin SO(3)). Choose a real skew-symmetric (A) such that
 [
 e^{PA}=R.
 ]
-This exists for every proper three-dimensional rotation (R).
-
-Suppose the degree-one velocity, nonlinear and pressure-gradient coefficients obey the same relative-periodic covariance:
+For any degree-one coefficient (c) with (c(s+P,r)=Qc(s,r)), define
 [
-f(s+P,r)=Qf(s,r),\quad
-n(s+P,r)=Qn(s,r),\quad
-q_1(s+P,r)=Qq_1(s,r).
+widetilde c(s,r)=e^{-sA}c(s,r).
 ]
-Define
+It follows that
 [
-\widetilde f=e^{-sA}f,\quad
-\widetilde n=e^{-sA}n,\quad
-\widetilde q_1=e^{-sA}q_1.
+widetilde c(s+P,r)
+=e^{-sA}R^{-1}Q c(s,r)
+=-widetilde c(s,r).
 ]
-Then
+Thus the co-rotating coefficient is anti-periodic, not (P)-periodic. In particular,
 [
-\begin{aligned}
-\widetilde f(s+P,r)
-&=e^{-(s+P)A}Qf(s,r)\\
-&=e^{-sA}R^{-1}(-R)f(s,r)\\
-&=-\widetilde f(s,r).
-\end{aligned}
+int_0^{2P}widetilde c(s,r),ds=0.
 ]
-The same calculation applies to (\widetilde n) and (\widetilde q_1). Thus all three transformed coefficients are anti-periodic over (P) and periodic over (2P).
+The same applies to the degree-one nonlinear and pressure-gradient coefficients, provided they have the same polar-vector covariance.
 
-This is the key point: the reflection/inversion parity is not discarded. It becomes an anti-periodic sign, and a doubled period restores ordinary periodicity.
-
-## 3. Averaged equation
+## 3. Correct one-period identity
 
 Assume the projected degree-one equation is
 [
-\partial_s f-\nu L_1f+n+\frac12(rf)_r+\partial_rq_1=0,
-\qquad L_1=\partial_r^2+\frac4r\partial_r.
+partial_s f-
+u L_1f+n+	frac12(rf)_r+partial_rq_1=0,
+qquad L_1=partial_r^2+
+rac4rpartial_r.
 ]
-As (A) is independent of (r),
+Set (widetilde f=e^{-sA}f), (widetilde n=e^{-sA}n), and (widetilde q_1=e^{-sA}q_1). The transformed equation is
 [
-e^{-sA}\partial_s f=\partial_s\widetilde f+A\widetilde f,
-\qquad e^{-sA}L_1f=L_1\widetilde f.
+partial_swidetilde f+Awidetilde f-
+u L_1widetilde f
++widetilde n+	frac12(rwidetilde f)_r+partial_rwidetilde q_1=0.
 ]
-The transformed equation is therefore
+Define the *one-period anti-Floquet averages*
 [
-\partial_s\widetilde f+A\widetilde f-\nu L_1\widetilde f
-+\widetilde n+\frac12(r\widetilde f)_r
-+\partial_r\widetilde q_1=0.
+overline h_P(r)=
+rac1Pint_0^Pwidetilde h(s,r),ds.
 ]
-Because (\widetilde f,\widetilde n,\widetilde q_1) are (2P)-periodic, average over the doubled period:
+They are not ordinary (2P)-period averages. Since (widetilde f(P,r)=-widetilde f(0,r)),
 [
-\langle h\rangle_{2P}:=\frac1{2P}\int_0^{2P}h(s,\cdot)\,ds.
-]
-The time derivative averages to zero, giving
-[
-\boxed{
-(r\langle\widetilde f\rangle_{2P})'
-=2\nu L_1\langle\widetilde f\rangle_{2P}
--2\big(\langle\widetilde n\rangle_{2P}
-+\partial_r\langle\widetilde q_1\rangle_{2P}\big)
--2A\langle\widetilde f\rangle_{2P}.
-}
-\tag{1}
-]
-This is the same generator-corrected identity as the orientation-preserving case, but the averaging interval is (2P) and the generator is a logarithm of (R=-Q), not of (Q).
 
-Special case (Q=-I): then (R=I), choose (A=0), and the coefficient is already anti-periodic over (P); its (2P)-average obeys the ordinary zero-generator identity.
+rac1Pint_0^Ppartial_swidetilde f,ds
+=-
+rac{2}{P}widetilde f(0,r).
+]
+Consequently
+[
+-
+rac2Pwidetilde f(0)+Aoverline f_P-
+u L_1overline f_P
++overline n_P+
+rac12(roverline f_P)_r
++partial_roverline q_{1,P}=0,
+]
+and hence
+[
+oxed{
+(roverline f_P)'=
+2
+u L_1overline f_P
+-2ig(overline n_P+partial_roverline q_{1,P}ig)
+-2Aoverline f_P
++
+rac4Pwidetilde f(0,r).
+}
+	ag{1}
+]
+The last term is essential. Dropping it would incorrectly replace anti-periodicity by periodicity.
+
+Equivalently, the anti-periodic sector can be selected from a (2P)-periodic representation using the sign weight (+1) on ([0,P)) and (-1) on ([P,2P)). The unweighted (2P) mean must not be used for this sector.
 
 ## 4. Covariance obligations
 
@@ -100,28 +97,24 @@ For the full relative-DSS law
 [
 W(s+P,y)=QW(s,Q^Ty),
 ]
-the degree-one vector coefficient of (W) transforms by (Q). The convective field (N=(W\cdot\nabla)W) has the same vector covariance because (Q) is constant orthogonal:
-[
-N(s+P,y)=QN(s,Q^Ty).
-]
-A scalar pressure is covariant by pullback, up to its spatially constant gauge; its gradient therefore transforms as a vector by (Q). Consequently the degree-one pressure-gradient coefficient has the same monodromy.
+the degree-one polar-vector coefficient of (W) transforms by (Q). The convective field (N=(Wcdot
+abla)W) has the same polar-vector covariance because (Q) is constant orthogonal. A scalar pressure transforms by pullback (up to its spatially constant gauge), so its gradient and degree-one pressure-gradient coefficient also transform by (Q).
 
-These statements must be derived in the same pressure gauge and projection convention as the source equation. If the source variable is defined as a vorticity or pseudovector rather than a polar vector, its orthogonal covariance includes the determinant factor and must not be silently identified with the velocity coefficient.
+These covariance statements must be checked in the same projection and pressure gauge as the source equation. Vorticity is an axial pseudovector: under improper (Q) its covariance includes (det Q). It must not be substituted for a polar velocity/source coefficient without that determinant factor.
 
-The argument transforms only the projected coefficient vectors (f,n,q_1). It does not assert that (e^{-sA}W(s,e^{sA}y)) is a periodic full-field solution of the original profile PDE; that full spatial coordinate change has its own angular-transport terms.
+This argument transforms only the projected coefficient vectors. It does not claim that a full spatially co-rotating field transform has no angular-transport terms.
 
-## 5. Relationship to NS-78 and limitations
+## 5. Interpretation and limitations
 
-- NS-78 treats (Q\in SO(3)) and the one-period co-rotating average.
-- NS-103 treats (Q\in O(3)\setminus SO(3)), factors (Q=-R), and uses a two-period average.
-- Both retain the angular-generator term and use distinct co-rotating versus laboratory-frame averages.
-- The two cases together cover every (Q\in O(3)) at the level of the degree-one coefficient identity.
+- The proper-rotation case (Qin SO(3)) is covered by NS-78 and its one-period co-rotating average.
+- For (det Q=-1), (R=-Qin SO(3)) yields anti-periodicity and the corrected one-period formula (1).
+- The unweighted (2P) mean of every anti-periodic transformed coefficient is zero. The one-period average is nonzero in general and carries the endpoint term.
+- No source cancellation, tail estimate, or profile existence follows from the identity alone.
+- The actual candidate (Q), pressure gauge, smoothness, tail hypotheses, certificate and finite-energy reconstruction remain unverified.
 
-No source-tail cancellation follows from anti-periodicity alone. The doubled-period mean of (\widetilde n) or (\widetilde q_1) need not vanish. No actual candidate monodromy, pressure source, profile regularity, certificate, finite-energy reconstruction, or blow-up solution has been verified.
+## 6. Next checks
 
-## 6. Next falsifiable checks
-
-1. Extract the exact (Q) from the candidate profile theorem/certificate and determine its determinant.
-2. For (det Q=-1), compute (R=-Q), its rotation axis/angle, and a real skew logarithm (A).
-3. Verify the velocity, nonlinear and pressure-gradient degree-one covariance with the exact projection/gauge conventions.
-4. Evaluate the (2P)-average and check the generator term on the same candidate data; do not infer a vanishing source from parity without proving its phase dependence.
+1. Extract the exact (Q) from the candidate theorem/certificate and check (det Q).
+2. If (det Q=-1), compute (R=-Q) and a real skew logarithm (A).
+3. Verify the polar-vector covariance of velocity, nonlinear and pressure-gradient coefficients; separately track the determinant sign for any vorticity variable.
+4. Evaluate the one-period averages and the endpoint term on the same candidate data. Do not use the zero (2P) mean to claim source cancellation.
