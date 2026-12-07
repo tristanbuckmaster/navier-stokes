@@ -101,3 +101,14 @@ For Graviton ARM64, compile natively for the actual CPU and use Zig vector/SIMD 
 The kernel should separate the scheduler/runtime from research plugins. Navier–Stokes is the initial domain. Later mathematics and physics modules can be registered without changing the scheduler, provided each module declares its ABI, capabilities, resource budget, reproducibility contract and data schema.
 
 The kernel must never silently transfer assumptions, certificates or results between domains. Every plugin result remains tied to its exact input revision and proof status.
+
+
+## 7. Implemented preflight boundary (NS-71)
+
+The Zig policy core now represents active task leases separately from active calls. Both counts must be zero before the old module can enter `DRAINED`, be retired after the rollback window, or be rolled back. A lease can outlive an individual function call, so checking calls alone is insufficient to prove that no task still references the module.
+
+The plugin manifest now carries a plugin name/version, ABI, target architecture, SHA-256 module digest, full 40- or 64-hex-character source Git revision, input/output schema versions, determinism flag, capabilities and resource budgets. The host supplies its CPU/memory ceilings; a plugin cannot raise them. The core verifies the artifact bytes against the manifest SHA-256.
+
+**Security limitation:** the SHA-256 check establishes content identity, not publisher authenticity. The current Zig core does not verify Ed25519 signatures, worker identity, VPC routes or fenced leases. Those checks belong to the trusted control plane and must complete before a caller can authorize the `candidate_loaded → verified` transition. The pure Zig validator is not a dispatch token.
+
+There is still no dynamic-library loader or live worker scheduler. Arbitrary plugin loading and X24 dispatch remain disabled until the signature/lease/route authority and end-to-end integration tests are implemented.
