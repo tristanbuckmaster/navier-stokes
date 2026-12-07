@@ -729,6 +729,21 @@
       "evidence_level": "R1",
       "pr": 872,
       "notes": "Sharp radial Lp criterion for two-sided r^-alpha(log r)^-beta tails: at p alpha=3, integrability iff p beta>1. No logarithmic correction makes a nonzero r^-1 tail finite-energy in L2, while beta>1/3 can make it strong-L3; the L2 borderline r^-3/2 requires beta>1/2. Five exact/algebraic regression tests pass. Conditional asymptotic lemma only; it does not construct a PDE profile or close time-dependent solenoidal gluing."
+    },
+    {
+      "id": "NS-11-S1",
+      "priority": "P1",
+      "title": "Derive sharp mass-second-moment lower bound for the Q5 p=365 normalizer",
+      "status": "PR_OPEN",
+      "branch": "research/NS-11-S1-q5-sharp-mass-moment-20261207",
+      "base_sha": "8c18a710aa3d06d2c591f43331341d8b9ed475ff",
+      "pr": 1174,
+      "evidence": "R1",
+      "notes": "Sharp global convex KKT minimizer for integral f^p at fixed nonnegative mass and second moment; p=365,n=5 coefficient and exact-rational structural checker added. Normal, -O, -OO checks pass. General inequality only: canonical Q5 initial/source hashes and observer selection remain unpinned; same-trajectory Q, peak, relative-Fisher, pressure, and Picone closure are open.",
+      "head_sha": "519bfdb8ff6281cca4275eadd2cdc68a80dcb757",
+      "submitted_math_sha": "8e60b4c6e2d7db6b9d3d17ea5a5fe3f523af0cc7",
+      "reviewed_head_sha": "d851cfecd7fdf202b556e7946d0f5fe330729429",
+      "reconciled_main_sha": "8c18a710aa3d06d2c591f43331341d8b9ed475ff"
     }
   ],
   "evidence_levels": [

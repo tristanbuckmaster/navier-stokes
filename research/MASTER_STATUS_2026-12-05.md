@@ -179,3 +179,26 @@ X48 is the coordinator. The four connected X24 hosts were inspected read-only. A
 
 
 - PR #1112 opened for NS-07-S21: https://github.com/MatthewUtzig/navier-stokes/pull/1112. Submitted mathematical commit: 5ab44b3aa5bb5a3d693570b0137d6ff3dee0491a. The task ledger records the PR and submission head; merge is pending independent review and repository policy.
+
+## 2026-12-07 — NS-11-S1 sharp p365 mass–moment normalizer
+
+- Canonical base: `6baf0b100d4dc862594da583395d2d6f18fa8fc7`; isolated branch: `research/NS-11-S1-q5-sharp-mass-moment-20261207`.
+- Independently reviewed the X48 deposit `20261206T2355Z-q5-p365-sharp-moment-lp-gpt62`. Its package checksums and parent-note hashes verify. The proof's beta-integral moments, equality profile, convex KKT slack and global optimality were checked.
+- Added `NS-11-S1_SHARP_P365_MASS_MOMENT_NORMALIZER_20261207.md` and `check_ns11_s1_q5_p365_sharp_mass_moment_20261207.py`. For n=5,p=365, alpha=1/364, c_R=255/182, Q exponent 910, M exponent 1275. The sharp coefficient is approximately 2.220908730233e-396 versus 4.30636897824e-647 for the previous half-mass Chebyshev/Hölder receiver; the cube-root multiplier coefficient improves by about 3.72225816290e83.
+- Validation on X48 in an isolated shallow clone: the structural exact-rational checker and constant diagnostics pass in normal, `-O`, and `-OO` Python modes; JSON parsing and `git diff --check` pass. These checks do not replay the PDE or certify the same-trajectory OSL/Fisher receipts.
+- Evidence: R1 sharp variational inequality. The Q5 p=365 application is conditional; initial-data/source hashes and final observer selection are not yet reconciled with the canonical IVP. The earlier Gaussian-core normalizer may be stronger if its same-trajectory Gaussian lower envelope is proved.
+- Next Q5 obligations: reconcile the p365 observer and source pins; obtain same-trajectory Q and peak bounds; close the pointwise/weighted relative-Fisher receiver; then return to the signed pressure-curl action, six source caps and one complete Picone witness.
+- A separate 23:56 lifted-strain OSL package is a title/claim-level duplicate candidate for the earlier 01:27 lifted-OSL/physical-strain package. It is not promoted by this task; independent proof comparison remains pending.
+- No X24 dispatch, Moana runtime change, or subagent delegation occurred. Fleet admission and authenticated worker roles remain unverified; this task used only a small single-core analytic regression on X48.
+
+- PR #1174 opened against canonical main from NS-11-S1 branch; initial reviewed head: `8e60b4c6e2d7db6b9d3d17ea5a5fe3f523af0cc7`. Merge is pending exact-head review and GitHub checks.
+
+- PR #1174 was reconciled with canonical main `8cec3e5cac7d31c6ed80e2dd1c852d2835b6a7ee` in the isolated branch after a README-only conflict; all intervening DSS mainline commits were preserved. No force-push was used.
+
+- PR #1174 was advanced to canonical main `28ecb23fd50ac6907e618e167bfb9feb18ba297d` in the isolated branch; intervening DSS additions were preserved.
+
+- PR #1174 branch reconciled with canonical main `f329850d075a309848a6649e08cbec4d0b9f5b8a`; the latest DSS source/checker additions were preserved without editing them.
+
+- PR #1174 branch reconciled with canonical main `aa1e7dfeb09e981007bef7b6414462d104341d2c`; latest exact-rational DSS checker fixes were preserved without edits.
+
+- PR #1174 branch reconciled with canonical main `8c18a710aa3d06d2c591f43331341d8b9ed475ff`; preserved Q5 quartic-moment Riccati/global-weight no-go (#1163) and the DSS ladder additions without modifying them.
