@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-10-S6-G",
@@ -427,17 +427,17 @@
       "title": "Derive the moving Bogovskii-corrector time-decay from the DSS profile equation",
       "status": "in_review",
       "branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-integration-20261207",
-      "submitted_head_sha": "9cb7cd675bb4ada72ccf486236da273a00baf813",
+      "submitted_head_sha": "4bce006987bd1dc06676a0ee257cc5ff895e4347",
       "evidence_level": "R1 conditional profile-equation derivation / R2 exact-rational scaling regression",
-      "notes": "Under uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), C1-in-s/C2-in-y profile regularity and canonical Riesz pressure, a four-region Calderon-Zygmund split gives grad P=O(r^-3 log r). The DSS profile equation then gives rescaled annular derivative O(R^-2 log R), and the fixed-annulus Bogovskii lift has similarity residual O(R^-3/2 log R), which satisfies any required R^-sigma decay with 1/2<sigma<2. This closes the moving-corrector time-decay implication conditionally; the spatial tail assumptions, profile existence, transition matching, stable manifold, finite-energy reconstruction and blow-up remain open. Source branch carried an incorrect PR-number reference; integration branch resets it pending this PR.",
-      "base_sha": "488607e0d6b02c65a4c4c0b1a5c57f5b0b0e3e31",
-      "source_branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-20261206",
+      "notes": "Under uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), C1-in-s/C2-in-y profile regularity and canonical Riesz pressure, a four-region Calderon-Zygmund split gives grad P=O(r^-3 log r). The DSS profile equation then gives rescaled annular derivative O(R^-2 log R), and the fixed-annulus Bogovskii lift has similarity residual O(R^-3/2 log R), which satisfies the required R^-sigma decay for any 1/2<sigma<2. This closes the moving-corrector time-decay implication conditionally. The spatial tail hypotheses, profile existence, transition matching, stable manifold, finite-energy reconstruction and blow-up remain open.",
+      "base_sha": "488607ea24a5040b01b1b04ad6d09b85706ac6ba",
       "checker": "research/check_dss_profile_equation_bogovskii_time_decay.py",
       "regression": "research/test_ns07_s4_profile_equation_bogovskii_time_decay.py",
       "related_prs": [
         1146
       ],
-      "pr": 1386
+      "pr": 1392,
+      "source_branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-20261206"
     },
     {
       "id": "NS-07-S5",
@@ -776,7 +776,7 @@
       "submitted_math_sha": "0ee876ca15e41cc1fa896d93901b4b0dab77d8ea",
       "branch_update_commit": "bc5affbe8b3f880be6796879d9c61b16f5c8bd10",
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1189",
-      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2∫Q=-∫|A_t|² and ∫g=∫|A_t|². This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
+      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2\u222bQ=-\u222b|A_t|\u00b2 and \u222bg=\u222b|A_t|\u00b2. This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
     },
     {
       "id": "NS-38",
@@ -962,7 +962,7 @@
         1241,
         1248
       ],
-      "notes": "Representation-theoretic criterion for eliminating the ell=1,k=0 Stokeslet equality mode in the sharp 4/3 curl/gradient quotient. The Stokeslet angular field is V_a=(a+(a·omega)omega)/2, with projection coefficient a_i=<V_i+(V·omega)omega_i>. Under polar-vector equivariance T_R V=V, this coefficient lies in the common fixed space of all certified orthogonal generators. A nontrivial k-fold rotation fixes only its axis; a second generator removes the equality mode iff it moves that axis. A vertical reflection or same-axis rotation does not. The Stokeslet is antipodally even and its nonlinear global pressure dipole is identically zero, so the NS-38/39 dipole cannot detect it; a separate linear projection or symmetry check is required. Exact Fraction regression verifies projection, zero dipole, and fixed-space ranks. R1 theorem/R2 sample matrices only; actual Appendix B generators and equivariance must be checked before applying to the candidate."
+      "notes": "Representation-theoretic criterion for eliminating the ell=1,k=0 Stokeslet equality mode in the sharp 4/3 curl/gradient quotient. The Stokeslet angular field is V_a=(a+(a\u00b7omega)omega)/2, with projection coefficient a_i=<V_i+(V\u00b7omega)omega_i>. Under polar-vector equivariance T_R V=V, this coefficient lies in the common fixed space of all certified orthogonal generators. A nontrivial k-fold rotation fixes only its axis; a second generator removes the equality mode iff it moves that axis. A vertical reflection or same-axis rotation does not. The Stokeslet is antipodally even and its nonlinear global pressure dipole is identically zero, so the NS-38/39 dipole cannot detect it; a separate linear projection or symmetry check is required. Exact Fraction regression verifies projection, zero dipole, and fixed-space ranks. R1 theorem/R2 sample matrices only; actual Appendix B generators and equivariance must be checked before applying to the candidate."
     },
     {
       "id": "NS-47",
@@ -1051,7 +1051,7 @@
         "NS-40",
         "NS-50"
       ],
-      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S° omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result.",
+      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S\u00b0 omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result.",
       "merge_sha": "ad1cad5ac8e3edea8e44decbfc95b410aeee08e7",
       "pr": 1315,
       "merged_at": "2026-12-07T02:15:05Z"
@@ -1111,7 +1111,7 @@
         "NS-52",
         "NS-53"
       ],
-      "notes": "For symmetric C2 stress with |D^k T(y)|<=C_k(1+|y|)^(-4-eps-k), prove the noncompact whole-space pressure expansion p=3 omega^T S° omega/(4pi r^3)+O(r^-4). Handles near singular kernel by subtracting constant and linear Taylor terms, both cancel by parity; quadratic remainder is O(r^-4-eps). Five exact-rational scaling checks pass. Assumptions stronger than finite energy alone; no claim for arbitrary positive-time NS."
+      "notes": "For symmetric C2 stress with |D^k T(y)|<=C_k(1+|y|)^(-4-eps-k), prove the noncompact whole-space pressure expansion p=3 omega^T S\u00b0 omega/(4pi r^3)+O(r^-4). Handles near singular kernel by subtracting constant and linear Taylor terms, both cancel by parity; quadratic remainder is O(r^-4-eps). Five exact-rational scaling checks pass. Assumptions stronger than finite energy alone; no claim for arbitrary positive-time NS."
     },
     {
       "id": "NS-56",
@@ -1249,7 +1249,7 @@
         "NS-33",
         "NS-38"
       ],
-      "notes": "Pure planner wrapper requires exactly four pinned X24 worker IDs in two independent snapshots 5–15 seconds apart, both fresh and independently admissible. Stable identity/route/scratch/ABI/kernel bindings must match; telemetry snapshot hashes must differ. Any missing, stale, replayed, unhealthy, or identity-drifted sample rejects the whole plan. Calls existing evaluate_worker on both samples and plan_dispatch on the latest. Planning-only: no signature verification, scheduler lease, network transfer, or dispatch. Focused 9 stability tests and 68 existing admission tests pass; no live dispatch authorized. Independent master review added malformed-second-digest and future-second-sample rejection tests. Merged via PR #1362 at 1d144b0a727a20a693ee40fdd92fa544a1684b3d after master review. 11 focused stability/admission assertions and 68 existing admission tests pass in normal, -O, and -OO modes. This planner does not authorize live dispatch.",
+      "notes": "Pure planner wrapper requires exactly four pinned X24 worker IDs in two independent snapshots 5\u201315 seconds apart, both fresh and independently admissible. Stable identity/route/scratch/ABI/kernel bindings must match; telemetry snapshot hashes must differ. Any missing, stale, replayed, unhealthy, or identity-drifted sample rejects the whole plan. Calls existing evaluate_worker on both samples and plan_dispatch on the latest. Planning-only: no signature verification, scheduler lease, network transfer, or dispatch. Focused 9 stability tests and 68 existing admission tests pass; no live dispatch authorized. Independent master review added malformed-second-digest and future-second-sample rejection tests. Merged via PR #1362 at 1d144b0a727a20a693ee40fdd92fa544a1684b3d after master review. 11 focused stability/admission assertions and 68 existing admission tests pass in normal, -O, and -OO modes. This planner does not authorize live dispatch.",
       "pr": 1362,
       "merge_sha": "1d144b0a727a20a693ee40fdd92fa544a1684b3d",
       "merged_at": "2026-12-07T02:41:00Z"
@@ -1350,7 +1350,7 @@
         "NS-65",
         "NS-63"
       ],
-      "notes": "The NS-65 field has nonzero azimuthal vector Laplacian Δu=a[-2r^-4-r^-5(45c^3-21c)] while its convective acceleration is purely cylindrical-radial. Therefore it is not a steady unforced NS solution with axisymmetric pressure. Its energy also diverges at infinity and at the origin. This audits the test field and identifies missing dynamical/core conditions."
+      "notes": "The NS-65 field has nonzero azimuthal vector Laplacian \u0394u=a[-2r^-4-r^-5(45c^3-21c)] while its convective acceleration is purely cylindrical-radial. Therefore it is not a steady unforced NS solution with axisymmetric pressure. Its energy also diverges at infinity and at the origin. This audits the test field and identifies missing dynamical/core conditions."
     },
     {
       "id": "NS-07-S24",
@@ -1406,6 +1406,28 @@
         "NS-62"
       ],
       "notes": "For arbitrary unitary monodromy U_l on spherical-harmonic blocks, define delta_l as the smallest retained nonzero Floquet frequency after compatibility removes exact zero modes. Derives exact pressure-value operator norm and necessary-and-sufficient angular Sobolev gain criterion; recovers periodic, rational and irrational rotation cases and makes degree-zero phase dependence explicit. Does not establish the candidate gap sequence, nonlinear source compatibility, profile existence, or blow-up."
+    },
+    {
+      "id": "NS-67",
+      "priority": "P1",
+      "title": "Prove sharpness of energy-only pressure quadrupole and gradient bounds within smooth compactly supported divergence-free velocities",
+      "status": "merged_R1",
+      "branch": "research/NS-67-divfree-pressure-quadrupole-sharpness-20261207-r2",
+      "base_sha": "488607ea24a5040b01b1b04ad6d09b85706ac6ba",
+      "evidence_level": "R1 analytic oscillatory construction / R2 exact-rational algebraic regression",
+      "artifact": "research/NS-67_DIVFREE_PRESSURE_QUADRUPOLE_SHARPNESS_20261207.md",
+      "checker": "research/test_ns67_divfree_pressure_quadrupole_sharpness.py",
+      "related_tasks": [
+        "NS-51",
+        "NS-52",
+        "NS-53"
+      ],
+      "notes": "For phi in C_c^infinity, psi_N=N^-1 phi sin(N x_2), u_N=(partial_2 psi_N,-partial_1 psi_N,0) is smooth, compactly supported and divergence-free. Oscillatory integration by parts gives int u_N tensor u_N = (1/2 int phi^2)e_1 tensor e_1 + O_phi(N^-2). Rescaling to exact energy E_* yields integrated stress converging to diag(2E_*,0,0), simultaneously saturating the NS-52 pressure quadrupole and NS-53 gradient coefficients in the limit. Rank-one equality is impossible for nonzero compactly supported divergence-free fields. This proves sharpness as a supremum, not a PDE trajectory or blow-up result. Merged via PR #1391 at main commit d9e975f1d8c6c2277833aa3551480e7f50f05bb7; mathematical-content commit 1681e648eb5acd5bd3be6fb374ec6d319a1b6be9.",
+      "validation": "Five exact-rational tests pass in normal, -O and -OO modes; py_compile, JSON parse and git diff --check pass.",
+      "pr": 1391,
+      "submitted_math_sha": "1681e648eb5acd5bd3be6fb374ec6d319a1b6be9",
+      "merge_sha": "d9e975f1d8c6c2277833aa3551480e7f50f05bb7",
+      "merged_at": "2026-12-07T03:03:04Z"
     }
   ],
   "evidence_levels": [
@@ -1417,5 +1439,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:02:35Z"
+  "last_updated": "2026-12-07T03:08:44Z"
 }
