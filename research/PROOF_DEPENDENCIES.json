@@ -1302,6 +1302,42 @@
           "actual_unforced_finite_time_blowup"
         ]
       ]
+    },
+    {
+      "id": "moving-shell-local-energy-defect",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "C4_moving_filter_L1_kernel",
+          "status": "R1_NS-84"
+        },
+        {
+          "id": "time_dependent_filter_strong_Lp_convergence",
+          "status": "R1_NS-84"
+        },
+        {
+          "id": "moving_shell_flux_to_local_energy_defect",
+          "status": "conditional_NS-81_with_NS-84_cutoff"
+        },
+        {
+          "id": "positive_local_energy_defect_from_smooth_initial_data",
+          "status": "open"
+        }
+      ],
+      "edges": [
+        [
+          "C4_moving_filter_L1_kernel",
+          "time_dependent_filter_strong_Lp_convergence"
+        ],
+        [
+          "time_dependent_filter_strong_Lp_convergence",
+          "moving_shell_flux_to_local_energy_defect"
+        ],
+        [
+          "moving_shell_flux_to_local_energy_defect",
+          "positive_local_energy_defect_from_smooth_initial_data"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."

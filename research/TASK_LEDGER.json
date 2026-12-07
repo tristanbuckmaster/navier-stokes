@@ -1704,6 +1704,25 @@
       "pr": 1470,
       "submitted_head_sha": "a481be330af8f1a308a0c82e1f00f7733f7cf490",
       "latest_main_sync_sha": "14747f8f3300d056ebe0f417bd13f6658190d501"
+    },
+    {
+      "id": "NS-84",
+      "priority": "P1",
+      "title": "Supply a C4 moving-filter kernel and strong-Lp approximate-identity theorem for the local energy defect route",
+      "status": "in_review",
+      "branch": "research/NS-84-c4-moving-filter-approximate-identity-20261207",
+      "base_sha": "eede52789cd364e1f5547b375e46d615327e4aae",
+      "evidence_level": "R1 analytic C4 kernel/approximate-identity theorem; R2 exact-rational regression",
+      "artifact": "research/NS-84_C4_MOVING_FILTER_APPROXIMATE_IDENTITY_20261207.md",
+      "checker": "research/test_ns84_c4_moving_filter_approximate_identity.py",
+      "related_tasks": [
+        "NS-81"
+      ],
+      "notes": "Constructs an explicit degree-nine C4 radial cutoff, proves its inverse Fourier kernel is L1 by four integrations by parts, periodizes it on the torus, and obtains strong Lp convergence for the time-dependent moving filter. Supplies the exact dilation bound 315/128. Closes only the multiplier-regularity/approximate-identity obligation in the moving-shell local-energy-defect route; it does not construct a positive defect or prove blow-up. Initial worktree base was 727f44564202fa95e8727296985bfcf796372b85; branch was rebased onto current main eede52789cd364e1f5547b375e46d615327e4aae before publication.",
+      "validation": "Five exact-rational tests pass in normal, -O and -OO modes; git diff --check passes.",
+      "pr": 1475,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1475",
+      "submitted_math_sha": "6cbe0c00c2757b8e22fc2b82ec32a75274de11ec"
     }
   ],
   "evidence_levels": [
@@ -1715,5 +1734,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:25:11Z"
+  "last_updated": "2026-12-07T04:29:12Z"
 }

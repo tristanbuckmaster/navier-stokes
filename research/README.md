@@ -210,3 +210,10 @@
 - `exact_rational_interval.py` now rejects overlapping endpoint enclosures before constructing an interval; it exposes fail-closed helpers for strict nonzero certification and exact singleton endpoint-pair equality. No float projection is used.
 - Regression tests cover touching/overlapping endpoint balls, zero-crossing and zero-touching intervals, uncertain but strictly positive intervals, and a dyadic endpoint distinction below binary64 resolution.
 - Evidence: R1 interval-semantics lemma with R2 exact-rational fake-Arb regression. Real python-flint differential tests remain pending; the actual Appendix B certificate remains unavailable. This does not repair the external verifier or prove Navier–Stokes blow-up.
+
+### 2026-12-07 NS-84 C4 moving-filter approximate identity
+
+- NS-84_C4_MOVING_FILTER_APPROXIMATE_IDENTITY_20261207.md supplies an explicit degree-nine C4 radial cutoff for the moving similarity filter. Four integrations by parts prove its inverse Fourier kernel belongs to L1(R3); periodization gives a uniform torus L1 bound and strong Lp approximate-identity convergence for every finite p, including the time-dependent moving scale.
+- The exact dilation coefficient is bounded by 315/128. The checker verifies the polynomial, fourth-order endpoint matching, monotonicity, midpoint values and moving-symbol bound with exact rational arithmetic.
+- Validation: the NS-84 unittest passes five tests in normal, -O, and -OO modes.
+- This closes the multiplier-regularity/approximate-identity obligation for the moving-shell local-energy-defect route, conditional on the separate NS-81 argument. It does not produce a positive defect, an actual suitable weak solution from smooth data, or blow-up.
