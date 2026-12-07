@@ -35,7 +35,7 @@ class ProcessPressureTests(unittest.TestCase):
                 patch.object(Path, "read_text", lambda path, **_kwargs: files[path.name]), \
                 patch("moana.fleet.resource_pressure._effective_cpu_capacity", return_value=4.0), \
                 patch("moana.fleet.resource_pressure._process_census", side_effect=delayed_census):
-            snapshot = sample_local_resources("/proc-fixture")
+            snapshot = sample_local_resources("/proc-fixture", cgroup_path="/")
         self.assertEqual(snapshot["sampled_monotonic_ns"], 1_000_000_000)
         report = assess_snapshot(snapshot, age_sec=(clock[0] - snapshot["sampled_monotonic_ns"]) / 1e9)
         self.assertFalse(report["passed"])
