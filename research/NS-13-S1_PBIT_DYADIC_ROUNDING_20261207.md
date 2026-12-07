@@ -2,7 +2,8 @@
 
 - **Date:** 2026-12-07
 - **Parent task:** NS-13, exact-rational interval reference
-- **Base commit:** d3215e16aa6828b27b3a7471fcf498bb1d1ccb16
+- **Initial base commit:** d3215e16aa6828b27b3a7471fcf498bb1d1ccb16
+- **Synchronized current main:** ff3839d9591b6266e43d6e86e0d63a87de94eb2d
 - **Branch:** research/NS-13-S1-pbit-interval-reference-hardening-20261207
 - **Evidence:** R1 — exact rational rounding/enclosure theorem with deterministic regression tests
 - **Status:** implementation and validation complete; PR review pending

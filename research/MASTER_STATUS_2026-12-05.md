@@ -206,7 +206,7 @@ X48 is the coordinator. The four connected X24 hosts were inspected read-only. A
 
 ## 2026-12-07 03:58 UTC — NS-13-S1 p-bit interval reference hardening
 
-- Canonical base: `d3215e16aa6828b27b3a7471fcf498bb1d1ccb16`; isolated worktree: `/srv/x48/scratch/ns13-s1-20261207`; branch: `research/NS-13-S1-pbit-interval-reference-hardening-20261207`.
+- Initial base: `d3215e16aa6828b27b3a7471fcf498bb1d1ccb16`; synchronized with current main `ff3839d9591b6266e43d6e86e0d63a87de94eb2d`; isolated worktree: `/srv/x48/scratch/ns13-s1-20261207`; branch: `research/NS-13-S1-pbit-interval-reference-hardening-20261207`.
 - Extended `research/exact_rational_interval.py` with strict-integer p-significant-bit dyadic rounding, floor/ceiling enclosure, ties-to-even nearest rounding, integer-square-root lower/upper bounds, outward interval enclosure, and exact-rational midpoint-radius `RationalBall` encoding with add/multiply helpers. Float and boolean endpoints are rejected.
 - Proved the enclosure inequalities directly from floor/ceiling and the dyadic quantum. For square roots, the integer-square-root construction gives (nq\le\sqrt{x}<(n+1)q). For a midpoint-radius ball, (r=\operatorname{ru}_p(\max(m-\ell,u-m))) implies ([m-r,m+r]\supseteq[\ell,u]).
 - Fixed a test-discovery defect: `unittest.main()` was previously placed before the Arb-adapter and matrix test classes, so direct script execution ran only 12 tests while module discovery ran 25. The guard now follows every test class; the expanded suite contains 34 tests and direct/module invocation agree.

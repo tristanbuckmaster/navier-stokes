@@ -167,7 +167,7 @@
       "title": "Add strict p-significant-bit dyadic rounding and midpoint-radius enclosures to the exact-rational interval reference",
       "priority": "P0",
       "status": "in_progress",
-      "base_sha": "d3215e16aa6828b27b3a7471fcf498bb1d1ccb16",
+      "base_sha": "ff3839d9591b6266e43d6e86e0d63a87de94eb2d",
       "branch": "research/NS-13-S1-pbit-interval-reference-hardening-20261207",
       "artifact": "research/NS-13-S1_PBIT_DYADIC_ROUNDING_20261207.md",
       "checker": "research/test_exact_rational_interval.py",
@@ -176,7 +176,7 @@
         "NS-13",
         "NS-41"
       ],
-      "notes": "Adds exact p-significant-bit outward dyadic rounding, ties-to-even, integer-square-root bounds, and midpoint-radius RationalBall containment to the canonical exact-rational interval module. Rejects float/bool inputs and validates the complete test suite under direct execution and unittest discovery. This is reference arithmetic only; it does not replay the missing Appendix B certificate or establish the unforced DSS profile."
+      "notes": "Follow-up to the mainline exact-rational interval kernel. Adds exact p-significant-bit outward dyadic rounding, ties-to-even, integer-square-root bounds, and midpoint-radius RationalBall containment. Rejects float/bool inputs and validates the complete test suite under direct execution and unittest discovery. Reference arithmetic only; it does not replay the missing Appendix B certificate or establish the unforced DSS profile. Initial branch base d3215e16 was synchronized with current main ff3839d."
     },
     {
       "id": "NS-14",
@@ -1559,6 +1559,39 @@
       ],
       "validation": "Six exact-rational tests pass in normal, -O and -OO modes; task ledger and proof graph parse as JSON.",
       "notes": "For U=r^-1 V(omega), radial integration gives local Lp iff p<3 at zero and exterior Lp iff p>3 at infinity; strong L3 diverges logarithmically and L2 diverges linearly at infinity. Exact distribution function is |{|U|>lambda}|=M3/(3lambda^3), so the weak-L3 quasi-norm cubed is M3/3. This classifies the Landau base, not an unforced blow-up solution."
+    },
+    {
+      "id": "NS-07-S29",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Build curl-based certificate for the projected Bogovskii phase derivative",
+      "status": "in_review",
+      "branch": "research/NS-07-S29-curl-certificate-for-projected-phase-derivative-20261207",
+      "base_sha": "d3215e16aa6828b27b3a7471fcf498bb1d1ccb16",
+      "evidence_level": "R1",
+      "artifact": "research/NS07_S29_CURL_CERTIFICATE_PROJECTED_BOGOVSKII_PHASE_20261207.md",
+      "checker": "research/check_ns07_s29_curl_certificate.py",
+      "validation": "8 Fourier-mode and dual-witness checks pass in normal, -O and -OO modes; py_compile; git diff --check.",
+      "notes": "Use the exact identity ||P F||_2 = ||curl F||_{dot H^-1} to replace the nonlocal Leray projection of F=partial_s b_tilde by a curl norm. A compactly supported H1 dual witness gives a rigorous positive lower bound from one interval-certified pairing. For the S28 leading term, the pressure-only case is equivalent to phase-independent curl of the rescaled Bogovskii corrector. This is a certificate method; actual profile/corrector data are not yet evaluated.",
+      "pr": 1437,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1437"
+    },
+    {
+      "id": "NS-78",
+      "priority": "P1",
+      "title": "Reconcile laboratory-frame and co-rotating Floquet averages for rotation-twisted DSS momentum defects",
+      "status": "in_review",
+      "branch": "research/NS-78-floquet-average-gauge-equivalence-20261207",
+      "base_sha": "8d93ab80f84e7f6e58a0fe148fad51fd5e5651ea",
+      "evidence_level": "R1 exact conditional gauge identities",
+      "artifact": "research/NS-78_FLOQUET_AVERAGING_GAUGE_EQUIVALENCE_20261207.md",
+      "related_tasks": [
+        "NS-36"
+      ],
+      "notes": "Derives the unweighted laboratory endpoint defect (Q-I)F(0)/P and the weighted co-rotating generator term Omega*Ftilde_bar from two distinct averages of the full projected equation. Shows they must not be substituted or double-counted; all nonlinear and pressure coefficients transform with the velocity coefficient. Conditional mode identity only; no DSS profile or blow-up theorem.",
+      "pr": 1444,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1444",
+      "validation": "Task ledger JSON parses; git diff --check passes; manual exact derivation verifies the unweighted and weighted period identities separately. No numerical or PDE profile computation was run."
     }
   ],
   "evidence_levels": [
