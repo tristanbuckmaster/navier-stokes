@@ -1,0 +1,59 @@
+{
+  "abi_version": "moana.kernel.pack.v1",
+  "artifacts": [
+    {
+      "path": "verify.py",
+      "role": "entrypoint",
+      "sha256": "f1ccbd5250aefc55356d6c790d54e8178606a4517f955cbbded91de88572e8cc"
+    },
+    {
+      "path": "certificate.schema.json",
+      "role": "input-schema",
+      "sha256": "2a592cbd7d7848230023e4643fd4d8dcc75ea1996055da0fca0d846a8998b392"
+    },
+    {
+      "path": "result.schema.json",
+      "role": "output-schema",
+      "sha256": "5041571054685acbd8fb3c58787438fa1aafa34607699e4c07ffe6f774b9888a"
+    }
+  ],
+  "backends": [
+    {
+      "abi_version": "moana.kernel.plugin.v1",
+      "artifact_path": "verify.py",
+      "artifact_sha256": "f1ccbd5250aefc55356d6c790d54e8178606a4517f955cbbded91de88572e8cc",
+      "backend_id": "python-reference",
+      "language": "python",
+      "status": "enabled"
+    },
+    {
+      "backend_id": "zig-accelerator",
+      "language": "zig",
+      "reason": "Disabled until profiling demonstrates a CPU-bound hot path and differential parity is available.",
+      "status": "disabled"
+    }
+  ],
+  "capabilities": [
+    "read-artifact"
+  ],
+  "deterministic": true,
+  "domain_id": "pde.navier-stokes",
+  "entrypoint": "verify.py",
+  "input_schema": "certificate.schema.json",
+  "kind": "certificate-verifier",
+  "lifecycle": "experimental",
+  "output_schema": "result.schema.json",
+  "pack_id": "navier-stokes.d19-order19-pressure-resonance",
+  "pack_version": "1.0.0",
+  "resource_profile": {
+    "max_cpu_threads": 1,
+    "max_memory_mib": 64,
+    "max_runtime_seconds": 10,
+    "native_build": false,
+    "network": false,
+    "priority": "low",
+    "remote_dispatch": false
+  },
+  "runtime_execution": false,
+  "trust_state": "unsigned-development"
+}

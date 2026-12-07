@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Moana D19 order-19 pressure resonance result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "certificate_id",
+    "status",
+    "target",
+    "pair_count",
+    "source_sum_exact",
+    "source_modulus_squared_exact",
+    "tail_error_bound",
+    "nonzero_margin_squared_exact",
+    "complete_mode_set_claim_recorded",
+    "conditional_nonzero_from_supplied_bounds",
+    "example_partial_sum_nonzero",
+    "profile_coefficients_independently_validated",
+    "angular_coupling_integrals_independently_validated",
+    "mode_set_completeness_independently_validated",
+    "tail_error_bound_independently_validated",
+    "certificate_signature_verified",
+    "blowup_claim",
+    "notes",
+    "contributions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "moana.kernel.certificate-result.v1"
+    },
+    "certificate_id": {
+      "const": "ns.dss.d19-order19-pressure-resonance.v1"
+    },
+    "status": {
+      "enum": [
+        "example-only-computed",
+        "conditional-exact-sum-computed"
+      ]
+    },
+    "target": {
+      "const": {
+        "radial_order": 19,
+        "ell": 39,
+        "m": 38,
+        "n": 0
+      }
+    },
+    "pair_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_sum_exact": {
+      "$ref": "#/$defs/gaussian"
+    },
+    "source_modulus_squared_exact": {
+      "$ref": "#/$defs/rational"
+    },
+    "tail_error_bound": {
+      "$ref": "#/$defs/rational"
+    },
+    "nonzero_margin_squared_exact": {
+      "$ref": "#/$defs/rational"
+    },
+    "complete_mode_set_claim_recorded": {
+      "type": "boolean"
+    },
+    "conditional_nonzero_from_supplied_bounds": {
+      "type": "boolean"
+    },
+    "profile_coefficients_independently_validated": {
+      "const": false
+    },
+    "angular_coupling_integrals_independently_validated": {
+      "const": false
+    },
+    "mode_set_completeness_independently_validated": {
+      "const": false
+    },
+    "tail_error_bound_independently_validated": {
+      "const": false
+    },
+    "certificate_signature_verified": {
+      "const": false
+    },
+    "blowup_claim": {
+      "const": false
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contributions": {
+      "type": "array"
+    },
+    "example_partial_sum_nonzero": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "rational": {
+      "type": "string"
+    },
+    "gaussian": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "real",
+        "imag"
+      ],
+      "properties": {
+        "real": {
+          "$ref": "#/$defs/rational"
+        },
+        "imag": {
+          "$ref": "#/$defs/rational"
+        }
+      }
+    }
+  }
+}
