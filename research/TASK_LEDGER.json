@@ -1049,7 +1049,7 @@
       "id": "NS-52",
       "priority": "P1",
       "title": "Derive sharp kinetic-energy bound for the finite-energy pressure quadrupole coefficient",
-      "status": "local_validated_unpublished",
+      "status": "merged_R1",
       "branch": "research/NS-52-energy-bound-pressure-quadrupole-20261207",
       "base_sha": "abe881c215691a453fde2aa96b75f457f17de0a3",
       "evidence_level": "R1",
@@ -1059,7 +1059,27 @@
         "NS-50",
         "NS-51"
       ],
-      "notes": "For S=int u tensor u PSD, trace S=2E. For every unit omega, |3 omega^T S omega-tr S|<=2 tr S=4E, sharp over PSD tensors. Under NS-51 compact-stress multipole expansion, leading quadrupole obeys |p2|<=E/(pi r^3). Energy inequality makes coefficient uniform in time where expansion applies. Four exact-rational checks pass. No local pressure-gradient/vortex-stretching bound; compact-support remainder not generalized to positive-time NS."
+      "notes": "For S=int u tensor u PSD, trace S=2E. For every unit omega, |3 omega^T S omega-tr S|<=2 tr S=4E, sharp over PSD tensors. Under NS-51 compact-stress multipole expansion, leading quadrupole obeys |p2|<=E/(pi r^3). Energy inequality makes coefficient uniform in time where expansion applies. Four exact-rational checks pass. No local pressure-gradient/vortex-stretching bound; compact-support remainder not generalized to positive-time NS.",
+      "merge_sha": "0792cc3b6c5a9a015e1e3fe59924fecc284b5e49",
+      "pr": 1322,
+      "merged_at": "2026-12-07T02:16:36Z"
+    },
+    {
+      "id": "NS-53",
+      "priority": "P1",
+      "title": "Derive sharp energy-controlled far-field pressure-quadrupole gradient bound",
+      "status": "local_validated_unpublished",
+      "branch": "research/NS-53-pressure-quadrupole-gradient-energy-bound-20261207",
+      "base_sha": "0792cc3b6c5a9a015e1e3fe59924fecc284b5e49",
+      "evidence_level": "R1",
+      "artifact": "research/NS-53_PRESSURE_QUADRUPOLE_GRADIENT_ENERGY_BOUND_20261207.md",
+      "checker": "research/test_ns53_pressure_quadrupole_gradient_energy_bound.py",
+      "related_tasks": [
+        "NS-50",
+        "NS-51",
+        "NS-52"
+      ],
+      "notes": "For S=int u tensor u PSD and E=trS/2, derive |p2|<=E/(pi r^3) and sharp |grad p2|<=3E/(pi r^4) for the leading compact-stress quadrupole. Differentiated far-field remainder is O(R||T||1/r^5) only under compact support. Four exact-rational tests pass. This is far-field only and does not control the singular core/vortex stretching."
     }
   ],
   "evidence_levels": [
@@ -1071,5 +1091,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:10:00Z"
+  "last_updated": "2026-12-07T03:20:00Z"
 }
