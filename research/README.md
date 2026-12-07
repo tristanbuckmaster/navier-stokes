@@ -72,3 +72,10 @@
 - `moana/fleet/brokered_admission.py` pins the exact four logical worker IDs and their research roles, requires explicit X24/ARM64/compute-enabled declarations, and forbids compute on the X48 hub. It caps each worker at four CPU slots and the aggregate fleet at twelve slots, with one task per worker.
 - The brokered transport remains metadata/preflight only: `dispatch_permitted=false`, `max_active_jobs=0`, and no host-to-host or public fallback. This is fail-closed schema hardening, not live enrollment, route attestation, lease, deployment, or dispatch.
 - Regression: `python3 -m unittest moana.tests.test_brokered_admission -v`; 17 tests pass.
+
+
+### 2026-12-07 NS-50 global pressure dipole and finite-energy matching
+
+- `NS-50_GLOBAL_FINITE_ENERGY_PRESSURE_DIPOLE_MATCHING_20261207.md` combines the global l=1 radial Green formula, stress-flux representation, and the finite-energy radial-cutoff theorem. It identifies the global pressure dipole as a core-plus-tail moment, then proves that this moment vanishes for L1 stress when the degree-one source moment is radially integrable.
+- Any nonzero DSS profile-core moment must be canceled by the exterior transition in a finite-energy gluing. The required exterior weighted-source budget is at least the absolute partial profile moment, up to matching error.
+- Regression: `python3 research/test_ns50_global_finite_energy_pressure_dipole.py -v`; seven exact-rational checks pass. Conditional necessary matching result; no actual gluing or blow-up theorem.
