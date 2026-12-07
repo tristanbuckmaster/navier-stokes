@@ -2,7 +2,7 @@
 
 Task: **NS-MOANA-ZIG-ABI-VALIDATION-20261207**, coordinated by root.
 
-Date: 2026-12-07 UTC. Evidence: R2 executable ABI regression on Linux x86_64;
+Date: 2026-12-07 UTC. Evidence: independently replayed software ABI regression on Linux x86_64;
 AArch64 cross-compilation and ELF inspection only. This is infrastructure
 validation, not a numerical Navier–Stokes result.
 
