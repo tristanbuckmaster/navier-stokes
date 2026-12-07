@@ -189,3 +189,10 @@
 - `NS-07-S25_JOINT_ENERGY_BOGOVSKII_MATCHING_20261207.md` combines the exact NS-07-S24 tail-energy envelope with the NS-07-S4 moving-cutoff residual. Under uniform phase bounds and a strict margin `a_max^2 * ell < 2 E0`, a fixed physical matching annulus is eventually nonempty and the Bogovskii correction tends to zero in similarity L2.
 - It also tracks the physical scaling: the existing `O(R^-3/2 log R)` similarity residual gives only an `O(log(1/tau))` physical L2 upper bound. Thus the current estimate does not close physical L2 gluing; an `o(R^-3/2)` similarity residual (or a rigorously specified weaker physical dual norm) is still needed.
 - Regression: `test_ns07_s25_joint_energy_bogovskii_scaling.py`; exact-rational checks pass in normal, `-O`, and `-OO` modes. This is a conditional compatibility theorem, not a profile construction or blow-up result.
+
+
+### 2026-12-07 NS-07-S26 log-periodic leading tail with fixed-physical moving cutoff
+
+- `NS-07-S26_LOGPERIODIC_MOVING_CUTOFF_20261207.md` extends the scale-covariant Bogovskii cancellation from stationary homogeneous tails to the log-periodic transport form `W0=r^-1 G(log r-s/2,omega)`. Along a fixed physical radius, the leading scaled annular field is exactly stationary even when `G` is nonconstant in log radius.
+- The conditional corrector estimate is `O(R^(1/2-sigma))` in similarity L2 for a differentiated moving-frame remainder `O(R^-sigma)`. After conversion to physical L2, the threshold is `sigma>2`; the existing `R^-3/2 log R` estimate is borderline and does not vanish physically.
+- Regression: `test_ns07_s26_logperiodic_moving_cutoff.py` passes in normal, `-O`, and `-OO` modes. This is a conditional kinematic/corrector result, not a profile construction or blow-up theorem.
