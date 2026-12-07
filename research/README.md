@@ -260,3 +260,9 @@
 
 - `DSS_LOG_DECAY_STRONG_CRITICAL_ENDPOINT_20261207.md` gives the sharp power/logarithmic decay threshold for strong critical gradient integrability and an approximate recurrent-cell divergence criterion. Conditional only; no profile or blow-up solution is constructed.
 - Regression: `check_dss_log_decay_endpoint.py` uses exact rational arithmetic for the critical exponents and threshold cases.
+
+
+### 2026-12-07 DSS critical-gradient Lorentz ladder
+
+- `DSS_CRITICAL_GRADIENT_LORENTZ_LADDER_20261207.md` derives the Lorentz `L^{q,r}` secondary-index criterion from similarity-time amplitude decay, under an explicit monotone-rearrangement hypothesis. It recovers strong `L^q` at `r=q` and weak `L^{q,infinity}` from bounded amplitude; conditional only.
+- Regression: `check_dss_critical_lorentz_ladder.py` checks the scaling line and power/log thresholds with exact rational arithmetic.
