@@ -280,3 +280,8 @@ This is exact bookkeeping, not a closure: pressure and the material derivative r
 The [master session report](research/NS_MASTER_SESSION_20261207_0448.md) records 17 merged mathematical/infrastructure contributions: signed and zero-trace Picone receivers, global source allocation and exact budget targets, whole-viscosity curvature and p>=9 Hessian reductions, complete real D19 cancellation checks, and Moana admission/accounting fixes. The [session manifest](research/NS_MASTER_SESSION_20261207_0448.json) contains exact reviewed heads and merge commits; the [X48 receipt](research/NS_MASTER_X48_VERIFICATION_20261207.json) records 110 tests at one exact merged pin with one-CPU/low-priority execution. The final six-test high-power extension is separate local evidence.
 
 The session also reconciles the available p=4/p=365 observer formulas and records the missing canonical seed/source hashes and same-trajectory pressure/curvature budgets. Fleet observations are timed snapshots, not signed role or dispatch admission. No four-worker deployment, native hot swap, or Navier–Stokes blowup is claimed.
+
+
+## 2026-12-07 — NS-103 orientation-reversing Floquet extension
+
+For a degree-one relative-DSS coefficient with improper monodromy Q in O(3), det(Q)=-1, the factor R=-Q lies in SO(3). Choosing exp(PA)=R makes the co-rotating coefficients anti-periodic over P and periodic over 2P. The doubled-period average retains the angular-generator term and extends the NS-78 coefficient identity to improper orthogonal monodromy. Exact-rational covariance and parity checks pass; the actual candidate recurrence and source tails remain unverified. See `research/NS-103_ORIENTATION_REVERSING_FLOQUET_DOUBLE_PERIOD_20261207.md`.

@@ -2281,6 +2281,19 @@
       "artifact": "research/NS-102_COVARIANT_VECTOR_HARMONIC_ROTATION_20261207.md",
       "checker": "research/test_ns102_vector_harmonic_rotation.py",
       "notes": "Geometric proof that the covariant axial action rotating both base point and vector components gives the scalar exp(-i*m*phi) character on radial, poloidal and toroidal vector spherical harmonics. Rotationally equivariant divergence-free restrictions preserve the character. Pure-Python finite-mode regression passes 3,856 cases for signed |m|<=ell<=8. Representation-theoretic result only; target DSS monodromy, PDE source/receiver closure, profile existence and blow-up remain open."
+    },
+    {
+      "id": "NS-103",
+      "priority": "P1",
+      "title": "Extend the co-rotating DSS Floquet average to orientation-reversing O(3) monodromy",
+      "status": "in_progress",
+      "branch": "research/NS-103-orthogonal-floquet-double-period-20261207",
+      "base_sha": "85373c911de6fbb10792f95026923fd7cfb31323",
+      "evidence_level": "R1 conditional identity / R2 exact algebraic regression target",
+      "related_tasks": ["NS-78", "NS-40"],
+      "artifact": "research/NS-103_ORIENTATION_REVERSING_FLOQUET_DOUBLE_PERIOD_20261207.md",
+      "checker": "research/test_ns103_orientation_reversing_floquet.py",
+      "notes": "New extension target: for Q in O(3) with det(Q)=-1, factor Q=-R where R=-Q is in SO(3), choose A in so(3) with exp(PA)=R, and define co-rotating degree-one coefficients by exp(-sA). The transformed coefficients are anti-periodic over P and periodic over 2P; averaging the transformed projected equation over 2P yields the same generator-corrected identity as NS-78. Must verify velocity/nonlinearity/pressure coefficient covariance and distinguish this coefficient-level argument from a full spatially co-rotating field transform. No candidate profile or blow-up result is claimed."
     }
   ],
   "evidence_levels": [
@@ -2292,5 +2305,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T06:02:00Z"
+  "last_updated": "2026-12-07T06:10:00Z"
 }
