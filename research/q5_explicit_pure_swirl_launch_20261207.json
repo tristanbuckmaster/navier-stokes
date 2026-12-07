@@ -1,0 +1,29 @@
+{
+  "schema": "q5.explicit_pure_swirl_launch.v1",
+  "length": "10000000000000",
+  "swirl_amplitude_square": "5116873305/4",
+  "radial_coefficients_without_pi_squared": {
+    "a_squared_radial": "1023374661/16",
+    "a_fourth_radial": "8394348333752417604465/67108864",
+    "radius_a_squared_radial": "3069735701/8",
+    "radius_b_squared_radial": "21/4",
+    "signed_abh_radial": "-10/27",
+    "positive_oscillatory_radial": "13334063/27"
+  },
+  "strict_integer_sqrt_upper_bounds": [
+    11184165,
+    19589,
+    3
+  ],
+  "normalized_multiplier_error_constant_upper": "876614852700",
+  "normalized_numerator_upper": "-190828497442749999959997811/675000000000000000000000000",
+  "normalized_negative_quarter_margin": "22078497442749999959997811/675000000000000000000000000",
+  "finite_length_negative_quarter_bound_verified": true,
+  "scaled_launch_derivative_lower_bound_squared": "25/24",
+  "scaled_launch_derivative_greater_than_one_verified": true,
+  "initial_quartic_compression": "0",
+  "evidence_scope": "exact coefficients for the stated analytic multiplier/Hardy proof",
+  "trajectory_persistence_duration_verified": false,
+  "pde_simulation_performed": false,
+  "navier_stokes_blowup_proved": false
+}
