@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task_id": "NS-11-S13",
+  "initial_datum": {
+    "viscosity": "1",
+    "gaussian_width": "1",
+    "swirl_amplitude": "1",
+    "meridional_strain": "512",
+    "swirl_to_strain_ratio": "1/512"
+  },
+  "observer_mass": "(pi/4)^(5/2) > 0",
+  "mean_compression_interval": {
+    "lower": "17888543819992/152587890625",
+    "upper": "28621670112/244140625"
+  },
+  "mean_compression_derivative_interval": {
+    "lower": "34476245267457416191/2126250000000000",
+    "upper": "1068832008542474509/65917968750000"
+  },
+  "riccati_excess_interval": {
+    "lower": "5253287785473416191/2126250000000000",
+    "upper": "162862344542474509/65917968750000"
+  },
+  "previous_datum": {
+    "swirl_amplitude": "128",
+    "riccati_excess_interval": {
+      "lower": "2661228893305216/2076416015625",
+      "upper": "5280216058315024/4119873046875"
+    }
+  },
+  "thresholds": {
+    "limiting_swirl_ratio_zero_unattained": "approximately 204.36006796",
+    "swirl_ratio_1_over_512": {
+      "lower": "180316521705519360000000000000000/882331567611541328389386420607",
+      "upper": "1363192904094336000000000000/6670426650937223941179347"
+    },
+    "swirl_ratio_1_over_4": {
+      "lower": "3668549025584296875000000000/12760253082438533115923041",
+      "upper": "5324972281618500000000000/18521762553413304770537"
+    }
+  },
+  "energy_prefactors_without_common_pi_factor": {
+    "improved": "114689/4",
+    "previous": "32768",
+    "improved_over_previous": "114689/131072",
+    "reduction": "16383/131072"
+  },
+  "conditional_picone_target": {
+    "horizon": "1/120",
+    "source_floor": "2470",
+    "initial_floor": "117",
+    "linear_test_cost": "4073/36",
+    "strict_margin": "139/36",
+    "same_trajectory_persistence_verified": false
+  },
+  "nonclaims": {
+    "positive_time_persistence": false,
+    "finite_time_blowup": false,
+    "global_regular": false
+  }
+}

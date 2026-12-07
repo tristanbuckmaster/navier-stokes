@@ -83,7 +83,7 @@ Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` an
 
 **NS-07-S20 — established conditionally (R1):** the exact radial tail integral and global radius optimization improve the prior fixed-radius compact-core vorticity lower bound for every beta>0. The high-beta optimizer admits the equivalent form F_opt=beta*(1-r_*)^4. Merged in PR #1100. The result remains conditional on the DSS profile, positive enstrophy floor, uniform decay, and same-trajectory homogeneous-H1 tracking.
 
-**NS-07-S21 — established conditionally (R1):** strong homogeneous-H1 tracking gives
+**NS-07-S21 — merged conditional result (R1; PR #1112):** strong homogeneous-H1 tracking gives
 \[
 \liminf_{s\to\infty}\|\nabla\times U(s)\|_{L^2(B_R)}
 \ge m\sqrt{1-\beta(1-r^3)}
@@ -93,7 +93,9 @@ for every fixed admissible radius. After similarity scaling and optimization,
 \liminf_{t\uparrow T}(T-t)\|\omega(t)\|_\infty
 \ge 2c_{\rm S20}.
 \]
-The fixed half-loss is removed without a quantitative tracking rate. The checker verifies exact-rational optimizer identities and coefficient ratios, not the PDE tracking theorem. Profile existence, same-trajectory tracking, and finite-energy solution reconstruction remain unproved; no unconditional blow-up result is claimed.
+The fixed half-loss is removed without a quantitative tracking rate. NS-07-S22 verifies that the required tracking is already supplied, conditional on the exact profile, by Alpoge-Buckmaster Theorem 1.1, equation (1.6): under similarity variables it gives \(\|\nabla_y(U-W)\|_2\le C e^{-\kappa s}\). The checker for NS-07-S21 covers optimizer identities and coefficient ratios; the NS-07-S22 checker covers only the scaling exponents. The exact profile and missing numerical certificate remain open; no unconditional blow-up result is claimed.
+
+**NS-07-S22 — source-to-similarity dependency audit (R2):** Theorem 1.1's physical gradient-error estimate \(\|\nabla_x(u-u_*)\|_2\le C(T-t)^{\kappa-1/4}\) converts exactly to similarity-variable homogeneous-H1 tracking \(\|\nabla_y(U-W)\|_2\le C(T-t)^\kappa\). Therefore same-trajectory tracking and finite-energy data reconstruction are not separate unknown implications after the exact profile is available. The quantitative rate is not fully encoded in the public Lean development. Profile existence/certificate verification remains the decisive gate.
 
 
 ## 2026-12-06 — NS-30 C19 parity-weighted block-Schur criterion

@@ -1002,7 +1002,7 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Sharpen the asymptotic compact-core BKM coefficient using strong H1 tracking",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-07-S21-asymptotic-bkm-tracking-20261206-r2",
       "base_sha": "c15cb89cc20d7618ccb4b98a3847ac020bae3b77",
       "evidence_level": "R1",
@@ -1011,10 +1011,33 @@
       ],
       "artifact": "research/NS-07-S21_ASYMPTOTIC_BKM_TRACKING_LIMIT_20261206.md",
       "checker": "research/check_ns07_s21_asymptotic_bkm_tracking.py",
-      "notes": "Strong homogeneous-H1 tracking implies a liminf local-curl lower bound with the full profile mass, removing the fixed 1/2 loss in NS-07-S20. The optimized asymptotic BKM coefficient is exactly 2*c_S20; any (1-epsilon) fraction holds eventually without a quantitative tracking rate. Exact-rational checker covers optimizer identities and coefficient ratios only. Conditional on the unproved same-trajectory tracking theorem and DSS profile assumptions; no profile, exact solution, or unconditional blow-up is established.",
+      "notes": "Merged in PR #1112. Strong homogeneous-H1 tracking gives the full profile-mass liminf local-curl bound and doubles the NS-07-S20 asymptotic BKM coefficient. Theorem 1.1 of Alpoge-Buckmaster supplies the required same-trajectory tracking conditionally on the exact profile; its (1.6) estimate converts to ||grad_y(U-W)||_2 <= C exp(-kappa*s). Exact profile existence and the missing numerical certificate remain the primary gate; no unconditional blow-up is claimed.",
       "pr": 1112,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1112",
-      "submitted_head_sha": "5ab44b3aa5bb5a3d693570b0137d6ff3dee0491a"
+      "submitted_head_sha": "5ab44b3aa5bb5a3d693570b0137d6ff3dee0491a",
+      "head_sha": "2ceb055fe5fb681a94e458761534e46803cac57d",
+      "merge_sha": "b5b19db6b8addd74920d65933f87875147ef234e",
+      "merged_at": "2026-12-06T20:23:12Z"
+    },
+    {
+      "id": "NS-07-S22",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Audit Theorem 1.1 tracking and close the BKM transfer dependency",
+      "status": "in_review",
+      "branch": "research/NS-07-S22-theorem11-tracking-audit-20261207",
+      "base_sha": "fd03f0d1f1d19048015df7f9c9aa712bc2db4818",
+      "evidence_level": "R2",
+      "depends_on": [
+        "NS-07-S21"
+      ],
+      "related_prs": [
+        1112
+      ],
+      "artifact": "research/NS-07-S22_THEOREM11_TRACKING_DEPENDENCY_AUDIT_20261207.md",
+      "checker": "research/check_ns07_s22_theorem11_tracking.py",
+      "notes": "Independent source and scaling audit of Alpoge-Buckmaster Theorem 1.1, equation (1.6): physical gradient error O(tau^(kappa-1/4)) converts exactly to similarity-variable homogeneous-H1 tracking O(exp(-kappa*s)). This discharges the qualitative tracking hypothesis used by NS-07-S21, conditional on the exact profile. The Lean package does not encode the full quantitative rate; profile existence and the missing Appendix B certificate remain open. Checker validates exponents only.",
+      "submitted_head_sha": null
     },
     {
       "id": "NS-30",

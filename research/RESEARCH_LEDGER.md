@@ -77,3 +77,13 @@ Companion files: \`DSS_D19_BILINEAR_HIGH_HIGH_SPECTRAL_TAIL_20261206.md\`, \`che
 - Used 2/p+3/q=2 to verify p(1-3/(2q))=1, then integrated the tau^-1 lower bound to obtain the explicit logarithmic divergence coefficient c_q^p.
 - The statement includes the BKM endpoint (1,infinity), enstrophy endpoint (4,2), and (2,3); global-space norms dominate the shell norms.
 - Added a 9-test rational/exponent/log-integration regression. Classification remains conditional on the exact profile and tracked solution.
+
+
+## 2026-12-07 — NS-07-S22 Theorem 1.1 tracking dependency audit
+
+- Audited Alpoge–Buckmaster Theorem 1.1, equation (1.6): the paper's physical gradient-error estimate is ||grad_x(u-u_*)||_2 <= C tau^(kappa-1/4), with 0<kappa<1/4.
+- Under u-u_* = tau^(-1/2)(U-W)(s,x/sqrt(tau)), the exact Jacobian/gradient scaling is ||grad_x(u-u_*)||_2 = tau^(-1/4)||grad_y(U-W)||_2. Hence ||grad_y(U-W)||_2 <= C tau^kappa = C exp(-kappa*s).
+- This closes the qualitative tracking dependency used by NS-07-S21, conditionally on the exact DSS profile. Theorem 1.1 also supplies smooth finite-energy initial data and physical-time blow-up once the profile exists.
+- The public Lean development does not encode the full quantitative rate; exact profile existence and the missing Appendix B certificate remain the decisive proof gate.
+- Validation: `check_ns07_s22_theorem11_tracking.py` passes in normal, `-O`, and `-OO` modes. It checks exponent bookkeeping only.
+- Evidence: R2 source/scale dependency audit; no independent proof of Theorem 1.1, certificate, or unconditional blow-up.

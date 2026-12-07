@@ -1,0 +1,125 @@
+{
+  "schema": "q5.periodic_launch_probe.v1",
+  "evidence": "R0 exploratory periodic surrogate",
+  "whole_space_pde_validated": false,
+  "blowup_proved": false,
+  "persistence_certified": false,
+  "configuration": {
+    "n": 64,
+    "length": 12,
+    "viscosity": 1.0,
+    "strain": 512.0,
+    "swirl": 128.0,
+    "beta": 1.0,
+    "end_time": 0.0003,
+    "cfl": 0.09,
+    "max_steps": 1000,
+    "wall_seconds": 120,
+    "sample_every": 1
+  },
+  "stop_reason": "target_time",
+  "elapsed_seconds": 2.274327537999852,
+  "cpu_affinity": [
+    0
+  ],
+  "fft_workers": 1,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "code_sha256": "eaa31bf2c038211b5d8b76d873ae065b632242ae956bd61015c2473c4e3defc8",
+  "whole_space_initial_reference": {
+    "m": 117.23436077874099,
+    "m_prime": 15025.540679009588,
+    "riccati_excess": 1281.6453318095837,
+    "scope": "floating evaluation of independently derived exact whole-space initial formulas"
+  },
+  "samples": [
+    {
+      "m": 117.23436077874098,
+      "m_prime": 15025.14735440079,
+      "riccati_excess": 1281.2520072007883,
+      "quartic_denominator_3d": 46710520.78084643,
+      "time": 0.0,
+      "step": 0,
+      "energy": 64510.40233767904,
+      "energy_rate": -1096676.8397405434,
+      "max_velocity": 218.79660469665393,
+      "divergence_rms": 1.4056503341644092e-15,
+      "high_mode_energy_fraction": 3.2160199967173815e-13
+    },
+    {
+      "m": 118.31368595606,
+      "m_prime": 13730.373278168525,
+      "riccati_excess": -267.7550063406634,
+      "quartic_denominator_3d": 49143411.557517156,
+      "time": 7.506795289440595e-05,
+      "step": 1,
+      "energy": 64428.26113012947,
+      "energy_rate": -1091801.195111889,
+      "max_velocity": 219.24013119778223,
+      "divergence_rms": 1.0422545207875687e-15,
+      "high_mode_energy_fraction": 1.8033767573923653e-09
+    },
+    {
+      "m": 119.29488213202073,
+      "m_prime": 12437.448171519558,
+      "riccati_excess": -1793.8207313731618,
+      "quartic_denominator_3d": 51721809.84936125,
+      "time": 0.00015006228882031737,
+      "step": 2,
+      "energy": 64346.55954729404,
+      "energy_rate": -1087100.2715025193,
+      "max_velocity": 219.59864515118272,
+      "divergence_rms": 9.796227434443602e-16,
+      "high_mode_energy_fraction": 4.828665560472738e-09
+    },
+    {
+      "m": 120.1787264274351,
+      "m_prime": 11152.089161408832,
+      "riccati_excess": -3290.8371243114543,
+      "quartic_denominator_3d": 54453465.890399486,
+      "time": 0.00022500261440749528,
+      "step": 3,
+      "energy": 64265.26270966674,
+      "energy_rate": -1082569.1707806701,
+      "max_velocity": 219.87031486212533,
+      "divergence_rms": 9.491223499127481e-16,
+      "high_mode_energy_fraction": 1.0711137418624671e-08
+    },
+    {
+      "m": 120.96632758259351,
+      "m_prime": 9879.585448145677,
+      "riccati_excess": -4753.266960673645,
+      "quartic_denominator_3d": 57346455.26481178,
+      "time": 0.00029990814091746833,
+      "step": 4,
+      "energy": 64184.33681604711,
+      "energy_rate": -1078203.3953754008,
+      "max_velocity": 220.05358962937214,
+      "divergence_rms": 9.20072430865394e-16,
+      "high_mode_energy_fraction": 2.6030275709126015e-08
+    },
+    {
+      "m": 120.96723504101989,
+      "m_prime": 9878.034627020563,
+      "riccati_excess": -4755.037326448788,
+      "quartic_denominator_3d": 57350106.02714414,
+      "time": 0.0003,
+      "step": 5,
+      "energy": 64184.237773513785,
+      "energy_rate": -1078198.1404747253,
+      "max_velocity": 220.0537595968066,
+      "divergence_rms": 9.77885850823369e-16,
+      "high_mode_energy_fraction": 2.605851376644011e-08
+    }
+  ],
+  "sampled_min_excess": -4755.037326448788,
+  "sampled_max_high_mode_fraction": 2.605851376644011e-08,
+  "limitations": [
+    "periodic cube differs from R3 and breaks continuous axial symmetry",
+    "finite Galerkin truncation, floating arithmetic and time discretization",
+    "samples do not bound between-sample trajectories or PDE error",
+    "pressure is periodic Leray projection, not whole-space canonical pressure",
+    "no worker lease, deployment, or Zig speedup is represented"
+  ]
+}

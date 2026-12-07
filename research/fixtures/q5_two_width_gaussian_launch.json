@@ -1,0 +1,1454 @@
+{
+  "shape_grid": {
+    "parameters": {
+      "nu": "1",
+      "beta": "1",
+      "b": "128",
+      "c": "512"
+    },
+    "exact_width_ratio_inventory": [
+      "1/4",
+      "1/2",
+      "3/4",
+      "1",
+      "5/4",
+      "3/2",
+      "7/4",
+      "2",
+      "9/4",
+      "5/2",
+      "11/4",
+      "3",
+      "13/4",
+      "7/2",
+      "15/4",
+      "4",
+      "17/4",
+      "9/2",
+      "19/4",
+      "5",
+      "21/4",
+      "11/2",
+      "23/4",
+      "6",
+      "25/4",
+      "13/2",
+      "27/4",
+      "7",
+      "29/4",
+      "15/2",
+      "31/4",
+      "8",
+      "33/4",
+      "17/2",
+      "35/4",
+      "9",
+      "37/4",
+      "19/2",
+      "39/4",
+      "10",
+      "41/4",
+      "21/2",
+      "43/4",
+      "11",
+      "45/4",
+      "23/2",
+      "47/4",
+      "12",
+      "49/4",
+      "25/2",
+      "51/4",
+      "13",
+      "53/4",
+      "27/2",
+      "55/4",
+      "14",
+      "57/4",
+      "29/2",
+      "59/4",
+      "15",
+      "61/4",
+      "31/2",
+      "63/4",
+      "16"
+    ],
+    "inventory_count": 64,
+    "objectives": {
+      "riccati_excess_derivative_minus_mean_square": {
+        "direction": "maximum",
+        "winner_ratio": "9/4",
+        "winner_interval": {
+          "lower": "29800779980274532864/1529315185546875",
+          "upper": "1877449138763269900592/96346856689453125"
+        },
+        "largest_other_upper_bound": "1437922577780967191/74750976562500",
+        "strict_grid_maximum_certified": true
+      },
+      "dimensionless_excess_over_mean_square": {
+        "direction": "maximum",
+        "winner_ratio": "14",
+        "winner_interval": {
+          "lower": "29217300549064278221891/73400320000000000000",
+          "upper": "14608650274659345537091/36700160000000000000"
+        },
+        "largest_other_upper_bound": "8400605354961179263118604479221/21143266346926080000000000000",
+        "strict_grid_maximum_certified": true
+      },
+      "conditional_constant_excess_linear_threshold": {
+        "direction": "minimum",
+        "winner_ratio": "5/4",
+        "winner_interval": {
+          "lower": "9261000000000000/1163846452218564551",
+          "upper": "194481000000000000/24440775496540930637"
+        },
+        "smallest_other_lower_bound": "14641000000000000/1826755893400590899",
+        "eligible_inventory_count": 61,
+        "positive_objective_eligibility_complete": true,
+        "strict_grid_minimum_certified": true,
+        "persistence_of_initial_excess_as_a_lower_bound_verified": false
+      }
+    },
+    "cases": [
+      {
+        "meridional_to_swirl_width_ratio": "1/4",
+        "mean_compression": {
+          "lower": "4222060160630784/20390869140625",
+          "upper": "4222060160632832/20390869140625"
+        },
+        "mean_square": "17592186044416/410338673",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "-1587436811374091320061829632/23004912396082763671875",
+          "upper": "-1587436811368381834213538224/23004912396082763671875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "-3100462522215022109495761/1926317998080000000000000",
+          "upper": "-99214800710523864638346139/61642175938560000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": null
+      },
+      {
+        "meridional_to_swirl_width_ratio": "1/2",
+        "mean_compression": {
+          "lower": "271529003975552/1601806640625",
+          "upper": "54305800795136/320361328125"
+        },
+        "mean_square": "137438953472/4782969",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "-36414707261769303562432/1021752410888671875",
+          "upper": "-208084041494721380176/5838585205078125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "-568979800965145368163/458752000000000000000",
+          "upper": "-13005252593420086261/10485760000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": null
+      },
+      {
+        "meridional_to_swirl_width_ratio": "3/4",
+        "mean_compression": {
+          "lower": "892702503636992/6363330078125",
+          "upper": "4463512518187008/31816650390625"
+        },
+        "mean_square": "17592186044416/893871739",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "-4403387750974997940959646208/335486692803563232421875",
+          "upper": "-39630489758320372248267147824/3019380235232069091796875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "-8600366701123042853436809/12895849021440000000000000",
+          "upper": "-2476905609895023265516696739/3714004518174720000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": null
+      },
+      {
+        "meridional_to_swirl_width_ratio": "1",
+        "mean_compression": {
+          "lower": "17888543819992/152587890625",
+          "upper": "28621670112/244140625"
+        },
+        "mean_square": "1073741824/78125",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "887076297711376/692138671875",
+          "upper": "586690673146336/457763671875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "55442268606961/594542592000000",
+          "upper": "18334083535823/196608000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "80000000000/9661738985711",
+          "upper": "1250000000000000/150964671651285357"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "5/4",
+        "mean_compression": {
+          "lower": "4692557511632896/47480712890625",
+          "upper": "223455119601664/2260986328125"
+        },
+        "mean_square": "17592186044416/1801088541",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "90777424363603287106345984/8970579279349365234375",
+          "upper": "90777424364544105225841168/8970579279349365234375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "620548799360569345453537/598967582720000000000000",
+          "upper": "39715123159488046036305511/38333925294080000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "9261000000000000/1163846452218564551",
+          "upper": "194481000000000000/24440775496540930637"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "3/2",
+        "mean_compression": {
+          "lower": "300186608628608/3574462890625",
+          "upper": "300186608628736/3574462890625"
+        },
+        "mean_square": "137438953472/19487171",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "2616051008996744427485824/171345328018798828125",
+          "upper": "23544459081110060310766832/1542107952169189453125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "20437898507787065839733/9441116160000000000000",
+          "upper": "1471528692569378769422927/679760363520000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "14641000000000000/1826755893400590899",
+          "upper": "5856400000000000/730702357359062709"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "7/4",
+        "mean_compression": {
+          "lower": "4910931479871488/68320556640625",
+          "upper": "4910931479873536/68320556640625"
+        },
+        "mean_square": "17592186044416/3404825447",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "70773538154038593878288384/3927685604754638671875",
+          "upper": "1061603072315236036759113904/58915284071319580078125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "34557391676776657167133/9909043200000000000000",
+          "upper": "66350192019702252297444619/19025362944000000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "139920500000000000/16982043890598156097",
+          "upper": "559682000000000000/67928175562297764911"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "2",
+        "mean_compression": {
+          "lower": "2449489742783/39550781250",
+          "upper": "136082763488/2197265625"
+        },
+        "mean_square": "8388608/2187",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "718961288887868209/37375488281250",
+          "upper": "1437922577780967191/74750976562500"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "718961288887868209/143360000000000000",
+          "upper": "1437922577780967191/286720000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "18000000000000/2102773809743903",
+          "upper": "81000000000000/9462482143835483"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "9/4",
+        "mean_compression": {
+          "lower": "4194304/78125",
+          "upper": "4194304/78125"
+        },
+        "mean_square": "17592186044416/6103515625",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "29800779980274532864/1529315185546875",
+          "upper": "1877449138763269900592/96346856689453125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "58204648398973697/8609279124701184",
+          "upper": "117340571172704368787/17356306715397586944"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "250000000000/27947688044197",
+          "upper": "500000000000/55895376088333"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "5/2",
+        "mean_compression": {
+          "lower": "326337248869888/6972900390625",
+          "upper": "326337248870016/6972900390625"
+        },
+        "mean_square": "137438953472/62748517",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "1068811013828310462492544/55839439566650390625",
+          "upper": "67335093871381837148525264/3517884692698974609375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "8350086045533675488223/955514880000000000000",
+          "upper": "4208443366961364821782829/481579499520000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "57122000000000000/6091150440440305767",
+          "upper": "14280500000000000/1522787610108324533"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "11/4",
+        "mean_compression": {
+          "lower": "5320860080850944/129746337890625",
+          "upper": "5320860080852992/129746337890625"
+        },
+        "mean_square": "17592186044416/10460353203",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "214810657483485562319737831168/11648469028780689697265625",
+          "upper": "30687236783440168961760335248/1664067004111527099609375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "839104130794865477811475903/76524824821760000000000000",
+          "upper": "1917952298965010560110020953/174913885306880000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "33215062500000000/3372819375825150911",
+          "upper": "1062882000000000000/107930220026284306493"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "3",
+        "mean_compression": {
+          "lower": "21166010488512/586181640625",
+          "upper": "4233202097704/117236328125"
+        },
+        "mean_square": "1073741824/823543",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "188967494646020070368/10771087646484375",
+          "upper": "1700707451818703624176/96939788818359375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "41336639453816890393/3072000000000000000",
+          "upper": "744059510170682835577/55296000000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "960400000000000/92802056720061751",
+          "upper": "1200500000000000/116002570899949547"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "13/4",
+        "mean_compression": {
+          "lower": "5514408762505216/172676025390625",
+          "upper": "5514408762507264/172676025390625"
+        },
+        "mean_square": "17592186044416/17249876309",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "9682318157136947527072562176/585026017447445068359375",
+          "upper": "9682318157161979962240771472/585026017447445068359375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "9455388825329050319406799/582651740160000000000000",
+          "upper": "605144884822623747640048217/37289711370240000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "1414562000000000000/130053762378383197191",
+          "upper": "707281000000000000/65026881189120566237"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "7/2",
+        "mean_compression": {
+          "lower": "1557966385792/54931640625",
+          "upper": "350542436803328/12359619140625"
+        },
+        "mean_square": "137438953472/170859375",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "530942433384245810022848/34200907745361328125",
+          "upper": "21237697335423751761968/1368036309814453125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "8295975521628840781607/429861634048000000000",
+          "upper": "1327356083463984485123/68777861447680000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "101250000000000000/8859483758933468363",
+          "upper": "450000000000000/39375483372994807"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "15/4",
+        "mean_compression": {
+          "lower": "1140278141507584/45093798828125",
+          "upper": "5701390707539968/225468994140625"
+        },
+        "mean_square": "17592186044416/27512614111",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "2863018242162459334832239409408/197366096623734583740234375",
+          "upper": "25767164179526875143319595273104/1776294869613611253662109375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "11183665008447106776688435193/492970054778880000000000000",
+          "upper": "1610447761220429696457474704569/70987687888158720000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "57720062500000000/4809256399356776559",
+          "upper": "1847042000000000000/153896204779248692147"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "4",
+        "mean_compression": {
+          "lower": "1414213562373/62500000000",
+          "upper": "2828427124747/125000000000"
+        },
+        "mean_square": "512",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "4791283068547053677/354375000000000",
+          "upper": "798547178093173249/59062500000000"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "4791283068547053677/181440000000000000",
+          "upper": "798547178093173249/30240000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "200000000000/15878602794911",
+          "upper": "250000000000/19848253493617"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "17/4",
+        "mean_compression": {
+          "lower": "5882432150054912/289531494140625",
+          "upper": "1176486430011392/57906298828125"
+        },
+        "mean_square": "17592186044416/42618442977",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "14317634553931446928063567616/1138035205226898193359375",
+          "upper": "572705382158691162957519632/45521408209075927734375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "55928259976294714562748311/1835008000000000000000000",
+          "upper": "35794086384918197684844977/1174405120000000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "23718420000000000/1795698432860926771",
+          "upper": "2371842000000000000/179569843285893355211"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "9/2",
+        "mean_compression": {
+          "lower": "373180921270016/20390869140625",
+          "upper": "373180921270144/20390869140625"
+        },
+        "mean_square": "137438953472/410338673",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "501949633108478200690793152/42918760398753662109375",
+          "upper": "31622826885913608080140078832/2703881905121480712890625"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "7842963017319971885793643/224612843520000000000000",
+          "upper": "1976426680369600505008754927/56602436567040000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "33408400000000000/2413931482730399763",
+          "upper": "167042000000000000/12069657413638445251"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "19/4",
+        "mean_compression": {
+          "lower": "6058065697892352/366363525390625",
+          "upper": "242322627915776/14654541015625"
+        },
+        "mean_square": "17592186044416/64339296875",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "4146729135509642251571968/381613172662353515625",
+          "upper": "103668228388003565188348016/9540329316558837890625"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "113387124799091780316421/2853152143441920000000",
+          "upper": "45354849919751559769902257/1141260857376768000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "120050000000000000/8285491929189374321",
+          "upper": "3001250000000000000/207137298229497874417"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "5",
+        "mean_compression": {
+          "lower": "32768/2187",
+          "upper": "32768/2187"
+        },
+        "mean_square": "1073741824/4782969",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "20214811832153128028416/2002634725341796875",
+          "upper": "141503682825431110633984/14018443077392578125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "78964108719348156361/1756160000000000000",
+          "upper": "276374380518420137957/6146560000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "4374000000000000/288593757158876747",
+          "upper": "2187000000000000/144296878579277629"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "21/4",
+        "mean_compression": {
+          "lower": "6228748831025152/457558837890625",
+          "upper": "249149953241088/18302353515625"
+        },
+        "mean_square": "17592186044416/94931877133",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "16140098470920371465802685059584/1721208218750748087158203125",
+          "upper": "145260886238659468349036137608112/15490873968756732784423828125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "31523629826016350519145869257/622975820759040000000000000",
+          "upper": "9078805389916216771814758600507/179417036378603520000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "234270125000000000/14788895291323268551",
+          "upper": "117135062500000000/7394447645652938407"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "11/2",
+        "mean_compression": {
+          "lower": "394522496189952/31816650390625",
+          "upper": "78904499238016/6363330078125"
+        },
+        "mean_square": "137438953472/893871739",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "134765041904030956724712064/15467079956451416015625",
+          "upper": "8984336126958990868309328/1031138663763427734375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "1052851889875241849411813/18579456000000000000000",
+          "upper": "561521007934936929269333/9909043200000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "260642000000000000/15755115500356008393",
+          "upper": "260642000000000000/15755115500336978523"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "23/4",
+        "mean_compression": {
+          "lower": "2131625983453184/188268310546875",
+          "upper": "255795118014464/22592197265625"
+        },
+        "mean_square": "17592186044416/137231006679",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "8770266624951315320616588504064/1082946796428683243408203125",
+          "upper": "1252895232139244533884663862864/154706685204097606201171875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "8564713500929018867789637211/135573473853440000000000000",
+          "upper": "78305952008702783367791491429/1239528903802880000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "4626882000000000000/268014089546945731793",
+          "upper": "771147000000000000/44669014924435962481"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "6",
+        "mean_compression": {
+          "lower": "1581138830084/152587890625",
+          "upper": "3162277660169/305175781250"
+        },
+        "mean_square": "8388608/78125",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "24129834236701471/3204345703125",
+          "upper": "217168508130331208/28839111328125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "24129834236701471/344064000000000",
+          "upper": "27146063516291401/387072000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "1250000000000000/69436638775110487",
+          "upper": "625000000000000/34718319387552657"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "25/4",
+        "mean_compression": {
+          "lower": "6556799219130368/689883056640625",
+          "upper": "6556799219132416/689883056640625"
+        },
+        "mean_square": "17592186044416/194754273881",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "13825039680815055040639721679616/1973562356746344979248046875",
+          "upper": "13825039680853268859194643130832/1973562356746344979248046875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "54004061253183808752498912811/696375847157760000000000000",
+          "upper": "864064980053329303699665195677/11142013554524160000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "1412880500000000000/75317073692148819713",
+          "upper": "565152200000000000/30126829476820823827"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "13/2",
+        "mean_compression": {
+          "lower": "414767404697984/47480712890625",
+          "upper": "414767404698112/47480712890625"
+        },
+        "mean_square": "137438953472/1801088541",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "171024624937122906050537984/26232686250150146484375",
+          "upper": "171024624937604947519444688/26232686250150146484375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "2338227294062227231159699/27368161280000000000000",
+          "upper": "74823273410202164539757051/875781160960000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "194481000000000000/9955333662501113483",
+          "upper": "194481000000000000/9955333662488015593"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "27/4",
+        "mean_compression": {
+          "lower": "6714817048885248/834668212890625",
+          "upper": "6714817048887296/834668212890625"
+        },
+        "mean_square": "17592186044416/271818611107",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "362709796433138778347411608832/59750654779166290283203125",
+          "upper": "3264388167907640829910746741424/537755893012496612548828125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "1416835142316948352919576597/15105785856000000000000000",
+          "upper": "204024260494227551869421671339/2175233163264000000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "6837602000000000000/336306493887466500983",
+          "upper": "1367520400000000000/67261298777402733649"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "7",
+        "mean_compression": {
+          "lower": "5306599664568/714892578125",
+          "upper": "26532998322848/3574462890625"
+        },
+        "mean_square": "1073741824/19487171",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "6177873721752147859125296/1092513797017822265625",
+          "upper": "228810137843344757319776/40463473963623046875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "386117107609509241195331/3762339840000000000000",
+          "upper": "7150316807604523666243/69672960000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "14641000000000000/692305250702609589",
+          "upper": "14641000000000000/692305250701656181"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "29/4",
+        "mean_compression": {
+          "lower": "6869200826877952/1001129150390625",
+          "upper": "45229305856/6591796875"
+        },
+        "mean_square": "17592186044416/373669453125",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "403649357031407466967165184/76597140805740966796875",
+          "upper": "50456169629077619501971655056/9574642600717620849609375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "1576755300903935417840489/14086555354267648000000",
+          "upper": "3153510601817351218873228441/28173110708535296000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "13500000000000/614015102152513",
+          "upper": "4100625000000000000/186507087278563290071"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "15/2",
+        "mean_compression": {
+          "lower": "434069118919936/68320556640625",
+          "upper": "434069118920064/68320556640625"
+        },
+        "mean_square": "137438953472/3404825447",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "55882961388847915515522145216/11374664793271761474609375",
+          "upper": "26470876447430468633204612912/5387999112602413330078125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "873171271700748679930033519/7174202327040000000000000",
+          "upper": "1654429777964404289575288307/13593225461760000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "559682000000000000/24496732696811353533",
+          "upper": "3498012500000000/153104579354849057"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "31/4",
+        "mean_compression": {
+          "lower": "280807612432384/47653134765625",
+          "upper": "7020190310811648/1191328369140625"
+        },
+        "mean_square": "17592186044416/506623120463",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "15295782794906845197177232438016/3338337764074423128662109375",
+          "upper": "45887348384865194117934131394736/10015013292223269385986328125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "59749151542604864051473564211/452819492536320000000000000",
+          "upper": "2867959274054074632370883212171/21735335641743360000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "4879681000000000000/205618916337802243673",
+          "upper": "4879681000000000000/205618916337495509147"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "8",
+        "mean_compression": {
+          "lower": "1154700538379/210937500000",
+          "upper": "1732050807569/316406250000"
+        },
+        "mean_square": "65536/2187",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "7987846280170463239/1868774414062500",
+          "upper": "91289671773671801/21357421875000"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "7987846280170463239/56000000000000000",
+          "upper": "91289671773671801/640000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "162000000000000/6574380260194193",
+          "upper": "27000000000000/1095730043364017"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "33/4",
+        "mean_compression": {
+          "lower": "4194304/823543",
+          "upper": "4194304/823543"
+        },
+        "mean_square": "17592186044416/678223072849",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "3999014818898573010445394110208/1002631299816997291259765625",
+          "upper": "35991133370205921398905236268144/9023681698352975621337890625"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "109348061454257855754366245201/711126039920640000000000000",
+          "upper": "15746120849465090612021040867313/102402149748572160000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "823543000000000000/32198648712539936117",
+          "upper": "1647086000000000000/64397297424980223531"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "17/2",
+        "mean_compression": {
+          "lower": "452548339959296/95367431640625",
+          "upper": "452548339959424/95367431640625"
+        },
+        "mean_square": "137438953472/6103515625",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "345207405505874195131328/92735767364501953125",
+          "upper": "345207405507050263550512/92735767364501953125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "5393865711029284298927/32628497448960000000",
+          "upper": "21575462844190641471907/130513989795840000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "781250000000000000/29435829212241378829",
+          "upper": "195312500000000000/7358957303048397229"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "35/4",
+        "mean_compression": {
+          "lower": "7312822710827008/1651660400390625",
+          "upper": "812535856758784/183517822265625"
+        },
+        "mean_square": "17592186044416/897410677851",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "91092316741015868791147330590976/26216405834880049508056640625",
+          "upper": "91092316741334888599025285364592/26216405834880049508056640625"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "355829362269593237465419260121/2007528699330560000000000000",
+          "upper": "5693269796333430537439080335287/32120459189288960000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "751689000000000000/27299984603002409129",
+          "upper": "6765201000000000000/245699861426611575797"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "9",
+        "mean_compression": {
+          "lower": "28844410203704/6972900390625",
+          "upper": "28844410203712/6972900390625"
+        },
+        "mean_square": "1073741824/62748517",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "76385891611865832751079216/23550685773116455078125",
+          "upper": "687473024509269715913688928/211956171958048095703125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "4774118225741614546942451/25187205120000000000000",
+          "upper": "21483532015914678622302779/113342423040000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "28561000000000000/1000041883621261409",
+          "upper": "57122000000000000/2000083767239091291"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "37/4",
+        "mean_compression": {
+          "lower": "1490966505324544/385277392578125",
+          "upper": "7454832526624768/1926386962890625"
+        },
+        "mean_square": "17592186044416/1174711139837",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "332324491521335119028764354304/109763506102079058837890625",
+          "upper": "4984867372838525422560453718672/1646452591531185882568359375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "1298142545005215308706110759/6421059993600000000000000",
+          "upper": "311554210802407838910028357417/1541054398464000000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "3156192400000000000/106559118295986222377",
+          "upper": "7890481000000000000/266397795739491878019"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "19/2",
+        "mean_compression": {
+          "lower": "470302030614272/129746337890625",
+          "upper": "18812081224576/5189853515625"
+        },
+        "mean_square": "137438953472/10460353203",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "70684664885158218256684926848/25013000372027662353515625",
+          "upper": "70684664885428619916499499696/25013000372027662353515625"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "552223944415298580130350991/2567552368640000000000000",
+          "upper": "4417791555339288744781218731/20540418949120000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "66430125000000000/2162793773828685979",
+          "upper": "531441000000000000/17302350190597870669"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "39/4",
+        "mean_compression": {
+          "lower": "7594187250784256/2234039306640625",
+          "upper": "7594187250786304/2234039306640625"
+        },
+        "mean_square": "17592186044416/1522435234375",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "114794344518799328896823829248/43529286837364654541015625",
+          "upper": "7232043704712906315330668574736/2742345070753973236083984375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "448415408276559878503218083/1964819091554304000000000",
+          "upper": "452002731544556644708166785921/1980537644286738432000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "18301250000000000000/574608898028959120559",
+          "upper": "18301250000000000000/574608898027870958201"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "10",
+        "mean_compression": {
+          "lower": "3741657386773/1172363281250",
+          "upper": "1870828693387/586181640625"
+        },
+        "mean_square": "8388608/823543",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "114484861919891725243/46531098632812500",
+          "upper": "9540405160029881213/3877591552734375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "801394033439242076701/3317760000000000000",
+          "upper": "66782836120209168491/276480000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "4802000000000000/145395627501528659",
+          "upper": "4802000000000000/145395627501243293"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "41/4",
+        "mean_compression": {
+          "lower": "1546206092343296/515429736328125",
+          "upper": "859003384635392/286349853515625"
+        },
+        "mean_square": "17592186044416/1954897493193",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "31567072884346887612479741999104/13756829862861937979736328125",
+          "upper": "31567072884480012988184513998768/13756829862861937979736328125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "15413609806810003717031124023/60448319733760000000000000",
+          "upper": "1972942055280000811761532124923/7737384925921280000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "2345778000000000000/68489846494642281497",
+          "upper": "5278000500000000000/154102154612634273187"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "21/2",
+        "mean_compression": {
+          "lower": "487409478775168/172676025390625",
+          "upper": "487409478775296/172676025390625"
+        },
+        "mean_square": "137438953472/17249876309",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "945897005029292026580992/442196536241455078125",
+          "upper": "8513073045265709764594736/3979768826173095703125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "230931885993479498677/860160000000000000",
+          "upper": "532067065329106860287171/1981808640000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "70728100000000000/1991082114601166853",
+          "upper": "353640500000000000/9955410573004288631"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "43/4",
+        "mean_compression": {
+          "lower": "7865493245816832/2958340087890625",
+          "upper": "1573098649163776/591668017578125"
+        },
+        "mean_square": "17592186044416/2488651484819",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "286713296985267594964094377869824/143864248774710553385009765625",
+          "upper": "95571098995521868834586097925456/47954749591570184461669921875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "559986908174350771414246831777/1986271673057280000000000000",
+          "upper": "5973193687220116802161631120341/21186897845944320000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "6058680500000000000/164420074833124933019",
+          "upper": "24234722000000000000/657680299331073612231"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "11",
+        "mean_compression": {
+          "lower": "30983866769656/12359619140625",
+          "upper": "3442651863296/1373291015625"
+        },
+        "mean_square": "1073741824/170859375",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "17685036626994893515456/9531083221435546875",
+          "upper": "123795256389546112582768/66717582550048828125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "276328697296795211179/935886848000000000",
+          "upper": "7737203524346632036423/26204831744000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "11250000000000000/294240784672633541",
+          "upper": "12656250000000000/331020882755968247"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "45/4",
+        "mean_compression": {
+          "lower": "7997695668127744/3380332275390625",
+          "upper": "7997695668129792/3380332275390625"
+        },
+        "mean_square": "17592186044416/3142742836021",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "1097286824680069618410939913077248/635684576838020188135986328125",
+          "upper": "9875581422168888401864537255094064/5721161191542181693223876953125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "2143138329453260973458867017729/6949965964247040000000000000",
+          "upper": "617223838885555525116533578443379/2001590197703147520000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "5538336400000000000/139562065449293071531",
+          "upper": "27691682000000000000/697810327244823159809"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "23/2",
+        "mean_compression": {
+          "lower": "100787300787328/45093798828125",
+          "upper": "503936503936768/225468994140625"
+        },
+        "mean_square": "137438953472/27512614111",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "200434529132108750605849172416/124938132434506417236328125",
+          "upper": "66811509711042947712470467984/41646044144835472412109375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "3131789517689199228216393319/9751984865280000000000000",
+          "upper": "4175719356940184232029404249/13002646487040000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "1847042000000000000/44826462096622858911",
+          "upper": "230880250000000000/5603307762064054453"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "47/4",
+        "mean_compression": {
+          "lower": "301027704725504/142442138671875",
+          "upper": "8127748027590656/3845937744140625"
+        },
+        "mean_square": "17592186044416/3938980639167",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "374454585592174964867297568256/251423930742728302001953125",
+          "upper": "374454585594163112001454862128/251423930742728302001953125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "5119496287393017097795083941/15352201216000000000000000",
+          "upper": "163823881197446361500636502181/491270438912000000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "15752961000000000000/368032614943440949801",
+          "upper": "233377200000000000/5452335036185177101"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "12",
+        "mean_compression": {
+          "lower": "2",
+          "upper": "2"
+        },
+        "mean_square": "4",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "12141462805449029/8792724609375",
+          "upper": "109273165249645597/79134521484375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "12141462805449029/35170898437500",
+          "upper": "109273165249645597/316538085937500"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "2000000000000/44955066467817",
+          "upper": "1000000000000/22477533233849"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "49/4",
+        "mean_compression": {
+          "lower": "635057841096704/335235595703125",
+          "upper": "330230077370368/174322509765625"
+        },
+        "mean_square": "17592186044416/4902227890625",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "36177483390090006378451966976/28299645125754510498046875",
+          "upper": "100493009417500797503936989136/78610125349318084716796875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "35329573623134771853956999/99176172969000960000000",
+          "upper": "6280813088593799843996061821/17631319638933504000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "1428050000000000000/30862551383109696503",
+          "upper": "1373125000000000000/29675530175983619167"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "25/2",
+        "mean_compression": {
+          "lower": "519938457896576/289531494140625",
+          "upper": "47267132536064/26321044921875"
+        },
+        "mean_square": "137438953472/42618442977",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "304315066303783057264331791232/257571416956187449951171875",
+          "upper": "304315066305639915382592161424/257571416956187449951171875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "2377461455498305134877592119/6489331466240000000000000",
+          "upper": "19019691644102494711412010089/51914651729920000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "215622000000000000/4477013873175487241",
+          "upper": "2371842000000000000/49247152604785153001"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "51/4",
+        "mean_compression": {
+          "lower": "8381801238396928/4919707275390625",
+          "upper": "8381801238398976/4919707275390625"
+        },
+        "mean_square": "17592186044416/6060711605323",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "2051654529391547049102705611327744/1882612840832952349442138671875",
+          "upper": "2637841537806070939171850727261616/2420502223928081592139892578125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "8014275505435730660557443794249/21346036198932480000000000000",
+          "upper": "164865096112879433698240670453851/439118458949468160000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "4030224200000000000/80323836065937632663",
+          "upper": "40302242000000000000/803238360656889350139"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "13",
+        "mean_compression": {
+          "lower": "32984845004936/20390869140625",
+          "upper": "32984845004944/20390869140625"
+        },
+        "mean_square": "1073741824/410338673",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "474753327188128321777792/473352106915283203125",
+          "upper": "7121299907870185330728784/7100281603729248046875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "3709010368657252513889/9676800000000000000",
+          "upper": "445081244241886583170549/1161216000000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "41760500000000000/798089753449705503",
+          "upper": "167042000000000000/3192359013788349119"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "53/4",
+        "mean_compression": {
+          "lower": "8505982835628032/5533965087890625",
+          "upper": "1701196567126016/1106793017578125"
+        },
+        "mean_square": "17592186044416/7446353252589",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "811095875510965163947866364578304/880990188179029451224365234375",
+          "upper": "811095875516784128111732383782928/880990188179029451224365234375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "1584171631857353835835676493317/4065156640276480000000000000",
+          "upper": "50693492219799008006983273986433/130085012488847360000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "22667121000000000000/414889756259559124823",
+          "upper": "2833390125000000000/51861219532265862737"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "27/2",
+        "mean_compression": {
+          "lower": "107092483396352/73272705078125",
+          "upper": "535462416981888/366363525390625"
+        },
+        "mean_square": "137438953472/64339296875",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "41908346954447754352682176/49736628171844482421875",
+          "upper": "75435024518580867944497936/89525930709320068359375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "4583725448142723132324613/11620583473152000000000",
+          "upper": "33002823226879129725717847/83668201006694400000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "3001250000000000000/52539388398432775123",
+          "upper": "300125000000000000/5253938839823867021"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "55/4",
+        "mean_compression": {
+          "lower": "8628377367732224/6204023681640625",
+          "upper": "8628377367734272/6204023681640625"
+        },
+        "mean_square": "17592186044416/9095120158391",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "14934409519809596846276425929472/19432925502583448045654296875",
+          "upper": "134409685679378868209897671667536/174896329523251032410888671875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "58337537186756237680767288787/146828238520320000000000000",
+          "upper": "8400605354961179263118604479221/21143266346926080000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "50823362000000000000/849553294383699120521",
+          "upper": "25411681000000000000/424776647190180900851"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "14",
+        "mean_compression": {
+          "lower": "471404520791/355957031250",
+          "upper": "424264068712/320361328125"
+        },
+        "mean_square": "8388608/4782969",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "29217300549064278221891/41850978750000000000",
+          "upper": "14608650274659345537091/20925489375000000000"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "29217300549064278221891/73400320000000000000",
+          "upper": "14608650274659345537091/36700160000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "13122000000000000/209050946048164289",
+          "upper": "364500000000000/5806970723535823"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "57/4",
+        "mean_compression": {
+          "lower": "8749059835203584/6933164306640625",
+          "upper": "8749059835205632/6933164306640625"
+        },
+        "mean_square": "17592186044416/11047398519097",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "9818403756901032335203416493568/15554621138781075714111328125",
+          "upper": "1148753239568192196631883720846704/1819890673237385858551025390625"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "19176569837697328779694172839/48378150912000000000000000",
+          "upper": "71797077473012012289492732552919/181127797014528000000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "56796482000000000000/860471608477360625997",
+          "upper": "14199120500000000000/215117902118365419593"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "29/2",
+        "mean_compression": {
+          "lower": "550548817090688/457558837890625",
+          "upper": "550548817090816/457558837890625"
+        },
+        "mean_square": "137438953472/94931877133",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "16545743963667888233712220736/29151572362915462646484375",
+          "upper": "546009550806586462517977719056/962001887976210267333984375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "258527249432310753651753449/659446824960000000000000",
+          "upper": "34125596925411653907373607441/87046980894720000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "3748322000000000000/53861433998377938311",
+          "upper": "1874161000000000000/26930716999056578661"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "59/4",
+        "mean_compression": {
+          "lower": "2956033378250752/2574920654296875",
+          "upper": "8868100134754304/7724761962890625"
+        },
+        "mean_square": "17592186044416/13348388671875",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "74579268484865812014394590208/147101169294834136962890625",
+          "upper": "74579268485692248161961196912/147101169294834136962890625"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "72831316879751769545307217/189324637409116160000000",
+          "upper": "4661204280355765510122574807/12116776794183434240000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "63281250000000000000/859775876649530582309",
+          "upper": "5273437500000000000/71647989720411191923"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "15",
+        "mean_compression": {
+          "lower": "6974238309664/6363330078125",
+          "upper": "34871191548328/31816650390625"
+        },
+        "mean_square": "1073741824/893871739",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "122835701450920959359412896/273402324876778564453125",
+          "upper": "7738649191502360760411198256/17224346467237049560546875"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "3838615670341279979981653/10263060480000000000000",
+          "upper": "483665574468897547525699891/1293145620480000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "260642000000000000/3335693084330987939",
+          "upper": "260642000000000000/3335693084311407021"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "61/4",
+        "mean_compression": {
+          "lower": "1283651933241344/1226040771484375",
+          "upper": "8985563532691456/8582285400390625"
+        },
+        "mean_square": "17592186044416/16048523266853",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "25012096706869661630535498597632/63437119622117787425537109375",
+          "upper": "926373952118834662423465434032/2349522948967325460205078125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "683924519328467310209955039779/1901455925575680000000000000",
+          "upper": "405288604051990164810266127389/1126788696637440000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "70306082000000000000/843645770035770478739",
+          "upper": "2008745200000000000/24104164858007949021"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "31/2",
+        "mean_compression": {
+          "lower": "565232695444864/564804931640625",
+          "upper": "188410898481664/188268310546875"
+        },
+        "mean_square": "137438953472/137231006679",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "491016788042150635780807616/1436469582852081298828125",
+          "upper": "491016788049637612921660592/1436469582852081298828125"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "7672137313158603684075119/22478848000000000000000",
+          "upper": "30688549253102350807603787/89915392000000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "1542294000000000000/17252715190486148257",
+          "upper": "4626882000000000000/51758145571078516159"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "63/4",
+        "mean_compression": {
+          "lower": "9101511083329536/9509297119140625",
+          "upper": "9101511083331584/9509297119140625"
+        },
+        "mean_square": "17592186044416/19203908986159",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "521406619899939959335441662173696/1787122591953024621383056640625",
+          "upper": "32848617054269000090439242844090256/112588723293040551147132568359375"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "1018372304492070233077034496433/3197529457950720000000000000",
+          "upper": "2053038565891812505652452677755641/6446219387228651520000000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "3895008100000000000/40320474863779053097",
+          "upper": "77900162000000000000/806409497268834309319"
+        }
+      },
+      {
+        "meridional_to_swirl_width_ratio": "16",
+        "mean_compression": {
+          "lower": "4472135954999/4882812500000",
+          "upper": "894427191/976562500"
+        },
+        "mean_square": "65536/78125",
+        "riccati_excess_derivative_minus_mean_square": {
+          "lower": "217089905696822/889892578125",
+          "upper": "6838332029589142489/28031616210937500"
+        },
+        "dimensionless_excess_over_mean_square": {
+          "lower": "108544952848411/373248000000",
+          "upper": "6838332029589142489/23514624000000000"
+        },
+        "conditional_constant_excess_linear_threshold": {
+          "lower": "500000000000/4743577740947",
+          "upper": "1250000000000000/11858944352251747"
+        }
+      }
+    ],
+    "search_scope": "only the explicit finite width-ratio inventory at the stated fixed parameters",
+    "continuous_shape_optimum_verified": false,
+    "quantitative_persistence_time_verified": false,
+    "navier_stokes_blowup_proved": false
+  },
+  "positive_pressure_seed": {
+    "parameters": {
+      "nu": "1",
+      "a": "6",
+      "beta": "1",
+      "b": "16",
+      "c": "512"
+    },
+    "meridional_to_swirl_width_ratio": "6",
+    "mean_compression": {
+      "lower": "1581138830084/152587890625",
+      "upper": "3162277660169/305175781250"
+    },
+    "mean_square": "8388608/78125",
+    "strain_second_moment": {
+      "lower": "1376",
+      "upper": "1376"
+    },
+    "strain_variance": {
+      "lower": "99111392/78125",
+      "upper": "99111392/78125"
+    },
+    "meridional_canonical_pressure_average": {
+      "lower": "1920/7",
+      "upper": "1920/7"
+    },
+    "canonical_pressure_average": {
+      "lower": "80427678199481/230712890625",
+      "upper": "8936408688832/25634765625"
+    },
+    "pressure_swirl_source": {
+      "lower": "6554960327792/25634765625",
+      "upper": "235978571800519/922851562500"
+    },
+    "full_viscous_term": {
+      "lower": "-66407830863549/152587890625",
+      "upper": "-66407830863528/152587890625"
+    },
+    "mean_compression_derivative": {
+      "lower": "28224679405339471/3204345703125",
+      "upper": "1016088458592237707/115356445312500"
+    },
+    "riccati_excess_derivative_minus_mean_square": {
+      "lower": "27880615405339471/3204345703125",
+      "upper": "1003702154592237707/115356445312500"
+    },
+    "dimensionless_excess_over_mean_square": {
+      "lower": "27880615405339471/344064000000000",
+      "upper": "1003702154592237707/12386304000000000"
+    },
+    "conditional_constant_excess_linear_threshold": {
+      "lower": "1250000000000000/74105106406577987",
+      "upper": "1250000000000000/74105106406574689"
+    },
+    "quartic_log_mass_derivative": {
+      "lower": "4909196261754/152587890625",
+      "upper": "4909196261757/152587890625"
+    },
+    "positive_riccati_excess_from_formula": true,
+    "positive_pressure_swirl_source_from_formula": true,
+    "evidence_scope": "exact canonical-pressure launch formula and rational radical bounds",
+    "quantitative_persistence_time_verified": false,
+    "global_gaussian_ansatz_asserted": false,
+    "navier_stokes_blowup_proved": false
+  }
+}
