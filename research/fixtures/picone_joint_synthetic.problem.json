@@ -1,0 +1,52 @@
+{
+  "budgets": [
+    {
+      "upper": 1,
+      "weights": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "upper": "1/4",
+      "weights": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "coefficient_lower": [
+    1,
+    1,
+    1
+  ],
+  "initial_lower": 3,
+  "schema": "ns.picone.joint-source-budget.v1",
+  "signed_mass_lower": [
+    1,
+    1,
+    1
+  ],
+  "times": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

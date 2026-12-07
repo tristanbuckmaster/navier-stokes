@@ -1,0 +1,19 @@
+{
+  "multipliers": [
+    1,
+    2
+  ],
+  "negative_masses": [
+    "1/4",
+    0,
+    "3/4"
+  ],
+  "problem_sha256": "9e488f26642451f03bee8b7cdbabfd5c66547020baa91f55ed717ecaf15a7e2b",
+  "schema": "ns.picone.joint-source-certificate.v1",
+  "values": [
+    1,
+    2,
+    1,
+    0
+  ]
+}
