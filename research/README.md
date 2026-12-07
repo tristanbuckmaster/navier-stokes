@@ -97,3 +97,9 @@
 
 - `NS-52_ENERGY_BOUND_PRESSURE_QUADRUPOLE_20261207.md` proves the sharp PSD stress inequality `|3 omega^T S omega-tr(S)| <= 2 tr(S)=4E`. Combined with NS-51, the compact-stress leading pressure quadrupole is bounded by `E/(pi r^3)`. The coefficient is therefore uniform along energy-bounded trajectories wherever the multipole expansion is valid.
 - Regression: `python3 research/test_ns52_energy_bound_pressure_quadrupole.py -v`; four exact-rational tests pass. The bound does not control local pressure gradients or vortex stretching; the compact-support far-field remainder is not generalized to arbitrary positive-time solutions.
+
+
+### 2026-12-07 NS-53 energy-controlled pressure-quadrupole gradient
+
+- `NS-53_PRESSURE_QUADRUPOLE_GRADIENT_ENERGY_BOUND_20261207.md` proves the sharp far-field estimates `|p2|<=E/(pi r^3)` and `|grad p2|<=3E/(pi r^4)` from positive-semidefinite integrated stress. For compact support, the differentiated remainder is `O(R||T||1/r^5)`.
+- Regression: `python3 research/test_ns53_pressure_quadrupole_gradient_energy_bound.py -v`; four exact-rational checks pass. This controls only the far-field quadrupole, not pressure gradients in the singular core or vortex stretching.
