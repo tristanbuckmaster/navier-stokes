@@ -77,7 +77,16 @@ with a nonnegative, integrable or otherwise Picone-admissible debt \(D(t)\), and
 **Conclusion:** NS-11-S5 identifies a precise failure mode of a tempting pointwise sign argument and narrows the Q5 closure problem to a genuinely dynamical gradient-coupling estimate. It does not close that estimate or prove blow-up.
 
 
-## 5. Sharp coercive remainder when a positive barrier is available
+## 5. Pointwise remainder and the obstruction to a global centered barrier
+
+**Correction (NS-11-CENTERED-CURVATURE-20261207):** the coefficient here is
+centered: `a=A+m=A-<A>_4`, hence `<a>_4=0`. A bound `a>=a_0>0` on the
+full quartic-weight support is impossible whenever `Z>0`. Even `a>=0`
+forces `a=0` almost everywhere for that weight. The local algebra below
+is valid on the positive-a set; its previously proposed global barrier
+cannot be supplied by a trajectory. The integrated centered-curvature
+replacement is proved in
+[NS-11_CENTERED_CURVATURE_RECEIVER_20261207.md](NS-11_CENTERED_CURVATURE_RECEIVER_20261207.md).
 
 Although the quadratic form is indefinite, for \(a>0\) it has the exact completed-square decomposition
 \[
@@ -86,13 +95,13 @@ Q_a(X,Y)=12a\left|Y+\frac{X}{3a}\right|^2-\frac{4}{3a}|X|^2.
 }
 \tag{4}
 \]
-This identity is valid in every spatial dimension and is sharp: equality in the lower bound is attained at \(Y=-X/(3a)\). Therefore, if a genuine trajectory estimate supplies \(a(t,x)=A(t,x)+m(t)\ge a_0>0\), then
+This identity is valid in every spatial dimension and is sharp: equality in the lower bound is attained at \(Y=-X/(3a)\). On any region where \(a(t,x)=A(t,x)+m(t)\ge a_0>0\), it gives
 \[
 Q_a(X,Y)\ge-\frac{4}{3a_0}|X|^2
 =-\frac{4}{3a_0}\eta^4|\nabla A|^2.
 \tag{5}
 \]
-After integration, the viscous debt is bounded below by
+Applying this estimate globally would formally give
 \[
 \mathcal V(t)\ge-\frac{4\nu}{3a_0 Z(t)}\int\eta^4|\nabla A|^2\,d\mu_5.
 \tag{6}
@@ -100,5 +109,8 @@ After integration, the viscous debt is bounded below by
 **Global feasibility correction (NS-11-CURVATURE).** For this normalized quartic mean, \(\langle A+m\rangle_4=0\). Therefore a barrier \(A+m\ge a_0>0\) almost everywhere for the quartic weight is impossible: averaging would give \(0\ge a_0\). Equations (4)–(6) are valid conditional algebra, but the global positive-barrier route in this section is vacuous. A local positive region would require estimates for its complement and cutoff terms. See `NS-11-CURVATURE_WHOLE_VISCOUS_VARIANCE_DEBT_20261207.md` for a whole-viscosity covariance identity that imposes no such barrier.
 
 The completed square remains useful on a local region where a positive lower barrier is established. Applying that barrier globally to this centered observable cannot close the PDE estimate, because the required global hypothesis is impossible. A localized application must estimate the complementary region and any cutoff terms, together with the pressure/swirl contribution on the same trajectory. If the local barrier approaches zero, the coefficient \(1/a_0\) degenerates. The whole-viscosity covariance estimate in NS-11-CURVATURE provides a different conditional receiver without a positive centered-strain barrier.
+The independent centered receiver in `NS-11_CENTERED_CURVATURE_RECEIVER_20261207.md` writes the same debt as `7 Var_4(A)+V >= -nu^2 H/28`, supplies an exact rational bridge to the signed Picone witness checker, and states the required spatial and PDE boundary assumptions. Pressure/swirl and curvature bounds still must hold on the same actual trajectory.
 
-The exact checker now also verifies the completed-square identity and the sharp equality case over rational samples. This strengthens the algebraic diagnosis but does not supply either PDE estimate.
+The original exact checker still verifies the pointwise completed-square
+identity and its sharp equality case. Those arithmetic facts do not make
+the impossible global centered-barrier hypothesis attainable.
