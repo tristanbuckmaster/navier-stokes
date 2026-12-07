@@ -33,7 +33,7 @@ Q_a(X,Y)=8X\cdot Y+12a|Y|^2.
 \]
 In one aligned spatial direction, its symmetric matrix is
 \[
-\begin{pmatrix}0&4\4&12a\end{pmatrix},
+\begin{pmatrix}0&4\\4&12a\end{pmatrix},
 \qquad \det=-16<0.
 \]
 Thus it is indefinite for every real value of \(a\), including \(a>0\). In particular, positivity of \(A+m\) alone cannot make the combined viscous integrand nonnegative.
