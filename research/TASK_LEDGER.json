@@ -913,6 +913,18 @@
       "artifact": "moana-kernel/packs/navier_stokes/c2_pressure_tail/verify.py",
       "checker": "moana-kernel/tests/test_c2_pressure_tail.py",
       "notes": "Exact-rational scalar pack for C1=2K1M1+K2M0+K0M2+M1^2+M0M2 and rational upper (21/4)C1 > 3sqrt(3)C1. Validates canonical rational input syntax and delta>0, R0>=1; explicitly marks input seminorms, profile, orthogonal recurrence and PDE residual unverified and blowup_claim=false. One-thread low-priority preflight-only manifest, network/native build/remote dispatch disabled. Focused 12/12 and full Moana 190/190 tests pass in normal, -O, -OO. Does not enable fleet dispatch."
+    },
+    {
+      "id": "NS-45",
+      "priority": "P1",
+      "title": "Test higher DSS pressure resonance cancellation against solenoidal subleading tails",
+      "status": "in_progress",
+      "branch": "research/NS-45-higher-resonant-solenoidal-cross-stress-20261207",
+      "base_sha": "0444a15ad1aeeee8b65edf413ea220bcdf4bc4e6",
+      "evidence_level": "R1",
+      "artifact": "research/NS-45_HIGHER_RESONANT_SOLENOIDAL_CROSS_STRESS_20261207.md",
+      "checker": "research/test_ns45_quadrupole_resonance.py",
+      "notes": "Exact exterior model: a divergence-free degree -1 swirl tail V=a/r^2 and degree -2 correction U=a/r^3 have a cross-stress source with nonzero degree-two coefficient h2=-20/3 at radial exponent delta=1, exactly the ell=2 resonance. The induced resonant pressure is -(4/3)r^-3 log(r)P2(z/r). Exact-rational pointwise regression passes normal/-O/-OO. R1 model calculation only: fields are singular at the origin and do not form a smooth finite-energy DSS profile; actual candidate-profile coefficient, core matching and blow-up remain open."
     }
   ],
   "evidence_levels": [
@@ -924,5 +936,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:05:30Z"
+  "last_updated": "2026-12-07T02:18:00Z"
 }

@@ -52,3 +52,9 @@
 - `NS-42_ALL_DEGREE_RADIAL_PRESSURE_RESOLVENT_20261207.md` factors the homogeneous pressure denominator as `(delta+1-ell)(delta+ell+2)`, identifies the complete nonnegative resonance ladder `delta=ell-1`, and proves a uniform two-angular-derivative `H^s(S2) -> H^(s+2)(S2)` estimate on compact radial-exponent sets separated from that ladder. At resonance it gives the exact logarithmic particular solution.
 - Regression: `check_ns41_all_degree_radial_pressure_resolvent.py`; exact-rational factorization, resonance, low/high spectral split and logarithmic coefficient checks.
 - Evidence: R1 conditional scalar/spectral theorem. The actual nonlinear pressure coefficients, global harmonic pressure, core matching, DSS profile and smooth-data blow-up remain unproved.
+
+### 2026-12-07 NS-45 higher resonant solenoidal cross-stress
+
+- `NS-45_HIGHER_RESONANT_SOLENOIDAL_CROSS_STRESS_20261207.md` gives an exact divergence-free degree -1/-2 exterior velocity pair whose cross-stress excites the degree-two pressure resonance at `delta=1`, with nonzero quadrupole coefficient `h2=-20/3` and resonant pressure `-(4/3) r^-3 log(r) P2(z/r)`.
+- `test_ns45_quadrupole_resonance.py` checks the double-divergence cross-stress and quadrupole decomposition at exact rational points; normal, `-O`, and `-OO` runs pass.
+- Evidence: R1 model calculation. This disproves automatic cancellation for arbitrary solenoidal leading/subleading tails, not the candidate DSS construction; the actual profile coefficient and core matching remain open.
