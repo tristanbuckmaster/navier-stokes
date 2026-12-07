@@ -261,3 +261,15 @@ Evidence boundary: Q5 has useful analytic and exact-rational subresults, but no 
 ### NS-11-S5 Q5 viscous debt receiver refinement (2026-12-07)
 
 The combined quartic Riccati viscous quadratic form is indefinite pointwise, with determinant -16. A sharp completion of the square gives, when a=A+m>0, (Q_a=12a|Y+X/(3a)|^2-4|X|^2/(3a)). If the actual trajectory supplies a uniform barrier a>=a0>0, the residual is bounded below by (-4|X|^2/(3a0)), where (X=\eta^2\nabla A). This converts the sign problem into a weighted strain-gradient debt, but does not prove the barrier or its integral bound. Six exact-rational tests pass in normal, -O and -OO modes. No blow-up result follows.
+
+## 2026-12-07 — NS-11-S6 Q5 material-pressure reformulation
+
+The mixed viscous term in the Q5 quartic Riccati identity can be integrated by parts and rewritten using the lifted radial-strain equation:
+
+\[(8\nu/Z)\int \eta^3\nabla A\cdot\nabla\eta=-2\langle\nu\Delta_5A\rangle_4=-2\langle D_tA+A^2-\eta^2+\Pi\rangle_4.\]
+
+The equivalent quartic identity is
+
+\[m'=m^2+7\operatorname{Var}_4(A)+\langle-2D_tA-2A^2+\eta^2-\Pi\rangle_4+\frac{12\nu}{Z}\int(A+m)\eta^2|\nabla\eta|^2.\]
+
+This is exact bookkeeping, not a closure: pressure and the material derivative remain in the same-trajectory debt. See `research/NS-11-S6_QUARTIC_MATERIAL_PRESSURE_REWRITE_20261207.md`. Four exact-rational regression tests pass in normal, `-O`, and `-OO` modes. No blow-up theorem is established.

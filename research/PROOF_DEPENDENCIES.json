@@ -430,6 +430,10 @@
         {
           "id": "quartic_viscous_pointwise_sign_obstruction_NS11S5",
           "status": "proved_R1_exact_algebra_R2_rational_regression; PDE_gradient_coupling_unresolved"
+        },
+        {
+          "id": "quartic_mixed_viscous_material_pressure_rewrite_NS11S6",
+          "status": "proved_R1_exact_identity_R2_rational_regression; material_derivative_pressure_debt_unclosed"
         }
       ],
       "edges": [
@@ -479,6 +483,10 @@
         ],
         [
           "quartic_viscous_pointwise_sign_obstruction_NS11S5",
+          "coupled_Riccati_Fisher_feedback"
+        ],
+        [
+          "quartic_mixed_viscous_material_pressure_rewrite_NS11S6",
           "coupled_Riccati_Fisher_feedback"
         ]
       ]

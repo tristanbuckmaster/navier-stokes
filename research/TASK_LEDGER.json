@@ -1907,7 +1907,7 @@
       "parent_task": "NS-11",
       "priority": "P1",
       "title": "Establish sharp pointwise obstruction and debt receiver for Q5 quartic viscous term",
-      "status": "in_review",
+      "status": "merged_R2",
       "branch": "research/NS-11-S5-quartic-viscous-covariance-obstruction-20261207-rebase",
       "base_sha": "5be3ccc09245ff6a6ba1b3ab4ba327e141d00aae",
       "evidence_level": "R1 pointwise algebraic obstruction / R2 exact-rational regression",
@@ -1922,7 +1922,9 @@
       "validation": "Six exact-rational tests pass in normal, -O and -OO modes; py_compile, JSON parsing and git diff --check pass. Added the sharp completed-square receiver Q_a >= -4|X|^2/(3a0) conditional on a=A+m>=a0>0; the required barrier and weighted strain-gradient debt remain unproved.",
       "notes": "For the quartic-moment Riccati identity, the combined viscous pointwise integrand is Q_a(X,Y)=8 X·Y+12a|Y|^2 with X=eta^2 grad A, Y=eta grad eta, a=A+m. Its 2x2 aligned-direction matrix has determinant -16 for every a; the exact witness Y=e, X=-(3a/2+1)e gives Q=-8. Therefore no pointwise nonnegativity argument can follow from a lower bound on A+m alone. This is an algebraic obstruction only: it does not show PDE gradients are independently realizable and does not rule out integrated PDE cancellations or trajectory-level estimates. The remaining Q5 requirement is a same-trajectory bound for the full viscous term together with pressure/swirl debt. Sharp completion: for a>0, Q_a=12a|Y+X/(3a)|^2-4|X|^2/(3a), so a same-trajectory barrier a>=a0>0 yields Q_a>=-4|X|^2/(3a0). This is only a debt receiver; the barrier and weighted integral bound remain open.",
       "pr": 1504,
-      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1504"
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1504",
+      "merge_sha": "7ff7db8d90680028458d58414adeb97ca882bf84",
+      "merged_at": "2026-12-07T05:09:03Z"
     },
     {
       "id": "NS-11-SIGNED",
@@ -1978,6 +1980,28 @@
       "checker": "moana-kernel/tests/test_runtime_aggregate_resources.py",
       "validation": "21 runtime tests pass; independent review and exact four-blob match.",
       "notes": "Fixes per-lease-only overbooking under raised concurrency. Expiry reclaims accounting capacity, not physical process resources. No dispatch or native hot swap enabled."
+    },
+    {
+      "id": "NS-11-S6",
+      "parent_task": "NS-11",
+      "priority": "P1",
+      "title": "Rewrite the Q5 quartic Riccati mixed-viscous term using the radial-strain equation",
+      "status": "in_review",
+      "branch": "research/NS-11-S6-material-pressure-rewrite-20261207",
+      "base_sha": "10e59b0243f6c1e54509aa3feed940b26783f0b9",
+      "evidence_level": "R1 exact PDE bookkeeping identity / R2 exact-rational algebra regression",
+      "artifact": "research/NS-11-S6_QUARTIC_MATERIAL_PRESSURE_REWRITE_20261207.md",
+      "checker": "research/test_ns11_s6_quartic_material_pressure_rewrite.py",
+      "related_tasks": [
+        "NS-11",
+        "NS-11-S5",
+        "NS-11-S4",
+        "NS-83"
+      ],
+      "validation": "Four exact-rational tests pass in normal, -O and -OO modes; py_compile, JSON parsing and git diff --check pass.",
+      "notes": "Integration by parts rewrites (8 nu/Z) int eta^3 grad A dot grad eta as -2<nu Delta_5 A>_4. Using nu Delta_5 A=D_t A+A^2-eta^2+Pi, the quartic Riccati identity becomes m'=m^2+7 Var_4(A)+<-2D_t A-2A^2+eta^2-Pi>_4+(12nu/Z)int(A+m)eta^2|grad eta|^2. This is an exact alternate accounting form, not a closure: material derivative and pressure remain, and a same-trajectory lower bound for the full debt is still missing.",
+      "pr": 1507,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1507"
     }
   ],
   "evidence_levels": [
@@ -1989,5 +2013,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T05:08:26Z"
+  "last_updated": "2026-12-07T05:12:12Z"
 }
