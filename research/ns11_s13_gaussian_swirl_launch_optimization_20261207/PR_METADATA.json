@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "task_id": "NS-11-S13",
+  "title": "NS-11-S13: optimize the Gaussian Q5 Riccati launch over swirl amplitude",
+  "base_branch": "main",
+  "base_sha": "9a26de176d02084333c592380456c6b23a6eb36d",
+  "head_branch": "research/NS-11-S13-gaussian-swirl-launch-optimization-20261207",
+  "merge_method": "merge",
+  "note": "Task metadata registration in TASK_LEDGER.json and PROOF_DEPENDENCIES.json is deferred to a follow-up metadata PR to avoid colliding with concurrent open ledger/graph PRs."
+}
