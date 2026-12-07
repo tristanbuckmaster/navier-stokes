@@ -152,3 +152,9 @@
 - NS-69 derives the exact degreewise pressure-value resolvent norm for arbitrary unitary monodromy. Boundedness is equivalent to the degreewise gap condition sup_l (1+l)^(sigma-1)/delta_l < infinity.
 - The theorem recovers periodic, rational-rotation and irrational-rotation cases, and explicitly handles nontrivial degree-zero phases.
 - Regression: test_ns69_unitary_monodromy_gap_profile.py uses exact rational arithmetic for modewise bounds, sharpness, rational rotations and the degree-zero counterexample. This is an abstract scalar resolvent theorem, not a profile or blow-up construction.
+
+
+### 2026-12-07 NS-07-S4 profile-equation Bogovskii time-decay closure
+
+- DSS_PROFILE_EQUATION_BOGOVSKII_TIME_DECAY_20261206.md derives the canonical Riesz pressure-gradient tail by a four-region kernel split, then uses the DSS profile equation and moving-scale differentiation to obtain annular derivative O(R^-2 log R) and Bogovskii similarity residual O(R^-3/2 log R).
+- The implication is conditional on uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), profile regularity and a canonical Riesz pressure. The spatial tail hypotheses and all downstream profile/gluing/blow-up obligations remain open. This uses the profile equation and canonical Riesz pressure, so it does not contradict the time-oscillation obstruction in PR #1146, which applies to spatial tails alone. The unittest regression uses exact rational exponent arithmetic and remains active under Python -O and -OO.

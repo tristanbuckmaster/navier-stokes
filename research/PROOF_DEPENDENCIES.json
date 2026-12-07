@@ -601,7 +601,7 @@
         },
         {
           "id": "Bogovskii_corrector_time_derivative",
-          "status": "conditional_sigma_gt_1_over_2"
+          "status": "conditional_R1_NS-07-S4; sigma>1/2 implication closed under profile tails"
         },
         {
           "id": "transition_annulus_nonlinear_matching",
@@ -621,7 +621,7 @@
         },
         {
           "id": "profile_equation_Bogovskii_time_decay",
-          "status": "branch_pushed_review_pending_NS-07-S4"
+          "status": "conditional_R1_NS-07-S4; spatial-tail hypotheses open"
         },
         {
           "id": "canonical_pressure_gradient_tail_constant",
