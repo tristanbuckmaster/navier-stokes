@@ -1488,6 +1488,96 @@
       "notes": "Adds active-lease gates to drain/retire/rollback, content-addressed SHA-256 artifact verification, source Git revision and schema metadata, and host-supplied CPU/memory ceilings. Zig core remains a preflight/state-machine scaffold: no Ed25519 trust-anchor verification, dynamic loader, signed worker lease, AWS route verification or live X24 dispatch is implemented."
     },
     {
+      "id": "NS-75",
+      "priority": "P1",
+      "title": "Exclude finite angular-polynomial stationary axisymmetric degree-minus-one profiles and audit the Landau infinite-mode base",
+      "status": "in_review",
+      "branch": "research/NS-75-landau-profile-obstruction-20261207",
+      "base_sha": "a69c924eca33c27a32d0b2294fdd4e33ab257c2d",
+      "evidence_level": "R1 analytical obstruction / R2 exact-rational regression",
+      "artifact": "research/NS-75_FINITE_HARMONIC_OBSTRUCTION_AND_LANDAU_BASE_20261207.md",
+      "checker": "research/test_ns75_landau_profile_harmonic_obstruction.py",
+      "related_tasks": [
+        "NS-65",
+        "NS-66",
+        "NS-67",
+        "NS-68",
+        "NS-71"
+      ],
+      "validation": "Five exact-rational regression tests pass in normal, -O and -OO modes; git diff --check passes.",
+      "notes": "For a smooth stationary axisymmetric degree -1 profile, the angular-momentum equation and axis regularity force swirl to vanish. The meridional profile equation has no nonzero finite polynomial angular solution by a leading-degree mismatch. The Landau family supplies an exact rational infinite-mode stationary profile on R3\\{0}, but carries a nonzero point force distributionally and is not smooth at the origin or finite-energy. This is a restricted stationary-ansatz obstruction, not an exclusion of time-dependent DSS profiles and not a blow-up construction."
+    },
+    {
+      "id": "NS-76",
+      "priority": "P1",
+      "title": "Derive a positive exact series and rational enclosures for the Landau point-force coefficient",
+      "status": "in_review",
+      "branch": "research/NS-76-landau-point-force-series-20261207",
+      "base_sha": "3db0c4c8aec39d4bfce0d461c26f38624af9b49a",
+      "evidence_level": "R1 analytic identity and bounds / R2 exact-rational enclosure regression",
+      "artifact": "research/NS-76_LANDAU_POINT_FORCE_POSITIVE_SERIES_20261207.md",
+      "checker": "research/test_ns76_landau_point_force_series.py",
+      "related_tasks": [
+        "NS-75",
+        "NS-67",
+        "NS-41"
+      ],
+      "validation": "Six exact-rational tests pass in normal, -O and -OO modes; JSON parsing and staged git diff --check pass.",
+      "notes": "For x=1/A in (0,1), beta(A)/(16pi)=sum_{n>=1}(4/3-1/(2n+1))x^(2n-1). This proves strict positivity and yields 16pi/A < beta(A) < 64pi A/(3(A^2-1)), with exact geometric tail enclosures. Quantifies the Landau distributional point-force defect; does not remove forcing or construct an unforced smooth finite-energy profile."
+    },
+    {
+      "id": "NS-77",
+      "priority": "P1",
+      "title": "Classify the Landau homogeneous profile in strong and weak Lorentz spaces",
+      "status": "in_review",
+      "branch": "research/NS-77-landau-weak-l3-profile-classification-20261207",
+      "base_sha": "ee3a83c59bb931e3363fd0e9199179151b86c55a",
+      "evidence_level": "R1 analytic radial/Lorentz identities / R2 exact-rational scaling regression",
+      "artifact": "research/NS-77_LANDAU_WEAK_L3_PROFILE_CLASSIFICATION_20261207.md",
+      "checker": "research/test_ns77_landau_weak_l3_classification.py",
+      "related_tasks": [
+        "NS-75",
+        "NS-76",
+        "NS-07-S17",
+        "NS-43"
+      ],
+      "validation": "Six exact-rational tests pass in normal, -O and -OO modes; task ledger and proof graph parse as JSON.",
+      "notes": "For U=r^-1 V(omega), radial integration gives local Lp iff p<3 at zero and exterior Lp iff p>3 at infinity; strong L3 diverges logarithmically and L2 diverges linearly at infinity. Exact distribution function is |{|U|>lambda}|=M3/(3lambda^3), so the weak-L3 quasi-norm cubed is M3/3. This classifies the Landau base, not an unforced blow-up solution."
+    },
+    {
+      "id": "NS-07-S29",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Build curl-based certificate for the projected Bogovskii phase derivative",
+      "status": "in_review",
+      "branch": "research/NS-07-S29-curl-certificate-for-projected-phase-derivative-20261207",
+      "base_sha": "d3215e16aa6828b27b3a7471fcf498bb1d1ccb16",
+      "evidence_level": "R1",
+      "artifact": "research/NS07_S29_CURL_CERTIFICATE_PROJECTED_BOGOVSKII_PHASE_20261207.md",
+      "checker": "research/check_ns07_s29_curl_certificate.py",
+      "validation": "8 Fourier-mode and dual-witness checks pass in normal, -O and -OO modes; py_compile; git diff --check.",
+      "notes": "Use the exact identity ||P F||_2 = ||curl F||_{dot H^-1} to replace the nonlocal Leray projection of F=partial_s b_tilde by a curl norm. A compactly supported H1 dual witness gives a rigorous positive lower bound from one interval-certified pairing. For the S28 leading term, the pressure-only case is equivalent to phase-independent curl of the rescaled Bogovskii corrector. This is a certificate method; actual profile/corrector data are not yet evaluated.",
+      "pr": 1437,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1437"
+    },
+    {
+      "id": "NS-78",
+      "priority": "P1",
+      "title": "Reconcile laboratory-frame and co-rotating Floquet averages for rotation-twisted DSS momentum defects",
+      "status": "in_review",
+      "branch": "research/NS-78-floquet-average-gauge-equivalence-20261207",
+      "base_sha": "8d93ab80f84e7f6e58a0fe148fad51fd5e5651ea",
+      "evidence_level": "R1 exact conditional gauge identities",
+      "artifact": "research/NS-78_FLOQUET_AVERAGING_GAUGE_EQUIVALENCE_20261207.md",
+      "related_tasks": [
+        "NS-36"
+      ],
+      "notes": "Derives the unweighted laboratory endpoint defect (Q-I)F(0)/P and the weighted co-rotating generator term Omega*Ftilde_bar from two distinct averages of the full projected equation. Shows they must not be substituted or double-counted; all nonlinear and pressure coefficients transform with the velocity coefficient. Conditional mode identity only; no DSS profile or blow-up theorem.",
+      "pr": 1444,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1444",
+      "validation": "Task ledger JSON parses; git diff --check passes; manual exact derivation verifies the unweighted and weighted period identities separately. No numerical or PDE profile computation was run."
+    },
+    {
       "id": "NS-60-S2",
       "parent": "NS-60",
       "priority": "P1",
@@ -1502,7 +1592,7 @@
         "NS-60-S1",
         "NS-70"
       ],
-      "notes": "For smooth divergence-free E in the finite kinetic-energy class, define m(s)=r^3 c_E(r) and q=m\\u2032-2m. Proves the exact full-ball defect identity H_R=-q(log R)/2 and the finite-energy convergence criterion: H_R converges iff m converges and m\\u2032 tends to zero. The sharp angular constant 4pi/3 is attained by the radial witness; the weighted radial-moment L2 bound excludes the e^(2s) homogeneous ODE mode when q converges, so pointwise boundedness of m is not an extra hypothesis. Gives a quantitative terminal-kernel bound and a smooth curl counterexample with m convergent but m\\u2032 oscillatory; also gives an energy-class example with unbounded m and divergent defect. 11 structural regression tests pass in normal, -O and -OO modes. This is a compatibility criterion only; no actual DSS profile tail or blow-up is established.",
+      "notes": "For smooth divergence-free E in the finite kinetic-energy class, define m(s)=r^3 c_E(r) and q=m\u2032-2m. Proves the exact full-ball defect identity H_R=-q(log R)/2 and the finite-energy convergence criterion: H_R converges iff m converges and m\u2032 tends to zero. The sharp angular constant 4\u03c0/3 is attained by the radial witness; the weighted radial-moment L2 bound excludes the e^(2s) homogeneous ODE mode when q converges, so pointwise boundedness of m is not an extra hypothesis. Gives a quantitative terminal-kernel bound and a smooth curl counterexample with m convergent but m\u2032 oscillatory; also gives an energy-class example with unbounded m and divergent defect. 12 structural regression tests pass in normal, -O and -OO modes. This is a compatibility criterion only; no actual DSS profile tail or blow-up is established.",
       "pr": 1417
     }
   ],
@@ -1515,5 +1605,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07"
+  "last_updated": "2026-12-07T04:05:08Z"
 }

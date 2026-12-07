@@ -1112,6 +1112,130 @@
       ]
     },
     {
+      "id": "stationary-axisymmetric-degree-minus-one-obstruction",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "axisymmetric_stationary_swirl_vanishes",
+          "status": "R1_derived_from_angular_momentum_ODE_and_axis_regularity"
+        },
+        {
+          "id": "finite_polynomial_meridional_profile_obstruction",
+          "status": "R1_leading_degree_mismatch_R2_exact_rational_regression"
+        },
+        {
+          "id": "landau_infinite_mode_stationary_base",
+          "status": "R1_exact_formula_and_profile_equation_regression"
+        },
+        {
+          "id": "landau_point_force_and_origin_singularity",
+          "status": "established_distributional_Landau_structure; not_unforced_smooth_data"
+        },
+        {
+          "id": "time_dependent_DSS_or_core_outer_matching",
+          "status": "open"
+        }
+      ],
+      "edges": [
+        [
+          "axisymmetric_stationary_swirl_vanishes",
+          "finite_polynomial_meridional_profile_obstruction"
+        ],
+        [
+          "finite_polynomial_meridional_profile_obstruction",
+          "landau_infinite_mode_stationary_base"
+        ],
+        [
+          "landau_infinite_mode_stationary_base",
+          "landau_point_force_and_origin_singularity"
+        ],
+        [
+          "landau_point_force_and_origin_singularity",
+          "time_dependent_DSS_or_core_outer_matching"
+        ]
+      ]
+    },
+    {
+      "id": "landau-point-force-positive-series",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "landau_distributional_force_formula",
+          "status": "classical_formula_from_Korolev_Sverak_2011"
+        },
+        {
+          "id": "landau_force_positive_series",
+          "status": "R1_exact_artanh_series_identity"
+        },
+        {
+          "id": "landau_force_two_sided_bounds",
+          "status": "R1_strict_bounds_R2_fraction_regression"
+        },
+        {
+          "id": "landau_force_zero_at_finite_parameter",
+          "status": "excluded_by_strict_positive_lower_bound"
+        },
+        {
+          "id": "smooth_unforced_profile_matching",
+          "status": "open"
+        }
+      ],
+      "edges": [
+        [
+          "landau_distributional_force_formula",
+          "landau_force_positive_series"
+        ],
+        [
+          "landau_force_positive_series",
+          "landau_force_two_sided_bounds"
+        ],
+        [
+          "landau_force_two_sided_bounds",
+          "landau_force_zero_at_finite_parameter"
+        ],
+        [
+          "landau_force_zero_at_finite_parameter",
+          "smooth_unforced_profile_matching"
+        ]
+      ]
+    },
+    {
+      "id": "landau-critical-weak-l3-energy-class-obstruction",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "degree_minus_one_radial_integrability",
+          "status": "R1_exact_polar_coordinate_identity_R2_exponent_regression"
+        },
+        {
+          "id": "degree_minus_one_weak_l3_distribution",
+          "status": "R1_exact_distribution_formula_R2_rational_regression"
+        },
+        {
+          "id": "landau_not_energy_class",
+          "status": "follows_from_linear_L2_exterior_growth"
+        },
+        {
+          "id": "smooth_finite_energy_matching",
+          "status": "open"
+        }
+      ],
+      "edges": [
+        [
+          "degree_minus_one_radial_integrability",
+          "landau_not_energy_class"
+        ],
+        [
+          "degree_minus_one_weak_l3_distribution",
+          "landau_not_energy_class"
+        ],
+        [
+          "landau_not_energy_class",
+          "smooth_finite_energy_matching"
+        ]
+      ]
+    },
+    {
       "id": "DSS-momentum-tail-compatibility",
       "priority": "P1",
       "nodes": [
@@ -1147,14 +1271,14 @@
       "edges": [
         [
           "divergence_free_degree_minus_three_endpoint",
-          "bounded_nonperiodic_radial_moment_criterion"
+          "finite_energy_nonperiodic_radial_moment_criterion"
         ],
         [
           "periodic_logradial_moment_obstruction",
-          "bounded_nonperiodic_radial_moment_criterion"
+          "finite_energy_nonperiodic_radial_moment_criterion"
         ],
         [
-          "bounded_nonperiodic_radial_moment_criterion",
+          "finite_energy_nonperiodic_radial_moment_criterion",
           "candidate_profile_radial_moment_control"
         ],
         [

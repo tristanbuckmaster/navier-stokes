@@ -5,6 +5,8 @@ These tests check rational ODE identities, the divergence cancellation in
 the curl witness, and exact subsequence limits. They are not PDE simulations.
 """
 from fractions import Fraction
+import json
+from pathlib import Path
 import unittest
 
 
@@ -115,6 +117,22 @@ class RadialMomentCriterionTests(unittest.TestCase):
         homogeneous_mode_weighted_power = 4 - 4
         self.assertEqual(homogeneous_mode_weighted_power, 0)
         self.assertGreaterEqual(homogeneous_mode_weighted_power, -1)
+
+    def test_dependency_route_edges_reference_declared_nodes(self):
+        # Keep the proof ledger's downstream DSS matching route internally
+        # consistent: every edge endpoint must name a declared node.
+        graph_path = Path(__file__).with_name("PROOF_DEPENDENCIES.json")
+        graph = json.loads(graph_path.read_text(encoding="utf-8"))
+        route = next(
+            item for item in graph["routes"]
+            if item.get("id") == "DSS-momentum-tail-compatibility"
+        )
+        node_ids = [node["id"] for node in route["nodes"]]
+        self.assertEqual(len(node_ids), len(set(node_ids)))
+        declared = set(node_ids)
+        for source, target in route["edges"]:
+            self.assertIn(source, declared)
+            self.assertIn(target, declared)
 
 
 if __name__ == "__main__":

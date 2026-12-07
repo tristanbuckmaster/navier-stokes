@@ -1,35 +1,61 @@
-# Period-averaged l=1 poloidal profile equation and momentum-defect source coefficient
+# Period-averaged l=1 poloidal profile equation and the momentum-defect source coefficient
 
 Date: 2026-12-07
-Status: exact conditional mode identity; source asymptotics not established for the claimed profile.
+Status: exact conditional mode identity; source asymptotics not yet established for the claimed profile.
 
-Assume an ordinary P-periodic smooth divergence-free profile solves
+## 1. Projection and profile equation
+
+Assume an ordinary \(P\)-periodic smooth divergence-free profile solves
 \[
 \partial_sW-\nu\Delta W+(W\cdot\nabla)W
 +\frac{W+y\cdot\nabla W}{2}+\nabla q=0.
 \]
-For a fixed unit vector a, project the radial component onto \(Y_1=a\cdot\omega\). Its degree-one poloidal component is
+For a fixed unit vector \(a\), project the radial component onto \(Y_1(\omega)=a\cdot\omega\). Write the degree-one poloidal component as
 \[
-W_{1p}=f(s,r)(a\cdot\omega)\omega+g(s,r)\nabla_S(a\cdot\omega),
-\quad g=f+\frac r2 f_r,
+W_{1p}=f(s,r)(a\cdot\omega)\omega
++g(s,r)\nabla_S(a\cdot\omega),
+\quad
+g=f+\frac r2\partial_rf,
 \]
-by incompressibility.
+where the last equality is the divergence-free constraint.
 
-Let \(n_1\) and \(q_1\) be the scalar \(Y_1\) coefficients of the radial projections of \((W\cdot\nabla)W\) and \(q\). The radial vector-Laplacian identity is
+Let \(n_1(s,r)\) and \(q_1(s,r)\) denote the scalar \(Y_1\) coefficients of the radial projections of \((W\cdot\nabla)W\) and \(q\), respectively. The radial vector-Laplacian identity for this solenoidal \(l=1\) mode is
 \[
-(\Delta W_{1p})_r=(f_{rr}+4f_r/r)Y_1,
+(\Delta W_{1p})_r=
+\left(\partial_r^2f+\frac4r\partial_rf\right)Y_1.
 \]
-and the radial similarity drift is \(\tfrac12(rf)_rY_1\). Hence the exact projected equation is
+The radial similarity drift is
 \[
-\partial_sf-\nu(f_{rr}+4f_r/r)+n_1+\tfrac12(rf)_r+(q_1)_r=0.
+\frac12(W_{1p}+y\cdot\nabla W_{1p})_r
+=\frac12(f+r\partial_rf)Y_1
+=\frac12\partial_r(rf)Y_1.
+\]
+Thus the exact projected radial equation is
+\[
+\partial_sf-\nu\left(f_{rr}+\frac4r f_r\right)
++n_1+\frac12(rf)_r+(q_1)_r=0.
 \]
 
-For ordinary P-periodicity, period averaging gives
+## 2. Period average
+
+For \(P\)-periodic coefficients, define
 \[
-\boxed{(r\bar f)'=2\nu(\bar f''+4\bar f'/r)-2(\bar n_1+\bar q_1').}
+\bar f(r)=P^{-1}\int_0^P f(s,r)\,ds,
+\quad
+\bar n_1(r)=P^{-1}\int_0^P n_1(s,r)\,ds,
+\quad
+\bar q_1(r)=P^{-1}\int_0^P q_1(s,r)\,ds.
+\]
+The time derivative averages to zero, giving
+\[
+\boxed{(r\bar f)'=
+2\nu\left(\bar f''+\frac4r\bar f'\right)
+-2(\bar n_1+\bar q_1').}
 \tag{1}
 \]
-The pressure term is retained and must use the canonical-pressure normalization.
+This is the radial-mode source identity. The pressure term is retained; it cannot be discarded or replaced by a local estimate without a canonical-pressure argument.
+
+## 3. Exact connection to the full-ball defect
 
 The degree-one poloidal full-ball defect is
 \[
@@ -37,42 +63,74 @@ The degree-one poloidal full-ball defect is
 \]
 Using (1),
 \[
-\boxed{\bar M_R^{(1p)}
-=-\frac{4\pi\nu}{3}R^3(\bar f''+4\bar f'/R)a
-+\frac{4\pi}{3}R^3(\bar n_1+\bar q_1')a.}
+\boxed{
+\bar M_R^{(1p)}
+=-\frac{4\pi\nu}{3}R^3
+\left(\bar f''+\frac4R\bar f'\right)a
++\frac{4\pi}{3}R^3(\bar n_1+\bar q_1')a.
+}
 \tag{2}
 \]
-This identifies the exact projected source coefficient needed to close the momentum trace gate.
+The equation therefore identifies the exact source coefficient that must be controlled to close the momentum trace gate.
+
+## 4. Conditional asymptotic consequences
 
 Assume differentiated tail control
 \[
 \bar f=O(r^{-1-\delta}),\quad
 \bar f'=O(r^{-2-\delta}),\quad
-\bar f''=O(r^{-3-\delta}),\quad\delta>0.
+\bar f''=O(r^{-3-\delta}),\qquad \delta>0.
 \]
-Then the viscous term in (1) is \(O(r^{-3-\delta})\). If
-\(\bar n_1+\bar q_1'=O(r^{-3-\epsilon})\) for some \(\epsilon>0\), then
+Then the viscous term in (1) is \(O(r^{-3-\delta})\).
+
+If, in addition,
 \[
-(R\bar f(R))'=O(R^{-3-\min(\delta,\epsilon)}),\quad
-\bar M_R^{(1p)}=O(R^{-\min(\delta,\epsilon)})\to0.
+\bar n_1+\bar q_1'=O(r^{-3-\epsilon})
+\quad\text{for some }\epsilon>0,
 \]
-If instead \(\bar n_1+\bar q_1'=c r^{-3}+o(r^{-3})\), then
-\(\bar M_R^{(1p)}\to(4\pi/3)c\,a\). A nonzero borderline source leaves a constant defect; slower decay can produce growth.
-
-## Nonzero power-tail compatibility
-
-For the explicit ansatz \(f=a r^{-1-\delta}\), \(\delta>0\), the averaged equation gives
+then (1) implies
 \[
-\bar n_1+\bar q_1'
-=\nu a(-1-\delta)(2-\delta)r^{-3-\delta}
-+\frac{\delta a}{2}r^{-1-\delta}.
+(R\bar f(R))'=O(R^{-3-\min\{\delta,\epsilon\}}),
+\quad
+\bar M_R^{(1p)}=O(R^{-\min\{\delta,\epsilon\}})\to0.
 \]
-Thus a nonzero leading coefficient at order \(r^{-1-\delta}\) necessarily carries a source at that same order. It is invalid to infer rapid source decay from the pointwise tail bound alone. The displayed identity already includes the combined nonlinear-plus-pressure source; any cancellation must be proved in that combined coefficient, not assumed by estimating the two pieces separately.
 
-The earlier conditional implication remains valid in its stated direction: if the source is independently shown to decay faster than \(r^{-3}\), and the differentiated tail bounds make the viscous term \(O(r^{-3-\delta})\), then the equation forces \((r\bar f)'\) to decay faster than \(r^{-3}\). Such a profile cannot simultaneously have a nonzero pure \(a r^{-1-\delta}\) leading coefficient. This is a compatibility restriction, not a contradiction to profile existence.
+At the borderline, if
+\[
+\bar n_1+\bar q_1'=c\,r^{-3}+o(r^{-3})
+\quad\text{and}\quad \delta>0,
+\]
+then
+\[
+\bar M_R^{(1p)}\longrightarrow\frac{4\pi}{3}c\,a.
+\]
+A nonzero \(r^{-3}\) source coefficient therefore leaves a nonzero constant momentum defect. Slower source decay can produce growth. This is why the \(r^{-3}\) pressure/nonlinear coefficient must be computed rather than hidden in an \(O(r^{-3})\) estimate.
 
-This derivation assumes ordinary periodicity. A profile periodic up to an orthogonal action requires a co-rotating l=1 coefficient before averaging. The actual source decay has not been established, and the pressure's possible harmonic l=1 tail must be audited. This is a conditional mode identity, not a profile construction or blow-up proof.
+## 5. Nonzero power-tail compatibility
 
-Next task: compute the period-averaged r^-3 coefficient of the projected nonlinear-plus-pressure source for the candidate tail. Prove cancellation or exhibit admissible tail data for which it is nonzero.
+For the explicit averaged ansatz
+\[
+\bar f(r)=a r^{-1-\delta},\qquad \delta>0,
+\]
+identity (1) fixes the combined nonlinear-plus-pressure source rather than merely bounding it:
+\[
+\boxed{\bar n_1+\bar q_1'
+=\nu a(1+\delta)(\delta-2)r^{-3-\delta}
++\frac{\delta a}{2}r^{-1-\delta}.}
+\]
+Indeed, \((r\bar f)'=-\delta a r^{-1-\delta}\) and
+\(\bar f''+4\bar f'/r=a(1+\delta)(\delta-2)r^{-3-\delta}\).
+Thus a nonzero leading coefficient at order \(r^{-1-\delta}\) necessarily carries a combined source at that same order. It is invalid to infer rapid source decay from the pointwise tail bound alone. Any cancellation between convection and pressure must be proved in their combined coefficient.
 
-Regression: `check_dss_l1_source_identity_exact.py` verifies the radial operator coefficients, averaged equation, drift-order source for a nonzero power tail, and the \\(4\\pi c/3\\) borderline defect coefficient using exact rational arithmetic.
+This also clarifies the direction of the earlier conditional implication: if the combined source is independently shown to decay faster than \(r^{-3}\), then a nonzero pure \(a r^{-1-\delta}\) tail is incompatible with the averaged equation. This is a compatibility restriction, not a contradiction to profile existence.
+
+## 6. Limitations
+
+- The derivation assumes ordinary periodicity in \(s\). A profile periodic up to a spatial orthogonal action requires transforming the \(l=1\) coefficient into a co-rotating frame before averaging.
+- The actual decay of \(\bar n_1+\bar q_1'\) has not been established here.
+- The canonical pressure and its possible harmonic \(l=1\) tail must be audited explicitly.
+- This is a mode identity and conditional asymptotic criterion, not a profile construction or blow-up proof.
+
+## 7. Next falsifiable task
+
+Compute the period-averaged \(r^{-3}\) coefficient of the projected nonlinear-plus-pressure source for the candidate tail. Either prove it vanishes (or is cancelled by the viscous coefficient) under the certificate hypotheses, or exhibit admissible tail data for which it is nonzero. This decides whether the full-ball defect tends to zero, a constant, or grows.

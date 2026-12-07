@@ -170,3 +170,10 @@
 
 - `NS-70_LOGPERIODIC_CRITICAL_TAIL_MOMENT_OBSTRUCTION_20261207.md` proves that for an exact log-periodic degree-minus-three solenoidal tail, the exterior momentum defect converges if and only if its degree-one radial moment is constant. It constructs an explicit curl-generated divergence-free log-periodic witness with nonconstant moment and an oscillatory, nonconvergent defect, even though the exterior tail belongs to L2 and L6 with gradient in L2.
 - Regression: `python3 -B -W error -m unittest research/test_ns70_logperiodic_critical_tail_moment.py -v`; seven exact-rational Fourier-multiplier and moment tests pass in normal, `-O`, and `-OO` modes. The criterion is an exterior-tail compatibility condition, not a profile or blow-up theorem.
+
+- [Angle-dependent Floquet transverse-tail criterion](DSS_FLOQUET_ANGLE_DEPENDENT_TRANSVERSE_TAIL_20261207_GPT62.md) gives the exact joint criterion for a family of rotational monodromies, including the near-identity scaling threshold; its exact-rational regression is `check_dss_floquet_angle_dependent_tail_20261207.py`. This is conditional symmetry algebra, not a profile or blow-up theorem.
+- [General orthogonal-isometry Floquet defect](DSS_GENERAL_ORTHOGONAL_FLOQUET_ISOMETRY_20261207_GPT62.md) extends the moving-subspace criterion from proper rotations to the full O(3) isometry class allowed by the formal profile predicates, including reflections; exact-rational matrix checks are in `check_dss_general_orthogonal_floquet_20261207.py`. It does not establish profile existence or blow-up.
+
+### 2026-12-07 NS-78 Floquet averaging gauge equivalence
+
+- `NS-78_FLOQUET_AVERAGING_GAUGE_EQUIVALENCE_20261207.md` reconciles the unweighted laboratory-frame endpoint defect `(Q-I)F(0)/P` with the weighted co-rotating generator term `Omega*Ftilde_bar`. They arise from distinct averages of the full projected equation; neither may be substituted for the other, and nonlinear/pressure coefficients must be transformed together. R1 exact conditional identity only; no profile or blow-up theorem.

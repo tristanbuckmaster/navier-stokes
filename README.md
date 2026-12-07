@@ -221,3 +221,14 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 ## 2026-12-07 research continuation — derivative-free pressure dipole
 
 - `research/NS-55_LOG_PERIODIC_DEGREE_ONE_PRESSURE_VALUE_RESOLVENT_20261207.md` derives a value-only half-line resolvent for the resonant degree-one pressure dipole of a log-periodic divergence-free tail. It integrates the renormalized stress-flux primitive by parts, proves the bound `5 A^2 + B^2 + 2 A B` and `16 R delta` stability, and transfers the existing `O(r^-7/5)` velocity-tail convergence to an `O(r^-12/5)` particular-pressure remainder without assuming derivative convergence. Exact-rational regression: `research/check_ns55_log_periodic_degree_one_pressure_value_resolvent.py`. Combined with NS-50, the global finite-energy dipole must cancel between profile core and outer gluing under the stated C2 hypotheses; constructing that gluing and proving blow-up remain open.
+
+
+## 2026-12-07 research continuation — stationary axisymmetric profile obstruction
+
+- `research/NS-75_FINITE_HARMONIC_OBSTRUCTION_AND_LANDAU_BASE_20261207.md` proves that a smooth stationary axisymmetric degree-minus-one profile must have zero swirl and that its meridional angular profile cannot be a nonzero finite polynomial. The exact Landau family gives an infinite-mode comparison profile on the punctured space, but it is singular at the origin and carries a point force distributionally. Exact-rational regression: `research/test_ns75_landau_profile_harmonic_obstruction.py` (5 tests, normal/-O/-OO). This rules out a restricted stationary finite-harmonic ansatz only; time-dependent DSS profiles, smooth core matching, and unforced blow-up remain open.
+
+
+- `research/NS-76_LANDAU_POINT_FORCE_POSITIVE_SERIES_20261207.md` rewrites the classical Landau point-force coefficient as a strictly positive exact power series in `1/A`, proves two-sided elementary bounds, and supplies exact-rational truncation-tail enclosures. Checker: `research/test_ns76_landau_point_force_series.py`. This quantifies the nonzero distributional forcing carried by the stationary Landau profile; it does not construct an unforced smooth finite-energy solution.
+
+
+- `research/NS-77_LANDAU_WEAK_L3_PROFILE_CLASSIFICATION_20261207.md` gives the exact radial integrability thresholds and the distribution function of any nonzero degree-minus-one profile: it is weak-L3 with exact quasi-norm cubed `M3/3`, but not strong L3 or global L2. This clarifies why the Landau field is critical weak-L3 data, not an admissible finite-energy unforced solution. Checker: `research/test_ns77_landau_weak_l3_classification.py`.
