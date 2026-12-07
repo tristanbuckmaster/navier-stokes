@@ -257,3 +257,8 @@ Q5 is an independent primary research route. The Alpöge–Buckmaster DSS constr
 - It also constructs a smooth divergence-free finite-energy field \(u\) with \(\int(1+|x|)|u|^2<\infty\) whose pressure fails even an \(o(r^{-3})\) quadrupole remainder along a sequence of remote localized swirl bumps. Thus finite energy plus a first moment alone does not imply a uniform pressure far-field expansion.
 - Regression: test_ns54_s1_moment_local_pressure_quadrupole.py; exact-rational structural checks pass in normal, -O, and -OO modes. The parent NS-54 checker also passes in all three modes.
 - Evidence: R1 conditional pressure theorem and explicit field-space obstruction; R2 exact-rational structural/scaling checks. The candidate \(r^{-1}\) DSS velocity tail does not satisfy these outer-tail hypotheses. Actual-solution weighted bounds, transition matching, profile existence, and blow-up remain open.
+
+
+## NS-11-SIGNED: signed variable-coefficient Picone receiver
+
+[Conditional theorem](NS-11-SIGNED_VARIABLE_COEFFICIENT_PICONE_20261207.md) and exact rational P1 witnesses retain favorable source credit. Positive-pivot tridiagonal minimization refuses indefinite matrices; explicit witnesses remain valid. The scalar two-cell fixture gives cost 343/528 and strict margin 53/528. Actual same-trajectory Q5 source envelopes remain unproved.
