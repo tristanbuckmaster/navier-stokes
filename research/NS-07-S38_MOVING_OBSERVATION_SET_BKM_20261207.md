@@ -1,9 +1,9 @@
-# NS-07-S37 — Time-dependent observation-window BKM barrier
+# NS-07-S38 — Time-dependent observation-window BKM barrier
 
 **Date:** 2026-12-07
-**Task:** NS-07-S37 (registered in `research/TASK_LEDGER.json`; PR #1482 open, merge pending)
-**Related work:** fixed-observation-set BKM barriers in PR #1428 and PR #1466. This task has its own reserved ID, NS-07-S37; it does not reuse NS-07-S29.
-**Base:** c7972861a95a3631ebf9eff18f65368690c34358
+**Task:** NS-07-S38 (registered in `research/TASK_LEDGER.json`; replacement PR pending)
+**Related work:** fixed-observation-set BKM barriers in PR #1428 and PR #1466. This task uses unique ID NS-07-S38; NS-07-S37 is assigned to PR #1485, and NS-07-S29 is assigned to PR #1437.
+**Base:** 8de60648528792b19e5dc4097cf7f4549cb0b9e7
 **Evidence:** R1 analytic inequality; R2 exact-rational algebraic regression
 **Scope:** Extends the fixed observation set to arbitrary jointly measurable time-dependent sets with variable positive finite volume. It does not establish the required profile mean for an actual Navier–Stokes trajectory or prove blow-up.
 
@@ -96,13 +96,13 @@ Indeed, divide (1) by \(T_n\):
 \]
 Finite total BKM integral makes the left side tend to zero. If \(\liminf H_n<\alpha^2/\beta\), choose \(c<\alpha^2/\beta\) and a subsequence with \(H_n\le c\). Along that subsequence, for every sufficiently small \(\varepsilon>0\), eventually \(F_n\ge\alpha-\varepsilon\) and \(V_n\le\beta+\varepsilon\). Choose \(\varepsilon\) so that \(\alpha-\varepsilon>\sqrt{(\beta+\varepsilon)c}\). The right side is then bounded below by a positive constant, a contradiction.
 
-## 4. Corollaries and relation to S29
+## 4. Corollaries and relation to the fixed-set barrier
 
-1. **Fixed set.** If \(A_s=A\) and \(a=\liminf_n T_n^{-1}\int_0^{T_n}f>0\), then \(\alpha=a/\sqrt{|A|}\), \(\beta=1/|A|\), and (2) is exactly the S29 floor \(\liminf H_n\ge a^2\).
+1. **Fixed set.** If \(A_s=A\) and \(a=\liminf_n T_n^{-1}\int_0^{T_n}f>0\), then \(\alpha=a/\sqrt{|A|}\), \(\beta=1/|A|\), and (2) is exactly the fixed-set floor \(\liminf H_n\ge a^2\).
 
 2. **Volume-preserving moving set.** If \(A_s=\Phi_s(A_0)\) with \(|A_s|=m\) almost everywhere, the same \(a^2\) floor holds whenever the long-time mean of \(f(s)\) on the moving window is positive. The map \(\Phi_s\) need not be differentiable for the inequality itself.
 
-3. **Uniformly varying volume.** If \(0<m_-le m(s)\le m_+<\infty\) and \(a=\liminf_n T_n^{-1}\int_0^{T_n}f>0\), then \(\alpha\ge a/\sqrt{m_+}\) and \(\beta\le1/m_-\). Thus finite BKM integral forces
+3. **Uniformly varying volume.** If \(0<m_-\le m(s)\le m_+<\infty\) and \(a=\liminf_n T_n^{-1}\int_0^{T_n}f>0\), then \(\alpha\ge a/\sqrt{m_+}\) and \(\beta\le1/m_-\). Thus finite BKM integral forces
 \[
 \liminf_n H_n\ge\frac{m_-}{m_+}a^2.
 \]
