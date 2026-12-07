@@ -1637,6 +1637,27 @@
       "validation": "7 exact-rational checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check against current main passes.",
       "merge_sha": "09069eb08986ada2f8a6c2bea8c38327e30ed2c3",
       "merged_at": "2026-12-07T04:15:41Z"
+    },
+    {
+      "id": "NS-07-S35",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Classify the degree-one zero-Floquet resonance responsible for logarithmic DSS pressure tails",
+      "status": "in_review",
+      "branch": "research/NS-07-S35-dss-pressure-degree-one-floquet-resonance-20261207",
+      "base_sha": "48021da4271d1860e37dcd65f0c3d4feb36b0c63",
+      "evidence_level": "R1 exact spherical-harmonic/Floquet ODE / R2 exact-rational regression",
+      "artifact": "research/NS07_S35_DEGREE_ONE_DSS_PRESSURE_FLOQUET_RESONANCE_20261207.md",
+      "checker": "research/test_ns07_s35_degree_one_dss_pressure_resonance.py",
+      "related_tasks": [
+        "NS-07-S31",
+        "NS-07-S34"
+      ],
+      "notes": "For a leading DSS pressure Poisson source f=r^-4 F(s-2log r,omega)+O(r^-4-epsilon), the degree-one spherical harmonic reduces exactly to -4Q''-6Q'=b(phi). The only periodic solvability obstruction is the zero log-frequency/phase-average degree-one coefficient b_bar. If nonzero, q has the secular term (b_bar\u00b7omega)r^-2 log r/3; if zero, all nonzero Floquet modes invert and the leading pressure is bounded O(r^-2), with grad q=O(r^-3), under the stated uniform remainder and decaying normalization. The actual candidate's coefficient and remainder remain to be certified.",
+      "pr": 1461,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1461",
+      "submitted_math_sha": "bbd50dd",
+      "validation": "5 exact-rational checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check passes."
     }
   ],
   "evidence_levels": [
@@ -1648,5 +1669,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:16:00Z"
+  "last_updated": "2026-12-07T04:18:00Z"
 }
