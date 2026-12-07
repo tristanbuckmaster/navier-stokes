@@ -17,6 +17,11 @@ def drift(alpha: Q, coefficient: Q, radius: Q) -> Q:
     return (alpha + 1) * coefficient * radius ** alpha
 
 
+def similarity_drift(alpha: Q, coefficient: Q, radius: Q) -> Q:
+    # L f = (f + r f_r)/2, the drift remainder in the profile equation.
+    return (alpha + 1) * coefficient * radius ** alpha / 2
+
+
 def required_source(nu: Q, alpha: Q, coefficient: Q, radius: Q) -> Q:
     # Period-averaged equation: (r f)' = 2 nu Lf - 2 S.
     return nu * radial_laplacian(alpha, coefficient, radius) - drift(
@@ -50,6 +55,8 @@ def main() -> None:
         for radius in radii:
             d = drift(alpha, a, radius)
             defect = momentum_defect(alpha, a, radius)
+            drift_remainder = similarity_drift(alpha, a, radius)
+            assert drift_remainder == -delta * a * radius ** (-1 - delta) / 2
             assert d == -delta * a * radius ** (-1 - delta)
             assert defect == delta * a * radius ** (2 - delta)
             lap = radial_laplacian(alpha, a, radius)
@@ -57,12 +64,15 @@ def main() -> None:
             source = required_source(nu, alpha, a, radius)
             assert source == nu * lap + delta * a * radius ** (-1 - delta) / 2
 
-        # Exact asymptotic classification of the two radial integrals:
-        # int |Lf|^2 r^2 dr converges iff delta>1/2;
-        # the trace defect tends to zero iff delta>2.
-        laplacian_l2_converges = delta > Q(1, 2)
+        # Exact radial integral thresholds for this remainder:
+        # Delta f = O(r^(-3-delta)) is L2 at infinity iff delta>-3/2.
+        # Similarity drift (f+r f_r)/2 = O(r^(-1-delta)) is L2 iff delta>1/2.
+        # The full-ball trace defect tends to zero iff delta>2.
+        laplacian_l2_converges = delta > Q(-3, 2)
+        drift_l2_converges = delta > Q(1, 2)
         trace_vanishes = delta > 2
-        assert laplacian_l2_converges == (delta in (Q(3, 4), Q(1), Q(2), Q(3)))
+        assert laplacian_l2_converges
+        assert drift_l2_converges == (delta in (Q(3, 4), Q(1), Q(2), Q(3)))
         assert trace_vanishes == (delta == 3)
         if delta == 2:
             assert momentum_defect(alpha, a, Q(2)) == 2 * a
@@ -81,7 +91,8 @@ def main() -> None:
             assert vals[0] != 0 and vals[1] != 0
 
     print("PASS: exact l=1 radial source and momentum-trace coefficients")
-    print("PASS: bulk Laplacian L2 threshold delta>1/2")
+    print("PASS: radial Laplacian L2 threshold delta>-3/2")
+    print("PASS: similarity-drift L2 threshold delta>1/2")
     print("PASS: full-ball momentum trace threshold delta>2")
     print("NOTE: all conclusions are conditional on the stated tail expansion")
 
