@@ -4,3 +4,9 @@
 
 - `DSS_ANGULAR_SOLENOIDAL_CUBIC_ERRATUM_20261207.md` corrects the spherical divergence constraint for a homogeneous inverse-radius field: div_S B=-a, not zero when the radial component a is nonzero. It derives the corrected pressure mean, integrated energy identity and nonnegative cubic spectral budget; the l=1 equality case fails the full tangential equation. The stationary homogeneous-tail hypothesis is essential and is not automatic for a time-periodic DSS profile.
 - Regression: `check_dss_angular_solenoidal_erratum_20261207.py`; exact-rational P1/P2, pressure, cubic-budget and l=1 residual checks. No angular PDE solution, profile certificate or blow-up theorem is claimed.
+
+
+### 2026-12-07 DSS degree-one pressure Poisson elimination
+
+- `DSS_L1_PRESSURE_POISSON_ELIMINATION_20261207.md` projects the canonical homogeneous pressure Poisson equation onto spherical harmonics and eliminates the explicit pressure solve from the degree-one radial momentum-defect coefficient: `c1 = 3/(8*pi) integral(3 B_r omega + B_T) d omega`. Conditional on a homogeneous `r^-1` leading velocity tail, a homogeneous `r^-2` canonical pressure, and controlled lower-order terms.
+- `check_dss_l1_pressure_poisson_elimination.py` verifies the l=1 eigenvalue/sign, pressure-eliminated coefficient algebra, and rotational-tail parity witness with exact rational arithmetic. It does not evaluate the candidate certificate or establish blow-up.
