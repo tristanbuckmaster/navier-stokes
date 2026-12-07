@@ -260,7 +260,7 @@ Evidence boundary: Q5 has useful analytic and exact-rational subresults, but no 
 
 ### NS-11-S5 Q5 viscous debt receiver refinement (2026-12-07)
 
-The combined quartic Riccati viscous quadratic form is indefinite pointwise, with determinant -16. A sharp completion of the square gives, when a=A+m>0, (Q_a=12a|Y+X/(3a)|^2-4|X|^2/(3a)). If the actual trajectory supplies a uniform barrier a>=a0>0, the residual is bounded below by (-4|X|^2/(3a0)), where (X=\eta^2\nabla A). This converts the sign problem into a weighted strain-gradient debt, but does not prove the barrier or its integral bound. Six exact-rational tests pass in normal, -O and -OO modes. No blow-up result follows.
+The pointwise completed square for the indefinite viscous form is valid when a=A+m>0. A uniform positive barrier on the entire quartic weighted domain is impossible, however, because the centered quantity A+m has weighted mean zero. PR #1536 corrects that global feasibility gap; a local use must estimate the complementary region and cutoff terms. The whole-viscosity covariance identity, curvature-variance debt, and positive Hessian norm bounds provide conditional alternatives without that impossible global barrier. Same-trajectory pressure and norm budgets are still unproved. See `research/NS-11-CURVATURE_WHOLE_VISCOUS_VARIANCE_DEBT_20261207.md` and `research/NS-11-CURVATURE-HESSIAN_POSITIVE_NORM_RECEIVER_20261207.md`.
 
 ## 2026-12-07 — NS-11-S6 Q5 material-pressure reformulation
 
@@ -273,3 +273,10 @@ The equivalent quartic identity is
 \[m'=m^2+7\operatorname{Var}_4(A)+\langle-2D_tA-2A^2+\eta^2-\Pi\rangle_4+\frac{12\nu}{Z}\int(A+m)\eta^2|\nabla\eta|^2.\]
 
 This is exact bookkeeping, not a closure: pressure and the material derivative remain in the same-trajectory debt. See `research/NS-11-S6_QUARTIC_MATERIAL_PRESSURE_REWRITE_20261207.md`. Four exact-rational regression tests pass in normal, `-O`, and `-OO` modes. No blow-up theorem is established.
+
+
+## 2026-12-07 — reviewed master research session
+
+The [master session report](research/NS_MASTER_SESSION_20261207_0448.md) records 17 merged mathematical/infrastructure contributions: signed and zero-trace Picone receivers, global source allocation and exact budget targets, whole-viscosity curvature and p>=9 Hessian reductions, complete real D19 cancellation checks, and Moana admission/accounting fixes. The [session manifest](research/NS_MASTER_SESSION_20261207_0448.json) contains exact reviewed heads and merge commits; the [X48 receipt](research/NS_MASTER_X48_VERIFICATION_20261207.json) records 110 tests at one exact merged pin with one-CPU/low-priority execution. The final six-test high-power extension is separate local evidence.
+
+The session also reconciles the available p=4/p=365 observer formulas and records the missing canonical seed/source hashes and same-trajectory pressure/curvature budgets. Fleet observations are timed snapshots, not signed role or dispatch admission. No four-worker deployment, native hot swap, or Navier–Stokes blowup is claimed.

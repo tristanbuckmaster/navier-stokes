@@ -1,0 +1,60 @@
+[
+  {
+    "device_id": "f5ddb279-0888-4d7c-b4b9-6027a8226ea8",
+    "observed_at_utc": "2026-12-07T05:34:08.631984+00:00",
+    "hostname": "ip-10-74-16-72",
+    "cpus": 96,
+    "load": [
+      18.36865234375,
+      32.07666015625,
+      61.224609375
+    ],
+    "psi_cpu": "some avg10=0.00 avg60=0.00 avg300=0.00 total=38499203\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "psi_memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=26902081\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=26625101",
+    "psi_io": "some avg10=0.00 avg60=0.43 avg300=5.08 total=3921729888\nfull avg10=0.00 avg60=0.42 avg300=5.01 total=3842793982",
+    "/": {
+      "total": 165295407104,
+      "available": 44936462336
+    },
+    "/home": {
+      "total": 2400101773312,
+      "available": 33163558912
+    },
+    "/dev/shm": {
+      "total": 199173812224,
+      "available": 198821896192
+    },
+    "worker_service": "inactive",
+    "canonical_identity_authenticated": false,
+    "dispatch_admissible": false
+  },
+  {
+    "device_id": "2c3917ff-0198-41ec-b4a7-65212d34f2ff",
+    "observed_at_utc": "2026-12-07T05:34:10.829875+00:00",
+    "hostname": "ip-10-75-48-97",
+    "cpus": 64,
+    "load": [
+      3683.1572265625,
+      3673.57421875,
+      3234.365234375
+    ],
+    "psi_cpu": "some avg10=81.64 avg60=81.62 avg300=83.11 total=1771941406\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "psi_memory": "some avg10=0.04 avg60=0.10 avg300=0.28 total=21267456\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16465836",
+    "psi_io": "some avg10=9.39 avg60=10.03 avg300=9.59 total=4069831266\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3853315353",
+    "/": {
+      "total": 98727608320,
+      "available": 490508288
+    },
+    "/home": {
+      "total": 2839767064576,
+      "available": 273562808320
+    },
+    "/dev/shm": {
+      "total": 132722589696,
+      "available": 131999215616
+    },
+    "worker_service": "inactive",
+    "canonical_identity_authenticated": false,
+    "dispatch_admissible": false
+  }
+]

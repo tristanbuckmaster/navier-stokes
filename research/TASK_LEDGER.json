@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-10-S6-G",
@@ -180,7 +180,7 @@
       "status": "merged_R2",
       "branch": "research/NS-12-S3-resource-pressure-preflight-20261207",
       "base_sha": "ff3839d9591b6266e43d6e86e0d63a87de94eb2d",
-      "evidence_level": "N/A \u2014 infrastructure change; software tests only, no mathematical theorem claimed",
+      "evidence_level": "N/A — infrastructure change; software tests only, no mathematical theorem claimed",
       "artifact": "moana/fleet/resource_pressure.py",
       "checker": "moana/tests/test_resource_pressure.py",
       "pr": 1450,
@@ -835,7 +835,7 @@
       "submitted_math_sha": "0ee876ca15e41cc1fa896d93901b4b0dab77d8ea",
       "branch_update_commit": "bc5affbe8b3f880be6796879d9c61b16f5c8bd10",
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1189",
-      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2\u222bQ=-\u222b|A_t|\u00b2 and \u222bg=\u222b|A_t|\u00b2. This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
+      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2∫Q=-∫|A_t|² and ∫g=∫|A_t|². This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
     },
     {
       "id": "NS-38",
@@ -1021,7 +1021,7 @@
         1241,
         1248
       ],
-      "notes": "Representation-theoretic criterion for eliminating the ell=1,k=0 Stokeslet equality mode in the sharp 4/3 curl/gradient quotient. The Stokeslet angular field is V_a=(a+(a\u00b7omega)omega)/2, with projection coefficient a_i=<V_i+(V\u00b7omega)omega_i>. Under polar-vector equivariance T_R V=V, this coefficient lies in the common fixed space of all certified orthogonal generators. A nontrivial k-fold rotation fixes only its axis; a second generator removes the equality mode iff it moves that axis. A vertical reflection or same-axis rotation does not. The Stokeslet is antipodally even and its nonlinear global pressure dipole is identically zero, so the NS-38/39 dipole cannot detect it; a separate linear projection or symmetry check is required. Exact Fraction regression verifies projection, zero dipole, and fixed-space ranks. R1 theorem/R2 sample matrices only; actual Appendix B generators and equivariance must be checked before applying to the candidate."
+      "notes": "Representation-theoretic criterion for eliminating the ell=1,k=0 Stokeslet equality mode in the sharp 4/3 curl/gradient quotient. The Stokeslet angular field is V_a=(a+(a·omega)omega)/2, with projection coefficient a_i=<V_i+(V·omega)omega_i>. Under polar-vector equivariance T_R V=V, this coefficient lies in the common fixed space of all certified orthogonal generators. A nontrivial k-fold rotation fixes only its axis; a second generator removes the equality mode iff it moves that axis. A vertical reflection or same-axis rotation does not. The Stokeslet is antipodally even and its nonlinear global pressure dipole is identically zero, so the NS-38/39 dipole cannot detect it; a separate linear projection or symmetry check is required. Exact Fraction regression verifies projection, zero dipole, and fixed-space ranks. R1 theorem/R2 sample matrices only; actual Appendix B generators and equivariance must be checked before applying to the candidate."
     },
     {
       "id": "NS-47",
@@ -1110,7 +1110,7 @@
         "NS-40",
         "NS-50"
       ],
-      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S\u00b0 omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result.",
+      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S° omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result.",
       "merge_sha": "ad1cad5ac8e3edea8e44decbfc95b410aeee08e7",
       "pr": 1315,
       "merged_at": "2026-12-07T02:15:05Z"
@@ -1170,7 +1170,7 @@
         "NS-52",
         "NS-53"
       ],
-      "notes": "For symmetric C2 stress with |D^k T(y)|<=C_k(1+|y|)^(-4-eps-k), prove the noncompact whole-space pressure expansion p=3 omega^T S\u00b0 omega/(4pi r^3)+O(r^-4). Handles near singular kernel by subtracting constant and linear Taylor terms, both cancel by parity; quadratic remainder is O(r^-4-eps). Five exact-rational scaling checks pass. Assumptions stronger than finite energy alone; no claim for arbitrary positive-time NS. Reconciled from merged PR #1329 (merge e9f5663): the original NS-54 note and exact-rational checker are already on main.",
+      "notes": "For symmetric C2 stress with |D^k T(y)|<=C_k(1+|y|)^(-4-eps-k), prove the noncompact whole-space pressure expansion p=3 omega^T S° omega/(4pi r^3)+O(r^-4). Handles near singular kernel by subtracting constant and linear Taylor terms, both cancel by parity; quadratic remainder is O(r^-4-eps). Five exact-rational scaling checks pass. Assumptions stronger than finite energy alone; no claim for arbitrary positive-time NS. Reconciled from merged PR #1329 (merge e9f5663): the original NS-54 note and exact-rational checker are already on main.",
       "pr": 1329,
       "merge_sha": "e9f5663f64260a908d647d9d46a94a198455b5b1",
       "merged_at": "2026-12-07T02:21:57Z"
@@ -1194,7 +1194,7 @@
         "NS-54",
         "NS-55"
       ],
-      "notes": "For symmetric C2 stress T, a finite first moment plus |tr T(x)|=O(r^-4) and |D2 T(x)|=O(r^-6) imply p=3 omega^T S\u00b0 omega/(4 pi r^3)+O(r^-4); no full-tensor pointwise tail or first-derivative tail bound is needed. A smooth locally finite sum of separated shrinking divergence-free pure-swirl bumps has finite energy and finite first weighted energy moment but pressure bounded away from zero at bump centers, proving these local controls cannot be removed. Normal/-O/-OO exact-rational structural checks pass. The r^-1 DSS velocity tail fails the outer-tail hypotheses; actual-solution propagation, transition matching and blow-up remain open.",
+      "notes": "For symmetric C2 stress T, a finite first moment plus |tr T(x)|=O(r^-4) and |D2 T(x)|=O(r^-6) imply p=3 omega^T S° omega/(4 pi r^3)+O(r^-4); no full-tensor pointwise tail or first-derivative tail bound is needed. A smooth locally finite sum of separated shrinking divergence-free pure-swirl bumps has finite energy and finite first weighted energy moment but pressure bounded away from zero at bump centers, proving these local controls cannot be removed. Normal/-O/-OO exact-rational structural checks pass. The r^-1 DSS velocity tail fails the outer-tail hypotheses; actual-solution propagation, transition matching and blow-up remain open.",
       "pr": 1374,
       "pr_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1374"
     },
@@ -1334,7 +1334,7 @@
         "NS-33",
         "NS-38"
       ],
-      "notes": "Pure planner wrapper requires exactly four pinned X24 worker IDs in two independent snapshots 5\u201315 seconds apart, both fresh and independently admissible. Stable identity/route/scratch/ABI/kernel bindings must match; telemetry snapshot hashes must differ. Any missing, stale, replayed, unhealthy, or identity-drifted sample rejects the whole plan. Calls existing evaluate_worker on both samples and plan_dispatch on the latest. Planning-only: no signature verification, scheduler lease, network transfer, or dispatch. Focused 9 stability tests and 68 existing admission tests pass; no live dispatch authorized. Independent master review added malformed-second-digest and future-second-sample rejection tests. Merged via PR #1362 at 1d144b0a727a20a693ee40fdd92fa544a1684b3d after master review. 11 focused stability/admission assertions and 68 existing admission tests pass in normal, -O, and -OO modes. This planner does not authorize live dispatch.",
+      "notes": "Pure planner wrapper requires exactly four pinned X24 worker IDs in two independent snapshots 5–15 seconds apart, both fresh and independently admissible. Stable identity/route/scratch/ABI/kernel bindings must match; telemetry snapshot hashes must differ. Any missing, stale, replayed, unhealthy, or identity-drifted sample rejects the whole plan. Calls existing evaluate_worker on both samples and plan_dispatch on the latest. Planning-only: no signature verification, scheduler lease, network transfer, or dispatch. Focused 9 stability tests and 68 existing admission tests pass; no live dispatch authorized. Independent master review added malformed-second-digest and future-second-sample rejection tests. Merged via PR #1362 at 1d144b0a727a20a693ee40fdd92fa544a1684b3d after master review. 11 focused stability/admission assertions and 68 existing admission tests pass in normal, -O, and -OO modes. This planner does not authorize live dispatch.",
       "pr": 1362,
       "merge_sha": "1d144b0a727a20a693ee40fdd92fa544a1684b3d",
       "merged_at": "2026-12-07T02:41:00Z"
@@ -1435,7 +1435,7 @@
         "NS-65",
         "NS-63"
       ],
-      "notes": "The NS-65 field has nonzero azimuthal vector Laplacian \u0394u=a[-2r^-4-r^-5(45c^3-21c)] while its convective acceleration is purely cylindrical-radial. Therefore it is not a steady unforced NS solution with axisymmetric pressure. Its energy also diverges at infinity and at the origin. This audits the test field and identifies missing dynamical/core conditions."
+      "notes": "The NS-65 field has nonzero azimuthal vector Laplacian Δu=a[-2r^-4-r^-5(45c^3-21c)] while its convective acceleration is purely cylindrical-radial. Therefore it is not a steady unforced NS solution with axisymmetric pressure. Its energy also diverges at infinity and at the origin. This audits the test field and identifies missing dynamical/core conditions."
     },
     {
       "id": "NS-07-S24",
@@ -1546,7 +1546,7 @@
         "NS-60-S1",
         "NS-07-S24"
       ],
-      "notes": "For an exact L-periodic critical tail E=r^-3 B(log r,omega), the solenoidal identity gives b(s)=c\u2032(s) and the exterior momentum defect is c(s)-c\u2032(s)/2-c(s0). Periodicity implies this defect converges iff c(s) is constant. A curl-generated solenoidal field A=r^-3 phi(log r)(a cross x) realizes c(s)=(8pi/3)phi(s), so nonconstant periodic moments yield a nonconvergent oscillatory defect. This is an exterior compatibility criterion only; profile equations, core cancellation, and blow-up remain open. Published in PR #1396; exact-head master review and merge pending.",
+      "notes": "For an exact L-periodic critical tail E=r^-3 B(log r,omega), the solenoidal identity gives b(s)=c′(s) and the exterior momentum defect is c(s)-c′(s)/2-c(s0). Periodicity implies this defect converges iff c(s) is constant. A curl-generated solenoidal field A=r^-3 phi(log r)(a cross x) realizes c(s)=(8pi/3)phi(s), so nonconstant periodic moments yield a nonconvergent oscillatory defect. This is an exterior compatibility criterion only; profile equations, core cancellation, and blow-up remain open. Published in PR #1396; exact-head master review and merge pending.",
       "pr": 1396,
       "submitted_math_sha": "03d6fbf7fda50ee1b2e3218cea848b4e5b885274",
       "validation": "7 exact-rational NS-70 tests pass in normal, -O, -OO; 15 Moana pinned-roster tests pass in normal, -O, -OO; py_compile, JSON validation and git diff checks pass."
@@ -1720,7 +1720,7 @@
         "NS-07-S31",
         "NS-07-S34"
       ],
-      "notes": "For a leading DSS pressure Poisson source f=r^-4 F(s-2log r,omega)+O(r^-4-epsilon), the degree-one spherical harmonic reduces exactly to -4Q''-6Q'=b(phi). The only periodic solvability obstruction is the zero log-frequency/phase-average degree-one coefficient b_bar. If nonzero, q has the secular term (b_bar\u00b7omega)r^-2 log r/3; if zero, all nonzero Floquet modes invert and the leading pressure is bounded O(r^-2), with grad q=O(r^-3), under the stated uniform remainder and decaying normalization. The actual candidate's coefficient and remainder remain to be certified.",
+      "notes": "For a leading DSS pressure Poisson source f=r^-4 F(s-2log r,omega)+O(r^-4-epsilon), the degree-one spherical harmonic reduces exactly to -4Q''-6Q'=b(phi). The only periodic solvability obstruction is the zero log-frequency/phase-average degree-one coefficient b_bar. If nonzero, q has the secular term (b_bar·omega)r^-2 log r/3; if zero, all nonzero Floquet modes invert and the leading pressure is bounded O(r^-2), with grad q=O(r^-3), under the stated uniform remainder and decaying normalization. The actual candidate's coefficient and remainder remain to be certified.",
       "pr": 1461,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1461",
       "submitted_math_sha": "bbd50dd",
@@ -1742,7 +1742,7 @@
       "related_tasks": [
         "NS-07-S35"
       ],
-      "notes": "For W=r^-1 A(phi,omega), derives \u2202iWj=r^-2 D_ij with D_ij=\u2207S_i A_j-omega_i(A_j+2\u2202phi A_j), so the leading pressure source is r^-4 tr(D^2). Under antipodal decomposition A=A_e+A_o, D[A_e] is odd and D[A_o] even; pure-parity square terms are even and make no degree-one pressure contribution. The degree-one coefficient depends only on the even/odd cross interaction. This is a symmetry reduction only; the actual candidate parity and mixed coefficient remain unverified.",
+      "notes": "For W=r^-1 A(phi,omega), derives ∂iWj=r^-2 D_ij with D_ij=∇S_i A_j-omega_i(A_j+2∂phi A_j), so the leading pressure source is r^-4 tr(D^2). Under antipodal decomposition A=A_e+A_o, D[A_e] is odd and D[A_o] even; pure-parity square terms are even and make no degree-one pressure contribution. The degree-one coefficient depends only on the even/odd cross interaction. This is a symmetry reduction only; the actual candidate parity and mixed coefficient remain unverified.",
       "pr": 1468,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1468",
       "submitted_math_sha": "dae68ce",
@@ -1935,19 +1935,20 @@
         "NS-11-S4",
         "NS-83"
       ],
-      "validation": "Six exact-rational tests pass in normal, -O and -OO modes; py_compile, JSON parsing and git diff --check pass. Added the sharp completed-square receiver Q_a >= -4|X|^2/(3a0) conditional on a=A+m>=a0>0; the required barrier and weighted strain-gradient debt remain unproved.",
-      "notes": "For the quartic-moment Riccati identity, the combined viscous pointwise integrand is Q_a(X,Y)=8 X\u00b7Y+12a|Y|^2 with X=eta^2 grad A, Y=eta grad eta, a=A+m. Its 2x2 aligned-direction matrix has determinant -16 for every a; the exact witness Y=e, X=-(3a/2+1)e gives Q=-8. Therefore no pointwise nonnegativity argument can follow from a lower bound on A+m alone. This is an algebraic obstruction only: it does not show PDE gradients are independently realizable and does not rule out integrated PDE cancellations or trajectory-level estimates. The remaining Q5 requirement is a same-trajectory bound for the full viscous term together with pressure/swirl debt. Sharp completion: for a>0, Q_a=12a|Y+X/(3a)|^2-4|X|^2/(3a), so a same-trajectory barrier a>=a0>0 yields Q_a>=-4|X|^2/(3a0). This is only a debt receiver; the barrier and weighted integral bound remain open.",
+      "validation": "Six exact-rational tests pass in normal, -O and -OO; the pointwise completed square is valid. Subsequent PR1536 proves that a uniform positive global barrier for centered A+m is impossible; only local use with complementary-region estimates remains potentially applicable.",
+      "notes": "For the quartic-moment Riccati identity, the combined viscous pointwise integrand is Q_a(X,Y)=8 X·Y+12a|Y|^2 with X=eta^2 grad A, Y=eta grad eta, a=A+m. Its 2x2 aligned-direction matrix has determinant -16 for every a; the exact witness Y=e, X=-(3a/2+1)e gives Q=-8. Therefore no pointwise nonnegativity argument can follow from a lower bound on A+m alone. This is an algebraic obstruction only: it does not show PDE gradients are independently realizable and does not rule out integrated PDE cancellations or trajectory-level estimates. The remaining Q5 requirement is a same-trajectory bound for the full viscous term together with pressure/swirl debt. Sharp completion remains valid where A+m>0 locally. The global assumption A+m>=a0>0 is impossible because <A+m>_4=0, as corrected in PR1536. Whole-viscosity curvature covariance and Hessian receivers now avoid that global barrier; same-trajectory source/norm budgets remain open.",
       "pr": 1504,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1504",
       "merge_sha": "7ff7db8d90680028458d58414adeb97ca882bf84",
-      "merged_at": "2026-12-07T05:09:03Z"
+      "merged_at": "2026-12-07T05:09:03Z",
+      "subsequent_correction_pr": 1536
     },
     {
       "id": "NS-11-SIGNED",
       "parent": "NS-11",
       "priority": "P1",
-      "title": "Retain signed source credit in variable-coefficient exact Picone witnesses",
-      "status": "in_review",
+      "title": "Signed variable-coefficient Picone",
+      "status": "merged",
       "branch": "research/NS-11-SIGNED-variable-picone-20261207",
       "base_sha": "5be3ccc09245ff6a6ba1b3ab4ba327e141d00aae",
       "source_base_sha": "eac072c6536f7c567d8b5c12815bd68cc04f792a",
@@ -1955,12 +1956,16 @@
       "artifact": "research/NS-11-SIGNED_VARIABLE_COEFFICIENT_PICONE_20261207.md",
       "checker": "research/test_ns11_signed_picone.py",
       "validation": "12 tests pass in normal, -O and -OO; independent 140-case rational dense-matrix comparison agrees with tridiagonal LDL. Variable-a attainment explicitly requires L2. Same-trajectory Q5 source envelopes remain unproved.",
-      "notes": "Retains favorable signed source terms; variable positive coefficient has no derivative debt. Exact P1 optimizer requires positive LDL pivots and never infers continuum coercivity. Synthetic cost 343/528, strict margin 53/528; no PDE blowup claim."
+      "notes": "Retains favorable signed source terms; variable positive coefficient has no derivative debt. Exact P1 optimizer requires positive LDL pivots and never infers continuum coercivity. Synthetic cost 343/528, strict margin 53/528; no PDE blowup claim.",
+      "pr": 1519,
+      "merge_sha": "10e59b0243f6c1e54509aa3feed940b26783f0b9",
+      "reviewed_head_sha": "e2d99c1aab10192a6bfd56f3f408a6bc7212a37d",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
     },
     {
       "id": "NS-PNP-S1",
       "priority": "P0",
-      "title": "Verify finite D19 typed mode-pair coverage independently of candidate search",
+      "title": "D19 finite inventory",
       "status": "merged",
       "pr": 1514,
       "merge_sha": "a03326b1e04761705d1fc358560347aaaf044069",
@@ -1968,26 +1973,31 @@
       "artifact": "research/NS-PNP-S1_D19_FINITE_INVENTORY_COVERAGE_20261207.md",
       "checker": "research/test_d19_finite_inventory.py",
       "validation": "17 tests independently replayed; all three published blobs match reviewed files.",
-      "notes": "Coverage relative to a supplied finite typed inventory only. Does not verify profile completeness, basis semantics, couplings, tail bounds, or blow-up. No separate P=NP result was located or assumed."
+      "notes": "Coverage relative to a supplied finite typed inventory only. Does not verify profile completeness, basis semantics, couplings, tail bounds, or blow-up. No separate P=NP result was located or assumed.",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
     },
     {
       "id": "NS-12-S5-VPC",
       "parent": "NS-12",
       "priority": "P0",
-      "title": "Constrain read-only Moana IMDS metadata transport to bounded direct link-local requests",
+      "title": "Moana IMDS transport",
       "status": "merged",
       "pr": 1515,
       "merge_sha": "127bee1870d65d5d2b6a7ab39c72e8c438470e2a",
       "reviewed_head_sha": "b16d28466640429c4e726c353c9d560db66d6972",
       "artifact": "research/NS-12-S5-IMDS_PRIVATE_TRANSPORT_20261207.md",
       "validation": "17 targeted tests on X48 normal/-O/-OO; independent 12 transport tests and exact-blob review.",
-      "notes": "Environment proxies and redirects disabled, metadata paths/methods allowlisted, responses bounded. Read-only preflight never admits or dispatches workers."
+      "notes": "Environment proxies and redirects disabled, metadata paths/methods allowlisted, responses bounded. Read-only preflight never admits or dispatches workers.",
+      "checker": "research/test_moana_x24_imds_transport_v2.py",
+      "evidence_level": "Infrastructure correction with independent regression review",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
     },
     {
       "id": "NS-12-S4-AGG",
       "parent": "NS-12",
       "priority": "P0",
-      "title": "Account atomically for aggregate live Moana lease CPU and memory reservations",
+      "title": "Moana aggregate resources",
       "status": "merged",
       "pr": 1517,
       "merge_sha": "5be3ccc09245ff6a6ba1b3ab4ba327e141d00aae",
@@ -1995,7 +2005,9 @@
       "artifact": "research/NS-12-S4-AGG_RUNTIME_RESOURCE_BUDGETS_20261207.md",
       "checker": "moana-kernel/tests/test_runtime_aggregate_resources.py",
       "validation": "21 runtime tests pass; independent review and exact four-blob match.",
-      "notes": "Fixes per-lease-only overbooking under raised concurrency. Expiry reclaims accounting capacity, not physical process resources. No dispatch or native hot swap enabled."
+      "notes": "Fixes per-lease-only overbooking under raised concurrency. Expiry reclaims accounting capacity, not physical process resources. No dispatch or native hot swap enabled.",
+      "evidence_level": "Infrastructure correction with independent regression review",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
     },
     {
       "id": "NS-11-S6",
@@ -2018,6 +2030,212 @@
       "notes": "Integration by parts rewrites (8 nu/Z) int eta^3 grad A dot grad eta as -2<nu Delta_5 A>_4. Using nu Delta_5 A=D_t A+A^2-eta^2+Pi, the quartic Riccati identity becomes m'=m^2+7 Var_4(A)+<-2D_t A-2A^2+eta^2-Pi>_4+(12nu/Z)int(A+m)eta^2|grad eta|^2. This is an exact alternate accounting form, not a closure: material derivative and pressure remain, and a same-trajectory lower bound for the full debt is still missing.",
       "pr": 1507,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1507"
+    },
+    {
+      "id": "NS-PNP-S2",
+      "priority": "P1",
+      "title": "Complete typed D19 cancellation",
+      "status": "merged",
+      "pr": 1521,
+      "merge_sha": "278b2f612164277e8174ce874b438b3506ea20b7",
+      "reviewed_head_sha": "3f762ec6c524578c5d3d8e4b4d452cb7bbeec9a4",
+      "artifact": "research/NS-PNP-S2_COMPLETE_TYPED_D19_MODEL_CANCELLATION_20261207.md",
+      "checker": "research/test_d19_complete_typed_model.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 4 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-INTEGRATED",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Integrated signed-source masses",
+      "status": "merged",
+      "pr": 1522,
+      "merge_sha": "43ebc1bc1d175b7d878042f246c1e863b144a310",
+      "reviewed_head_sha": "064f21eb14673b0e34744424fdc72a2badb7f866",
+      "artifact": "research/NS-11-INTEGRATED_SIGNED_SOURCE_MASSES_20261207.md",
+      "checker": "research/test_ns11_integrated_picone.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 10 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-SIGNED-DIR",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Exact nonpositive directions",
+      "status": "merged",
+      "pr": 1530,
+      "merge_sha": "15e584555df17665ad349a99b46b67dc2b35f00c",
+      "reviewed_head_sha": "8348496ee3a8ff0a59d4dd81fefc6ff02dbc0b96",
+      "artifact": "research/NS-11-SIGNED_NONCOERCIVE_DIRECTION_20261207.md",
+      "checker": "research/test_ns11_signed_picone_direction.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 12 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-INTEGRATED-GLOBAL",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Global source allocation and dual",
+      "status": "merged",
+      "pr": 1531,
+      "merge_sha": "c115776f148d1fdfd4fb4b89a4a1b6660830ec61",
+      "reviewed_head_sha": "7320985deec6cf53fa3eddcd8a80138aa2551e6f",
+      "artifact": "research/NS-11-INTEGRATED-GLOBAL_NEGATIVE_MASS_ALLOCATION_20261207.md",
+      "checker": "research/test_ns11_integrated_global.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 13 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-PNP-S3",
+      "priority": "P1",
+      "title": "Real D19 and screw cancellation",
+      "status": "merged",
+      "pr": 1535,
+      "merge_sha": "03e628bfaa36a5024d1b2b11a3ee72b7a14cc0c0",
+      "reviewed_head_sha": "13ecf55d14916038b1b963d2a272e49f4fde898c",
+      "artifact": "research/NS-PNP-S3_REAL_D19_SCREW_MODEL_CANCELLATION_20261207.md",
+      "checker": "research/test_d19_real_screw_model.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 8 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-CURVATURE",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Whole viscous curvature debt",
+      "status": "merged",
+      "pr": 1536,
+      "merge_sha": "a43073d9473473ad1b50ecf9db5f526ab5ce14c4",
+      "reviewed_head_sha": "f4473dbd32b03f5c6e98d20b9665084978f3d2e3",
+      "artifact": "research/NS-11-CURVATURE_WHOLE_VISCOUS_VARIANCE_DEBT_20261207.md",
+      "checker": "research/test_q5_curvature_debt.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 8 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-SIGNED-ZERO",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Zero-trace strict positivity",
+      "status": "merged",
+      "pr": 1541,
+      "merge_sha": "9c2d04e1bb4afdbe23c9eac24b8e3c4ac4ee4e7d",
+      "reviewed_head_sha": "5e1c06fe82fc32cd4a0de9865139c30c5ba678a4",
+      "artifact": "research/NS-11-SIGNED_ZERO_TRACE_CERTIFICATE_20261207.md",
+      "checker": "research/test_ns11_signed_picone_zero_trace.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 12 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-GLOBAL-FRONTIER",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Exact strict negative-budget threshold",
+      "status": "merged",
+      "pr": 1543,
+      "merge_sha": "766e0f02f75da31fd9a232cdfbbbb0196eb244ed",
+      "reviewed_head_sha": "e28e296371386b8824d235b9da87226b05d1c73a",
+      "artifact": "research/NS-11-GLOBAL-FRONTIER_STRICT_NEGATIVE_BUDGET_TARGET_20261207.md",
+      "checker": "research/test_ns11_global_frontier.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 11 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-CURVATURE-HESSIAN",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Positive Hessian and norm receiver",
+      "status": "merged",
+      "pr": 1546,
+      "merge_sha": "a6b01f80bc657d7a314dcb0358e05ce67fe0d3c3",
+      "reviewed_head_sha": "60548bfb6f9e42f1d2274ea91698da28b4687508",
+      "artifact": "research/NS-11-CURVATURE-HESSIAN_POSITIVE_NORM_RECEIVER_20261207.md",
+      "checker": "research/test_q5_curvature_hessian.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 5 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-CURVATURE-P",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "General power and actual-input audit",
+      "status": "merged",
+      "pr": 1548,
+      "merge_sha": "63bb252b9d1a4804d7db6581bf088ac55827dc7c",
+      "reviewed_head_sha": "ee77566cd95ec5f429537d0fb70b4028a72ce735",
+      "artifact": "research/NS-11-CURVATURE-P_OBSERVER_RECONCILIATION_20261207.md",
+      "checker": "research/test_q5_power_curvature.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 7 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-SPLIT-DEBT",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Separate pressure and nonnegative debt",
+      "status": "merged",
+      "pr": 1550,
+      "merge_sha": "ba8488cfae7cf407296b25528a0f7d79db1059d0",
+      "reviewed_head_sha": "e93a8b5f4d8ef954420a498c4648304dc78848e9",
+      "artifact": "research/NS-11-SPLIT-DEBT_PRESSURE_AND_CURVATURE_BUDGETS_20261207.md",
+      "checker": "research/test_ns11_split_debt.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 8 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-ZERO-INTEGRATED",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Integrated zero-trace source certificate",
+      "status": "merged",
+      "pr": 1553,
+      "merge_sha": "966f670d4a07e538b20a5cc96c2cd62b5f8c0d33",
+      "reviewed_head_sha": "7f88d3170efe408cb0b5c5195231e56b113b6bae",
+      "artifact": "research/NS-11-ZERO_INTEGRATED_SOURCE_CERTIFICATE_20261207.md",
+      "checker": "research/test_ns11_zero_integrated.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 12 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-11-CURVATURE-P-HESSIAN",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "High-power weighted Hessian debt",
+      "status": "merged",
+      "pr": 1559,
+      "merge_sha": "d2912b34335164a6d8a7e21a36b88b69a2819863",
+      "reviewed_head_sha": "d58e13232b44f9cbff86ecacf8c92059460b8875",
+      "artifact": "research/NS-11-CURVATURE-P-HESSIAN_WEIGHTED_IDENTITY_20261207.md",
+      "checker": "research/test_q5_power_hessian_debt.py",
+      "evidence_level": "R1 conditional analytic or finite-model result; R2 independent exact checks",
+      "validation": "Focused suite: 6 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
+      "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
+      "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
     }
   ],
   "evidence_levels": [
@@ -2029,5 +2247,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T05:28:35Z"
+  "last_updated": "2026-12-07T05:49:37.000Z"
 }
