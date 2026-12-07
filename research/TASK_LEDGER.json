@@ -1347,7 +1347,10 @@
         "NS-54",
         "NS-55"
       ],
-      "notes": "For symmetric C2 stress T, a finite first moment plus |tr T(x)|=O(r^-4) and |D2 T(x)|=O(r^-6) imply p=3 omega^T S\u00b0 omega/(4 pi r^3)+O(r^-4); no full-tensor pointwise tail or first-derivative tail bound is needed. A smooth locally finite sum of separated shrinking divergence-free pure-swirl bumps has finite energy and finite first weighted energy moment but pressure bounded away from zero at bump centers, proving these local controls cannot be removed. Normal/-O/-OO exact-rational structural checks pass. The r^-1 DSS velocity tail fails the outer-tail hypotheses; actual-solution propagation, transition matching and blow-up remain open."
+      "notes": "For symmetric C2 stress T, a finite first moment plus |tr T(x)|=O(r^-4) and |D2 T(x)|=O(r^-6) imply p=3 omega^T S\u00b0 omega/(4 pi r^3)+O(r^-4); no full-tensor pointwise tail or first-derivative tail bound is needed. A smooth locally finite sum of separated shrinking divergence-free pure-swirl bumps has finite energy and finite first weighted energy moment but pressure bounded away from zero at bump centers, proving these local controls cannot be removed. Normal/-O/-OO exact-rational structural checks pass. The r^-1 DSS velocity tail fails the outer-tail hypotheses; actual-solution propagation, transition matching and blow-up remain open.",
+      "pr": 1374,
+      "pr_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1374",
+      "review_head_sha": "cc3d6d5d98f2cffa320ac10344e0ada27c1dd72a"
     }
   ],
   "evidence_levels": [
