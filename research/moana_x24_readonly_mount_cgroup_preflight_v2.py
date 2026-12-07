@@ -13,6 +13,70 @@ import time
 import urllib.error
 import urllib.request
 import ipaddress
+import re
+
+
+_IMDS_ROOT = "http://169.254.169.254/latest/"
+_IMDS_TIMEOUT_SECONDS = 0.75
+_IMDS_MAX_RESPONSE_BYTES = 16 * 1024
+_IMDS_MAC = r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}"
+_IMDS_METADATA_PATH = re.compile(
+    r"meta-data/network/interfaces/macs/(?:"
+    + _IMDS_MAC
+    + r"/(?:vpc-id|subnet-id|subnet-ipv4-cidr-block|local-ipv4s|interface-id))?"
+)
+
+
+class _NoIMDSRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _build_imds_opener():
+    # The IMDSv2 token is a credential. Never send it through environment
+    # proxies or follow a metadata response to a different endpoint.
+    return urllib.request.build_opener(
+        urllib.request.ProxyHandler({}), _NoIMDSRedirect()
+    )
+
+
+_IMDS_OPENER = _build_imds_opener()
+
+
+def _imds_read(request: urllib.request.Request) -> str | None:
+    """Bounded read from the fixed metadata endpoint; errors reveal no token."""
+    url = request.full_url
+    token_request = url == _IMDS_ROOT + "api/token" and request.get_method() == "PUT"
+    metadata_request = (
+        request.get_method() == "GET" and url.startswith(_IMDS_ROOT)
+        and _IMDS_METADATA_PATH.fullmatch(url[len(_IMDS_ROOT):]) is not None
+    )
+    if not (token_request or metadata_request):
+        return None
+    try:
+        with _IMDS_OPENER.open(request, timeout=_IMDS_TIMEOUT_SECONDS) as response:
+            if response.geturl() != request.full_url:
+                return None
+            raw = response.read(_IMDS_MAX_RESPONSE_BYTES + 1)
+            if len(raw) > _IMDS_MAX_RESPONSE_BYTES:
+                return None
+            value = raw.decode("utf-8").strip()
+            return value or None
+    except (OSError, urllib.error.URLError, UnicodeError, ValueError):
+        return None
+
+
+def _imds_token() -> str | None:
+    request = urllib.request.Request(
+        _IMDS_ROOT + "api/token", data=b"", method="PUT",
+        headers={"X-aws-ec2-metadata-token-ttl-seconds": "60"},
+    )
+    token = _imds_read(request)
+    # A token is only ever held in memory and copied into a request header.
+    # Reject control characters before the HTTP library sees that header.
+    if token is None or any(ord(char) < 33 or ord(char) > 126 for char in token):
+        return None
+    return token
 
 
 def parse_mountinfo(text: str) -> list[dict]:
@@ -174,15 +238,19 @@ def psi_snapshot(name: str) -> dict:
 
 
 def imds_get(path: str, token: str) -> str | None:
+    if (
+        not isinstance(path, str)
+        or _IMDS_METADATA_PATH.fullmatch(path) is None
+        or not isinstance(token, str) or not token
+        or len(token) > _IMDS_MAX_RESPONSE_BYTES
+        or any(ord(char) < 33 or ord(char) > 126 for char in token)
+    ):
+        return None
     req = urllib.request.Request(
-        "http://169.254.169.254/latest/" + path.lstrip("/"),
+        _IMDS_ROOT + path,
         headers={"X-aws-ec2-metadata-token": token},
     )
-    try:
-        with urllib.request.urlopen(req, timeout=0.75) as response:
-            return response.read().decode("utf-8").strip()
-    except (OSError, urllib.error.URLError, UnicodeError):
-        return None
+    return _imds_read(req)
 
 
 def parse_route_output(output: str | None) -> dict:
@@ -222,19 +290,12 @@ def compare_subnet(peer_ip: str | None, subnet_cidr: str | None) -> str:
 
 
 def network_snapshot(peer_ip: str | None = None, peer_vpc_id: str | None = None) -> dict:
-    token_req = urllib.request.Request(
-        "http://169.254.169.254/latest/api/token",
-        data=b"",
-        headers={"X-aws-ec2-metadata-token-ttl-seconds": "60"},
-        method="PUT",
-    )
-    try:
-        with urllib.request.urlopen(token_req, timeout=0.75) as response:
-            token = response.read().decode("utf-8").strip()
-    except (OSError, urllib.error.URLError, UnicodeError):
+    token = _imds_token()
+    if token is None:
         return {"metadata_available": False, "route_attestation_signed": False}
     macs = imds_get("meta-data/network/interfaces/macs/", token)
-    mac = macs.splitlines()[0].strip().strip("/") + "/" if macs else None
+    raw_mac = macs.splitlines()[0].strip().rstrip("/").lower() if macs else None
+    mac = raw_mac + "/" if raw_mac and re.fullmatch(_IMDS_MAC, raw_mac) else None
     fields = {}
     if mac:
         for key in ("vpc-id", "subnet-id", "subnet-ipv4-cidr-block", "local-ipv4s", "interface-id"):

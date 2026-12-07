@@ -248,4 +248,28 @@ Current findings and limits:
 Next priorities: (1) construct and test a more general smooth divergence-free seed with nonzero meridional strain and swirl; (2) derive same-trajectory pressure and source bounds; (3) close variance and circulation evolution with the full viscous debit; (4) establish a valid differential inequality on the actual trajectory; and (5) prove finite-time breakdown and verify incompatibility with smooth continuation. Abandon individual ansätze when their inequalities fail; do not confuse launch-time positivity, model identities, or scalar Riccati comparisons with a Navier–Stokes blow-up theorem.
 
 Evidence boundary: Q5 has useful analytic and exact-rational subresults, but no verified finite-time blow-up proof. The primary project objective is an independent solution; comparative DSS work is optional and non-prerequisite.
-\n\n## 2026-12-07 — NS-11-S6 Q5 material-pressure reformulation\n\nThe mixed viscous term in the Q5 quartic Riccati identity can be integrated by parts and rewritten using the lifted radial-strain equation. Specifically, (8ν/Z)∫η³∇A·∇η = -2⟨νΔ₅A⟩₄ = -2⟨DₜA + A² - η² + Π⟩₄. The quartic identity therefore has the equivalent form m′ = m² + 7 Var₄(A) + ⟨-2DₜA - 2A² + η² - Π⟩₄ + (12ν/Z)∫(A+m)η²|∇η|². This is an exact bookkeeping reformulation, not a closure: pressure and the material derivative remain in the same-trajectory debt. See `research/NS-11-S6_QUARTIC_MATERIAL_PRESSURE_REWRITE_20261207.md`; four exact-rational tests pass in normal/-O/-OO modes. No blow-up theorem is established.\n
+
+
+### 2026-12-07 NS-11-S5 — quartic Riccati viscous pointwise-sign obstruction
+
+- `NS-11-S5_QUARTIC_VISCOUS_COVARIANCE_POINTWISE_OBSTRUCTION_20261207.md` audits the two viscous terms in the Q5 quartic-mean Riccati identity. With (X=\eta^2\nabla A), (Y=\eta\nabla\eta), and (a=A+m), their combined pointwise integrand is (8X\cdot Y+12a|Y|^2). The aligned 2-by-2 matrix has determinant (-16), independent of (a); the exact witness (Y=e, X=-(3a/2+1)e) gives value (-8) for every real (a).
+- Therefore a pointwise nonnegativity argument cannot be obtained from a lower bound on (A+m) alone. This is a local algebraic obstruction only; it does not assert independent realizability of these gradients on an NS trajectory and does not rule out integrated PDE cancellations.
+- The Q5 closure target is sharpened to a same-trajectory estimate for the full mixed viscous term together with the pressure/swirl debt. Four exact-rational regression tests pass in normal, `-O`, and `-OO` modes.
+- Evidence R1/R2 algebraic only; no blow-up conclusion.
+
+
+### NS-11-S5 Q5 viscous debt receiver refinement (2026-12-07)
+
+The combined quartic Riccati viscous quadratic form is indefinite pointwise, with determinant -16. A sharp completion of the square gives, when a=A+m>0, (Q_a=12a|Y+X/(3a)|^2-4|X|^2/(3a)). If the actual trajectory supplies a uniform barrier a>=a0>0, the residual is bounded below by (-4|X|^2/(3a0)), where (X=\eta^2\nabla A). This converts the sign problem into a weighted strain-gradient debt, but does not prove the barrier or its integral bound. Six exact-rational tests pass in normal, -O and -OO modes. No blow-up result follows.
+
+## 2026-12-07 — NS-11-S6 Q5 material-pressure reformulation
+
+The mixed viscous term in the Q5 quartic Riccati identity can be integrated by parts and rewritten using the lifted radial-strain equation:
+
+\[(8\nu/Z)\int \eta^3\nabla A\cdot\nabla\eta=-2\langle\nu\Delta_5A\rangle_4=-2\langle D_tA+A^2-\eta^2+\Pi\rangle_4.\]
+
+The equivalent quartic identity is
+
+\[m'=m^2+7\operatorname{Var}_4(A)+\langle-2D_tA-2A^2+\eta^2-\Pi\rangle_4+\frac{12\nu}{Z}\int(A+m)\eta^2|\nabla\eta|^2.\]
+
+This is exact bookkeeping, not a closure: pressure and the material derivative remain in the same-trajectory debt. See `research/NS-11-S6_QUARTIC_MATERIAL_PRESSURE_REWRITE_20261207.md`. Four exact-rational regression tests pass in normal, `-O`, and `-OO` modes. No blow-up theorem is established.
