@@ -9,6 +9,7 @@ from fractions import Fraction as F
 import json
 
 from signed_picone import MAX_CELLS, rational
+from signed_picone_integrated import sharp_weighted_source_lower
 
 MAX_LOG_TERMS = 128
 MAX_INPUT_BITS = 4096
@@ -35,16 +36,19 @@ def _unit_log_interval(value, terms):
 
 
 def log_interval(value, terms=12):
-    """Return rigorous rational lower/upper bounds for log(value), value>=1.
+    """Return rigorous rational lower/upper bounds for log(value), value>0.
 
     Range reduction value=2**k*y with 1<=y<2 keeps the series ratio <=1/9.
     The stated proof of the positive series/remainder is in the companion note.
     """
     value = _q(value)
-    if value < 1:
-        raise ValueError("logarithm argument must be at least one")
+    if value <= 0:
+        raise ValueError("logarithm argument must be positive")
     if type(terms) is not int or not 1 <= terms <= MAX_LOG_TERMS:
         raise ValueError("logarithm term count outside supported range")
+    if value < 1:
+        lower, upper = log_interval(1 / value, terms)
+        return -upper, -lower
     k = value.numerator.bit_length() - value.denominator.bit_length()
     y = value / (1 << k)
     if y < 1:
@@ -163,6 +167,84 @@ def check_good_start(horizon, start_window, compression_integral_lower,
     lo, hi = log_interval(horizon / (horizon - start_window), log_terms)
     return GoodStartReceipt(horizon, start_window, lower, budget, lo, hi,
                             debt, maxima, lower - budget - hi - debt)
+
+
+@dataclass(frozen=True)
+class QuarticMomentReceipt:
+    horizon: F
+    start_window: F
+    moment_ratio_lower: F
+    growth_log_lower: F
+    fisher_credit_lower: F
+    pressure_credit_lower: F
+    curvature_debt_upper: F
+    kinetic_log_upper: F
+    cell_weight_ranges: tuple
+    margin_lower: F
+
+    @property
+    def strict_margin_positive(self):
+        return self.margin_lower > 0
+
+    def as_dict(self):
+        return {
+            "task": "NS-11-MOMENT-CEILING", "observer_power": 4,
+            "horizon": str(self.horizon), "start_window": str(self.start_window),
+            "moment_ratio_lower": str(self.moment_ratio_lower),
+            "one_sixth_growth_log_lower": str(self.growth_log_lower),
+            "fisher_credit_lower": str(self.fisher_credit_lower),
+            "pressure_credit_lower": str(self.pressure_credit_lower),
+            "curvature_debt_upper": str(self.curvature_debt_upper),
+            "kinetic_log_upper": str(self.kinetic_log_upper),
+            "cell_weight_ranges": [[str(lo), str(hi)] for lo, hi in self.cell_weight_ranges],
+            "strict_margin_lower": str(self.margin_lower),
+            "strict_margin_positive": self.strict_margin_positive,
+            "conclusion": ("conditional_scalar_noncontinuation"
+                           if self.strict_margin_positive else "inconclusive"),
+            "same_trajectory_bounds_verified": False,
+            "navier_stokes_blowup_proved": False,
+        }
+
+
+def check_quartic_moment_ceiling(horizon, start_window, moment_ratio_lower,
+                                 viscosity, fisher_integral_lower, source_times,
+                                 pressure_signed_masses, pressure_negative_caps,
+                                 curvature_variance_masses, log_terms=12):
+    """Check the actual quartic-identity necessary moment-growth budget.
+
+    Inputs: r<=Z4(delta)/Z4(0), q<=integral_0^delta Q4, and cellwise
+    integral P>=p_j, integral P_-<=n_j, integral Var4(B)<=v_j.
+    Unlike check_good_start, q is a LOWER Fisher action bound. All bounds
+    and the full Q5 trajectory/continuation hypotheses remain unverified.
+    """
+    horizon, start_window = _window(horizon, start_window)
+    ratio, nu, fisher = map(_q, (moment_ratio_lower, viscosity, fisher_integral_lower))
+    times = tuple(_q(value) for value in source_times)
+    pressure = tuple(_q(value) for value in pressure_signed_masses)
+    negative = tuple(_q(value) for value in pressure_negative_caps)
+    variance = tuple(_q(value) for value in curvature_variance_masses)
+    n = len(pressure)
+    if ratio <= 0 or nu < 0 or fisher < 0:
+        raise ValueError("require positive moment ratio and nonnegative viscosity/Fisher lower bound")
+    if not 1 <= n <= MAX_CELLS or len(times) != n + 1 or len(negative) != n or len(variance) != n:
+        raise ValueError("one pressure/cap/variance bound required per source cell")
+    if times[0] != 0 or times[-1] != horizon or any(right <= left for left, right in zip(times, times[1:])):
+        raise ValueError("source cells must partition the complete positive horizon")
+    if any(value < 0 for value in negative + variance):
+        raise ValueError("negative-source caps and curvature variances must be nonnegative")
+    ranges = tuple((min(source_kernel(horizon, start_window, left),
+                        source_kernel(horizon, start_window, right)),
+                    source_kernel_max(horizon, start_window, left, right))
+                   for left, right in zip(times, times[1:]))
+    pressure_lower = sum((sharp_weighted_source_lower(lo, hi, mass, debt)
+                          for (lo, hi), mass, debt in zip(ranges, pressure, negative)), F(0))
+    curvature_upper = sum((hi * value / 28 for (_, hi), value in zip(ranges, variance)), F(0))
+    growth_lower = log_interval(ratio, log_terms)[0] / 6
+    kinetic_upper = log_interval(horizon / (horizon - start_window), log_terms)[1]
+    fisher_credit = nu * fisher / 2
+    margin = growth_lower + fisher_credit + pressure_lower - kinetic_upper - curvature_upper
+    return QuarticMomentReceipt(horizon, start_window, ratio, growth_lower, fisher_credit,
+                                 pressure_lower, curvature_upper, kinetic_upper, ranges, margin)
 
 
 def demo():
