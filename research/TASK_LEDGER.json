@@ -744,6 +744,17 @@
       "submitted_math_sha": "8e60b4c6e2d7db6b9d3d17ea5a5fe3f523af0cc7",
       "reviewed_head_sha": "d851cfecd7fdf202b556e7946d0f5fe330729429",
       "reconciled_main_sha": "8c18a710aa3d06d2c591f43331341d8b9ed475ff"
+    },
+    {
+      "id": "NS-05-S2",
+      "parent_task": "NS-05",
+      "priority": "P1",
+      "title": "Independently certify an exact polynomial Rayleigh upper bound for the D19 constrained Neumann gap",
+      "status": "in_review",
+      "branch": "research/NS-05-S2-d19-neumann-variational-bound-20261207-v2",
+      "base_sha": "360f4f1cd42dedf2db79d9d53e7be8ac4ff1d400",
+      "notes": "Master-chat claim. Builds F_0,...,F_4 from their divergence-free D19-equivariant definitions, derives exact unit-ball Gram matrices from rational monomial moments, and verifies an exact degree-nine Rayleigh quotient < 4.452670068. R2 finite-dimensional certificate only; no DSS profile or blow-up theorem. Published as PR #1191 at head 439fe82da7a7178f575dd83468e6b109fc7a53fc; exact-rational checker and JSON/diff checks pass. PR remains open pending merge review.",
+      "pr": 1191
     }
   ],
   "evidence_levels": [
