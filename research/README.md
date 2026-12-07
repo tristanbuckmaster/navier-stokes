@@ -140,7 +140,115 @@
 - The exact envelope is sharp even for an annular solenoidal model when A is tangential and surface-divergence-free. The rational cubic corollary is ||A||_2^2 min(1,delta)^2 (L-b)^3/(3L^2).
 - Twelve tests pass in normal, -O, and -OO modes. Evidence R1 with exact-rational regression only; no independent R2 review is claimed. The transition PDE, actual profile tail, stable-manifold persistence, and blow-up remain open.
 
+### NS-60-S1 — divergence-free cancellation at the critical momentum-flux endpoint
 
+- Corrects the homogeneous DSS momentum-flux endpoint: for divergence-free E=r^(-1-delta)B, the vector angular mean obeys b=(2-delta)c for delta != 2, while b=0 is forced at delta=2. Thus the sharp unconditional threshold for convergence of the exterior tail remainder among delta>0 is delta >= 2, not strictly delta > 2. The full-ball defect can still retain a nonzero smooth-core constant at delta=2.
+- Adds the exact nonhomogeneous radial degree-one moment identity and an optimization-safe exact-rational regression for the endpoint, subcritical witness, supercritical convergence, and energy-class compatibility.
+- Validation: python3 -B -W error -m unittest research.test_ns60_s1_divergence_free_endpoint -v in normal, -O, and -OO modes. This remains a conditional homogeneous-tail result; it does not establish an actual DSS profile or blow-up.
+
+
+### 2026-12-07 NS-69 exact unitary-Floquet gap profile
+
+- NS-69 derives the exact degreewise pressure-value resolvent norm for arbitrary unitary monodromy. Boundedness is equivalent to the degreewise gap condition sup_l (1+l)^(sigma-1)/delta_l < infinity.
+- The theorem recovers periodic, rational-rotation and irrational-rotation cases, and explicitly handles nontrivial degree-zero phases.
+- Regression: test_ns69_unitary_monodromy_gap_profile.py uses exact rational arithmetic for modewise bounds, sharpness, rational rotations and the degree-zero counterexample. This is an abstract scalar resolvent theorem, not a profile or blow-up construction.
+
+### 2026-12-07 NS-67 solenoidal sharpness of energy-only pressure quadrupole bounds
+
+- `NS-67_DIVFREE_PRESSURE_QUADRUPOLE_SHARPNESS_20261207.md` constructs smooth compactly supported divergence-free oscillatory streamfunction fields whose fixed-energy integrated stresses converge to a rank-one PSD tensor. It proves the NS-52 pressure coefficient and NS-53 gradient coefficient are sharp suprema even in the smooth compactly supported solenoidal class; rank-one equality is not attained by a nonzero such field.
+- Regression: `python3 -B -W error research.test_ns67_divfree_pressure_quadrupole_sharpness -v`; five exact-rational algebraic checks cover the normalized stress limit and both sharp coefficients. The checker does not replace the analytic oscillatory integration-by-parts argument.
+- This is a kinematic sharpness result, not a Navier–Stokes trajectory or blow-up result. It shows energy, incompressibility, smoothness and compact support alone cannot improve these far-field constants; any improvement must use additional PDE dynamics.
+
+
+### 2026-12-07 NS-07-S4 profile-equation Bogovskii time-decay closure
+
+- DSS_PROFILE_EQUATION_BOGOVSKII_TIME_DECAY_20261206.md derives the canonical Riesz pressure-gradient tail by a four-region kernel split, then uses the unforced DSS profile equation and moving-scale differentiation to obtain annular derivative O(R^-2 log R) and Bogovskii similarity residual O(R^-3/2 log R).
+- The implication is conditional on uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), profile regularity, canonical Riesz pressure, and a uniform core L1 bound for grad(W tensor W). It closes the moving-corrector time-decay implication, not profile existence, transition matching, stable-manifold persistence, finite-energy reconstruction, or blow-up.
+- Regression: test_ns07_s4_profile_equation_bogovskii_time_decay.py passes six exact-rational scaling checks in normal, -O, and -OO modes; the original scaling checker passes in normal mode. The checks do not verify the singular-integral proof.
+
+### 2026-12-07 NS-70 log-periodic critical-tail moment obstruction
+
+- `NS-70_LOGPERIODIC_CRITICAL_TAIL_MOMENT_OBSTRUCTION_20261207.md` proves that for an exact log-periodic degree-minus-three solenoidal tail, the exterior momentum defect converges if and only if its degree-one radial moment is constant. It constructs an explicit curl-generated divergence-free log-periodic witness with nonconstant moment and an oscillatory, nonconvergent defect, even though the exterior tail belongs to L2 and L6 with gradient in L2.
+- Regression: `python3 -B -W error -m unittest research/test_ns70_logperiodic_critical_tail_moment.py -v`; seven exact-rational Fourier-multiplier and moment tests pass in normal, `-O`, and `-OO` modes. The criterion is an exterior-tail compatibility condition, not a profile or blow-up theorem.
+
+- [Angle-dependent Floquet transverse-tail criterion](DSS_FLOQUET_ANGLE_DEPENDENT_TRANSVERSE_TAIL_20261207_GPT62.md) gives the exact joint criterion for a family of rotational monodromies, including the near-identity scaling threshold; its exact-rational regression is `check_dss_floquet_angle_dependent_tail_20261207.py`. This is conditional symmetry algebra, not a profile or blow-up theorem.
+- [General orthogonal-isometry Floquet defect](DSS_GENERAL_ORTHOGONAL_FLOQUET_ISOMETRY_20261207_GPT62.md) extends the moving-subspace criterion from proper rotations to the full O(3) isometry class allowed by the formal profile predicates, including reflections; exact-rational matrix checks are in `check_dss_general_orthogonal_floquet_20261207.py`. It does not establish profile existence or blow-up.
+
+### 2026-12-07 NS-78 Floquet averaging gauge equivalence
+
+- `NS-78_FLOQUET_AVERAGING_GAUGE_EQUIVALENCE_20261207.md` reconciles the unweighted laboratory-frame endpoint defect `(Q-I)F(0)/P` with the weighted co-rotating generator term `Omega*Ftilde_bar`. They arise from distinct averages of the full projected equation; neither may be substituted for the other, and nonlinear/pressure coefficients must be transformed together. R1 exact conditional identity only; no profile or blow-up theorem.
+
+### 2026-12-07 NS-13-S1 p-significant-bit interval reference hardening
+
+- NS-13-S1_PBIT_DYADIC_ROUNDING_20261207.md proves outward p-significant-bit dyadic rounding and midpoint-radius interval containment over exact rationals. It explicitly rejects float/bool endpoints and distinguishes the reference model from Arb's implementation.
+- exact_rational_interval.py adds DyadicContext and RationalBall; test_exact_rational_interval.py runs all 34 tests in direct, module, -O and -OO modes. The test-runner guard follows every test class.
+- Evidence: R1 reference-arithmetic theorem and regression suite only. The Appendix B certificate remains unavailable; no certificate replay, exact DSS profile, or Navier–Stokes blow-up is established.
+
+### 2026-12-07 NS-07-S25 joint finite-energy/Bogovskii matching window
+
+- `NS-07-S25_JOINT_ENERGY_BOGOVSKII_MATCHING_20261207.md` combines the exact NS-07-S24 tail-energy envelope with the NS-07-S4 moving-cutoff residual. Under uniform phase bounds and a strict margin `a_max^2 * ell < 2 E0`, a fixed physical matching annulus is eventually nonempty and the Bogovskii correction tends to zero in similarity L2.
+- It also tracks the physical scaling: the existing `O(R^-3/2 log R)` similarity residual gives only an `O(log(1/tau))` physical L2 upper bound. Thus the current estimate does not close physical L2 gluing; an `o(R^-3/2)` similarity residual (or a rigorously specified weaker physical dual norm) is still needed.
+- Regression: `test_ns07_s25_joint_energy_bogovskii_scaling.py`; exact-rational checks pass in normal, `-O`, and `-OO` modes. This is a conditional compatibility theorem, not a profile construction or blow-up result.
+
+
+### 2026-12-07 NS-07-S26 log-periodic leading tail with fixed-physical moving cutoff
+
+- `NS-07-S26_LOGPERIODIC_MOVING_CUTOFF_20261207.md` extends the scale-covariant Bogovskii cancellation from stationary homogeneous tails to the log-periodic transport form `W0=r^-1 G(log r-s/2,omega)`. Along a fixed physical radius, the leading scaled annular field is exactly stationary even when `G` is nonconstant in log radius.
+- The conditional corrector estimate is `O(R^(1/2-sigma))` in similarity L2 for a differentiated moving-frame remainder `O(R^-sigma)`. After conversion to physical L2, the threshold is `sigma>2`; the existing `R^-3/2 log R` estimate is borderline and does not vanish physically.
+- Regression: `test_ns07_s26_logperiodic_moving_cutoff.py` passes in normal, `-O`, and `-OO` modes. This is a conditional kinematic/corrector result, not a profile construction or blow-up theorem.
+
+
+### 2026-12-07 NS-07-S27 signed angular mean and pressure-gradient tail
+
+- `NS-07-S27_PRESSURE_SIGNED_ANGULAR_MEAN_20261207.md` derives the exact identity `int_S2 r^3 partial_k(W_i W_j) d omega = partial_logr int_S2 omega_k r^2 W_i W_j d omega`. The angular moment is bounded by the `W=O(r^-1)` envelope, so the signed inner integral is uniformly bounded and removes the logarithm in the canonical double-Riesz pressure-gradient estimate under the S4 derivative bounds.
+- The resulting conditional estimate is `grad p=O(r^-3)` rather than `O(r^-3 log r)`. It improves the moving-cutoff similarity residual to `O(R^-3/2)`, but physical L2 remains only `O(1)`; leading-order cancellation or stronger decay is still required.
+- Regression: `test_ns07_s27_pressure_signed_angular_mean.py` checks the angular identity and radial telescoping with exact rational sphere moments in normal, `-O`, and `-OO` modes. The singular-integral estimate is analytic, not numerically certified.
+
+### 2026-12-07 NS-13-S2 certified Arb endpoint order and predicates
+
+- `NS-13-S2_ARB_ENDPOINT_ORDER_ZERO_EXCLUSION_20261207.md` derives the universal endpoint-order condition for two Arb endpoint balls, the exact rational hull of all represented intervals, strict zero exclusion, and conservative exact endpoint equality.
+- `exact_rational_interval.py` now rejects overlapping endpoint enclosures before constructing an interval; it exposes fail-closed helpers for strict nonzero certification and exact singleton endpoint-pair equality. No float projection is used.
+- Regression tests cover touching/overlapping endpoint balls, zero-crossing and zero-touching intervals, uncertain but strictly positive intervals, and a dyadic endpoint distinction below binary64 resolution.
+- Evidence: R1 interval-semantics lemma with R2 exact-rational fake-Arb regression. Real python-flint differential tests remain pending; the actual Appendix B certificate remains unavailable. This does not repair the external verifier or prove Navier–Stokes blow-up.
+
+### 2026-12-07 NS-84 C4 moving-filter approximate identity
+
+- NS-84_C4_MOVING_FILTER_APPROXIMATE_IDENTITY_20261207.md supplies an explicit degree-nine C4 radial cutoff for the moving similarity filter. Four integrations by parts prove its inverse Fourier kernel belongs to L1(R3); periodization gives a uniform torus L1 bound and strong Lp approximate-identity convergence for every finite p, including the time-dependent moving scale.
+- The exact dilation coefficient is bounded by 315/128. The checker verifies the polynomial, fourth-order endpoint matching, monotonicity, midpoint values and moving-symbol bound with exact rational arithmetic.
+- Validation: the NS-84 unittest passes five tests in normal, -O, and -OO modes.
+- This closes the multiplier-regularity/approximate-identity obligation for the moving-shell local-energy-defect route, conditional on the separate NS-81 argument. It does not produce a positive defect, an actual suitable weak solution from smooth data, or blow-up.
+
+### 2026-12-07 NS-85 twisted DSS laboratory Fourier average multipliers
+
+- `NS-85_TWISTED_DSS_FOURIER_AVERAGE_MULTIPLIER_20261207.md` derives the exact Fourier-multiplier map from every co-rotating harmonic to the one-period laboratory mean for rotation-twisted DSS coefficients. It proves absolute convergence for periodic L2 coefficients, an explicit O(N^-1/2) transverse truncation bound, and gives a real zero-co-rotating-mean/nonzero-laboratory-mean counterexample. The repeated-period Cesaro mean projects onto the rotation axis, but the one-period transverse mean need not vanish.
+- `check_ns85_twisted_dss_fourier_average_20261207.py` supplies nine finite-mode regression tests. These are floating-point formula checks, not an interval certificate or PDE computation.
+- Evidence: R1 conditional Fourier identity. Candidate-profile source Fourier-tail bounds, nonzero profile existence, finite-energy core matching and blow-up remain unproved.
+
+
+### 2026-12-07 NS-86 Sobolev-improved twisted DSS Fourier tail
+
+- `NS-86_TWISTED_DSS_SOBOLEV_FOURIER_TAIL_20261207.md` proves that a phase-periodic transverse coefficient in homogeneous H^s, s>=0, has a laboratory-frame multiplier tail bounded by an explicit constant times N^(-s-1/2). The exponent is sharp for the H^s-to-tail operator norm; s=0 recovers NS-85.
+- `check_ns86_twisted_dss_sobolev_tail_20261207.py` checks finite-mode instances and the predicted block scaling. These floating-point regressions are not interval arithmetic or PDE computations.
+- Evidence: R1 conditional Fourier estimate. A phase-uniform H^s bound for the actual nonlinear-plus-pressure source remains unproved; no profile or blow-up theorem is claimed.
+
+
+### 2026-12-07 — Q5 independent-route status and proof obligations
+
+Q5 is an independent primary research route. The Alpöge–Buckmaster DSS construction and its Appendix B certificate are comparative literature only, not prerequisites for Q5.
+
+- **Negative launch result:** the symmetric equal-width/equal-amplitude two-Gaussian pure-swirl family with zero meridional velocity has strictly negative Q5 initial compression for every separation. This excludes that specific launch ansatz only.
+- **Positive Hodge result:** the common-shear positive Gaussian-mixture analysis proves strict point-pair Hodge positivity for all positive radial exponents and hence positivity for finite nonzero positive compactly supported mixtures in the stated common-shear class. The earlier radial-exponent ratio restriction is unnecessary. The reported exact-rational regression covers 1,452 pair cases. This is not a trajectory estimate.
+- **Scope limitation:** the common-shear result does not establish invariance of the mixture class under Navier–Stokes evolution and does not close the full pressure, variance, circulation, meridional-strain, viscosity, or Picone/source ledger. Different shear parameters are outside its present scope.
+- **Main unresolved bridge:** turn favorable initial geometry and Hodge positivity into a sustained same-trajectory estimate for an actual smooth, divergence-free, finite-energy solution of unforced 3D Navier–Stokes, retaining all pressure, transport, viscous, and boundary terms.
+- **Next work:** seek a more general seed with nonzero meridional strain and swirl; derive same-trajectory pressure/source estimates; close variance and circulation evolution; prove a trajectory-valid differential inequality; and establish finite-time breakdown. Treat each failed ansatz as a scoped obstruction, not as a no-go for Q5 as a whole.
+
+**Status:** active and promising analytical program, but no finite-time Navier–Stokes blow-up theorem has been established. Scalar Riccati comparisons, launch-time positivity, exact-rational checks, and model Hodge identities must not be presented as a PDE blow-up proof.
+
+### 2026-12-07 NS-87 exact twisted-DSS Fourier-tail operator norm
+
+- NS-87 derives the exact Hilbert-space operator norm as a singular-value series and its sharp asymptotic coefficient. Relative to NS-86, the exact finite-mode coefficient improves the truncation budget; the asymptotic prefactor is smaller by a factor of two than the elementary integral-comparison bound.
+- The checker tests finite-block extremizers, domination by the NS-86 bound, and asymptotic convergence. Floating-point regressions are not interval arithmetic.
+- Evidence: R1 Fourier-operator result only. The phase-uniform Sobolev estimate for the actual nonlinear-plus-pressure source, profile existence, finite-energy reconstruction, and unforced blow-up remain open.
 
 ### 2026-12-07 NS-54-S1 moment/local-tail pressure quadrupole
 

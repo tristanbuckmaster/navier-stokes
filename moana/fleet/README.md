@@ -1,13 +1,19 @@
-# Moana four-X24 fleet admission
+# Moana pinned X24 role and fleet admission
 
 ## Topology
 
-- **X48:** coordinator, canonical Git integration point, job scheduler, validation aggregator and only normal GitHub publisher.
-- **X24-01 .. X24-04:** isolated research workers. Each worker receives one leased task on a dedicated branch/worktree and returns a commit/result to X48 over the private VPC.
+- **X48:** coordinator, canonical Git integration point, validation aggregator and only normal GitHub publisher; compute jobs remain disabled on the hub.
+- **x24-01:** conditional compute candidate. It may receive one bounded compute task only after separate authenticated admission, route verification, operator approval and a fenced lease.
+- **x24-02:** observer-only; read-only observation, no compute or build jobs.
+- **x24-i8g:** repository observation; read-only repository inspection, no compute or build jobs.
+- **x24-original** (historical device label `sparking-x24-spares`): control-plane witness; state/identity observation only, no compute or build jobs.
+- **lanai2:** auxiliary coordinator-compute node outside the pinned X24 roster. It must never be counted as, or substituted for, a fourth X24 slot.
 - **No public-IP fallback:** worker-to-hub traffic must use verified RFC1918 addresses over a direct private path. Do not send bulk artifacts through public Git remotes from workers.
 - Same-VPC private routing remains the default. Cross-VPC operation is permitted only when explicitly enabled and backed by a route receipt for VPC peering or Transit Gateway, in the same region and AZ, with bidirectional direct-private-IP reachability and zero estimated egress cost.
 - Cross-VPC receipts must bind the connection ID, both VPC IDs, route/security-group SHA-256 digests, regions, AZs and a transfer-cost review ID. NAT, internet-gateway, public-IP fallback, cross-AZ and cross-region paths remain forbidden. A self-reported receipt never authenticates the path.
-- The four slot names are roles, not guessed device identities. Populate the manifest only after the actual Desktop Commander device, private IP, VPC ID and health are verified.
+- The four pinned X24 names are logical roles, not guessed device identities. Populate any physical-device manifest only after the actual Desktop Commander device, instance family, private IP, VPC ID, AZ and health are independently verified.
+
+The role/capability contract is encoded by `pinned_roster.py` and `pinned_roster.example.json`. It pins logical roles only: it contains no live device IDs, IP addresses, VPC identifiers or admission receipts. Role labels never grant admission. The older generic `brokered_admission.py` schema describes a hypothetical four-compute topology and is not the current pinned role roster.
 
 ## Admission policy
 
@@ -15,8 +21,10 @@ Default conservative limits:
 
 | Control | Limit |
 |---|---:|
-| Worker slots | 4 |
-| Concurrent jobs per worker | 1 |
+| Pinned X24 role slots | 4 |
+| Conditional X24 compute slots | 1 (x24-01 only) |
+| Concurrent compute jobs on x24-01 | 1 |
+| Observer/repository/witness slots | 3 (read-only or witness only) |
 | Worker CPU busy admission | at most 70% |
 | X48 CPU busy admission | at most 75% |
 | Worker/hub free memory | at least 20% |
@@ -53,6 +61,8 @@ report = assess_storage(
 From the repository root:
 
 ```sh
+python3 -B -m unittest moana.tests.test_pinned_roster -v
+python3 -B -m moana.fleet.pinned_roster --manifest moana/fleet/pinned_roster.example.json
 python3 -B -m unittest moana.tests.test_admission -v
 python3 -B -m moana.fleet.admission --manifest moana/fleet/fleet.example.json --require-all
 ```
@@ -73,13 +83,14 @@ Use independent, bounded tasks with:
 
 Keep tasks small enough to retry independently. Workers never merge into main. X48 reviews the mathematical claim, checks the branch, merges validated improvements and pushes to GitHub.
 
-Suggested division:
-1. Profile/certificate reconstruction.
-2. Spectral and angular coefficient analysis.
-3. Pressure, asymptotic and resonance analysis.
-4. Independent proof audit and test reproduction.
+Role-bounded division:
+1. **x24-01:** one bounded profile/certificate compute task, only after authenticated admission.
+2. **x24-02:** read-only observation and independent log/result inspection.
+3. **x24-i8g:** repository, diff, provenance and branch observation only.
+4. **x24-original:** control-plane witness for roster, route and task-state observations.
+5. **lanai2:** optional auxiliary coordinator-compute work only under its own admission; never an X24 worker substitute.
 
-Do not assign the same proof obligation twice unless the second worker is explicitly an independent verifier.
+Do not assign the same proof obligation twice unless the second worker is explicitly an independent verifier. Observer and witness roles must not be upgraded to compute by changing a manifest field.
 
 ## CPU and architecture policy
 
@@ -92,7 +103,7 @@ Do not assign the same proof obligation twice unless the second worker is explic
 
 ## Current configuration status
 
-The example manifest is deliberately unconfigured. No private IP, VPC ID, device ID or worker health is fabricated. Four-worker admission remains blocked until all required fields and private-route probes are supplied.
+The pinned role example deliberately contains no private IP, VPC ID, device ID, instance-family claim or worker health. It is a valid role map but always returns zero admitted workers and dispatch_permitted=false. The physical roster, identity, private route, signed heartbeat, resource telemetry, operator approval and fenced lease remain separate admission requirements. Only x24-01 is a conditional compute candidate; the other pinned X24 roles remain non-compute.
 
 
 ## Strict policy schema

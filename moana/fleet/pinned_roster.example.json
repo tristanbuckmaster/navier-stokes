@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "dispatch_enabled": false,
+  "subagent_dispatch_enabled": false,
+  "hub": {
+    "logical_id": "x48",
+    "role": "control_plane",
+    "compute_jobs_enabled": false
+  },
+  "workers": [
+    {
+      "logical_id": "x24-01",
+      "role": "conditional_compute",
+      "capabilities": ["observe", "conditional_compute_candidate"],
+      "compute_jobs_enabled": false
+    },
+    {
+      "logical_id": "x24-02",
+      "role": "observer_only",
+      "capabilities": ["observe"],
+      "compute_jobs_enabled": false
+    },
+    {
+      "logical_id": "x24-i8g",
+      "role": "repository_observation",
+      "capabilities": ["repository_read"],
+      "compute_jobs_enabled": false
+    },
+    {
+      "logical_id": "x24-original",
+      "role": "control_plane_witness",
+      "capabilities": ["control_plane_witness"],
+      "compute_jobs_enabled": false
+    }
+  ],
+  "auxiliary": [
+    {
+      "logical_id": "lanai2",
+      "role": "auxiliary_coordinator_compute",
+      "capabilities": ["auxiliary_compute_candidate"],
+      "pinned_x24_slot": false,
+      "compute_jobs_enabled": false
+    }
+  ]
+}

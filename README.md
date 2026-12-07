@@ -221,3 +221,30 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 ## 2026-12-07 research continuation — derivative-free pressure dipole
 
 - `research/NS-55_LOG_PERIODIC_DEGREE_ONE_PRESSURE_VALUE_RESOLVENT_20261207.md` derives a value-only half-line resolvent for the resonant degree-one pressure dipole of a log-periodic divergence-free tail. It integrates the renormalized stress-flux primitive by parts, proves the bound `5 A^2 + B^2 + 2 A B` and `16 R delta` stability, and transfers the existing `O(r^-7/5)` velocity-tail convergence to an `O(r^-12/5)` particular-pressure remainder without assuming derivative convergence. Exact-rational regression: `research/check_ns55_log_periodic_degree_one_pressure_value_resolvent.py`. Combined with NS-50, the global finite-energy dipole must cancel between profile core and outer gluing under the stated C2 hypotheses; constructing that gluing and proving blow-up remain open.
+
+
+## 2026-12-07 research continuation — stationary axisymmetric profile obstruction
+
+- `research/NS-75_FINITE_HARMONIC_OBSTRUCTION_AND_LANDAU_BASE_20261207.md` proves that a smooth stationary axisymmetric degree-minus-one profile must have zero swirl and that its meridional angular profile cannot be a nonzero finite polynomial. The exact Landau family gives an infinite-mode comparison profile on the punctured space, but it is singular at the origin and carries a point force distributionally. Exact-rational regression: `research/test_ns75_landau_profile_harmonic_obstruction.py` (5 tests, normal/-O/-OO). This rules out a restricted stationary finite-harmonic ansatz only; time-dependent DSS profiles, smooth core matching, and unforced blow-up remain open.
+
+
+- `research/NS-76_LANDAU_POINT_FORCE_POSITIVE_SERIES_20261207.md` rewrites the classical Landau point-force coefficient as a strictly positive exact power series in `1/A`, proves two-sided elementary bounds, and supplies exact-rational truncation-tail enclosures. Checker: `research/test_ns76_landau_point_force_series.py`. This quantifies the nonzero distributional forcing carried by the stationary Landau profile; it does not construct an unforced smooth finite-energy solution.
+
+
+- `research/NS-77_LANDAU_WEAK_L3_PROFILE_CLASSIFICATION_20261207.md` gives the exact radial integrability thresholds and the distribution function of any nonzero degree-minus-one profile: it is weak-L3 with exact quasi-norm cubed `M3/3`, but not strong L3 or global L2. This clarifies why the Landau field is critical weak-L3 data, not an admissible finite-energy unforced solution. Checker: `research/test_ns77_landau_weak_l3_classification.py`.
+
+
+## 2026-12-07 — Q5 independent-route status
+
+Q5 remains an active independent research direction; it is not being treated as dependent on the Alpöge–Buckmaster DSS construction or its Appendix B certificate. That literature is retained only as a comparative track. The Q5 objective is a direct argument for an actual smooth, divergence-free, finite-energy solution of the unforced 3D Navier–Stokes equations.
+
+Current findings and limits:
+
+- The symmetric equal-width/equal-amplitude two-Gaussian pure-swirl launch family with zero meridional velocity is a rigorously excluded launch ansatz: its Q5 initial compression functional is strictly negative for every lobe separation. This is a family-specific no-go result, not a no-go theorem for Q5 or for pure-swirl data generally.
+- A separate Hodge/Laplace-sector analysis establishes strict positivity of the relevant pairing for finite nonzero positive compactly supported mixtures of sheared Gaussians with one common real shear. Its analytic point-pair positivity result removes the earlier restriction on radial-exponent support ratios; 1,452 exact-rational regression cases are reported as passing.
+- The common-shear mixture result is a functional/initial-profile positivity result only. It does not show that the Navier–Stokes flow preserves that mixture class, nor does it close pressure, variance, circulation, meridional-strain, viscosity, or same-trajectory source estimates. Mixtures with different shear parameters are not covered by that theorem.
+- The central Q5 gap remains converting favorable launch geometry or Hodge positivity into sustained amplification on the same actual unforced Navier–Stokes trajectory, with pressure, transport, viscosity, boundary terms, and meridional feedback all controlled.
+
+Next priorities: (1) construct and test a more general smooth divergence-free seed with nonzero meridional strain and swirl; (2) derive same-trajectory pressure and source bounds; (3) close variance and circulation evolution with the full viscous debit; (4) establish a valid differential inequality on the actual trajectory; and (5) prove finite-time breakdown and verify incompatibility with smooth continuation. Abandon individual ansätze when their inequalities fail; do not confuse launch-time positivity, model identities, or scalar Riccati comparisons with a Navier–Stokes blow-up theorem.
+
+Evidence boundary: Q5 has useful analytic and exact-rational subresults, but no verified finite-time blow-up proof. The primary project objective is an independent solution; comparative DSS work is optional and non-prerequisite.

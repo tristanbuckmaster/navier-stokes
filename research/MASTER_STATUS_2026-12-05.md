@@ -202,3 +202,26 @@ X48 is the coordinator. The four connected X24 hosts were inspected read-only. A
 - PR #1174 branch reconciled with canonical main `aa1e7dfeb09e981007bef7b6414462d104341d2c`; latest exact-rational DSS checker fixes were preserved without edits.
 
 - PR #1174 branch reconciled with canonical main `8c18a710aa3d06d2c591f43331341d8b9ed475ff`; preserved Q5 quartic-moment Riccati/global-weight no-go (#1163) and the DSS ladder additions without modifying them.
+
+
+## 2026-12-07 03:58 UTC — NS-13-S1 p-bit interval reference hardening
+
+- Initial base: `d3215e16aa6828b27b3a7471fcf498bb1d1ccb16`; synchronized with current main `ff3839d9591b6266e43d6e86e0d63a87de94eb2d`; isolated worktree: `/srv/x48/scratch/ns13-s1-20261207`; branch: `research/NS-13-S1-pbit-interval-reference-hardening-20261207`.
+- Extended `research/exact_rational_interval.py` with strict-integer p-significant-bit dyadic rounding, floor/ceiling enclosure, ties-to-even nearest rounding, integer-square-root lower/upper bounds, outward interval enclosure, and exact-rational midpoint-radius `RationalBall` encoding with add/multiply helpers. Float and boolean endpoints are rejected.
+- Proved the enclosure inequalities directly from floor/ceiling and the dyadic quantum. For square roots, the integer-square-root construction gives (nq\le\sqrt{x}<(n+1)q). For a midpoint-radius ball, (r=\operatorname{ru}_p(\max(m-\ell,u-m))) implies ([m-r,m+r]\supseteq[\ell,u]).
+- Fixed a test-discovery defect: `unittest.main()` was previously placed before the Arb-adapter and matrix test classes, so direct script execution ran only 12 tests while module discovery ran 25. The guard now follows every test class; the expanded suite contains 34 tests and direct/module invocation agree.
+- Added `NS-13-S1_PBIT_DYADIC_ROUNDING_20261207.md`, updated the interval-kernel note and research index, and claimed NS-13-S1 in the task ledger.
+- Validation: normal, `-O`, `-OO`, and module-discovery test runs each report 34 passing tests; byte-compilation and the binary64-collision probe pass. These are reference-arithmetic checks, not an Arb differential replay.
+- Evidence: R1. The code is not bit-for-bit Arb/FLINT, does not replay Appendix B, and does not establish a DSS profile or Navier–Stokes blow-up. NS-01 remains blocked pending public certificate bytes and a pinned verifier/toolchain.
+- PR #977 (parent NS-13) remains a separate open, DIRTY, unreviewed branch with a parallel implementation; it was not merged or rewritten. This follow-up extends the canonical mainline `exact_rational_interval.py` instead.
+- Fleet: X48 used for small single-core analytic tests only. No X24 dispatch or cross-host transfer: the connected inventory still does not authenticate the four pinned worker identities/roles. No subagent was spawned because no actual delegation tool is exposed; Moana/Kūkülü live admission remains fail-closed.
+
+- PR #1449 opened against current main for NS-13-S1; exact reviewed head at creation: `12c12e91500e4ff1279886d6a75a09d32731556e`. The branch was synchronized with main `ff3839d9591b6266e43d6e86e0d63a87de94eb2d` without force-pushing. Merge remains pending exact-head gate/checks.
+
+## 2026-12-07 — NS-13-S2 Arb endpoint-order and zero-exclusion hardening
+
+- Base: `46d9228346a602ae710140950bcc5fce87e4e619`; isolated branch: `research/NS-13-S2-arb-endpoint-order-zero-20261207`.
+- Added a fail-closed universal endpoint-order check for Arb balls: for lower-endpoint enclosure `L=[l_-,l_+]` and upper-endpoint enclosure `U=[u_-,u_+]`, require `l_+ <= u_-`. The returned exact rational hull is `[l_-,u_+]`.
+- Added strict zero exclusion (the complete hull must lie strictly above or below zero) and exact endpoint-pair equality that returns true only when all four Arb endpoint balls are singleton exact values. Identical non-point enclosures do not establish equality.
+- Added deterministic exact-dyadic fake-Arb regressions, including touching/overlapping endpoint enclosures, zero-containing intervals, uncertain but positive intervals, and the binary64 collision at (1+2^{-100}).
+- Validation: 39 tests pass in normal, `-O`, and `-OO` modes; byte-compilation, JSON parsing and `git diff --check` pass. python-flint is not installed on X48, so no live Arb differential test is claimed. This reference-kernel work does not patch the external verifier, replay the missing Appendix B certificate, or establish a Navier–Stokes profile or blow-up.

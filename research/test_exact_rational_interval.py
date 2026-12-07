@@ -93,8 +93,7 @@ class RationalIntervalTests(unittest.TestCase):
             RationalInterval(1, 4).sqrt(bits=True)
 
 
-if __name__ == "__main__":
-    unittest.main()
+
 
 
 
@@ -296,3 +295,227 @@ class IntervalMatrixRandomizedTests(unittest.TestCase):
                 exact = self.exact_determinant(sample)
                 self.assertLessEqual(enclosure.lo, exact)
                 self.assertGreaterEqual(enclosure.hi, exact)
+
+
+class DyadicContextTests(unittest.TestCase):
+    def test_outward_rounding_and_significant_bit_bound(self):
+        from exact_rational_interval import (
+            DyadicContext,
+            dyadic_significand_bits,
+            is_dyadic,
+        )
+
+        values = (
+            Fraction(7, 3),
+            Fraction(-7, 3),
+            Fraction(1, 10),
+            Fraction(-1, 10),
+            Fraction(1234567, 8191),
+            Fraction(-1234567, 8191),
+        )
+        for precision in (2, 3, 8, 16, 32, 128):
+            context = DyadicContext(precision)
+            for value in values:
+                lower = context.round_down(value)
+                upper = context.round_up(value)
+                self.assertLessEqual(lower, value)
+                self.assertGreaterEqual(upper, value)
+                for endpoint in (lower, upper):
+                    self.assertTrue(is_dyadic(endpoint))
+                    self.assertLessEqual(dyadic_significand_bits(endpoint), precision)
+
+    def test_nearest_rounding_uses_ties_to_even(self):
+        from exact_rational_interval import DyadicContext
+
+        context = DyadicContext(2)
+        self.assertEqual(context.round_nearest(Fraction(5, 4)), Fraction(1))
+        self.assertEqual(context.round_nearest(Fraction(7, 4)), Fraction(2))
+        self.assertEqual(context.round_nearest(Fraction(-5, 4)), Fraction(-1))
+        self.assertEqual(context.round_nearest(Fraction(-7, 4)), Fraction(-2))
+
+    def test_sqrt_rounding_brackets_exact_roots(self):
+        from exact_rational_interval import DyadicContext
+
+        for precision in (2, 4, 8, 16, 64):
+            context = DyadicContext(precision)
+            for value in (Fraction(1, 3), Fraction(2), Fraction(3, 7), Fraction(25, 9)):
+                lower = context.sqrt_down(value)
+                upper = context.sqrt_up(value)
+                self.assertLessEqual(lower * lower, value)
+                self.assertGreaterEqual(upper * upper, value)
+        self.assertEqual(DyadicContext(128).sqrt_up(Fraction(4)), Fraction(2))
+
+    def test_precision_and_inexact_inputs_fail_closed(self):
+        from exact_rational_interval import DyadicContext
+
+        for precision in (True, False, 1, 2.5, "128"):
+            with self.assertRaises(ValueError):
+                DyadicContext(precision)
+        context = DyadicContext(32)
+        for value in (0.1, True):
+            for operation in (
+                context.quantum,
+                context.round_down,
+                context.round_up,
+                context.round_nearest,
+                context.sqrt_down,
+                context.sqrt_up,
+            ):
+                with self.assertRaises(TypeError):
+                    operation(value)
+
+    def test_enclose_rounds_outward_and_rejects_reversed_bounds(self):
+        from exact_rational_interval import DyadicContext
+
+        context = DyadicContext(24)
+        exact = context.enclose(Fraction(1, 3), Fraction(2, 3))
+        self.assertLessEqual(exact.lo, Fraction(1, 3))
+        self.assertGreaterEqual(exact.hi, Fraction(2, 3))
+        with self.assertRaises(ValueError):
+            context.enclose(2, 1)
+
+
+class RationalBallTests(unittest.TestCase):
+    def test_midpoint_radius_ball_contains_exact_interval(self):
+        from exact_rational_interval import (
+            DyadicContext,
+            RationalBall,
+            dyadic_significand_bits,
+            is_dyadic,
+        )
+
+        context = DyadicContext(48)
+        exact = RationalInterval(Fraction(-7, 3), Fraction(11, 5))
+        ball = RationalBall.from_interval(exact, context)
+        self.assertTrue(ball.contains_interval(exact))
+        self.assertTrue(is_dyadic(ball.midpoint))
+        self.assertTrue(is_dyadic(ball.radius))
+        self.assertLessEqual(dyadic_significand_bits(ball.midpoint), 48)
+        self.assertLessEqual(dyadic_significand_bits(ball.radius), 48)
+        self.assertEqual(RationalBall.point(2, context).as_interval().lo, Fraction(2))
+
+    def test_ball_rejects_inexact_or_negative_radius_data(self):
+        from exact_rational_interval import RationalBall
+
+        for midpoint, radius in ((0.1, 0), (True, 0), (0, -1), (0, False)):
+            with self.assertRaises((TypeError, ValueError)):
+                RationalBall(midpoint, radius)
+
+    def test_ball_addition_and_multiplication_preserve_enclosures(self):
+        from exact_rational_interval import DyadicContext, RationalBall
+
+        context = DyadicContext(32)
+        a = RationalInterval(-1, 2)
+        b = RationalInterval(1, 3)
+        ball_a = RationalBall.from_interval(a, context)
+        ball_b = RationalBall.from_interval(b, context)
+
+        sum_ball = ball_a.add(ball_b, context)
+        exact_sum = a + b
+        self.assertLessEqual(sum_ball.as_interval().lo, exact_sum.lo)
+        self.assertGreaterEqual(sum_ball.as_interval().hi, exact_sum.hi)
+
+        product_ball = ball_a.multiply(ball_b, context)
+        exact_product = a * b
+        self.assertLessEqual(product_ball.as_interval().lo, exact_product.lo)
+        self.assertGreaterEqual(product_ball.as_interval().hi, exact_product.hi)
+
+
+    def test_random_rational_rounding_preserves_exact_enclosures(self):
+        import random
+        from exact_rational_interval import (
+            DyadicContext,
+            dyadic_significand_bits,
+            is_dyadic,
+        )
+
+        rng = random.Random(0x13D1AD1C)
+        for precision in (2, 3, 8, 24, 53, 128):
+            context = DyadicContext(precision)
+            for _ in range(200):
+                value = Fraction(
+                    rng.randint(-10**9, 10**9),
+                    rng.randint(1, 10**6),
+                )
+                lower = context.round_down(value)
+                upper = context.round_up(value)
+                nearest = context.round_nearest(value)
+                self.assertLessEqual(lower, value)
+                self.assertGreaterEqual(upper, value)
+                self.assertLessEqual(lower, nearest)
+                self.assertLessEqual(nearest, upper)
+                for endpoint in (lower, upper, nearest):
+                    self.assertTrue(is_dyadic(endpoint))
+                    self.assertLessEqual(dyadic_significand_bits(endpoint), precision)
+
+
+class ArbEndpointPredicateTests(unittest.TestCase):
+    @staticmethod
+    def point(mantissa, exponent=0):
+        endpoint = FakeArbEndpoint(mantissa, exponent)
+        return FakeArbBall(endpoint, endpoint)
+
+    @staticmethod
+    def bounds(lo_mantissa, lo_exponent, hi_mantissa, hi_exponent):
+        return FakeArbBall(
+            FakeArbEndpoint(lo_mantissa, lo_exponent),
+            FakeArbEndpoint(hi_mantissa, hi_exponent),
+        )
+
+    def test_endpoint_hull_requires_universal_order(self):
+        from exact_rational_interval import arb_endpoint_interval_to_rational
+
+        lower = self.bounds(0, 0, 1, 0)       # [0, 1]
+        touching_upper = self.bounds(1, 0, 2, 0)  # [1, 2]
+        result = arb_endpoint_interval_to_rational(lower, touching_upper)
+        self.assertTrue(result.same_enclosure(RationalInterval(0, 2)))
+
+        overlapping_upper = self.bounds(1, -1, 2, 0)  # [1/2, 2]
+        with self.assertRaises(ValueError):
+            arb_endpoint_interval_to_rational(lower, overlapping_upper)
+
+    def test_nonzero_predicate_requires_strict_separation_from_zero(self):
+        from exact_rational_interval import arb_interval_certifiably_nonzero
+
+        point = self.point
+        self.assertTrue(arb_interval_certifiably_nonzero(point(1), point(2)))
+        self.assertTrue(arb_interval_certifiably_nonzero(point(-2), point(-1)))
+        self.assertFalse(arb_interval_certifiably_nonzero(point(-1), point(1)))
+        self.assertFalse(arb_interval_certifiably_nonzero(point(0), point(1)))
+        self.assertFalse(arb_interval_certifiably_nonzero(point(-1), point(0)))
+
+    def test_uncertain_but_strictly_positive_interval_is_certified_nonzero(self):
+        from exact_rational_interval import arb_interval_certifiably_nonzero
+
+        lower = self.bounds(1, 0, 3, -1)  # lower endpoint lies in [1, 3/2]
+        upper = self.bounds(2, 0, 3, 0)   # upper endpoint lies in [2, 3]
+        self.assertTrue(arb_interval_certifiably_nonzero(lower, upper))
+
+    def test_exact_endpoint_equality_preserves_sub_binary64_difference(self):
+        from exact_rational_interval import arb_intervals_have_equal_exact_endpoints
+
+        point = self.point
+        one = point(1)
+        two = point(2)
+        near_one = point((1 << 100) + 1, -100)
+        self.assertEqual(
+            float(Fraction(1)),
+            float(Fraction((1 << 100) + 1, 1 << 100)),
+        )
+        self.assertTrue(arb_intervals_have_equal_exact_endpoints(one, two, one, two))
+        self.assertFalse(
+            arb_intervals_have_equal_exact_endpoints(one, two, near_one, two)
+        )
+
+    def test_uncertain_endpoint_enclosures_do_not_prove_exact_equality(self):
+        from exact_rational_interval import arb_intervals_have_equal_exact_endpoints
+
+        uncertain_lower = self.bounds(1, 0, (1 << 100) + 1, -100)
+        exact_upper = self.point(2)
+        self.assertFalse(arb_intervals_have_equal_exact_endpoints(
+            uncertain_lower, exact_upper, uncertain_lower, exact_upper
+        ))
+
+
+if __name__ == "__main__":
+    unittest.main()

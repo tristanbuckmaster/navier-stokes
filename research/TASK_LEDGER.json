@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-10-S6-G",
@@ -161,6 +161,24 @@
       "priority": "P0",
       "title": "Add exact rational interval semantics reference for certificate verifier audits",
       "status": "staged_unpublished"
+    },
+    {
+      "id": "NS-13-S1",
+      "title": "Add strict p-significant-bit dyadic rounding and midpoint-radius enclosures to the exact-rational interval reference",
+      "priority": "P0",
+      "status": "in_review",
+      "base_sha": "ff3839d9591b6266e43d6e86e0d63a87de94eb2d",
+      "branch": "research/NS-13-S1-pbit-interval-reference-hardening-20261207",
+      "artifact": "research/NS-13-S1_PBIT_DYADIC_ROUNDING_20261207.md",
+      "checker": "research/test_exact_rational_interval.py",
+      "evidence_level": "R1",
+      "related_tasks": [
+        "NS-13",
+        "NS-41"
+      ],
+      "notes": "Follow-up to the mainline exact-rational interval kernel. Adds exact p-significant-bit outward dyadic rounding, ties-to-even, integer-square-root bounds, and midpoint-radius RationalBall containment. Rejects float/bool inputs and validates the complete test suite under direct execution and unittest discovery. Reference arithmetic only; it does not replay the missing Appendix B certificate or establish the unforced DSS profile. Initial branch base d3215e16 was synchronized with current main ff3839d. PR #1449 is open against current main; reviewed head is 12c12e91500e4ff1279886d6a75a09d32731556e.",
+      "pr": 1449,
+      "head_sha": "12c12e91500e4ff1279886d6a75a09d32731556e"
     },
     {
       "id": "NS-14",
@@ -425,11 +443,19 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Derive the moving Bogovskii-corrector time-decay from the DSS profile equation",
-      "status": "branch_pushed_review_pending",
-      "branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-20261206",
-      "submitted_head_sha": "9cb7cd675bb4ada72ccf486236da273a00baf813",
-      "evidence_level": "R1",
-      "notes": "Conditional estimate: under uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), C1-in-s/C2-in-y profile regularity and a canonical Riesz pressure, the profile equation gives a pointwise pressure-gradient tail O(r^-3 log r), hence rescaled annular derivative O(R^-2 log R) and Bogovskii similarity residual O(R^-3/2 log R). Profile existence, those tails, transition matching, stable manifold, finite-energy reconstruction and blow-up remain open. PR number/status not independently confirmed."
+      "status": "in_review",
+      "branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-integration-20261207",
+      "submitted_head_sha": "4bce006987bd1dc06676a0ee257cc5ff895e4347",
+      "evidence_level": "R1 conditional profile-equation derivation / R2 exact-rational scaling regression",
+      "notes": "Under uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), C1-in-s/C2-in-y profile regularity and canonical Riesz pressure, a four-region Calderon-Zygmund split gives grad P=O(r^-3 log r). The DSS profile equation then gives rescaled annular derivative O(R^-2 log R), and the fixed-annulus Bogovskii lift has similarity residual O(R^-3/2 log R), which satisfies the required R^-sigma decay for any 1/2<sigma<2. This closes the moving-corrector time-decay implication conditionally. The spatial tail hypotheses, profile existence, transition matching, stable manifold, finite-energy reconstruction and blow-up remain open.",
+      "base_sha": "488607ea24a5040b01b1b04ad6d09b85706ac6ba",
+      "checker": "research/check_dss_profile_equation_bogovskii_time_decay.py",
+      "regression": "research/test_ns07_s4_profile_equation_bogovskii_time_decay.py",
+      "related_prs": [
+        1146
+      ],
+      "pr": 1392,
+      "source_branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-20261206"
     },
     {
       "id": "NS-07-S5",
@@ -768,7 +794,7 @@
       "submitted_math_sha": "0ee876ca15e41cc1fa896d93901b4b0dab77d8ea",
       "branch_update_commit": "bc5affbe8b3f880be6796879d9c61b16f5c8bd10",
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1189",
-      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2\u222bQ=-\u222b|A_t|\u00b2 and \u222bg=\u222b|A_t|\u00b2. This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
+      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2∫Q=-∫|A_t|² and ∫g=∫|A_t|². This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
     },
     {
       "id": "NS-38",
@@ -954,7 +980,7 @@
         1241,
         1248
       ],
-      "notes": "Representation-theoretic criterion for eliminating the ell=1,k=0 Stokeslet equality mode in the sharp 4/3 curl/gradient quotient. The Stokeslet angular field is V_a=(a+(a\u00b7omega)omega)/2, with projection coefficient a_i=<V_i+(V\u00b7omega)omega_i>. Under polar-vector equivariance T_R V=V, this coefficient lies in the common fixed space of all certified orthogonal generators. A nontrivial k-fold rotation fixes only its axis; a second generator removes the equality mode iff it moves that axis. A vertical reflection or same-axis rotation does not. The Stokeslet is antipodally even and its nonlinear global pressure dipole is identically zero, so the NS-38/39 dipole cannot detect it; a separate linear projection or symmetry check is required. Exact Fraction regression verifies projection, zero dipole, and fixed-space ranks. R1 theorem/R2 sample matrices only; actual Appendix B generators and equivariance must be checked before applying to the candidate."
+      "notes": "Representation-theoretic criterion for eliminating the ell=1,k=0 Stokeslet equality mode in the sharp 4/3 curl/gradient quotient. The Stokeslet angular field is V_a=(a+(a·omega)omega)/2, with projection coefficient a_i=<V_i+(V·omega)omega_i>. Under polar-vector equivariance T_R V=V, this coefficient lies in the common fixed space of all certified orthogonal generators. A nontrivial k-fold rotation fixes only its axis; a second generator removes the equality mode iff it moves that axis. A vertical reflection or same-axis rotation does not. The Stokeslet is antipodally even and its nonlinear global pressure dipole is identically zero, so the NS-38/39 dipole cannot detect it; a separate linear projection or symmetry check is required. Exact Fraction regression verifies projection, zero dipole, and fixed-space ranks. R1 theorem/R2 sample matrices only; actual Appendix B generators and equivariance must be checked before applying to the candidate."
     },
     {
       "id": "NS-47",
@@ -1043,7 +1069,7 @@
         "NS-40",
         "NS-50"
       ],
-      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S\u00b0 omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result.",
+      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S° omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result.",
       "merge_sha": "ad1cad5ac8e3edea8e44decbfc95b410aeee08e7",
       "pr": 1315,
       "merged_at": "2026-12-07T02:15:05Z"
@@ -1103,10 +1129,33 @@
         "NS-52",
         "NS-53"
       ],
-      "notes": "For symmetric C2 stress with |D^k T(y)|<=C_k(1+|y|)^(-4-eps-k), prove the noncompact whole-space pressure expansion p=3 omega^T S\u00b0 omega/(4pi r^3)+O(r^-4). Handles near singular kernel by subtracting constant and linear Taylor terms, both cancel by parity; quadratic remainder is O(r^-4-eps). Five exact-rational scaling checks pass. Assumptions stronger than finite energy alone; no claim for arbitrary positive-time NS. Reconciled from merged PR #1329 (merge e9f5663): the original NS-54 note and exact-rational checker are already on main.",
+      "notes": "For symmetric C2 stress with |D^k T(y)|<=C_k(1+|y|)^(-4-eps-k), prove the noncompact whole-space pressure expansion p=3 omega^T S° omega/(4pi r^3)+O(r^-4). Handles near singular kernel by subtracting constant and linear Taylor terms, both cancel by parity; quadratic remainder is O(r^-4-eps). Five exact-rational scaling checks pass. Assumptions stronger than finite energy alone; no claim for arbitrary positive-time NS. Reconciled from merged PR #1329 (merge e9f5663): the original NS-54 note and exact-rational checker are already on main.",
       "pr": 1329,
       "merge_sha": "e9f5663f64260a908d647d9d46a94a198455b5b1",
       "merged_at": "2026-12-07T02:21:57Z"
+    },
+    {
+      "id": "NS-54-S1",
+      "parent": "NS-54",
+      "priority": "P1",
+      "title": "Sharpen the noncompact pressure quadrupole expansion to moment/local-tail hypotheses and prove an energy-only obstruction",
+      "status": "in_review",
+      "branch": "research/NS-54-S1-minimal-pressure-tail-20261207-r4",
+      "base_sha": "aa2a9d8f4152489e878194fc32fa6c9fc9d9ea73",
+      "evidence_level": "R1 conditional theorem and explicit field-space obstruction; R2 exact-rational structural regression",
+      "artifact": "research/NS-54-S1_MOMENT_LOCAL_TAIL_PRESSURE_QUADRUPOLE_20261207.md",
+      "checker": "research/test_ns54_s1_moment_local_pressure_quadrupole.py",
+      "related_tasks": [
+        "NS-50",
+        "NS-51",
+        "NS-52",
+        "NS-53",
+        "NS-54",
+        "NS-55"
+      ],
+      "notes": "For symmetric C2 stress T, a finite first moment plus |tr T(x)|=O(r^-4) and |D2 T(x)|=O(r^-6) imply p=3 omega^T S° omega/(4 pi r^3)+O(r^-4); no full-tensor pointwise tail or first-derivative tail bound is needed. A smooth locally finite sum of separated shrinking divergence-free pure-swirl bumps has finite energy and finite first weighted energy moment but pressure bounded away from zero at bump centers, proving these local controls cannot be removed. Normal/-O/-OO exact-rational structural checks pass. The r^-1 DSS velocity tail fails the outer-tail hypotheses; actual-solution propagation, transition matching and blow-up remain open.",
+      "pr": 1374,
+      "pr_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1374"
     },
     {
       "id": "NS-56",
@@ -1244,7 +1293,7 @@
         "NS-33",
         "NS-38"
       ],
-      "notes": "Pure planner wrapper requires exactly four pinned X24 worker IDs in two independent snapshots 5\u201315 seconds apart, both fresh and independently admissible. Stable identity/route/scratch/ABI/kernel bindings must match; telemetry snapshot hashes must differ. Any missing, stale, replayed, unhealthy, or identity-drifted sample rejects the whole plan. Calls existing evaluate_worker on both samples and plan_dispatch on the latest. Planning-only: no signature verification, scheduler lease, network transfer, or dispatch. Focused 9 stability tests and 68 existing admission tests pass; no live dispatch authorized. Independent master review added malformed-second-digest and future-second-sample rejection tests. Merged via PR #1362 at 1d144b0a727a20a693ee40fdd92fa544a1684b3d after master review. 11 focused stability/admission assertions and 68 existing admission tests pass in normal, -O, and -OO modes. This planner does not authorize live dispatch.",
+      "notes": "Pure planner wrapper requires exactly four pinned X24 worker IDs in two independent snapshots 5–15 seconds apart, both fresh and independently admissible. Stable identity/route/scratch/ABI/kernel bindings must match; telemetry snapshot hashes must differ. Any missing, stale, replayed, unhealthy, or identity-drifted sample rejects the whole plan. Calls existing evaluate_worker on both samples and plan_dispatch on the latest. Planning-only: no signature verification, scheduler lease, network transfer, or dispatch. Focused 9 stability tests and 68 existing admission tests pass; no live dispatch authorized. Independent master review added malformed-second-digest and future-second-sample rejection tests. Merged via PR #1362 at 1d144b0a727a20a693ee40fdd92fa544a1684b3d after master review. 11 focused stability/admission assertions and 68 existing admission tests pass in normal, -O, and -OO modes. This planner does not authorize live dispatch.",
       "pr": 1362,
       "merge_sha": "1d144b0a727a20a693ee40fdd92fa544a1684b3d",
       "merged_at": "2026-12-07T02:41:00Z"
@@ -1345,7 +1394,7 @@
         "NS-65",
         "NS-63"
       ],
-      "notes": "The NS-65 field has nonzero azimuthal vector Laplacian \u0394u=a[-2r^-4-r^-5(45c^3-21c)] while its convective acceleration is purely cylindrical-radial. Therefore it is not a steady unforced NS solution with axisymmetric pressure. Its energy also diverges at infinity and at the origin. This audits the test field and identifies missing dynamical/core conditions."
+      "notes": "The NS-65 field has nonzero azimuthal vector Laplacian Δu=a[-2r^-4-r^-5(45c^3-21c)] while its convective acceleration is purely cylindrical-radial. Therefore it is not a steady unforced NS solution with axisymmetric pressure. Its energy also diverges at infinity and at the origin. This audits the test field and identifies missing dynamical/core conditions."
     },
     {
       "id": "NS-07-S24",
@@ -1369,27 +1418,446 @@
       "notes": "Sharpens the coarse threshold estimate for W=r^-1 A+R with ||R(r)||L2(S2)<=C r^(-1-delta): the exact annular mass floor is a^2 integral_b^L(1-(rc/r)^delta)^2 dr, rc=(C/a)^(1/delta), b=max(R0,rc). Gives explicit delta=1/2, delta=1, and delta=2 formulas, an exact-rational atanh enclosure for the logarithm, the cubic lower corollary, and the type-I energy-scaling exponent. Equality is attained by a tangential surface-divergence-free angular mode on an annulus. This constrains but does not construct the transition solution or prove blow-up. PR #1348 contains the coarser threshold version but currently collides with the already-merged NS-57 task ID; that separate ledger issue must be reconciled before merging PR #1348. The earlier global NS-62 PR #1366 was closed after a concurrent task claimed NS-62."
     },
     {
-      "id": "NS-54-S1",
-      "parent": "NS-54",
+      "id": "NS-60-S1",
       "priority": "P1",
-      "title": "Sharpen the noncompact pressure quadrupole expansion to moment/local-tail hypotheses and prove an energy-only obstruction",
+      "title": "Close the critical degree-minus-three momentum-flux endpoint using divergence-free compatibility",
       "status": "in_review",
-      "branch": "research/NS-54-S1-minimal-pressure-tail-20261207-r4",
-      "base_sha": "aa2a9d8f4152489e878194fc32fa6c9fc9d9ea73",
-      "evidence_level": "R1 conditional theorem and explicit field-space obstruction; R2 exact-rational structural regression",
-      "artifact": "research/NS-54-S1_MOMENT_LOCAL_TAIL_PRESSURE_QUADRUPOLE_20261207.md",
-      "checker": "research/test_ns54_s1_moment_local_pressure_quadrupole.py",
+      "branch": "research/NS-60-S1-divergence-free-endpoint-20261207",
+      "base_sha": "db627ebab0241c4ff5a2fdf5370b3e6a83a48c51",
+      "evidence_level": "R1 analytic identity / R2 exact-rational regression",
+      "artifact": "research/NS-60_S1_DIVERGENCE_FREE_ENDPOINT_20261207.md",
+      "checker": "research/test_ns60_s1_divergence_free_endpoint.py",
       "related_tasks": [
-        "NS-50",
+        "NS-60",
+        "NS-61"
+      ],
+      "notes": "Corrects the delta=2 endpoint in open PR #1359. For a divergence-free homogeneous E=r^(-1-delta)B, the vector angular mean b=(2-delta)c for delta!=2 and b=0 is forced at delta=2. The exterior volume-minus-drift-sphere remainder is finite at delta=2; the sharp unconditional threshold for convergence among delta>0 is delta>=2. Adds an exact nonhomogeneous radial degree-one moment identity and an explicit curl-generated witness showing divergence for every 0<delta<2. Nine unittest checks pass in normal, -O, and -OO modes. The exterior tail remainder converges at delta=2, but the full-ball defect can retain a nonzero smooth-core constant. Conditional exterior-tail result only; no candidate profile or blow-up theorem."
+    },
+    {
+      "id": "NS-69",
+      "priority": "P1",
+      "title": "Derive the exact degreewise Floquet-gap criterion for the DSS pressure-value resolvent under arbitrary unitary monodromy",
+      "status": "in_progress",
+      "branch": "research/NS-69-unitary-monodromy-gap-profile-20261207",
+      "base_sha": "9a55ce77c00c523e34ab98cde6a100c6e833269d",
+      "evidence_level": "R1 exact operator-norm theorem / R2 exact-rational regression",
+      "artifact": "research/NS-69_UNITARY_MONODROMY_GAP_PROFILE_20261207.md",
+      "checker": "research/test_ns69_unitary_monodromy_gap_profile.py",
+      "related_tasks": [
+        "NS-57",
+        "NS-58",
+        "NS-59",
+        "NS-62"
+      ],
+      "notes": "For arbitrary unitary monodromy U_l on spherical-harmonic blocks, define delta_l as the smallest retained nonzero Floquet frequency after compatibility removes exact zero modes. Derives exact pressure-value operator norm and necessary-and-sufficient angular Sobolev gain criterion; recovers periodic, rational and irrational rotation cases and makes degree-zero phase dependence explicit. Does not establish the candidate gap sequence, nonlinear source compatibility, profile existence, or blow-up."
+    },
+    {
+      "id": "NS-67",
+      "priority": "P1",
+      "title": "Prove sharpness of energy-only pressure quadrupole and gradient bounds within smooth compactly supported divergence-free velocities",
+      "status": "merged_R1",
+      "branch": "research/NS-67-divfree-pressure-quadrupole-sharpness-20261207-r2",
+      "base_sha": "488607ea24a5040b01b1b04ad6d09b85706ac6ba",
+      "evidence_level": "R1 analytic oscillatory construction / R2 exact-rational algebraic regression",
+      "artifact": "research/NS-67_DIVFREE_PRESSURE_QUADRUPOLE_SHARPNESS_20261207.md",
+      "checker": "research/test_ns67_divfree_pressure_quadrupole_sharpness.py",
+      "related_tasks": [
         "NS-51",
         "NS-52",
-        "NS-53",
-        "NS-54",
-        "NS-55"
+        "NS-53"
       ],
-      "notes": "For symmetric C2 stress T, a finite first moment plus |tr T(x)|=O(r^-4) and |D2 T(x)|=O(r^-6) imply p=3 omega^T S\u00b0 omega/(4 pi r^3)+O(r^-4); no full-tensor pointwise tail or first-derivative tail bound is needed. A smooth locally finite sum of separated shrinking divergence-free pure-swirl bumps has finite energy and finite first weighted energy moment but pressure bounded away from zero at bump centers, proving these local controls cannot be removed. Normal/-O/-OO exact-rational structural checks pass. The r^-1 DSS velocity tail fails the outer-tail hypotheses; actual-solution propagation, transition matching and blow-up remain open.",
-      "pr": 1374,
-      "pr_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1374"
+      "notes": "For phi in C_c^infinity, psi_N=N^-1 phi sin(N x_2), u_N=(partial_2 psi_N,-partial_1 psi_N,0) is smooth, compactly supported and divergence-free. Oscillatory integration by parts gives int u_N tensor u_N = (1/2 int phi^2)e_1 tensor e_1 + O_phi(N^-2). Rescaling to exact energy E_* yields integrated stress converging to diag(2E_*,0,0), simultaneously saturating the NS-52 pressure quadrupole and NS-53 gradient coefficients in the limit. Rank-one equality is impossible for nonzero compactly supported divergence-free fields. This proves sharpness as a supremum, not a PDE trajectory or blow-up result. Merged via PR #1391 at main commit d9e975f1d8c6c2277833aa3551480e7f50f05bb7; mathematical-content commit 1681e648eb5acd5bd3be6fb374ec6d319a1b6be9.",
+      "validation": "Five exact-rational tests pass in normal, -O and -OO modes; py_compile, JSON parse and git diff --check pass.",
+      "pr": 1391,
+      "submitted_math_sha": "1681e648eb5acd5bd3be6fb374ec6d319a1b6be9",
+      "merge_sha": "d9e975f1d8c6c2277833aa3551480e7f50f05bb7",
+      "merged_at": "2026-12-07T03:03:04Z"
+    },
+    {
+      "id": "NS-12-S2",
+      "parent": "NS-12",
+      "priority": "P0",
+      "title": "Encode the pinned X24 role/capability matrix and prohibit observer or auxiliary compute substitution",
+      "status": "merged_R1",
+      "branch": "research/NS-12-S2-pinned-role-capability-contract-20261207",
+      "base_sha": "2001de6072beaec436cc388e08a8f3fefc3da820",
+      "evidence_level": "R1",
+      "artifact": "research/NS-12-S2_PINNED_ROLE_CAPABILITY_CONTRACT_20261207.md",
+      "checker": "moana/tests/test_pinned_roster.py",
+      "pr": 1408,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1408",
+      "validation": "15 focused pinned-roster tests; 110 Moana fleet tests in normal, -O and -OO; 190 Moana Kernel tests; CLI role manifest validation; git diff --check. All pass.",
+      "merge_sha": "5008a8bf72603c4e1aa2d0a1c6d72568b52625c6",
+      "merged_at": "2026-12-07T03:19:43Z",
+      "notes": "Structural role/capability contract only: x24-01 conditional compute; x24-02 observer-only; x24-i8g repository observation; x24-original/sparking-x24-spares control-plane witness; lanai2 auxiliary outside the pinned X24 roster. Role labels never grant admission. Validator always leaves dispatch/subagent dispatch false and admitted_workers empty. Parent NS-12 remains blocked pending authenticated physical identities, signed heartbeats, private route/transfer-cost evidence, telemetry, operator approval and fenced lease."
+    },
+    {
+      "id": "NS-70",
+      "priority": "P1",
+      "title": "Characterize log-periodic radial-moment obstruction for critical degree-minus-three DSS tails",
+      "status": "in_review",
+      "branch": "research/NS-70-logperiodic-critical-tail-moment-20261207",
+      "base_sha": "d9e975f1d8c6c2277833aa3551480e7f50f05bb7",
+      "evidence_level": "R1 exact radial-moment identity and Fourier multiplier criterion / R2 exact-rational regression",
+      "artifact": "research/NS-70_LOGPERIODIC_CRITICAL_TAIL_MOMENT_OBSTRUCTION_20261207.md",
+      "checker": "research/test_ns70_logperiodic_critical_tail_moment.py",
+      "related_tasks": [
+        "NS-60-S1",
+        "NS-07-S24"
+      ],
+      "notes": "For an exact L-periodic critical tail E=r^-3 B(log r,omega), the solenoidal identity gives b(s)=c′(s) and the exterior momentum defect is c(s)-c′(s)/2-c(s0). Periodicity implies this defect converges iff c(s) is constant. A curl-generated solenoidal field A=r^-3 phi(log r)(a cross x) realizes c(s)=(8pi/3)phi(s), so nonconstant periodic moments yield a nonconvergent oscillatory defect. This is an exterior compatibility criterion only; profile equations, core cancellation, and blow-up remain open. Published in PR #1396; exact-head master review and merge pending.",
+      "pr": 1396,
+      "submitted_math_sha": "03d6fbf7fda50ee1b2e3218cea848b4e5b885274",
+      "validation": "7 exact-rational NS-70 tests pass in normal, -O, -OO; 15 Moana pinned-roster tests pass in normal, -O, -OO; py_compile, JSON validation and git diff checks pass."
+    },
+    {
+      "id": "NS-71",
+      "priority": "P1",
+      "title": "Harden Moana Kernel plugin provenance and lease-aware module swaps",
+      "status": "in_review",
+      "branch": "research/NS-71-moana-kernel-lease-aware-swap-20261207",
+      "base_sha": "63f22892811b632061967b7cc0b343a3f5086d46",
+      "evidence_level": "R1 runtime safety invariants / R2 Zig unit tests",
+      "artifact": "moana/kernel/src/core.zig",
+      "checker": "zig test moana/kernel/src/core.zig",
+      "related_tasks": [
+        "NS-12-S1",
+        "NS-33",
+        "NS-44",
+        "NS-12-S2"
+      ],
+      "pr": 1418,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1418",
+      "validation": "Zig 0.16.0: 4/4 tests pass in Debug, ReleaseSafe and ReleaseFast; 110 Moana fleet Python tests pass; JSON parse, zig fmt --check and git diff --check pass.",
+      "notes": "Adds active-lease gates to drain/retire/rollback, content-addressed SHA-256 artifact verification, source Git revision and schema metadata, and host-supplied CPU/memory ceilings. Zig core remains a preflight/state-machine scaffold: no Ed25519 trust-anchor verification, dynamic loader, signed worker lease, AWS route verification or live X24 dispatch is implemented."
+    },
+    {
+      "id": "NS-75",
+      "priority": "P1",
+      "title": "Exclude finite angular-polynomial stationary axisymmetric degree-minus-one profiles and audit the Landau infinite-mode base",
+      "status": "in_review",
+      "branch": "research/NS-75-landau-profile-obstruction-20261207",
+      "base_sha": "a69c924eca33c27a32d0b2294fdd4e33ab257c2d",
+      "evidence_level": "R1 analytical obstruction / R2 exact-rational regression",
+      "artifact": "research/NS-75_FINITE_HARMONIC_OBSTRUCTION_AND_LANDAU_BASE_20261207.md",
+      "checker": "research/test_ns75_landau_profile_harmonic_obstruction.py",
+      "related_tasks": [
+        "NS-65",
+        "NS-66",
+        "NS-67",
+        "NS-68",
+        "NS-71"
+      ],
+      "validation": "Five exact-rational regression tests pass in normal, -O and -OO modes; git diff --check passes.",
+      "notes": "For a smooth stationary axisymmetric degree -1 profile, the angular-momentum equation and axis regularity force swirl to vanish. The meridional profile equation has no nonzero finite polynomial angular solution by a leading-degree mismatch. The Landau family supplies an exact rational infinite-mode stationary profile on R3\\{0}, but carries a nonzero point force distributionally and is not smooth at the origin or finite-energy. This is a restricted stationary-ansatz obstruction, not an exclusion of time-dependent DSS profiles and not a blow-up construction."
+    },
+    {
+      "id": "NS-76",
+      "priority": "P1",
+      "title": "Derive a positive exact series and rational enclosures for the Landau point-force coefficient",
+      "status": "in_review",
+      "branch": "research/NS-76-landau-point-force-series-20261207",
+      "base_sha": "3db0c4c8aec39d4bfce0d461c26f38624af9b49a",
+      "evidence_level": "R1 analytic identity and bounds / R2 exact-rational enclosure regression",
+      "artifact": "research/NS-76_LANDAU_POINT_FORCE_POSITIVE_SERIES_20261207.md",
+      "checker": "research/test_ns76_landau_point_force_series.py",
+      "related_tasks": [
+        "NS-75",
+        "NS-67",
+        "NS-41"
+      ],
+      "validation": "Six exact-rational tests pass in normal, -O and -OO modes; JSON parsing and staged git diff --check pass.",
+      "notes": "For x=1/A in (0,1), beta(A)/(16pi)=sum_{n>=1}(4/3-1/(2n+1))x^(2n-1). This proves strict positivity and yields 16pi/A < beta(A) < 64pi A/(3(A^2-1)), with exact geometric tail enclosures. Quantifies the Landau distributional point-force defect; does not remove forcing or construct an unforced smooth finite-energy profile."
+    },
+    {
+      "id": "NS-77",
+      "priority": "P1",
+      "title": "Classify the Landau homogeneous profile in strong and weak Lorentz spaces",
+      "status": "in_review",
+      "branch": "research/NS-77-landau-weak-l3-profile-classification-20261207",
+      "base_sha": "ee3a83c59bb931e3363fd0e9199179151b86c55a",
+      "evidence_level": "R1 analytic radial/Lorentz identities / R2 exact-rational scaling regression",
+      "artifact": "research/NS-77_LANDAU_WEAK_L3_PROFILE_CLASSIFICATION_20261207.md",
+      "checker": "research/test_ns77_landau_weak_l3_classification.py",
+      "related_tasks": [
+        "NS-75",
+        "NS-76",
+        "NS-07-S17",
+        "NS-43"
+      ],
+      "validation": "Six exact-rational tests pass in normal, -O and -OO modes; task ledger and proof graph parse as JSON.",
+      "notes": "For U=r^-1 V(omega), radial integration gives local Lp iff p<3 at zero and exterior Lp iff p>3 at infinity; strong L3 diverges logarithmically and L2 diverges linearly at infinity. Exact distribution function is |{|U|>lambda}|=M3/(3lambda^3), so the weak-L3 quasi-norm cubed is M3/3. This classifies the Landau base, not an unforced blow-up solution."
+    },
+    {
+      "id": "NS-07-S29",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Build curl-based certificate for the projected Bogovskii phase derivative",
+      "status": "in_review",
+      "branch": "research/NS-07-S29-curl-certificate-for-projected-phase-derivative-20261207",
+      "base_sha": "d3215e16aa6828b27b3a7471fcf498bb1d1ccb16",
+      "evidence_level": "R1",
+      "artifact": "research/NS07_S29_CURL_CERTIFICATE_PROJECTED_BOGOVSKII_PHASE_20261207.md",
+      "checker": "research/check_ns07_s29_curl_certificate.py",
+      "validation": "8 Fourier-mode and dual-witness checks pass in normal, -O and -OO modes; py_compile; git diff --check.",
+      "notes": "Use the exact identity ||P F||_2 = ||curl F||_{dot H^-1} to replace the nonlocal Leray projection of F=partial_s b_tilde by a curl norm. A compactly supported H1 dual witness gives a rigorous positive lower bound from one interval-certified pairing. For the S28 leading term, the pressure-only case is equivalent to phase-independent curl of the rescaled Bogovskii corrector. This is a certificate method; actual profile/corrector data are not yet evaluated.",
+      "pr": 1437,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1437"
+    },
+    {
+      "id": "NS-78",
+      "priority": "P1",
+      "title": "Reconcile laboratory-frame and co-rotating Floquet averages for rotation-twisted DSS momentum defects",
+      "status": "in_review",
+      "branch": "research/NS-78-floquet-average-gauge-equivalence-20261207",
+      "base_sha": "8d93ab80f84e7f6e58a0fe148fad51fd5e5651ea",
+      "evidence_level": "R1 exact conditional gauge identities",
+      "artifact": "research/NS-78_FLOQUET_AVERAGING_GAUGE_EQUIVALENCE_20261207.md",
+      "related_tasks": [
+        "NS-36"
+      ],
+      "notes": "Derives the unweighted laboratory endpoint defect (Q-I)F(0)/P and the weighted co-rotating generator term Omega*Ftilde_bar from two distinct averages of the full projected equation. Shows they must not be substituted or double-counted; all nonlinear and pressure coefficients transform with the velocity coefficient. Conditional mode identity only; no DSS profile or blow-up theorem.",
+      "pr": 1444,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1444",
+      "validation": "Task ledger JSON parses; git diff --check passes; manual exact derivation verifies the unweighted and weighted period identities separately. No numerical or PDE profile computation was run."
+    },
+    {
+      "id": "NS-60-S2",
+      "parent": "NS-60",
+      "priority": "P1",
+      "title": "Characterize nonperiodic critical radial-moment convergence and derivative obstruction",
+      "status": "in_review",
+      "branch": "research/NS-60-S2-nonhomogeneous-radial-moment-criterion-20261207",
+      "base_sha": "06d08f8da7ce28081cd0809ed78b0d11878aa9ff",
+      "evidence_level": "R1 analytic theorem / R2 exact structural regression",
+      "artifact": "research/NS-60_S2_NONPERIODIC_RADIAL_MOMENT_CRITERION_20261207.md",
+      "checker": "research/test_ns60_s2_nonperiodic_radial_moment_criterion.py",
+      "related_tasks": [
+        "NS-60-S1",
+        "NS-70"
+      ],
+      "notes": "For smooth divergence-free E in the finite kinetic-energy class, define m(s)=r^3 c_E(r) and q=m'-2m. Proves the exact full-ball defect identity H_R=-q(log R)/2 and the finite-energy convergence criterion: H_R converges iff m converges and m' tends to zero. The sharp angular constant 4*pi/3 is attained by the radial witness; the weighted radial-moment L2 bound excludes the e^(2s) homogeneous ODE mode when q converges, so pointwise boundedness of m is not an extra hypothesis. Gives a quantitative terminal-kernel bound and a smooth curl counterexample with m convergent but m' oscillatory; also gives an energy-class example with unbounded m and divergent defect. 12 structural regression tests pass in normal, -O and -OO modes. This is a compatibility criterion only; no actual DSS profile tail or blow-up is established.",
+      "pr": 1417
+    },
+    {
+      "id": "NS-07-S34",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Bridge characteristic DSS Laplacian tails to annular L2 control and isolate the pressure logarithm barrier",
+      "status": "merged_R1",
+      "branch": "research/NS-07-S34-annular-laplacian-pressure-log-obstruction-20261207-r2",
+      "base_sha": "e26b86148ab9460d19493ae7f8c45429d9d3ede5",
+      "evidence_level": "R1 exact rescaling and functional obstruction / R2 exact-rational regression",
+      "artifact": "research/NS07_S34_ANNULAR_LAPLACIAN_PRESSURE_LOG_OBSTRUCTION_20261207.md",
+      "checker": "research/test_ns07_s34_annular_laplacian_pressure_log.py",
+      "related_prs": [
+        1442,
+        1443,
+        1446,
+        1448
+      ],
+      "notes": "Derives ||Delta_z V_R||_{L2(A1)}=R^(3/2)||Delta W||_{L2(A_R)}, translating S33 Case A/B to physical annular L2 thresholds R^-1/2 and R^-3/2. Gives a smooth radial-spike model showing the S32 raywise L1 tail alone cannot imply annular L2 control (explicitly not a PDE counterexample). Shows S31's grad q=O(r^-3 log r) becomes O(log R) in the moving frame: sufficient for Case A but not Case B. A finite first absolute moment of the zero-mass pressure Poisson source is a sufficient route to log-free grad q=O(r^-3), subject to the stated Newtonian normalization and regularity. Actual profile estimates remain unproved.",
+      "pr": 1458,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1458",
+      "submitted_math_sha": "4ddabce",
+      "validation": "7 exact-rational checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check against current main passes.",
+      "merge_sha": "09069eb08986ada2f8a6c2bea8c38327e30ed2c3",
+      "merged_at": "2026-12-07T04:15:41Z"
+    },
+    {
+      "id": "NS-07-S35",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Classify the degree-one zero-Floquet resonance responsible for logarithmic DSS pressure tails",
+      "status": "merged_R1",
+      "branch": "research/NS-07-S35-dss-pressure-degree-one-floquet-resonance-20261207",
+      "base_sha": "48021da4271d1860e37dcd65f0c3d4feb36b0c63",
+      "evidence_level": "R1 exact spherical-harmonic/Floquet ODE / R2 exact-rational regression",
+      "artifact": "research/NS07_S35_DEGREE_ONE_DSS_PRESSURE_FLOQUET_RESONANCE_20261207.md",
+      "checker": "research/test_ns07_s35_degree_one_dss_pressure_resonance.py",
+      "related_tasks": [
+        "NS-07-S31",
+        "NS-07-S34"
+      ],
+      "notes": "For a leading DSS pressure Poisson source f=r^-4 F(s-2log r,omega)+O(r^-4-epsilon), the degree-one spherical harmonic reduces exactly to -4Q''-6Q'=b(phi). The only periodic solvability obstruction is the zero log-frequency/phase-average degree-one coefficient b_bar. If nonzero, q has the secular term (b_bar·omega)r^-2 log r/3; if zero, all nonzero Floquet modes invert and the leading pressure is bounded O(r^-2), with grad q=O(r^-3), under the stated uniform remainder and decaying normalization. The actual candidate's coefficient and remainder remain to be certified.",
+      "pr": 1461,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1461",
+      "submitted_math_sha": "bbd50dd",
+      "validation": "5 exact-rational checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check passes.",
+      "merge_sha": "727f44564202fa95e8727296985bfcf796372b85",
+      "merged_at": "2026-12-07T04:19:48Z"
+    },
+    {
+      "id": "NS-07-S36",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Reduce the DSS degree-one pressure resonance to the even-odd profile interaction",
+      "status": "merged_R1",
+      "branch": "research/NS-07-S36-parity-pressure-resonance-20261207",
+      "base_sha": "46d9228346a602ae710140950bcc5fce87e4e619",
+      "evidence_level": "R1 exact angular differentiation and parity theorem / R2 exact-rational regression",
+      "artifact": "research/NS07_S36_PARITY_REDUCTION_DEGREE_ONE_PRESSURE_RESONANCE_20261207.md",
+      "checker": "research/test_ns07_s36_parity_pressure_resonance.py",
+      "related_tasks": [
+        "NS-07-S35"
+      ],
+      "notes": "For W=r^-1 A(phi,omega), derives ∂iWj=r^-2 D_ij with D_ij=∇S_i A_j-omega_i(A_j+2∂phi A_j), so the leading pressure source is r^-4 tr(D^2). Under antipodal decomposition A=A_e+A_o, D[A_e] is odd and D[A_o] even; pure-parity square terms are even and make no degree-one pressure contribution. The degree-one coefficient depends only on the even/odd cross interaction. This is a symmetry reduction only; the actual candidate parity and mixed coefficient remain unverified.",
+      "pr": 1468,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1468",
+      "submitted_math_sha": "dae68ce",
+      "validation": "5 exact-rational parity checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check passes.",
+      "merge_sha": "85af7fe8be52f9f1b49677c52b83610df509930b",
+      "merged_at": "2026-12-07T04:23:41Z"
+    },
+    {
+      "id": "NS-13-S2",
+      "title": "Certify Arb endpoint ordering, exact interval equality, and strict zero exclusion",
+      "priority": "P0",
+      "status": "in_review",
+      "base_sha": "46d9228346a602ae710140950bcc5fce87e4e619",
+      "branch": "research/NS-13-S2-arb-endpoint-order-zero-20261207",
+      "artifact": "research/NS-13-S2_ARB_ENDPOINT_ORDER_ZERO_EXCLUSION_20261207.md",
+      "checker": "research/test_exact_rational_interval.py",
+      "evidence_level": "R1 interval-semantics lemma; R2 exact-rational fake-Arb regression",
+      "related_tasks": [
+        "NS-13",
+        "NS-13-S1",
+        "NS-41",
+        "NS-02"
+      ],
+      "validation": "39 tests pass in direct and unittest module modes, each in normal, -O, and -OO; py_compile, TASK_LEDGER/PROOF_DEPENDENCIES JSON parsing, and git diff --check pass. Fake-Arb reference only; python-flint unavailable.",
+      "notes": "Adds a universal endpoint-order precondition, strict interval zero-exclusion, and exact singleton endpoint-pair equality to the exact-rational reference adapter. This does not patch the external verifier or replay the missing Appendix B certificate. Real python-flint differential tests remain pending.",
+      "pr": 1470,
+      "submitted_head_sha": "a481be330af8f1a308a0c82e1f00f7733f7cf490",
+      "latest_main_sync_sha": "14747f8f3300d056ebe0f417bd13f6658190d501"
+    },
+    {
+      "id": "NS-84",
+      "priority": "P1",
+      "title": "Supply a C4 moving-filter kernel and strong-Lp approximate-identity theorem for the local energy defect route",
+      "status": "merged_R1",
+      "branch": "research/NS-84-c4-moving-filter-approximate-identity-20261207",
+      "base_sha": "eede52789cd364e1f5547b375e46d615327e4aae",
+      "evidence_level": "R1 analytic C4 kernel/approximate-identity theorem; R2 exact-rational regression",
+      "artifact": "research/NS-84_C4_MOVING_FILTER_APPROXIMATE_IDENTITY_20261207.md",
+      "checker": "research/test_ns84_c4_moving_filter_approximate_identity.py",
+      "related_tasks": [
+        "NS-81"
+      ],
+      "notes": "Constructs an explicit degree-nine C4 radial cutoff, proves its inverse Fourier kernel is L1 by four integrations by parts, periodizes it on the torus, and obtains strong Lp convergence for the time-dependent moving filter. Supplies the exact dilation bound 315/128. Closes only the multiplier-regularity/approximate-identity obligation in the moving-shell local-energy-defect route; it does not construct a positive defect or prove blow-up. Initial worktree base was 727f44564202fa95e8727296985bfcf796372b85; branch was rebased onto current main eede52789cd364e1f5547b375e46d615327e4aae before publication.",
+      "validation": "Five exact-rational tests pass in normal, -O and -OO modes; TASK_LEDGER and PROOF_DEPENDENCIES parse; git diff --check passes. PR #1475 reviewed at head 9ddacf2 and merged as 67b5268.",
+      "pr": 1475,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1475",
+      "submitted_math_sha": "6cbe0c00c2757b8e22fc2b82ec32a75274de11ec",
+      "merge_sha": "67b5268b458c138207c4aef940a2046d9f17e5a1",
+      "merged_at": "2026-12-07T04:30:12Z",
+      "reviewed_head_sha": "9ddacf282cc31f615af5c491b17ea6de70a8645d"
+    },
+    {
+      "id": "NS-85",
+      "priority": "P1",
+      "title": "Bound laboratory averages of rotation-twisted DSS coefficients",
+      "status": "merged_R1",
+      "branch": "research/NS-85-twisted-dss-fourier-average-multiplier-20261207-r2",
+      "base_sha": "790bdda72e8f0d26017dea84a0c2b4750e7add37",
+      "evidence_level": "R1 exact conditional Fourier identity; finite-mode floating-point regression",
+      "artifact": "research/NS-85_TWISTED_DSS_FOURIER_AVERAGE_MULTIPLIER_20261207.md",
+      "checker": "research/check_ns85_twisted_dss_fourier_average_20261207.py",
+      "related_tasks": [
+        "NS-78",
+        "NS-04"
+      ],
+      "notes": "Derives the exact laboratory one-period average as a sum of rotation-twisted Fourier multipliers, proves absolute convergence for periodic L2 co-rotating coefficients and an explicit O(N^-1/2) transverse tail bound, and gives a real zero-mode counterexample. Repeated-period Cesaro averaging projects onto the rotation axis, but the one-period transverse mean need not vanish. This prevents an invalid zero-mode-only source closure in the DSS route. Conditional coefficient identity only; profile-specific source Fourier-tail bounds remain unproved. Reconciled after merge of PR #1479 at c7972861a95a3631ebf9eff18f65368690c34358.",
+      "validation": "Nine finite-mode floating-point regression tests pass in normal, -O and -OO Python; byte-compilation, JSON parsing and git diff --check pass. Not an interval certificate or PDE computation.",
+      "pr": 1479,
+      "merge_sha": "c7972861a95a3631ebf9eff18f65368690c34358",
+      "merged_at": "2026-12-07T04:32:42Z"
+    },
+    {
+      "id": "NS-86",
+      "priority": "P1",
+      "title": "Prove Sobolev-improved Fourier-tail bounds for rotation-twisted DSS laboratory averages",
+      "status": "merged_R1",
+      "branch": "research/NS-86-twisted-dss-sobolev-tail-20261207",
+      "base_sha": "c7972861a95a3631ebf9eff18f65368690c34358",
+      "evidence_level": "R1 exact conditional Sobolev estimate; finite-mode floating-point regression",
+      "artifact": "research/NS-86_TWISTED_DSS_SOBOLEV_FOURIER_TAIL_20261207.md",
+      "checker": "research/check_ns86_twisted_dss_sobolev_tail_20261207.py",
+      "related_tasks": [
+        "NS-85"
+      ],
+      "notes": "For a phase-periodic transverse coefficient in homogeneous H^s, s>=0, proves an explicit O(N^(-s-1/2)) bound for the omitted laboratory-frame Fourier multiplier tail, recovering NS-85 at s=0. Shows the power is sharp for the H^s-to-tail operator norm using finite blocks. This gives a quantitative finite-mode closure route if the actual nonlinear/pressure source has a phase-uniform H^s bound; that PDE regularity hypothesis remains unproved. Reconciled after merge of PR #1484 at 860498f2151eaed83cddc411bc149a0f17881ddb.",
+      "validation": "Five finite-mode floating-point regression tests pass in normal, -O and -OO modes; Python byte-compilation and JSON/diff checks pending final review. Not an interval certificate or PDE computation.",
+      "pr": 1484,
+      "merge_sha": "860498f2151eaed83cddc411bc149a0f17881ddb",
+      "merged_at": "2026-12-07T04:34:15Z"
+    },
+    {
+      "id": "NS-07-S37",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Add a fail-closed Moana Kernel aggregator for the D19 order-19 pressure-resonance coefficient",
+      "status": "merged_R2",
+      "branch": "research/NS-07-S37-moana-d19-resonance-aggregator-20261207-r2",
+      "base_sha": "c7972861a95a3631ebf9eff18f65368690c34358",
+      "evidence_level": "R2 exact Gaussian-rational aggregation scaffold; synthetic model-pair fixture only",
+      "artifact": "research/NS07_S37_MOANA_D19_RESONANCE_AGGREGATOR_20261207.md",
+      "pack": "moana-kernel/packs/navier_stokes/d19_order19_resonance",
+      "checker": "moana-kernel/tests/test_d19_order19_resonance.py",
+      "related_tasks": [
+        "NS-47",
+        "NS-49",
+        "NS-07-S35"
+      ],
+      "notes": "M1 preflight-only pack checks D19 mode selection, sums supplied exact Gaussian-rational symmetrized angular couplings and profile amplitudes, and compares the partial sum against a supplied absolute tail error. Conditional nonzero requires declared completeness and |S|>E, but completeness, coupling integrals, profile coefficients and tail evidence remain explicitly unverified. Synthetic fixture uses normalized model-pair coefficient J/N=6403/210; it is not the complete candidate coefficient. Network, native build, runtime execution, remote dispatch and Zig backend remain disabled.",
+      "pr": 1485,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1485",
+      "submitted_math_sha": "c0d2948",
+      "validation": "13 exact-rational tests pass in normal, -O and -OO; pack self-test passes; registry manifest/artifact hashes valid; ledger JSON parses; git diff --check passes.",
+      "merge_sha": "ee259a3be349af4ad368e8ede0049d8b62ff2837",
+      "merged_at": "2026-12-07T04:36:01Z"
+    },
+    {
+      "id": "NS-87",
+      "priority": "P1",
+      "title": "Derive the exact operator norm and sharp asymptotic constant for twisted DSS Fourier-tail truncation",
+      "status": "in_review",
+      "branch": "research/NS-87-exact-twisted-tail-operator-norm-20261207",
+      "base_sha": "860498f2151eaed83cddc411bc149a0f17881ddb",
+      "evidence_level": "R1 exact Hilbert-space operator norm and asymptotic constant; finite-mode floating-point regression",
+      "artifact": "research/NS-87_EXACT_TWISTED_DSS_TAIL_OPERATOR_NORM_20261207.md",
+      "checker": "research/check_ns87_exact_twisted_dss_tail_operator_norm.py",
+      "related_tasks": [
+        "NS-85",
+        "NS-86"
+      ],
+      "notes": "Replaces the NS-86 integral-comparison prefactor with the exact multiplier singular-value series; proves finite-block sharpness and the asymptotic prefactor sqrt(2) sin(theta/2)/(pi sqrt(2s+1)). The phase-uniform H^s bound for the actual nonlinear-plus-pressure source remains unproved; no DSS profile or blow-up result follows.",
+      "pr": 1491,
+      "head_sha": "452c05f834f0da55d74575fafa172aef45247a0a",
+      "validation": "4 targeted tests pass in normal, -O, and -OO; Python byte-compilation, JSON parsing, and git diff --check pass."
+    },
+    {
+      "id": "NS-07-S38",
+      "parent": "NS-07",
+      "priority": "P1",
+      "title": "Extend the mean-profile BKM barrier to time-dependent observation windows",
+      "status": "merged_R2",
+      "branch": "research/NS-07-S38-moving-observation-set-bkm-20261207",
+      "base_sha": "3b1df57612b820b25eccadb024077b86e1ade3b2",
+      "evidence_level": "R1 conditional analytic inequality / R2 exact-rational algebraic regression",
+      "artifact": "research/NS-07-S38_MOVING_OBSERVATION_SET_BKM_20261207.md",
+      "checker": "research/test_ns07_s38_moving_observation_set_bkm_20261207.py",
+      "related_tasks": [
+        "NS-07",
+        "NS-07-S28"
+      ],
+      "pr": 1493,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1493",
+      "submitted_math_sha": "0052d5e28ded89879a00a02a024f6308b10a45ab",
+      "validation": "Seven exact-rational tests pass in normal, -O and -OO Python modes; Python byte-compilation and task-ledger JSON parsing pass; git diff --check passes.",
+      "notes": "For jointly measurable time-dependent observation sets A_s with positive finite volume, rho(s)=|A_s|^{-1/2}, derives the weighted finite-window BKM inequality and long-time tracking floor alpha^2/beta, where alpha is the lower mean of rho*||curl W||_{L2(A_s)} and beta is the upper mean of rho^2. Fixed and volume-preserving moving sets recover the original a^2 floor; uniformly varying volumes give (m_-/m_+)a^2. No time derivative or boundary regularity of A_s is needed for the inequality. Does not establish the positive profile mean, actual same-trajectory tracking estimate, or blow-up. The prior S37 label was reassigned by main to the D19 Moana aggregator in PR #1485; this contribution is uniquely registered as NS-07-S38.",
+      "merge_sha": "ad0ef393d0611e881df808c79bafef918ff8ce18",
+      "merged_at": "2026-12-07T04:42:02Z"
     }
   ],
   "evidence_levels": [
@@ -1401,5 +1869,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:52:07Z"
+  "last_updated": "2026-12-07T04:37:00Z"
 }

@@ -101,27 +101,9 @@ Run from the repository root:
 
 ## Fleet admission and deployment status
 
-The repository's current pure fleet planner is research/moana_admission.py,
-with its example policy in research/moana-kernel-policy.example.json. It
-checks the worker ID against a four-entry, revision-pinned canonical roster;
-compares each worker's role, instance ID/type, architecture, VPC, and
-availability zone with that roster; verifies the roster content digest and
-requires a separate trusted-control-plane attestation digest. Worker receipts
-must echo the roster revision and digest. The roster digest is SHA-256 of
-canonical JSON over exactly `role`, `instance_id`, `instance_type`,
-`architecture`, `vpc_id`, and `availability_zone` for each sorted worker ID;
-extra or missing identity fields are rejected. The planner also checks identity and registration attestation, signed-heartbeat
-verification and freshness, private-route and private-application-handshake
-flags, no-NAT/IGW and transfer-cost-path evidence, telemetry freshness, CPU/I/O
-PSI, D-state count, memory/scratch capacity, persistent scratch mount identity
-and evidence digest, root-disk utilization, CPU slots, active jobs, exact plugin
-ABI, and exact Moana kernel digest. These are trusted-control-plane evidence
-fields and digest comparisons: the planner does not itself verify the
-cryptographic signatures behind them. It does not contact hosts, acquire real
-worker leases, transfer artifacts, or dispatch jobs. Roster, registration,
-heartbeat, scratch, ABI, and kernel attestation fields must be populated only
-after trusted verification; never copy them or other attestation booleans from
-untrusted worker JSON.
+The pure fleet planner in `research/moana_admission.py` remains a physical-device admission preflight. It compares a supplied worker identity, instance type, architecture, VPC and AZ with a separately pinned roster and requires trusted-control-plane attestation, signed-heartbeat freshness, private-route/application-handshake evidence, no-NAT/IGW and transfer-cost evidence, telemetry, scratch identity, CPU slots, active jobs, plugin ABI and kernel digest. It does not itself verify the signatures, contact hosts, acquire real worker leases, transfer artifacts or dispatch jobs. Never copy identity or attestation fields from untrusted worker JSON.
+
+The logical role contract is separate and lives in `moana/fleet/pinned_roster.py`: x24-01 is conditional compute; x24-02 is observer-only; x24-i8g is repository observation; x24-original / sparking-x24-spares is a control-plane witness. lanai2 is auxiliary coordinator-compute outside the four-X24 roster. Only x24-01 is a compute candidate, and its role does not authorize a task. The checked-in role example contains no device IDs or network claims and always leaves dispatch disabled.
 
 The example policy caps full I/O PSI avg10 at 5%, D-state processes at zero, and both root and home filesystem occupancy at 85%. Its roster is intentionally empty and unattested until the canonical
 x24-coordinator board supplies the authoritative revision and worker identity
@@ -144,29 +126,16 @@ validation-error list rather than assuming that an omitted validation means
 success. These are structural evidence gates, not a substitute for checking
 the certificate, Lean proof, theorem correspondence, or independent review.
 
-The 2026-12-05 repository snapshots contain a roster conflict that must
-be resolved by the canonical x24-coordinator board before any dispatch:
-MOANA_CANONICAL_X24_ALLOWLIST_20261205.md records a four-compute-candidate
-roster (x24-01, x24-02, x24-i8g, lanai2), while the example policy and older
-role-aware documentation assign observer/control-plane roles to x24-02,
-x24-i8g, and x24-original. The two rosters are not interchangeable, and
-lanai2 is an x86_64 auxiliary endpoint rather than evidence of a fourth
-ARM64 X24 spare. The canonical board was not accessible during this review.
-Until it resolves the conflict, no logical role is inferred from an IP or
-hostname and no dispatch is permitted. The reachable Desktop Commander
-endpoints were not cryptographically matched to any canonical identity;
-signed worker configurations, an authenticated subagent endpoint, and a
-verified X48-to-X24 private route were unavailable. The example policy keeps
-dispatch and operator approval false. Therefore the fleet remains
-observation-only; no worker dispatch or bulk artifact transfer is authorized
-by M1.
+The user-pinned logical role contract is x24-01 (conditional compute), x24-02 (observer-only), x24-i8g (repository observation), and x24-original / sparking-x24-spares (control-plane witness). lanai2 is an auxiliary coordinator-compute node outside that four-X24 roster and is never a fourth-X24 substitute. `moana/fleet/pinned_roster.py` validates this role/capability map and keeps dispatch disabled. It does not authenticate a physical device or authorize work.
+
+The dated `MOANA_CANONICAL_X24_ALLOWLIST_20261205.md` four-compute-candidate list and the generic `brokered_admission.py` four-compute schema are not interchangeable with this pinned role contract. The canonical physical identity board remains unavailable in this tool surface; no live Desktop Commander endpoint has been cryptographically bound to a pinned role, and no signed worker configuration, authenticated subagent endpoint, or verified X48-to-X24 private route has been established. Therefore dispatch and operator approval remain false, and the fleet remains observation-only. Do not infer a role from an IP, hostname, architecture or instance-family guess.
 
 ## Future stages
 
-- M2: reconcile the conflicting worker rosters against the canonical
-  x24-coordinator board, then connect the pure admission planner to the
-  signed enrollment/lease service, verify private-VPC routes and transfer-cost
-  paths, and add bounded dispatch only after operator approval.
+- M2: bind the user-pinned logical roles to the authoritative physical-device
+  board, then connect the pure admission planner to signed enrollment/lease
+  service, verify private-VPC routes and transfer-cost paths, and add bounded
+  dispatch only after explicit operator approval.
 - M3: sandboxed plugin ABI and native module loading.
 - M4: Python-to-Zig differential kernels, ARM64 feature detection, and
   task-boundary plugin replacement.
@@ -224,11 +193,22 @@ theorem; the current `PassesPivotCount` development still uses the raw count.
 
 ## X48/X24 worker-fleet admission
 
-`fleet_admission.py` adds a fail-closed preflight for one X48 hub and exactly
-four X24 workers. It requires a manually approved canonical roster, verified
-private-VPC routing, same-VPC/same-AZ placement, no public bulk egress, fresh
-health probes, CPU/memory/I/O PSI limits, zero D-state processes, adequate
-memory/scratch, and one thread/job per worker. It validates declarations only;
-`preflight_passed` is diagnostic and all dispatch authorization fields remain
-false/empty. Authenticated control-plane admission and a fenced lease are
-separate requirements. See `FLEET_ADMISSION.md`.
+`fleet_admission.py` is a fail-closed physical-device preflight inherited from the earlier four-compute topology. It validates declarations and fresh probes only; `preflight_passed` is diagnostic and all dispatch authorization fields remain false/empty. The current logical roles are defined separately by `moana/fleet/pinned_roster.py`; only x24-01 is a conditional compute candidate, and authenticated control-plane admission plus a fenced lease remain mandatory. See `FLEET_ADMISSION.md`.
+
+
+## D19 order-19 pressure-resonance aggregation pack
+
+packs/navier_stokes/d19_order19_resonance computes an exact Gaussian-rational
+sum of supplied, already-symmetrized mode-pair couplings for the D19 target
+(radial_order, ell, m, n) = (19, 39, 38, 0). It checks radial-order,
+azimuthal, log-frequency and D19 screw-selection rules, then compares the
+finite sum with a supplied absolute tail-error bound. A conditional nonzero
+result requires a declared complete mode list and a strict modulus/tail gap.
+
+The pack does not derive angular couplings, validate profile coefficients,
+verify completeness or tail-bound evidence, or establish blow-up. Its bundled
+model-pair fixture is synthetic. The manifest is unsigned-development,
+one-thread/low-priority, with network, native build, runtime execution and
+remote dispatch disabled; the Zig backend is disabled pending profiling and
+differential parity. Run the focused tests with
+python3 -B -m unittest moana-kernel/tests/test_d19_order19_resonance.py -v.

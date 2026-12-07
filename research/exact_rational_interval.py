@@ -226,15 +226,68 @@ def arb_ball_to_interval(ball):
 
 
 
+def _arb_ordered_endpoint_bounds(lower_endpoint_ball, upper_endpoint_ball):
+    """Return endpoint enclosures only when every represented interval is ordered."""
+    lower = arb_ball_to_interval(lower_endpoint_ball)
+    upper = arb_ball_to_interval(upper_endpoint_ball)
+    # Every possible lower endpoint must be <= every possible upper endpoint.
+    # Overlapping endpoint balls cannot certify this ordering and fail closed.
+    if lower.hi > upper.lo:
+        raise ValueError(
+            "cannot certify lower endpoint <= upper endpoint for all Arb values"
+        )
+    return lower, upper
+
+
 def arb_endpoint_interval_to_rational(lower_endpoint_ball, upper_endpoint_ball):
-    """Enclose a custom [lo, hi] whose endpoints are themselves Arb balls."""
-    lo = arb_ball_to_interval(lower_endpoint_ball).lo
-    hi = arb_ball_to_interval(upper_endpoint_ball).hi
-    return RationalInterval(lo, hi)
+    """Return the exact rational hull of all intervals represented by two Arb balls.
+
+    If L=[l-,l+] encloses the lower endpoint and U=[u-,u+] encloses the
+    upper endpoint, require l+ <= u-. The returned [l-,u+] then contains
+    every point in every admissible interval [l,u].
+    """
+    lower, upper = _arb_ordered_endpoint_bounds(
+        lower_endpoint_ball, upper_endpoint_ball
+    )
+    return RationalInterval(lower.lo, upper.hi)
+
+
+def arb_interval_certifiably_nonzero(lower_endpoint_ball, upper_endpoint_ball):
+    """Prove that every value in every represented interval is strictly nonzero."""
+    interval = arb_endpoint_interval_to_rational(
+        lower_endpoint_ball, upper_endpoint_ball
+    )
+    return interval.is_positive or interval.is_negative
+
+
+def arb_intervals_have_equal_exact_endpoints(
+    a_lower_endpoint_ball,
+    a_upper_endpoint_ball,
+    b_lower_endpoint_ball,
+    b_upper_endpoint_ball,
+):
+    """Compare two interval endpoint pairs only when all four Arb balls are exact.
+
+    Identical or overlapping non-point enclosures do not prove equality of the
+    represented real endpoints. Such cases return False rather than treating
+    equality of enclosures as equality of the enclosed values.
+    """
+    a_lower, a_upper = _arb_ordered_endpoint_bounds(
+        a_lower_endpoint_ball, a_upper_endpoint_ball
+    )
+    b_lower, b_upper = _arb_ordered_endpoint_bounds(
+        b_lower_endpoint_ball, b_upper_endpoint_ball
+    )
+    if not all(
+        endpoint.is_singleton
+        for endpoint in (a_lower, a_upper, b_lower, b_upper)
+    ):
+        return False
+    return a_lower.lo == b_lower.lo and a_upper.lo == b_upper.lo
 
 
 def arb_interval_product_hull(a_lo_ball, a_hi_ball, b_lo_ball, b_hi_ball):
-    """Rigorous exact-rational hull for products of two Arb-endpoint intervals."""
+    """Rigorous exact-rational hull for products of two ordered Arb-endpoint intervals."""
     a = arb_endpoint_interval_to_rational(a_lo_ball, a_hi_ball)
     b = arb_endpoint_interval_to_rational(b_lo_ball, b_hi_ball)
     return a * b
@@ -283,3 +336,176 @@ def interval_matrix_certifiably_invertible(matrix):
     """True only when the exact determinant enclosure excludes zero."""
     determinant = interval_matrix_determinant(matrix)
     return determinant.hi < 0 or determinant.lo > 0
+
+def _floor_fraction(value: Fraction) -> int:
+    return value.numerator // value.denominator
+
+
+def _ceil_fraction(value: Fraction) -> int:
+    return -((-value.numerator) // value.denominator)
+
+
+def _nearest_even_integer(value: Fraction) -> int:
+    sign = -1 if value < 0 else 1
+    quotient, remainder = divmod(abs(value.numerator), value.denominator)
+    twice_remainder = 2 * remainder
+    if twice_remainder > value.denominator or (
+        twice_remainder == value.denominator and quotient % 2
+    ):
+        quotient += 1
+    return sign * quotient
+
+
+def _power_of_two(exponent: int) -> Fraction:
+    if exponent >= 0:
+        return Fraction(1 << exponent, 1)
+    return Fraction(1, 1 << (-exponent))
+
+
+def _floor_log2_positive(value: Fraction) -> int:
+    if value <= 0:
+        raise ValueError("log2 requires a positive rational")
+    numerator, denominator = value.numerator, value.denominator
+    exponent = numerator.bit_length() - denominator.bit_length()
+    if exponent >= 0:
+        if numerator < (denominator << exponent):
+            exponent -= 1
+    elif (numerator << (-exponent)) < denominator:
+        exponent -= 1
+    return exponent
+
+
+def is_dyadic(value) -> bool:
+    value = RationalInterval._fraction(value)
+    denominator = value.denominator
+    return denominator > 0 and (denominator & (denominator - 1)) == 0
+
+
+def dyadic_significand_bits(value) -> int:
+    value = RationalInterval._fraction(value)
+    if value == 0:
+        return 0
+    if not is_dyadic(value):
+        raise ValueError("value is not dyadic")
+    numerator = abs(value.numerator)
+    while numerator % 2 == 0:
+        numerator //= 2
+    return numerator.bit_length()
+
+
+@dataclass(frozen=True)
+class DyadicContext:
+    """Unbounded-exponent, p-significant-bit outward dyadic rounding."""
+
+    precision: int
+
+    def __post_init__(self):
+        if type(self.precision) is not int or self.precision < 2:
+            raise ValueError("precision must be an integer of at least two bits")
+
+    def quantum(self, value) -> Fraction:
+        value = RationalInterval._fraction(value)
+        if value == 0:
+            return _power_of_two(1 - self.precision)
+        exponent = _floor_log2_positive(abs(value))
+        return _power_of_two(exponent - self.precision + 1)
+
+    def round_down(self, value) -> Fraction:
+        value = RationalInterval._fraction(value)
+        if value == 0:
+            return Fraction(0)
+        quantum = self.quantum(value)
+        return Fraction(_floor_fraction(value / quantum)) * quantum
+
+    def round_up(self, value) -> Fraction:
+        value = RationalInterval._fraction(value)
+        if value == 0:
+            return Fraction(0)
+        quantum = self.quantum(value)
+        return Fraction(_ceil_fraction(value / quantum)) * quantum
+
+    def round_nearest(self, value) -> Fraction:
+        value = RationalInterval._fraction(value)
+        if value == 0:
+            return Fraction(0)
+        quantum = self.quantum(value)
+        return Fraction(_nearest_even_integer(value / quantum)) * quantum
+
+    def _sqrt_quantum(self, value: Fraction) -> Fraction:
+        root_exponent = _floor_log2_positive(value) // 2
+        return _power_of_two(root_exponent - self.precision + 1)
+
+    def sqrt_down(self, value) -> Fraction:
+        value = RationalInterval._fraction(value)
+        if value < 0:
+            raise ValueError("sqrt requires a nonnegative rational")
+        if value == 0:
+            return Fraction(0)
+        quantum = self._sqrt_quantum(value)
+        scaled_floor = _floor_fraction(value / (quantum * quantum))
+        return Fraction(isqrt(scaled_floor)) * quantum
+
+    def sqrt_up(self, value) -> Fraction:
+        value = RationalInterval._fraction(value)
+        if value < 0:
+            raise ValueError("sqrt requires a nonnegative rational")
+        lower = self.sqrt_down(value)
+        if lower * lower == value:
+            return lower
+        return lower + self._sqrt_quantum(value)
+
+    def enclose(self, lower, upper) -> RationalInterval:
+        lower = RationalInterval._fraction(lower)
+        upper = RationalInterval._fraction(upper)
+        if lower > upper:
+            raise ValueError("reversed exact interval")
+        return RationalInterval(self.round_down(lower), self.round_up(upper))
+
+
+@dataclass(frozen=True)
+class RationalBall:
+    """Midpoint-radius enclosure with exact rational data."""
+
+    midpoint: Fraction
+    radius: Fraction
+
+    def __post_init__(self):
+        midpoint = RationalInterval._fraction(self.midpoint)
+        radius = RationalInterval._fraction(self.radius)
+        if radius < 0:
+            raise ValueError("ball radius must be nonnegative")
+        object.__setattr__(self, "midpoint", midpoint)
+        object.__setattr__(self, "radius", radius)
+
+    @classmethod
+    def from_interval(cls, interval: RationalInterval, context: DyadicContext):
+        if not isinstance(interval, RationalInterval):
+            raise TypeError("interval must be a RationalInterval")
+        if not isinstance(context, DyadicContext):
+            raise TypeError("context must be a DyadicContext")
+        midpoint = context.round_nearest(interval.midpoint)
+        exact_radius = max(midpoint - interval.lo, interval.hi - midpoint)
+        radius = context.round_up(exact_radius)
+        return cls(midpoint, radius)
+
+    @classmethod
+    def point(cls, value, context: DyadicContext):
+        return cls.from_interval(RationalInterval.point(value), context)
+
+    def as_interval(self) -> RationalInterval:
+        return RationalInterval(self.midpoint - self.radius, self.midpoint + self.radius)
+
+    def contains_interval(self, interval: RationalInterval) -> bool:
+        if not isinstance(interval, RationalInterval):
+            raise TypeError("interval must be a RationalInterval")
+        return self.midpoint - self.radius <= interval.lo and interval.hi <= self.midpoint + self.radius
+
+    def add(self, other, context: DyadicContext):
+        if not isinstance(other, RationalBall):
+            raise TypeError("other must be a RationalBall")
+        return RationalBall.from_interval(self.as_interval() + other.as_interval(), context)
+
+    def multiply(self, other, context: DyadicContext):
+        if not isinstance(other, RationalBall):
+            raise TypeError("other must be a RationalBall")
+        return RationalBall.from_interval(self.as_interval() * other.as_interval(), context)
