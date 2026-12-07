@@ -1,0 +1,50 @@
+{
+  "certificate_id": "ns.dss.d19-order19-pressure-resonance.v1",
+  "complete_mode_set": true,
+  "domain_id": "pde.navier-stokes",
+  "evidence": {
+    "angular_couplings_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "method": "synthetic-example",
+    "precision_bits": 256,
+    "profile_coefficients_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "tail_bound_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "example_only": true,
+  "pair_contributions": [
+    {
+      "a": 9,
+      "amplitude_a": {
+        "imag": "0",
+        "real": "1"
+      },
+      "amplitude_b": {
+        "imag": "0",
+        "real": "1"
+      },
+      "b": 10,
+      "coupling": {
+        "imag": "-267/70",
+        "real": "27173/840"
+      },
+      "mode_a": {
+        "ell": 19,
+        "m": 19,
+        "n": 1
+      },
+      "mode_b": {
+        "ell": 20,
+        "m": 19,
+        "n": -1
+      },
+      "pair_id": "synthetic-a9-b10-l19-l20"
+    }
+  ],
+  "schema_version": "moana.kernel.certificate.v1",
+  "tail_error_bound": "0",
+  "target": {
+    "ell": 39,
+    "m": 38,
+    "n": 0,
+    "radial_order": 19
+  }
+}
