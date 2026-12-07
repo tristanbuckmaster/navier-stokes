@@ -26,7 +26,8 @@ Assume the existing mass identity is valid,
 Z'=a mZ-bK_1,
 \tag{1}
 \]
-with Z(s)>=z0>0, m integrable, K_1 nonnegative and integrable, and
+with Z absolutely continuous on [s,T] and (1) holding almost everywhere.
+Also assume Z(s)>=z0>0, m integrable, K_1 nonnegative and integrable, and
 \[
 \int_s^t m(r)dr\ge C\quad\text{for every }t\in[s,T],\qquad
 \int_s^T K_1(t)dt\le G.

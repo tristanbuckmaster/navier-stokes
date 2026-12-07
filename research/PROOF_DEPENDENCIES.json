@@ -446,6 +446,60 @@
         {
           "id": "p365_deficit_first_passage_provenance_NS11_AUDIT01",
           "status": "unproved_actual_Q5_deficit_increment_and_input_hash_provenance"
+        },
+        {
+          "id": "q5_full_curvature_spatial_budgets",
+          "status": "R1_conditional_R2_independent_checks_PR1563_PR1586",
+          "artifact": "research/NS-11-POWERFIELD_POWERED_SWIRL_H2_RECEIVER_20261207.md"
+        },
+        {
+          "id": "q5_zero_set_spatial_extensions",
+          "status": "R1_spatial_R2_independent_checks_PR1575_PR1614; PDE_chain_rules_and_evolution_separate",
+          "artifact": "research/NS-11-POWERFIELD-WEAK_NONNEGATIVE_H2_EXTENSION_20261207.md"
+        },
+        {
+          "id": "q5_uniform_normalizer_conversions",
+          "status": "R1_conditional_R2_exact_checks_PR1603_PR1611; raw_and_prefix_inputs_unproved",
+          "artifact": "research/NS-11-NORMALIZER-RAW_ABSOLUTE_GRADIENT_ACTION_20261207.md"
+        },
+        {
+          "id": "q5_overlapping_source_budget_verifier",
+          "status": "R1_finite_dual_lemma_R2_independent_primal_audit_PR1555_PR1596",
+          "artifact": "research/NS-PNP-PICONE_OVERLAPPING_SOURCE_BUDGET_CERTIFICATE_20261207.md"
+        },
+        {
+          "id": "q5_corrected_fisher_picone_receiver",
+          "status": "R1_conditional_scalar_R2_exact_checks_PR1595",
+          "artifact": "research/NS-11-FISHER-ACTION_CORRECTED_OBSERVER_ADAPTER_20261207.md"
+        },
+        {
+          "id": "q5_optimal_kinetic_fisher_witness",
+          "status": "R1_scalar_variational_theorem_R2_directed_checks_PR1609; source_dependent_terms_not_optimized",
+          "artifact": "research/NS-11-FISHER-WITNESS_SHARP_KINETIC_ACTION_20261207.md"
+        },
+        {
+          "id": "q5_fixed_datum_observer_common_interval_receipts",
+          "status": "unproved_complete_receipts; pinned_dilation_audit_is_limited"
+        },
+        {
+          "id": "q5_positive_time_raw_gradient_and_h2_actions",
+          "status": "unproved_for_canonical_unforced_solution"
+        },
+        {
+          "id": "q5_positive_time_complete_pressure_source_bounds",
+          "status": "unproved_on_useful_common_interval"
+        },
+        {
+          "id": "q5_common_interval_normalized_curvature_budget",
+          "status": "unproved_actual_input_budget; conditional_conversions_available"
+        },
+        {
+          "id": "q5_complete_source_and_fisher_witness_from_pde",
+          "status": "unproved; synthetic_scalar_margins_do_not_establish_PDE_inputs"
+        },
+        {
+          "id": "q5_same_solution_scalar_to_pde_continuation",
+          "status": "unproved_end_to_end_transfer"
         }
       ],
       "edges": [
@@ -516,8 +570,61 @@
         [
           "conditional_log_moment_riccati_picone_criterion_NS11_AUDIT01",
           "actual_PDE_blowup"
+        ],
+        [
+          "q5_zero_set_spatial_extensions",
+          "q5_full_curvature_spatial_budgets"
+        ],
+        [
+          "q5_positive_time_raw_gradient_and_h2_actions",
+          "q5_common_interval_normalized_curvature_budget"
+        ],
+        [
+          "q5_uniform_normalizer_conversions",
+          "q5_common_interval_normalized_curvature_budget"
+        ],
+        [
+          "q5_full_curvature_spatial_budgets",
+          "q5_common_interval_normalized_curvature_budget"
+        ],
+        [
+          "q5_fixed_datum_observer_common_interval_receipts",
+          "q5_common_interval_normalized_curvature_budget"
+        ],
+        [
+          "q5_fixed_datum_observer_common_interval_receipts",
+          "q5_complete_source_and_fisher_witness_from_pde"
+        ],
+        [
+          "q5_common_interval_normalized_curvature_budget",
+          "q5_complete_source_and_fisher_witness_from_pde"
+        ],
+        [
+          "q5_positive_time_complete_pressure_source_bounds",
+          "q5_complete_source_and_fisher_witness_from_pde"
+        ],
+        [
+          "q5_overlapping_source_budget_verifier",
+          "q5_complete_source_and_fisher_witness_from_pde"
+        ],
+        [
+          "q5_corrected_fisher_picone_receiver",
+          "q5_complete_source_and_fisher_witness_from_pde"
+        ],
+        [
+          "q5_optimal_kinetic_fisher_witness",
+          "q5_complete_source_and_fisher_witness_from_pde"
+        ],
+        [
+          "q5_complete_source_and_fisher_witness_from_pde",
+          "q5_same_solution_scalar_to_pde_continuation"
+        ],
+        [
+          "q5_same_solution_scalar_to_pde_continuation",
+          "actual_PDE_blowup"
         ]
-      ]
+      ],
+      "session_20261207_0521_note": "New edges record dependencies and required input checks; conditional formulas do not prove the open positive-time input nodes. Source conventions, normalizers and intervals must match. See research/NS_MASTER_SESSION_20261207_0521.md."
     },
     {
       "id": "DSS-weak-profile-trace-ESS",

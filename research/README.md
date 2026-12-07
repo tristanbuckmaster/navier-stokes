@@ -292,3 +292,7 @@ See [the integrated session report](SESSION_619e243688be_RESEARCH_PROGRESS_20261
 - The signed-source bound explicitly assumes nonnegative lower signed mass \(S_+\) and negative-variation cap \(D_-\); it is sharp under the scalar envelope relaxation and does not use the integrating factor's time monotonicity.
 - `check_ns11_q5_riccati_normalization.py` includes exact-rational edge cases for strictness at \(D_->0\), zero-source equality, positive-source strictness, and scalar-envelope extremizers.
 - Evidence: R1 conditional scalar criterion and R2 exact-rational regression. Same-trajectory Q5 source bounds, deficit provenance, finite-energy reconstruction, and unforced PDE blow-up remain unproved.
+
+## 2026-12-07 — Research session beginning 05:21 UTC
+
+[Session record](NS_MASTER_SESSION_20261207_0521.md) links thirteen reviewed and merged contributions: overlapping source-budget certificates, full-curvature spatial estimates and zero-set extensions, Fisher-action and optimal-witness receivers, normalizer bridges, and Moana CPU/native-artifact fixes. It records exact revisions, independent checks, X48 observations, and the still-open same-trajectory positive-time estimates. No unforced blowup proof or worker dispatch is claimed.
