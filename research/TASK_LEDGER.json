@@ -1209,7 +1209,7 @@
       "id": "NS-61",
       "priority": "P1",
       "title": "Prove the L2 obstruction to cancelling all invariant pressure resonances in the axisymmetric toroidal cross-stress family",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-61-axisymmetric-rational-resonance-compatibility-20261207",
       "base_sha": "017ffb94e015fc129c806fb532d82b89b194055c",
       "evidence_level": "R1 analytic recurrence obstruction / R2 exact-rational regression",
@@ -1220,7 +1220,10 @@
         "NS-58",
         "NS-59"
       ],
-      "notes": "Combines NS-56 toroidal cross-stress functional with rational-twist zero-frequency compatibility. Requiring every invariant axisymmetric resonance coefficient h_l[F] to vanish gives f_l=(2l+1)/(2l-3)f_(l-2), whose even/odd solutions grow linearly in l. Legendre Parseval then forces F=0 for F in L2. This excludes nontrivial cancellation within this isolated cross-stress family, not cancellation by other nonlinear channels."
+      "notes": "Combines NS-56 toroidal cross-stress functional with rational-twist zero-frequency compatibility. Requiring every invariant axisymmetric resonance coefficient h_l[F] to vanish gives f_l=(2l+1)/(2l-3)f_(l-2), whose even/odd solutions grow linearly in l. Legendre Parseval then forces F=0 for F in L2. This excludes nontrivial cancellation within this isolated cross-stress family, not cancellation by other nonlinear channels.",
+      "pr": 1357,
+      "merge_sha": "08ab70aef6cbd2c23f2c4f3b515a984905e5f86c",
+      "merged_at": "2026-12-07T02:37:44Z"
     },
     {
       "id": "NS-12-S1",
@@ -1242,6 +1245,23 @@
       "pr": 1362,
       "merge_sha": "1d144b0a727a20a693ee40fdd92fa544a1684b3d",
       "merged_at": "2026-12-07T02:41:00Z"
+    },
+    {
+      "id": "NS-62",
+      "priority": "P1",
+      "title": "Prove the parity selection rule eliminating self-resonant pressure logarithms in parity-matched toroidal correction interactions",
+      "status": "in_progress",
+      "branch": "research/NS-62-toroidal-parity-resonance-selection-20261207",
+      "base_sha": "e3a3e28e90a2cf07d3b83b7a370623b82b13a6b3",
+      "evidence_level": "R1 analytic parity theorem / R2 exact-rational polynomial regression",
+      "artifact": "research/NS-62_TOROIDAL_PARITY_RESONANCE_SELECTION_20261207.md",
+      "checker": "research/test_ns62_toroidal_parity_resonance_selection.py",
+      "related_tasks": [
+        "NS-56",
+        "NS-58",
+        "NS-61"
+      ],
+      "notes": "For homogeneous toroidal corrections U_j=a F_j(c) r^(-j-1), U_k similarly, if F_j,F_k have parity (-1)^j,(-1)^k, their cross-stress source has parity (-1)^(j+k). The radial resonant harmonic degree is L=j+k-1, opposite parity, so its log-pressure coefficient vanishes. The exceptional degree -1 background V=a/r^2 has even angular factor and does produce the NS-56 resonance. Also hardens NS-57/58/59/61 tests to use explicit checks under -O/-OO."
     }
   ],
   "evidence_levels": [

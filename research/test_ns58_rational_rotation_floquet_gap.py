@@ -5,22 +5,27 @@ from math import gcd
 import unittest
 
 
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
 def verify():
     periods = [F(1, 4), F(1, 2), F(1), F(2)]
     rotations = [(1, 2), (1, 3), (2, 5), (3, 7), (4, 9), (1, 1)]
     thetas = [F(0), F(1)]
 
     for p, q in rotations:
-        assert gcd(p, q) == 1
+        require(gcd(p, q) == 1, "rotation numerator and denominator must be coprime")
         for ell in range(0, 26):
             for m in range(-ell, ell + 1):
                 for n in range(-6, 7):
                     freq = F(n) + F(m * p, q)
                     if freq == 0:
                         # Exact invariant mode: compatibility requires H=0.
-                        assert (q * n + m * p) == 0
+                        require((q * n + m * p) == 0, "zero-frequency mode has integer resonance numerator zero")
                         continue
-                    assert abs(freq) >= F(1, q)
+                    require(abs(freq) >= F(1, q), "nonzero rational Floquet gap")
 
         for omega in periods:
             for theta in thetas:
@@ -41,7 +46,7 @@ def verify():
                             lam = omega * freq
                             q_ratio2 = (1 + x) ** pth / (lam*lam * (a2 + lam*lam))
                             rhs = F(q*q, 1) / (omega*omega) * ctheta2
-                            assert q_ratio2 <= rhs
+                            require(q_ratio2 <= rhs, "pressure-value multiplier bound")
 
     print("PASS: exact rational gap |n+mp/q| >= 1/q for all nonzero modes")
     print("PASS: exact invariant modes identified for compatibility and gauge fixing")

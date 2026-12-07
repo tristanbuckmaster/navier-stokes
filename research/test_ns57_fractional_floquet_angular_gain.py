@@ -4,6 +4,11 @@ from fractions import Fraction as F
 import unittest
 
 
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
 def verify():
     periods = [F(1, 10), F(1, 2), F(1), F(2), F(3), F(4)]
     thetas = [F(0), F(1, 4), F(1, 2), F(3, 4), F(1)]
@@ -16,13 +21,13 @@ def verify():
             # positive quantities to q, to this integer inequality.
             for ell in range(1, 500):
                 x = ell * (ell + 1)
-                assert 9**q * (1 + x)**p <= 3**p * (4*x + 1)**q
+                require(9**q * (1 + x)**p <= 3**p * (4*x + 1)**q, "fractional endpoint monotonicity inequality")
 
             # Degree zero: the twist is trivial and mean removal leaves
             # |lambda| >= omega_1. Check the first 200 harmonics exactly.
             for n in range(1, 200):
                 lam = n * w
-                assert F(1, 1 + lam*lam) <= F(1, 1 + w*w)
+                require(F(1, 1 + lam*lam) <= F(1, 1 + w*w), "degree-zero mean-removal gap")
 
             # For all sampled nonconstant phases and nonzero frequencies,
             # the squared multiplier is bounded by 3^theta/9. Compare
@@ -37,7 +42,7 @@ def verify():
                             continue
                         lhs = (1 + x)**p * 9**q
                         rhs = 3**p * (den0 + lam*lam)**q
-                        assert lhs <= rhs
+                        require(lhs <= rhs, "unitary-Floquet nonconstant-mode bound")
 
     # An arbitrary commuting unitary may phase-shift constants. Without
     # U|_{H_0}=I, the degree-zero n=0 mode can approach lambda=0 and
@@ -46,7 +51,7 @@ def verify():
     alpha0 = F(1, 100)
     lambda0 = alpha0
     degree_zero_ratio2 = F(1, 1) / (1 + lambda0*lambda0)
-    assert degree_zero_ratio2 > F(1, 2)
+    require(degree_zero_ratio2 > F(1, 2), "constant-mode phase counterexample")
 
     # No gain above one derivative: choose theta=3/2 and lambda -> 0;
     # the squared ratio grows without bound with ell.
@@ -57,7 +62,7 @@ def verify():
         # Square the square-root weight ratio once more to avoid radicals:
         # R^4=(1+x)^(3)/(4x+1)^2.
         values.append((1 + x)**3 / (4*x + 1)**2)
-    assert values[0] < values[1] < values[2]
+    require(values[0] < values[1] < values[2], "supercritical gain divergence")
 
     print("PASS: exact rational monotonic endpoint inequality for theta in {0,1/4,1/2,3/4,1}")
     print("PASS: degree-zero mean-removal gap across sampled periods")
