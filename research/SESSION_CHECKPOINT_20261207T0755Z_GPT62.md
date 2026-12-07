@@ -46,3 +46,11 @@ Do not infer profile existence from an algebraic coefficient recurrence.
 - Ran `infra/moana-kernel/preflight.py --manifest infra/moana-kernel/workers.template.json`: returned `BLOCKED` (exit 2), with no work dispatched. The template correctly lacks authenticated worker IDs, private addresses/VPC/region, routes, signed identity references, fresh heartbeats and resource telemetry; coordinator PSI/D-state gates also fail.
 - Ran `PYTHONPATH=infra/moana-kernel python3 -B -m unittest discover -s infra/moana-kernel -p 'test_*.py' -q`: 85 tests passed.
 - The positive schema/unit tests are synthetic only and do not authorize a live worker lease. No subagent dispatch or cross-VPC artifact transfer occurred.
+
+
+## Additional parity-restricted mathematical result
+- Added `DSS_L1_INVERSION_PARITY_RESONANCE_LADDER_20261207_GPT62.md` and its exact-rational checker.
+- Under the finite homogeneous parity expansion `U_j(-x)=(-1)^j U_j(x)`, the degree-one radial velocity projection vanishes for odd homogeneous degree j; only even j survive. In the `delta=j-1` tail notation, only odd positive delta occur and the `A/r` and `B_2 r^-3` exceptional modes are excluded.
+- The resulting odd-index ladder has `C_1=B_1/2`, `C_3=3B_3/2-2 nu B_1`, `C_5=5B_5/2+4 nu B_3`, etc. The full nonlinear-plus-pressure coefficients must match these values; they are not freely prescribed.
+- Exact-rational checker, py_compile, both earlier resonance checkers and git diff --check passed. Commit `20fff15` pushed successfully.
+- This parity reduction applies only if the candidate's exact homogeneous expansion and co-rotating symmetry satisfy the hypotheses. It has not been established for the Alpöge–Buckmaster profile.
