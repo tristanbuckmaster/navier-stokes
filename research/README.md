@@ -223,3 +223,10 @@
 - `NS-85_TWISTED_DSS_FOURIER_AVERAGE_MULTIPLIER_20261207.md` derives the exact Fourier-multiplier map from every co-rotating harmonic to the one-period laboratory mean for rotation-twisted DSS coefficients. It proves absolute convergence for periodic L2 coefficients, an explicit O(N^-1/2) transverse truncation bound, and gives a real zero-co-rotating-mean/nonzero-laboratory-mean counterexample. The repeated-period Cesaro mean projects onto the rotation axis, but the one-period transverse mean need not vanish.
 - `check_ns85_twisted_dss_fourier_average_20261207.py` supplies nine finite-mode regression tests. These are floating-point formula checks, not an interval certificate or PDE computation.
 - Evidence: R1 conditional Fourier identity. Candidate-profile source Fourier-tail bounds, nonzero profile existence, finite-energy core matching and blow-up remain unproved.
+
+
+### 2026-12-07 NS-86 Sobolev-improved twisted DSS Fourier tail
+
+- `NS-86_TWISTED_DSS_SOBOLEV_FOURIER_TAIL_20261207.md` proves that a phase-periodic transverse coefficient in homogeneous H^s, s>=0, has a laboratory-frame multiplier tail bounded by an explicit constant times N^(-s-1/2). The exponent is sharp for the H^s-to-tail operator norm; s=0 recovers NS-85.
+- `check_ns86_twisted_dss_sobolev_tail_20261207.py` checks finite-mode instances and the predicted block scaling. These floating-point regressions are not interval arithmetic or PDE computations.
+- Evidence: R1 conditional Fourier estimate. A phase-uniform H^s bound for the actual nonlinear-plus-pressure source remains unproved; no profile or blow-up theorem is claimed.

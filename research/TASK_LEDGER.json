@@ -1731,7 +1731,7 @@
       "id": "NS-85",
       "priority": "P1",
       "title": "Bound laboratory averages of rotation-twisted DSS coefficients",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-85-twisted-dss-fourier-average-multiplier-20261207-r2",
       "base_sha": "790bdda72e8f0d26017dea84a0c2b4750e7add37",
       "evidence_level": "R1 exact conditional Fourier identity; finite-mode floating-point regression",
@@ -1741,8 +1741,30 @@
         "NS-78",
         "NS-04"
       ],
-      "notes": "Derives the exact laboratory one-period average as a sum of rotation-twisted Fourier multipliers, proves absolute convergence for periodic L2 co-rotating coefficients and an explicit O(N^-1/2) transverse tail bound, and gives a real zero-mode counterexample. Repeated-period Cesaro averaging projects onto the rotation axis, but the one-period transverse mean need not vanish. This prevents an invalid zero-mode-only source closure in the DSS route. Conditional coefficient identity only; profile-specific source Fourier-tail bounds remain unproved.",
-      "validation": "Nine finite-mode floating-point regression tests pass in normal, -O and -OO Python; byte-compilation, JSON parsing and git diff --check pass. Not an interval certificate or PDE computation."
+      "notes": "Derives the exact laboratory one-period average as a sum of rotation-twisted Fourier multipliers, proves absolute convergence for periodic L2 co-rotating coefficients and an explicit O(N^-1/2) transverse tail bound, and gives a real zero-mode counterexample. Repeated-period Cesaro averaging projects onto the rotation axis, but the one-period transverse mean need not vanish. This prevents an invalid zero-mode-only source closure in the DSS route. Conditional coefficient identity only; profile-specific source Fourier-tail bounds remain unproved. Reconciled after merge of PR #1479 at c7972861a95a3631ebf9eff18f65368690c34358.",
+      "validation": "Nine finite-mode floating-point regression tests pass in normal, -O and -OO Python; byte-compilation, JSON parsing and git diff --check pass. Not an interval certificate or PDE computation.",
+      "pr": 1479,
+      "merge_sha": "c7972861a95a3631ebf9eff18f65368690c34358",
+      "merged_at": "2026-12-07T04:32:42Z"
+    },
+    {
+      "id": "NS-86",
+      "priority": "P1",
+      "title": "Prove Sobolev-improved Fourier-tail bounds for rotation-twisted DSS laboratory averages",
+      "status": "merged_R1",
+      "branch": "research/NS-86-twisted-dss-sobolev-tail-20261207",
+      "base_sha": "c7972861a95a3631ebf9eff18f65368690c34358",
+      "evidence_level": "R1 exact conditional Sobolev estimate; finite-mode floating-point regression",
+      "artifact": "research/NS-86_TWISTED_DSS_SOBOLEV_FOURIER_TAIL_20261207.md",
+      "checker": "research/check_ns86_twisted_dss_sobolev_tail_20261207.py",
+      "related_tasks": [
+        "NS-85"
+      ],
+      "notes": "For a phase-periodic transverse coefficient in homogeneous H^s, s>=0, proves an explicit O(N^(-s-1/2)) bound for the omitted laboratory-frame Fourier multiplier tail, recovering NS-85 at s=0. Shows the power is sharp for the H^s-to-tail operator norm using finite blocks. This gives a quantitative finite-mode closure route if the actual nonlinear/pressure source has a phase-uniform H^s bound; that PDE regularity hypothesis remains unproved. Reconciled after merge of PR #1484 at 860498f2151eaed83cddc411bc149a0f17881ddb.",
+      "validation": "Five finite-mode floating-point regression tests pass in normal, -O and -OO modes; Python byte-compilation and JSON/diff checks pending final review. Not an interval certificate or PDE computation.",
+      "pr": 1484,
+      "merge_sha": "860498f2151eaed83cddc411bc149a0f17881ddb",
+      "merged_at": "2026-12-07T04:34:15Z"
     },
     {
       "id": "NS-07-S37",
@@ -1777,5 +1799,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:31:00Z"
+  "last_updated": "2026-12-07T04:33:00Z"
 }

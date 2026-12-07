@@ -250,6 +250,14 @@
         {
           "id": "candidate_profile_source_Fourier_tail_bounds_NS85",
           "status": "unproved"
+        },
+        {
+          "id": "candidate_profile_source_Hs_bound_NS86",
+          "status": "unproved"
+        },
+        {
+          "id": "Sobolev_improved_laboratory_Fourier_tail_NS86",
+          "status": "proved_R1_NS86"
         }
       ],
       "edges": [
@@ -356,6 +364,14 @@
         [
           "candidate_profile_source_Fourier_tail_bounds_NS85",
           "pressure_reconstruction"
+        ],
+        [
+          "candidate_profile_source_Hs_bound_NS86",
+          "Sobolev_improved_laboratory_Fourier_tail_NS86"
+        ],
+        [
+          "Sobolev_improved_laboratory_Fourier_tail_NS86",
+          "candidate_profile_source_Fourier_tail_bounds_NS85"
         ]
       ]
     },
