@@ -215,3 +215,5 @@ X48 is the coordinator. The four connected X24 hosts were inspected read-only. A
 - Evidence: R1. The code is not bit-for-bit Arb/FLINT, does not replay Appendix B, and does not establish a DSS profile or Navier–Stokes blow-up. NS-01 remains blocked pending public certificate bytes and a pinned verifier/toolchain.
 - PR #977 (parent NS-13) remains a separate open, DIRTY, unreviewed branch with a parallel implementation; it was not merged or rewritten. This follow-up extends the canonical mainline `exact_rational_interval.py` instead.
 - Fleet: X48 used for small single-core analytic tests only. No X24 dispatch or cross-host transfer: the connected inventory still does not authenticate the four pinned worker identities/roles. No subagent was spawned because no actual delegation tool is exposed; Moana/Kūkülü live admission remains fail-closed.
+
+- PR #1449 opened against current main for NS-13-S1; exact reviewed head at creation: `12c12e91500e4ff1279886d6a75a09d32731556e`. The branch was synchronized with main `ff3839d9591b6266e43d6e86e0d63a87de94eb2d` without force-pushing. Merge remains pending exact-head gate/checks.

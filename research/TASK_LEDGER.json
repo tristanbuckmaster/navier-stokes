@@ -166,7 +166,7 @@
       "id": "NS-13-S1",
       "title": "Add strict p-significant-bit dyadic rounding and midpoint-radius enclosures to the exact-rational interval reference",
       "priority": "P0",
-      "status": "in_progress",
+      "status": "in_review",
       "base_sha": "ff3839d9591b6266e43d6e86e0d63a87de94eb2d",
       "branch": "research/NS-13-S1-pbit-interval-reference-hardening-20261207",
       "artifact": "research/NS-13-S1_PBIT_DYADIC_ROUNDING_20261207.md",
@@ -176,7 +176,9 @@
         "NS-13",
         "NS-41"
       ],
-      "notes": "Follow-up to the mainline exact-rational interval kernel. Adds exact p-significant-bit outward dyadic rounding, ties-to-even, integer-square-root bounds, and midpoint-radius RationalBall containment. Rejects float/bool inputs and validates the complete test suite under direct execution and unittest discovery. Reference arithmetic only; it does not replay the missing Appendix B certificate or establish the unforced DSS profile. Initial branch base d3215e16 was synchronized with current main ff3839d."
+      "notes": "Follow-up to the mainline exact-rational interval kernel. Adds exact p-significant-bit outward dyadic rounding, ties-to-even, integer-square-root bounds, and midpoint-radius RationalBall containment. Rejects float/bool inputs and validates the complete test suite under direct execution and unittest discovery. Reference arithmetic only; it does not replay the missing Appendix B certificate or establish the unforced DSS profile. Initial branch base d3215e16 was synchronized with current main ff3839d. PR #1449 is open against current main; reviewed head is 12c12e91500e4ff1279886d6a75a09d32731556e.",
+      "pr": 1449,
+      "head_sha": "12c12e91500e4ff1279886d6a75a09d32731556e"
     },
     {
       "id": "NS-14",
