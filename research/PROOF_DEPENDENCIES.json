@@ -702,6 +702,14 @@
         {
           "id": "candidate_profile_logperiodic_radial_moment_evaluation",
           "status": "unproved"
+        },
+        {
+          "id": "actual_solution_weighted_local_stress_tail_bounds",
+          "status": "unproved_NS-54-S1_counterexample_shows_energy_plus_first_moment_insufficient"
+        },
+        {
+          "id": "noncompact_pressure_quadrupole_moment_local_tail_criterion",
+          "status": "conditional_R1_NS-54-S1"
         }
       ],
       "edges": [
@@ -767,6 +775,14 @@
         ],
         [
           "candidate_profile_logperiodic_radial_moment_evaluation",
+          "transition_annulus_nonlinear_matching"
+        ],
+        [
+          "actual_solution_weighted_local_stress_tail_bounds",
+          "noncompact_pressure_quadrupole_moment_local_tail_criterion"
+        ],
+        [
+          "noncompact_pressure_quadrupole_moment_local_tail_criterion",
           "transition_annulus_nonlinear_matching"
         ]
       ]

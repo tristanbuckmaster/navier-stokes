@@ -249,3 +249,11 @@ Q5 is an independent primary research route. The Alpöge–Buckmaster DSS constr
 - NS-87 derives the exact Hilbert-space operator norm as a singular-value series and its sharp asymptotic coefficient. Relative to NS-86, the exact finite-mode coefficient improves the truncation budget; the asymptotic prefactor is smaller by a factor of two than the elementary integral-comparison bound.
 - The checker tests finite-block extremizers, domination by the NS-86 bound, and asymptotic convergence. Floating-point regressions are not interval arithmetic.
 - Evidence: R1 Fourier-operator result only. The phase-uniform Sobolev estimate for the actual nonlinear-plus-pressure source, profile existence, finite-energy reconstruction, and unforced blow-up remain open.
+
+### 2026-12-07 NS-54-S1 moment/local-tail pressure quadrupole
+
+- NS-54-S1 sharpens the noncompact whole-space pressure expansion. It assumes only a finite first stress moment, a pointwise \(r^{-4}\) bound on \(\operatorname{tr}T\) for the distributional delta term, and a pointwise \(r^{-6}\) bound on \(D^2T\) near the far-field observation point. No pointwise bound on the full stress tensor and no first-derivative tail bound are needed.
+- The proof splits the Newtonian double-Riesz kernel into core, far, and near-singular regions. The constant Taylor term vanishes by the spherical mean of the kernel; the linear term vanishes by parity. The remaining Hessian term is \(O(r^{-4})\).
+- It also constructs a smooth divergence-free finite-energy field \(u\) with \(\int(1+|x|)|u|^2<\infty\) whose pressure fails even an \(o(r^{-3})\) quadrupole remainder along a sequence of remote localized swirl bumps. Thus finite energy plus a first moment alone does not imply a uniform pressure far-field expansion.
+- Regression: test_ns54_s1_moment_local_pressure_quadrupole.py; exact-rational structural checks pass in normal, -O, and -OO modes. The parent NS-54 checker also passes in all three modes.
+- Evidence: R1 conditional pressure theorem and explicit field-space obstruction; R2 exact-rational structural/scaling checks. The candidate \(r^{-1}\) DSS velocity tail does not satisfy these outer-tail hypotheses. Actual-solution weighted bounds, transition matching, profile existence, and blow-up remain open.
