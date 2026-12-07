@@ -20,6 +20,11 @@ def leray_mode(k, f):
 def check_nonzero_mode(k, f):
     projected, parallel = leray_mode(k, f)
     curl = cross(k, f)
+    # Fourier pairing identity: (k x w).(k x f) = |k|^2 w.P_k f
+    # for any divergence-free profile coefficient w perpendicular to k.
+    w = [k[1], -k[0], F(0)] if (k[0] or k[1]) else [F(1), F(0), F(0)]
+    assert dot(k, w) == 0
+    assert dot(cross(k, w), curl) == dot(k, k) * dot(w, projected)
     p_energy = dot(projected, projected)
     g_energy = dot(parallel, parallel)
     assert dot(k, projected) == 0
