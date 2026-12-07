@@ -1743,6 +1743,29 @@
       ],
       "notes": "Derives the exact laboratory one-period average as a sum of rotation-twisted Fourier multipliers, proves absolute convergence for periodic L2 co-rotating coefficients and an explicit O(N^-1/2) transverse tail bound, and gives a real zero-mode counterexample. Repeated-period Cesaro averaging projects onto the rotation axis, but the one-period transverse mean need not vanish. This prevents an invalid zero-mode-only source closure in the DSS route. Conditional coefficient identity only; profile-specific source Fourier-tail bounds remain unproved.",
       "validation": "Nine finite-mode floating-point regression tests pass in normal, -O and -OO Python; byte-compilation, JSON parsing and git diff --check pass. Not an interval certificate or PDE computation."
+    },
+    {
+      "id": "NS-07-S37",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Add a fail-closed Moana Kernel aggregator for the D19 order-19 pressure-resonance coefficient",
+      "status": "in_review",
+      "branch": "research/NS-07-S37-moana-d19-resonance-aggregator-20261207-r2",
+      "base_sha": "c7972861a95a3631ebf9eff18f65368690c34358",
+      "evidence_level": "R2 exact Gaussian-rational aggregation scaffold; synthetic model-pair fixture only",
+      "artifact": "research/NS07_S37_MOANA_D19_RESONANCE_AGGREGATOR_20261207.md",
+      "pack": "moana-kernel/packs/navier_stokes/d19_order19_resonance",
+      "checker": "moana-kernel/tests/test_d19_order19_resonance.py",
+      "related_tasks": [
+        "NS-47",
+        "NS-49",
+        "NS-07-S35"
+      ],
+      "notes": "M1 preflight-only pack checks D19 mode selection, sums supplied exact Gaussian-rational symmetrized angular couplings and profile amplitudes, and compares the partial sum against a supplied absolute tail error. Conditional nonzero requires declared completeness and |S|>E, but completeness, coupling integrals, profile coefficients and tail evidence remain explicitly unverified. Synthetic fixture uses normalized model-pair coefficient J/N=6403/210; it is not the complete candidate coefficient. Network, native build, runtime execution, remote dispatch and Zig backend remain disabled.",
+      "pr": 1484,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1484",
+      "submitted_math_sha": "4f63570",
+      "validation": "13 exact-rational tests pass in normal, -O and -OO; pack self-test passes; registry manifest/artifact hashes valid; ledger JSON parses; git diff --check passes."
     }
   ],
   "evidence_levels": [
@@ -1754,5 +1777,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:31:01Z"
+  "last_updated": "2026-12-07T04:30:00Z"
 }
