@@ -1798,7 +1798,7 @@
       "title": "Extend the mean-profile BKM barrier to time-dependent observation windows",
       "status": "in_progress",
       "branch": "research/NS-07-S38-moving-observation-set-bkm-20261207",
-      "base_sha": "8de60648528792b19e5dc4097cf7f4549cb0b9e7",
+      "base_sha": "93cf5469951d71c8195b9d7a3307865b46d77c7c",
       "evidence_level": "R1 conditional analytic inequality / R2 exact-rational algebraic regression",
       "artifact": "research/NS-07-S38_MOVING_OBSERVATION_SET_BKM_20261207.md",
       "checker": "research/test_ns07_s38_moving_observation_set_bkm_20261207.py",

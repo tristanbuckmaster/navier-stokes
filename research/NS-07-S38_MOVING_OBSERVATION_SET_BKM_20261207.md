@@ -3,7 +3,7 @@
 **Date:** 2026-12-07
 **Task:** NS-07-S38 (registered in `research/TASK_LEDGER.json`; replacement PR pending)
 **Related work:** fixed-observation-set BKM barriers in PR #1428 and PR #1466. This task uses unique ID NS-07-S38; NS-07-S37 is assigned to PR #1485, and NS-07-S29 is assigned to PR #1437.
-**Base:** 8de60648528792b19e5dc4097cf7f4549cb0b9e7
+**Base:** 93cf5469951d71c8195b9d7a3307865b46d77c7c
 **Evidence:** R1 analytic inequality; R2 exact-rational algebraic regression
 **Scope:** Extends the fixed observation set to arbitrary jointly measurable time-dependent sets with variable positive finite volume. It does not establish the required profile mean for an actual Navier–Stokes trajectory or prove blow-up.
 
