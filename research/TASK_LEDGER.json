@@ -1666,7 +1666,7 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Reduce the DSS degree-one pressure resonance to the even-odd profile interaction",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-07-S36-parity-pressure-resonance-20261207",
       "base_sha": "46d9228346a602ae710140950bcc5fce87e4e619",
       "evidence_level": "R1 exact angular differentiation and parity theorem / R2 exact-rational regression",
@@ -1675,7 +1675,11 @@
       "related_tasks": [
         "NS-07-S35"
       ],
-      "notes": "For W=r^-1 A(phi,omega), derives \u2202iWj=r^-2 D_ij with D_ij=\u2207S_i A_j-omega_i(A_j+2\u2202phi A_j), so the leading pressure source is r^-4 tr(D^2). Under antipodal decomposition A=A_e+A_o, D[A_e] is odd and D[A_o] even; pure-parity square terms are even and make no degree-one pressure contribution. The degree-one coefficient depends only on the even/odd cross interaction. This is a symmetry reduction only; the actual candidate parity and mixed coefficient remain unverified."
+      "notes": "For W=r^-1 A(phi,omega), derives \u2202iWj=r^-2 D_ij with D_ij=\u2207S_i A_j-omega_i(A_j+2\u2202phi A_j), so the leading pressure source is r^-4 tr(D^2). Under antipodal decomposition A=A_e+A_o, D[A_e] is odd and D[A_o] even; pure-parity square terms are even and make no degree-one pressure contribution. The degree-one coefficient depends only on the even/odd cross interaction. This is a symmetry reduction only; the actual candidate parity and mixed coefficient remain unverified.",
+      "pr": 1468,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1468",
+      "submitted_math_sha": "dae68ce",
+      "validation": "5 exact-rational parity checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check passes."
     }
   ],
   "evidence_levels": [
@@ -1687,5 +1691,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:21:00Z"
+  "last_updated": "2026-12-07T04:22:00Z"
 }
