@@ -1858,6 +1858,26 @@
       "notes": "For jointly measurable time-dependent observation sets A_s with positive finite volume, rho(s)=|A_s|^{-1/2}, derives the weighted finite-window BKM inequality and long-time tracking floor alpha^2/beta, where alpha is the lower mean of rho*||curl W||_{L2(A_s)} and beta is the upper mean of rho^2. Fixed and volume-preserving moving sets recover the original a^2 floor; uniformly varying volumes give (m_-/m_+)a^2. No time derivative or boundary regularity of A_s is needed for the inequality. Does not establish the positive profile mean, actual same-trajectory tracking estimate, or blow-up. The prior S37 label was reassigned by main to the D19 Moana aggregator in PR #1485; this contribution is uniquely registered as NS-07-S38.",
       "merge_sha": "ad0ef393d0611e881df808c79bafef918ff8ce18",
       "merged_at": "2026-12-07T04:42:02Z"
+    },
+    {
+      "id": "NS-11-S5",
+      "parent_task": "NS-11",
+      "priority": "P1",
+      "title": "Audit the pointwise quadratic form of the Q5 quartic Riccati viscous debt",
+      "status": "in_review",
+      "branch": "research/NS-11-S5-quartic-viscous-covariance-obstruction-20261207",
+      "base_sha": "8b20f95b6b5738f6bd041e5e9a7fd7193a4ee2a2",
+      "evidence_level": "R1 pointwise algebraic obstruction / R2 exact-rational regression",
+      "artifact": "research/NS-11-S5_QUARTIC_VISCOUS_COVARIANCE_POINTWISE_OBSTRUCTION_20261207.md",
+      "checker": "research/test_ns11_s5_quartic_viscous_covariance_obstruction.py",
+      "related_tasks": [
+        "NS-11",
+        "NS-11-S1",
+        "NS-11-S4",
+        "NS-83"
+      ],
+      "validation": "Four exact-rational tests pass in normal, -O and -OO modes; py_compile, JSON parsing and git diff --check pass.",
+      "notes": "For the quartic-moment Riccati identity, the combined viscous pointwise integrand is Q_a(X,Y)=8 X\u00b7Y+12a|Y|^2 with X=eta^2 grad A, Y=eta grad eta, a=A+m. Its 2x2 aligned-direction matrix has determinant -16 for every a; the exact witness Y=e, X=-(3a/2+1)e gives Q=-8. Therefore no pointwise nonnegativity argument can follow from a lower bound on A+m alone. This is an algebraic obstruction only: it does not show PDE gradients are independently realizable and does not rule out integrated PDE cancellations or trajectory-level estimates. The remaining Q5 requirement is a same-trajectory bound for the full viscous term together with pressure/swirl debt."
     }
   ],
   "evidence_levels": [
@@ -1869,5 +1889,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:37:00Z"
+  "last_updated": "2026-12-07T04:50:00Z"
 }

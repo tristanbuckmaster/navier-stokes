@@ -426,6 +426,10 @@
         {
           "id": "sharp_mass_moment_lp_normalizer",
           "status": "derived_R1_sharp_global_KKT; p365_observer_and_same_trajectory_Q_pending"
+        },
+        {
+          "id": "quartic_viscous_pointwise_sign_obstruction_NS11S5",
+          "status": "proved_R1_exact_algebra_R2_rational_regression; PDE_gradient_coupling_unresolved"
         }
       ],
       "edges": [
@@ -471,6 +475,10 @@
         ],
         [
           "sharp_mass_moment_lp_normalizer",
+          "coupled_Riccati_Fisher_feedback"
+        ],
+        [
+          "quartic_viscous_pointwise_sign_obstruction_NS11S5",
           "coupled_Riccati_Fisher_feedback"
         ]
       ]
