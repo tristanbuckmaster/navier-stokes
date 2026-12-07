@@ -993,13 +993,34 @@
       "id": "NS-33",
       "priority": "P0",
       "title": "Pin X48 control-plane and exact four-X24 ARM64 worker role contract in Moana brokered preflight",
-      "status": "local_validated_unpublished",
+      "status": "merged_R2",
       "branch": "research/NS-33-x48-moana-role-contract-20261207-r4",
       "base_sha": "3cfdf0525824a1220c7d630078aa58c3ef422fd4",
       "evidence_level": "R2",
       "artifact": "moana/fleet/brokered_admission.py; moana/fleet/brokered_fleet.example.json; moana/fleet/BROKERED_MULTI_VPC_TRANSPORT.md",
       "checker": "moana/tests/test_brokered_admission.py",
-      "notes": "R2 software-contract validation: pins exactly X24-01..04 to profile/interval/proof_audit/reproducibility, requires explicit x24+arm64+compute-enabled declarations, keeps X48 compute-disabled, and caps four workers at four CPU slots each/twelve aggregate. Targeted 17-test brokered suite passes; complete Moana suite 95 and Moana Kernel suite 190 passed on the previous exact-content revision. Preflight remains non-authorizing; no live identity, private route, signed lease, operator approval, dispatch, or deployment is implemented."
+      "notes": "R2 software-contract validation: pins exactly X24-01..04 to profile/interval/proof_audit/reproducibility, requires explicit x24+arm64+compute-enabled declarations, keeps X48 compute-disabled, and caps four workers at four CPU slots each/twelve aggregate. Targeted 17-test brokered suite passes; complete Moana suite 95 and Moana Kernel suite 190 passed on the previous exact-content revision. Preflight remains non-authorizing; no live identity, private route, signed lease, operator approval, dispatch, or deployment is implemented.",
+      "merge_sha": "8c1ece2d9d35cf71b9bd4e3fc7c262f04a783464",
+      "pr": 1305,
+      "merged_at": "2026-12-07T02:11:33Z"
+    },
+    {
+      "id": "NS-50",
+      "priority": "P0",
+      "title": "Close global pressure dipole core matching and finite-energy cancellation for DSS gluing",
+      "status": "local_validated_unpublished",
+      "branch": "research/NS-50-global-finite-energy-pressure-dipole-matching-20261207",
+      "base_sha": "8c1ece2d9d35cf71b9bd4e3fc7c262f04a783464",
+      "evidence_level": "R1",
+      "artifact": "research/NS-50_GLOBAL_FINITE_ENERGY_PRESSURE_DIPOLE_MATCHING_20261207.md",
+      "checker": "research/test_ns50_global_finite_energy_pressure_dipole.py",
+      "related_tasks": [
+        "NS-39",
+        "NS-40",
+        "NS-48",
+        "NS-49"
+      ],
+      "notes": "Combined exact l=1 global Green representation and radial-cutoff finite-energy zero-moment theorem. Under integrable degree-one source tail, canonical pressure dipole is the complete core-plus-tail moment divided by 3; for finite-energy stress T=u tensor u in L1, the moment vanishes. Any nonzero profile-core moment requires equal/opposite outer matching budget. Seven exact-rational checks pass. Conditional on actual profile C2 tail and global pressure normalization; does not construct a gluing or prove blow-up."
     }
   ],
   "evidence_levels": [
@@ -1011,5 +1032,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:53:00Z"
+  "last_updated": "2026-12-07T03:00:00Z"
 }
