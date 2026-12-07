@@ -1,4 +1,4 @@
-# NS-47: sharp obstruction to an L2 inverse without a Floquet spectral gap
+# NS-105: sharp obstruction to an L2 inverse without a Floquet spectral gap
 
 Date: 2026-12-07  
 Evidence level: R1 (explicit Hilbert-space counterexample; finite truncation regression R2)

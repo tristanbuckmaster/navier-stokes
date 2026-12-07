@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact-rational finite truncations for the NS-47 Floquet inverse obstruction."""
+"""Exact-rational finite truncations for the NS-105 Floquet inverse obstruction."""
 from fractions import Fraction as F
 
 
