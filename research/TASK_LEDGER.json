@@ -1978,6 +1978,20 @@
       "checker": "moana-kernel/tests/test_runtime_aggregate_resources.py",
       "validation": "21 runtime tests pass; independent review and exact four-blob match.",
       "notes": "Fixes per-lease-only overbooking under raised concurrency. Expiry reclaims accounting capacity, not physical process resources. No dispatch or native hot swap enabled."
+    },
+    {
+      "id": "NS-MOANA-ABI-INPUT-20261207",
+      "parent": "NS-12",
+      "priority": "P0",
+      "title": "Reject coercing buffers and non-Boolean native-kernel approval before allocation or loading",
+      "status": "in_review",
+      "branch": "research/NS-MOANA-abi-admission-20261207",
+      "base_sha": "127bee1870d65d5d2b6a7ab39c72e8c438470e2a",
+      "artifact": "research/NS-MOANA-ABI-INPUT_BOUNDARIES_20261207.md",
+      "checker": "research/test_moana_kernel_loader_boundaries.py",
+      "evidence_level": "R2 software regression; no PDE claim",
+      "validation": "22 targeted loader tests pass; git diff --check passes",
+      "notes": "Checks buffer nbytes and strict integer output capacity before copying, requires exact Boolean True from callable signature verifier, retains previous generation on verifier exceptions. No native execution sandbox, immutable-path guarantee, fleet dispatch or mathematical blowup claim."
     }
   ],
   "evidence_levels": [
@@ -1989,5 +2003,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T05:08:26Z"
+  "last_updated": "2026-12-07T05:13:00Z"
 }

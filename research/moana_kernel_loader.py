@@ -51,15 +51,31 @@ class KernelHandle:
     retired: bool = False
     max_buffer_bytes: int = DEFAULT_BUFFER_BYTES
 
-    def run(self, payload: bytes, output_capacity: int | None = None) -> bytes:
-        data = bytes(payload)
-        if len(data) > self.max_buffer_bytes:
-            raise KernelError("input exceeds configured buffer limit")
-        capacity = len(data) if output_capacity is None else int(output_capacity)
-        if capacity < 0:
-            raise KernelError("output capacity cannot be negative")
-        if capacity > self.max_buffer_bytes:
-            raise KernelError("output capacity exceeds configured buffer limit")
+    def run(
+        self, payload: bytes | bytearray | memoryview,
+        output_capacity: int | None = None,
+    ) -> bytes:
+        # Validate before copying. bytes(an_integer) allocates that many bytes;
+        # custom __bytes__ / __int__ protocols can execute arbitrary code.
+        if type(payload) not in (bytes, bytearray, memoryview):
+            raise KernelError("payload must be bytes, bytearray, or memoryview")
+        if output_capacity is not None and type(output_capacity) is not int:
+            raise KernelError("output capacity must be an integer")
+        try:
+            # An exported view also pins mutable bytearray size through the copy.
+            # nbytes, rather than len, handles multidimensional/multi-byte views.
+            with memoryview(payload) as view:
+                input_size = view.nbytes
+                if input_size > self.max_buffer_bytes:
+                    raise KernelError("input exceeds configured buffer limit")
+                capacity = input_size if output_capacity is None else output_capacity
+                if capacity < 0:
+                    raise KernelError("output capacity cannot be negative")
+                if capacity > self.max_buffer_bytes:
+                    raise KernelError("output capacity exceeds configured buffer limit")
+                data = payload if type(payload) is bytes else view.tobytes()
+        except ValueError as exc:
+            raise KernelError("payload memoryview has been released") from exc
 
         input_storage = (ctypes.c_uint8 * max(1, len(data)))()
         if data:
@@ -81,7 +97,7 @@ class KernelHandle:
             raise KernelError(f"kernel {self.name!r} returned status {status}")
         if output_len.value > capacity:
             raise KernelError("kernel reported output beyond supplied capacity")
-        return bytes(output_storage[: output_len.value])
+        return ctypes.string_at(output_storage, output_len.value)
 
 
 class KernelManager:
@@ -108,14 +124,22 @@ class KernelManager:
             )
         self._library_loader = library_loader
         # Native code is never loaded unless the caller supplies a verifier.
-        self._manifest_verifier = manifest_verifier or (lambda _path: False)
+        if manifest_verifier is not None and not callable(manifest_verifier):
+            raise ValueError("manifest_verifier must be callable or None")
+        self._manifest_verifier = (
+            (lambda _path: False) if manifest_verifier is None else manifest_verifier
+        )
         self._max_buffer_bytes = max_buffer_bytes
         self._lock = threading.RLock()
         self._current: KernelHandle | None = None
         self._retired: list[KernelHandle] = []
 
     def _load_candidate(self, path: str) -> KernelHandle:
-        if not self._manifest_verifier(path):
+        try:
+            verified = self._manifest_verifier(path)
+        except Exception as exc:
+            raise KernelError("signed manifest verifier failed") from exc
+        if type(verified) is not bool or verified is not True:
             raise KernelError("signed manifest verification failed")
         try:
             library = self._library_loader(path)
@@ -180,7 +204,10 @@ class KernelManager:
                 if handle.retired and handle.inflight == 0:
                     self._retired = [item for item in self._retired if item is not handle]
 
-    def run(self, payload: bytes, output_capacity: int | None = None) -> bytes:
+    def run(
+        self, payload: bytes | bytearray | memoryview,
+        output_capacity: int | None = None,
+    ) -> bytes:
         with self.lease() as handle:
             return handle.run(payload, output_capacity)
 
