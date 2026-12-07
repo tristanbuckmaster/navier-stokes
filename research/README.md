@@ -152,3 +152,9 @@
 - NS-69 derives the exact degreewise pressure-value resolvent norm for arbitrary unitary monodromy. Boundedness is equivalent to the degreewise gap condition sup_l (1+l)^(sigma-1)/delta_l < infinity.
 - The theorem recovers periodic, rational-rotation and irrational-rotation cases, and explicitly handles nontrivial degree-zero phases.
 - Regression: test_ns69_unitary_monodromy_gap_profile.py uses exact rational arithmetic for modewise bounds, sharpness, rational rotations and the degree-zero counterexample. This is an abstract scalar resolvent theorem, not a profile or blow-up construction.
+
+### 2026-12-07 NS-67 solenoidal sharpness of energy-only pressure quadrupole bounds
+
+- `NS-67_DIVFREE_PRESSURE_QUADRUPOLE_SHARPNESS_20261207.md` constructs smooth compactly supported divergence-free oscillatory streamfunction fields whose fixed-energy integrated stresses converge to a rank-one PSD tensor. It proves the NS-52 pressure coefficient and NS-53 gradient coefficient are sharp suprema even in the smooth compactly supported solenoidal class; rank-one equality is not attained by a nonzero such field.
+- Regression: `python3 -B -W error research.test_ns67_divfree_pressure_quadrupole_sharpness -v`; five exact-rational algebraic checks cover the normalized stress limit and both sharp coefficients. The checker does not replace the analytic oscillatory integration-by-parts argument.
+- This is a kinematic sharpness result, not a Navier–Stokes trajectory or blow-up result. It shows energy, incompressibility, smoothness and compact support alone cannot improve these far-field constants; any improvement must use additional PDE dynamics.
