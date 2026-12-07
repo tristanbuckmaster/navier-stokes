@@ -1666,7 +1666,7 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Reduce the DSS degree-one pressure resonance to the even-odd profile interaction",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-07-S36-parity-pressure-resonance-20261207",
       "base_sha": "46d9228346a602ae710140950bcc5fce87e4e619",
       "evidence_level": "R1 exact angular differentiation and parity theorem / R2 exact-rational regression",
@@ -1679,7 +1679,9 @@
       "pr": 1468,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1468",
       "submitted_math_sha": "dae68ce",
-      "validation": "5 exact-rational parity checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check passes."
+      "validation": "5 exact-rational parity checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check passes.",
+      "merge_sha": "85af7fe8be52f9f1b49677c52b83610df509930b",
+      "merged_at": "2026-12-07T04:23:41Z"
     }
   ],
   "evidence_levels": [
@@ -1691,5 +1693,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:22:00Z"
+  "last_updated": "2026-12-07T04:24:00Z"
 }
