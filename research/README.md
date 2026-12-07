@@ -272,3 +272,8 @@ The Q5 quartic Riccati identity contains the combined viscous contribution (\nu 
 - NS-11-S3-Q5-CO-MOVING-QUARTIC-MEAN-BARRIER-20261207.md derives the conditional b=m+d criterion. Its key identity is integral (A+m+d) eta^4 = d Z, giving Jensen's bound M2 >= Z/d^2. Under global pressure/swirl, quartic-debt, variance-surplus and positive-L4-mass hypotheses, M3 must reach zero by M3(0)d^2/(3 Z_*); the quartic mean also obeys an explicit Riccati comparison time.
 - Includes an initial feasibility window for d. Same-trajectory hypotheses and an admissible finite-energy seed remain open; this is R1 conditional analysis, not a blow-up theorem.
 - Exact-rational checker: check_ns11_s3_co_moving_barrier.py (normal, -O and -OO Python modes).
+### 2026-12-07 NS-102 covariant vector-harmonic rotation
+
+- `NS-102_COVARIANT_VECTOR_HARMONIC_ROTATION_20261207.md` proves that the covariant axial-rotation action (rotating both the sphere argument and vector components) gives the same `exp(-i*m*phi)` character on radial, poloidal, and toroidal vector spherical harmonics. Rotationally equivariant divergence-free restrictions preserve that character.
+- `test_ns102_vector_harmonic_rotation.py` checks 3,856 finite-mode cases for `-ell <= m <= ell <= 8` across three vector families, four sphere points, and four rotation angles. This is a regression, not a replacement for the geometric proof.
+- Scope is representation theory and the angular Floquet phase convention only; no DSS profile, nonlinear source-to-receiver closure, or blow-up is established. Evidence R1 pending independent review.

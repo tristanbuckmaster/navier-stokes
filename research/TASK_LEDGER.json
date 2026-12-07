@@ -2269,6 +2269,18 @@
       "notes": "For a fixed positive smooth observer density with nonzero gradient at one point, a smooth divergence-free concentration sequence has D_rho converging to a positive constant while the velocity-error L2 norm tends to zero. Thus the absolute-value transport-mismatch term has no kinetic-energy-only bound on the full field class. Energy-enstrophy and critical Lorentz upper bounds are derived. This is a field-space obstruction, not an actual Navier-Stokes trajectory or a blow-up result.",
       "pr": 1572,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1572"
+    },
+    {
+      "id": "NS-102",
+      "priority": "P1",
+      "title": "Prove covariant axial-rotation characters for vector spherical harmonics",
+      "status": "in_progress",
+      "branch": "research/NS-102-vector-harmonic-covariance-20261207",
+      "base_sha": "efe04a70b5d57eb16efef512e8ee0194db0a959a",
+      "evidence_level": "R1",
+      "artifact": "research/NS-102_COVARIANT_VECTOR_HARMONIC_ROTATION_20261207.md",
+      "checker": "research/test_ns102_vector_harmonic_rotation.py",
+      "notes": "Geometric proof that the covariant axial action rotating both base point and vector components gives the scalar exp(-i*m*phi) character on radial, poloidal and toroidal vector spherical harmonics. Rotationally equivariant divergence-free restrictions preserve the character. Pure-Python finite-mode regression passes 3,856 cases for signed |m|<=ell<=8. Representation-theoretic result only; target DSS monodromy, PDE source/receiver closure, profile existence and blow-up remain open."
     }
   ],
   "evidence_levels": [
@@ -2280,5 +2292,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T05:49:37.000Z"
+  "last_updated": "2026-12-07T06:02:00Z"
 }
