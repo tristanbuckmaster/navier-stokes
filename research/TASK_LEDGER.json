@@ -1290,7 +1290,7 @@
       "id": "NS-64",
       "priority": "P1",
       "title": "Separate shared-angular-profile resonance obstruction from radial-dependent profile compatibility",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-64-radial-profile-scope-compatibility-20261207",
       "base_sha": "1bc595cc695ec8c52db1d50a49029d80cf729832",
       "evidence_level": "R1 exact compatibility classification / R2 exact-rational regression",
@@ -1301,7 +1301,29 @@
         "NS-61",
         "NS-63"
       ],
-      "notes": "Clarifies NS-61: the Parseval no-go requires the same angular profile F to satisfy h_L[F]=0 for every radial resonance L. If each radial shell has an independent profile F_L, each shell imposes only one two-coefficient constraint and has an infinite-dimensional smooth kernel. Supplies explicit nonzero polynomial witnesses."
+      "notes": "Clarifies NS-61: the Parseval no-go requires the same angular profile F to satisfy h_L[F]=0 for every radial resonance L. If each radial shell has an independent profile F_L, each shell imposes only one two-coefficient constraint and has an infinite-dimensional smooth kernel. Supplies explicit nonzero polynomial witnesses.",
+      "pr": 1369,
+      "merge_sha": "50c27900cf5d5bc59f734f65dd0f62c6f897089d",
+      "merged_at": "2026-12-07T02:47:10Z"
+    },
+    {
+      "id": "NS-65",
+      "priority": "P1",
+      "title": "Construct a nontrivial divergence-free toroidal field satisfying all quadratic pressure resonance compatibility conditions",
+      "status": "in_progress",
+      "branch": "research/NS-65-nontrivial-toroidal-resonance-compatible-field-20261207",
+      "base_sha": "50c27900cf5d5bc59f734f65dd0f62c6f897089d",
+      "evidence_level": "R1 exact exterior pressure construction / R2 exact-rational polynomial regression",
+      "artifact": "research/NS-65_TOROIDAL_RESONANCE_COMPATIBLE_FIELD_20261207.md",
+      "checker": "research/test_ns65_toroidal_resonance_compatible_field.py",
+      "related_tasks": [
+        "NS-56",
+        "NS-61",
+        "NS-62",
+        "NS-63",
+        "NS-64"
+      ],
+      "notes": "Explicitly take u=a r^-2 + a P3(z/r) r^-3. It is divergence-free on R3\\{0}; the V-V, V-U and U-U quadratic stress terms have resonant pressure projections at degrees 1,2,3 respectively, all zero by parity/orthogonality. Every nonresonant angular coefficient admits an exact power-law pressure solution, giving a finite no-log exterior pressure. This is a Poisson/resonance witness, not a Navier-Stokes solution."
     }
   ],
   "evidence_levels": [
