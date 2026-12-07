@@ -31,11 +31,17 @@ def _snapshot(
     cpu_capacity=4.0,
 ):
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "boot_id": boot,
         "sampled_monotonic_ns": when,
         "effective_cpu_capacity": cpu_capacity,
         "load_1m": load,
+        "runnable_tasks": 1,
+        "total_tasks": 100,
+        "process_count": 100,
+        "git_process_count": 0,
+        "process_scan_complete": complete,
+        "process_scan_truncated": False,
         "d_state_process_count": d_state,
         "d_state_scan_complete": complete,
         "psi": {
@@ -111,6 +117,11 @@ class ResourcePressureTests(unittest.TestCase):
             )
             self.assertEqual(result["boot_id"], "boot-fixture")
             self.assertEqual(result["effective_cpu_capacity"], 2.0)
+            self.assertEqual(result["schema_version"], 2)
+            self.assertEqual(result["runnable_tasks"], 1)
+            self.assertEqual(result["total_tasks"], 10)
+            self.assertEqual(result["process_count"], 2)
+            self.assertEqual(result["git_process_count"], 0)
             self.assertEqual(result["d_state_process_count"], 1)
             self.assertTrue(result["d_state_scan_complete"])
             self.assertEqual(result["psi"]["io"]["full"]["avg10"], 0.1)

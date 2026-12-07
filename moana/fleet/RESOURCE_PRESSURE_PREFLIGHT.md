@@ -29,6 +29,8 @@ trusted control-plane configuration, never worker-controlled JSON.
 | Memory PSI some | at most 5% |
 | Memory PSI full | at most 1% |
 | One-minute load / effective CPU | at most 1.0 |
+| Instantaneous runnable tasks / effective CPU | at most 1.0 |
+| Visible Git-family processes | at most 8 |
 | D-state process count | at most 2 |
 | Snapshot age at trusted receiver | at most 30 seconds |
 
@@ -37,9 +39,34 @@ just the shortest window. The CPU pressure file is required to contain some;
 I/O and memory pressure files must contain both some and full. Missing,
 malformed, non-finite, out-of-range or incomplete readings deny the snapshot.
 
-A D-state scan that cannot inspect every process is incomplete and therefore
-denied. Processes that exit between /proc enumeration and reading their stat
-file are ignored as normal races.
+The `/proc/loadavg` runnable/total field counts kernel scheduling entities,
+including threads. The instantaneous runnable count catches short process
+bursts that have not yet materially affected one-minute load or PSI averages.
+It is checked against effective CPU capacity independently of averaged load.
+
+One bounded `/proc/<pid>/stat` census collects process and D-state counts and
+the number of visible process names equal to `git` or beginning with `git-`.
+The Git ceiling of eight is a conservative admission policy, not a Linux or
+Git limit and not proof that a recursion bug exists. It covers common helpers
+and conservatively denies new work during Git fanout, including sleeping
+helpers that are not contributing to instantaneous runnable load.
+
+The census inspects at most 8192 numeric process entries and reads at most
+4096 bytes from each `stat` file. It never reads command lines or environments.
+Permission failures, malformed records and a scan exceeding its budget mark
+the census incomplete and deny admission. Processes that exit between `/proc`
+enumeration and reading their `stat` file are ignored as normal races. Counts
+from incomplete scans are lower bounds, never evidence that a host is idle.
+The collector must run in the host PID namespace with sufficient procfs
+visibility; a passing name-based census cannot authenticate processes or
+detect hidden/renamed processes.
+
+Snapshot schema **2** requires the instantaneous counts and process census.
+Schema 1 snapshots are denied, even if their older PSI/load fields pass.
+Upgrade by recollecting both snapshots with the current trusted collector;
+changing the version number or supplying synthetic missing fields is not a
+valid upgrade. Existing public function names are unchanged. This is an
+intentional fail-closed telemetry-schema transition, not live fleet rollout.
 
 ## Stable sampling
 
@@ -51,6 +78,10 @@ assess_snapshot_pair requires two independently serialized snapshots:
 - the trusted receiver supplies a fresh age for each snapshot.
 
 Monotonic timestamps are comparable only within the same host boot. The
+collector records its monotonic timestamp before the first acquisition.
+A slow census therefore ages the early load/PSI readings conservatively;
+the collector must never refresh the timestamp after finishing the scan.
+The
 age_sec arguments must be computed by the trusted receiver/collector path;
 they must not be copied from worker-controlled JSON. The digest detects
 identical payload replay but does not authenticate the sender.
@@ -87,3 +118,15 @@ Run:
 Tests cover strict PSI parsing, synthetic /proc collection, resource
 thresholds, stale/incomplete telemetry, policy non-relaxation, stable sample
 pairs, and the invariant that preflight never authorizes dispatch.
+The additional process-burst regressions run with:
+
+    python3 -B -m unittest moana.tests.test_resource_process_pressure -v
+
+## Linux interface references
+
+- [Linux procfs documentation](https://docs.kernel.org/filesystems/proc.html)
+  specifies the load averages, runnable/total counts and per-process `stat`
+  interface.
+- [Linux pressure stall documentation](https://docs.kernel.org/accounting/psi.html)
+  distinguishes averaged stall percentages from accumulated stall time and
+  notes that short spikes may not significantly affect the averages.

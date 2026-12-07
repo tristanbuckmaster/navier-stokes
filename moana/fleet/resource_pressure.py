@@ -23,11 +23,17 @@ DEFAULT_POLICY: dict[str, float | int] = {
     "memory_some_pct_max": 5.0,
     "memory_full_pct_max": 1.0,
     "load_per_cpu_max": 1.0,
+    "runnable_tasks_per_cpu_max": 1.0,
+    "git_process_count_max": 8,
     "d_state_process_count_max": 2,
     "snapshot_age_sec_max": 30.0,
 }
 _STABLE_GAP_MIN_SEC = 5.0
 _STABLE_GAP_MAX_SEC = 15.0
+_PROCESS_SCAN_LIMIT = 8192
+_PROC_STAT_BYTES_LIMIT = 4096
+_TASK_COUNT_LIMIT = (1 << 63) - 1
+_PROCESS_STATES = frozenset("RSDZTtXxKWPI")
 
 
 def _finite_number(value: Any) -> bool:
@@ -53,7 +59,7 @@ def _resolved_policy(policy: dict[str, Any] | None) -> dict[str, float | int]:
         if key not in DEFAULT_POLICY:
             raise ValueError(f"unknown pressure policy field: {key}")
         ceiling = DEFAULT_POLICY[key]
-        if key == "d_state_process_count_max":
+        if key in ("d_state_process_count_max", "git_process_count_max"):
             if type(value) is not int or not 0 <= value <= int(ceiling):
                 raise ValueError(f"{key} must be an integer in [0, {ceiling}]")
         else:
@@ -103,36 +109,92 @@ def parse_psi_text(text: str, *, require_full: bool = False) -> dict[str, dict[s
     return rows
 
 
-def _count_d_state(proc_root: Path) -> tuple[int, bool]:
-    count = 0
+def _process_census(proc_root: Path, *, max_processes: int = _PROCESS_SCAN_LIMIT) -> dict[str, Any]:
+    """Bounded scan of visible process names/states; never read argv or env.
+
+    Counts are lower bounds if the scan is incomplete. The trusted collector
+    must use the host PID namespace with adequate procfs visibility.
+    """
+    if type(max_processes) is not int or not 1 <= max_processes <= _PROCESS_SCAN_LIMIT:
+        raise ValueError("invalid process scan limit")
+    d_state_count = git_count = observed_count = visited_count = 0
     complete = True
+    truncated = False
     try:
         entries = os.scandir(proc_root)
     except OSError:
-        return 0, False
+        return {"process_count": 0, "git_process_count": 0, "d_state_process_count": 0,
+                "process_scan_complete": False, "process_scan_truncated": False}
     with entries:
         for entry in entries:
             if not entry.name.isdecimal():
                 continue
+            visited_count += 1
+            if visited_count > max_processes:
+                complete = False
+                truncated = True
+                break
             try:
-                stat = (Path(entry.path) / "stat").read_text(encoding="utf-8")
+                with (Path(entry.path) / "stat").open("rb") as stream:
+                    raw = stream.read(_PROC_STAT_BYTES_LIMIT + 1)
+                if len(raw) > _PROC_STAT_BYTES_LIMIT:
+                    complete = False
+                    continue
+                # Linux comm is not necessarily UTF-8. Surrogate escape keeps
+                # arbitrary names from aborting an otherwise valid census.
+                stat = raw.decode("utf-8", errors="surrogateescape")
             except FileNotFoundError:
                 # A process can exit between readdir and stat.
                 continue
             except OSError:
                 complete = False
                 continue
+            opening = stat.find("(")
             close = stat.rfind(")")
-            if close < 0:
+            pid = stat[:opening].strip() if opening > 0 else ""
+            if not pid.isdecimal() or int(pid) != int(entry.name) or close <= opening:
                 complete = False
                 continue
             fields = stat[close + 1 :].split()
-            if not fields:
+            if len(fields) < 2 or fields[0] not in _PROCESS_STATES or not fields[1].isdecimal():
                 complete = False
                 continue
+            observed_count += 1
+            comm = stat[opening + 1 : close]
+            # Include truncated kernel task names such as git-remote-http.
+            # This is a conservative name-based signal, not executable identity.
+            if comm == "git" or comm.startswith("git-"):
+                git_count += 1
             if fields[0] == "D":
-                count += 1
-    return count, complete
+                d_state_count += 1
+    return {
+        "process_count": observed_count,
+        "git_process_count": git_count,
+        "d_state_process_count": d_state_count,
+        "process_scan_complete": complete,
+        "process_scan_truncated": truncated,
+    }
+
+
+def _parse_loadavg(text: str) -> tuple[float, int, int]:
+    """Read both averaged load and instantaneous scheduling-entity counts."""
+    fields = text.split()
+    if len(fields) != 5:
+        raise ValueError("incomplete load average record")
+    try:
+        averages = [float(value) for value in fields[:3]]
+    except ValueError as exc:
+        raise ValueError("invalid load averages") from exc
+    if any(not math.isfinite(value) or value < 0 for value in averages):
+        raise ValueError("invalid load averages")
+    counts = fields[3].split("/")
+    if (len(counts) != 2 or any(not value.isdecimal() for value in counts)
+            or not fields[4].isdecimal()):
+        raise ValueError("invalid instantaneous task counts")
+    runnable, total = map(int, counts)
+    if total < 1 or runnable > total or total > _TASK_COUNT_LIMIT:
+        raise ValueError("inconsistent instantaneous task counts")
+    return averages[0], runnable, total
 
 
 def _count_cpu_list(value: str) -> int:
@@ -217,17 +279,16 @@ def sample_local_resources(
     monotonic_ns: int | None = None,
 ) -> dict[str, Any]:
     """Capture one local snapshot; caller must authenticate it before use."""
+    # Date the snapshot from its earliest acquisition, not completion. A
+    # slow /proc census must not make already-stale load/PSI appear fresh.
+    captured = time.monotonic_ns() if monotonic_ns is None else monotonic_ns
+    if not _strict_int(captured, 1):
+        raise ValueError("monotonic_ns must be a positive integer")
     root = Path(proc_root)
     boot_id = (root / "sys/kernel/random/boot_id").read_text(encoding="utf-8").strip()
-    load_fields = (root / "loadavg").read_text(encoding="utf-8").split()
-    if not boot_id or not load_fields:
-        raise ValueError("boot identity or load average unavailable")
-    try:
-        load_1m = float(load_fields[0])
-    except ValueError as exc:
-        raise ValueError("invalid one-minute load average") from exc
-    if not math.isfinite(load_1m) or load_1m < 0:
-        raise ValueError("invalid one-minute load average")
+    if not boot_id:
+        raise ValueError("boot identity unavailable")
+    load_1m, runnable, total_tasks = _parse_loadavg((root / "loadavg").read_text(encoding="utf-8"))
     effective_cpu_capacity = _effective_cpu_capacity(Path(cgroup_root), cgroup_path)
     if not _finite_number(effective_cpu_capacity) or float(effective_cpu_capacity) <= 0:
         raise ValueError("effective CPU capacity must be positive and finite")
@@ -235,18 +296,17 @@ def sample_local_resources(
     cpu = parse_psi_text((root / "pressure/cpu").read_text(encoding="utf-8"))
     io = parse_psi_text((root / "pressure/io").read_text(encoding="utf-8"), require_full=True)
     memory = parse_psi_text((root / "pressure/memory").read_text(encoding="utf-8"), require_full=True)
-    d_state_count, scan_complete = _count_d_state(root)
-    captured = time.monotonic_ns() if monotonic_ns is None else monotonic_ns
-    if not _strict_int(captured, 1):
-        raise ValueError("monotonic_ns must be a positive integer")
+    census = _process_census(root)
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "boot_id": boot_id,
         "sampled_monotonic_ns": captured,
         "effective_cpu_capacity": float(effective_cpu_capacity),
         "load_1m": load_1m,
-        "d_state_process_count": d_state_count,
-        "d_state_scan_complete": scan_complete,
+        "runnable_tasks": runnable,
+        "total_tasks": total_tasks,
+        **census,
+        "d_state_scan_complete": census["process_scan_complete"],
         "psi": {"cpu": cpu, "io": io, "memory": memory},
     }
 
@@ -281,7 +341,7 @@ def assess_snapshot(
     reasons: list[str] = []
     if not isinstance(snapshot, dict):
         return {"passed": False, "reasons": ["snapshot_missing_or_invalid"]}
-    if type(snapshot.get("schema_version")) is not int or snapshot.get("schema_version") != 1:
+    if type(snapshot.get("schema_version")) is not int or snapshot.get("schema_version") != 2:
         reasons.append("snapshot_schema_invalid")
     if not isinstance(snapshot.get("boot_id"), str) or not snapshot["boot_id"].strip():
         reasons.append("snapshot_boot_id_missing")
@@ -296,8 +356,27 @@ def assess_snapshot(
     elif _finite_number(cpu_capacity) and float(cpu_capacity) > 0:
         if float(load) / float(cpu_capacity) > float(limits["load_per_cpu_max"]):
             reasons.append("load_per_cpu_exceeded")
+    runnable, total_tasks = snapshot.get("runnable_tasks"), snapshot.get("total_tasks")
+    if (not _strict_int(runnable, 0) or not _strict_int(total_tasks, 1)
+            or runnable > total_tasks or total_tasks > _TASK_COUNT_LIMIT):
+        reasons.append("instantaneous_task_counts_invalid")
+    elif _finite_number(cpu_capacity) and float(cpu_capacity) > 0:
+        if runnable / float(cpu_capacity) > float(limits["runnable_tasks_per_cpu_max"]):
+            reasons.append("runnable_tasks_per_cpu_exceeded")
+    process_count, git_count = snapshot.get("process_count"), snapshot.get("git_process_count")
+    if (not _strict_int(process_count, 1) or process_count > _PROCESS_SCAN_LIMIT
+            or not _strict_int(git_count, 0) or git_count > process_count):
+        reasons.append("process_census_counts_invalid")
+    elif git_count > int(limits["git_process_count_max"]):
+        reasons.append("git_process_count_exceeded")
+    if snapshot.get("process_scan_complete") is not True:
+        reasons.append("process_scan_incomplete")
+    if snapshot.get("process_scan_truncated") is not False:
+        reasons.append("process_scan_truncated_or_unknown")
     if not _strict_int(snapshot.get("d_state_process_count"), 0):
         reasons.append("d_state_count_invalid")
+    elif _strict_int(process_count, 0) and snapshot["d_state_process_count"] > process_count:
+        reasons.append("d_state_count_exceeds_census")
     elif snapshot["d_state_process_count"] > int(limits["d_state_process_count_max"]):
         reasons.append("d_state_process_count_exceeded")
     if snapshot.get("d_state_scan_complete") is not True:
