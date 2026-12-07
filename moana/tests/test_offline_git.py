@@ -138,7 +138,6 @@ class OfflineGitTests(unittest.TestCase):
         ))
         unrelated = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"],
                                      start_new_session=True)
-        child_pid = None
         started = time.monotonic()
         try:
             report = probe_local_object(self.repo, _MISSING, timeout_seconds=0.5, git_executable=fake)
@@ -168,11 +167,6 @@ class OfflineGitTests(unittest.TestCase):
         finally:
             unrelated.terminate()
             unrelated.wait(timeout=2)
-            if child_pid is not None:
-                try:
-                    os.kill(child_pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
 
     def test_cleanup_does_not_reap_group_leader_before_last_signal(self):
         events = []
