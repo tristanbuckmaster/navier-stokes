@@ -157,6 +157,29 @@
       "notes": "Latest Moana update: PR #929 merged a pure fail-closed mount/cgroup-v2 resource gate (mountpoint identity and bytes/inodes; cpuset/quota intersection; memory/PID headroom; task/boot-bound ordered snapshots with monotonic freshness). It is not yet wired to a signed collector, scheduler, or dispatch authorization. Admission remains blocked: signed device-to-logical-role crosswalk, valid reservation/lease, private-VPC route attestation, shared tracker, and authenticated subagent executor are still absent. Direct fleet survey 2026-12-06 08:00 UTC: X24-123 root 100% full, X24-24 root 96% full, X24-152 /home full, X48 root 95% full. No artifact transfer or worker dispatch was attempted; preserve all existing worktrees."
     },
     {
+      "id": "NS-12-S3",
+      "parent": "NS-12",
+      "priority": "P0",
+      "title": "Add fail-closed Linux PSI, effective CPU capacity, and D-state pressure preflight",
+      "status": "in_review",
+      "branch": "research/NS-12-S3-resource-pressure-preflight-20261207",
+      "base_sha": "ff3839d9591b6266e43d6e86e0d63a87de94eb2d",
+      "evidence_level": "N/A — infrastructure change; software tests only, no mathematical theorem claimed",
+      "artifact": "moana/fleet/resource_pressure.py",
+      "checker": "moana/tests/test_resource_pressure.py",
+      "pr": 1450,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1450",
+      "related_tasks": [
+        "NS-12",
+        "NS-12-S1",
+        "NS-12-S2",
+        "NS-23",
+        "NS-33"
+      ],
+      "validation": "10 focused tests pass in normal, -O and -OO; complete Moana fleet suite: 120 tests pass. Python compilation and git diff --check pass. Dispatch remains categorically disabled.",
+      "notes": "Adds strict Linux CPU/I/O/memory PSI parsing, load normalized by the intersection of current cgroup-v2 cpuset and all ancestor cpu.max quotas, complete D-state process scanning, and two same-boot snapshots 5-15 seconds apart. Missing, stale, malformed, partial or over-limit telemetry denies preflight. This module never authenticates workers, verifies routes, acquires leases, or authorizes dispatch; trusted signed collection and the existing NS-12 holds remain mandatory."
+    },
+    {
       "id": "NS-13",
       "priority": "P0",
       "title": "Add exact rational interval semantics reference for certificate verifier audits",
@@ -1869,5 +1892,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:37:00Z"
+  "last_updated": "2026-12-07T04:56:18Z"
 }
