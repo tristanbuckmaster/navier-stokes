@@ -1,128 +1,86 @@
-# Rotation-twisted DSS degree-minus-one angular moment identities
+# Corrected rotation-twisted DSS moments for a degree-minus-one tail
 
 **Date:** 2026-12-07 UTC  
-**Status:** exact necessary identities for a smooth degree-minus-one far-field coefficient satisfying the DSS angular equation; not a global profile or blow-up construction.
+**Status:** exact necessary identities for a smooth homogeneous degree-minus-one angular mode; not a global profile or blow-up construction.
 
-## 1. Angular equation with similarity-time dependence
+## 1. Angular equation and solenoidal constraint
 
-Use backward similarity variables \(s=-\log(T-t)\), \(y=x/\sqrt{T-t}\), and
-\[
-u(x,t)=(T-t)^{-1/2}U(y,s),\qquad
-p(x,t)=(T-t)^{-1}P(y,s).
-\]
-For an exterior degree-minus-one leading mode
+For
 \[
 U(r,\theta,s)=r^{-1}A(\theta,s),\qquad
-P(r,\theta,s)=r^{-2}q(\theta,s),
+P(r,\theta,s)=r^{-2}q(\theta,s),\qquad A=a\theta+B,
 \]
-write \(A=a\theta+B\), \(B\cdot\theta=0\). The similarity dilation term annihilates this homogeneity, and the exact leading angular equation is
+the backward self-similar equation reduces, for an exact homogeneous mode, to
 \[
 \partial_s A+D_BA-aA-2q\theta+\nabla_Sq
-=\nu\Delta_SA,\qquad \operatorname{div}_S B=0. \tag{1}
+=\nu\Delta_SA. \tag{1}
 \]
-This is an exact equation for an exact homogeneous exterior mode. For an asymptotic expansion it is only the leading equation after all differentiated remainder terms have been shown to be lower order.
+Incompressibility is
+\[
+\boxed{\operatorname{div}_S B=-a,} \tag{2}
+\]
+not \(\operatorname{div}_SB=0\). In particular \(\int_{S^2}a=0\).
 
-## 2. Vector moment evolution
+## 2. Conserved vector mean
 
-Define
+Let \(m(s)=\int_{S^2}A(\theta,s)\,dS\). From (2),
 \[
-m(s)=\int_{S^2}A(\theta,s)\,dS,\qquad
-c(s)=\int_{S^2}a(\theta,s)A(\theta,s)\,dS.
+\int_{S^2}D_BA\,dS
+=-\int_{S^2}A\,\operatorname{div}_SB\,dS
+=\int_{S^2}aA\,dS.
 \]
-Integrate (1) componentwise. The identities
+Thus \(\int(D_BA-aA)=0\). The pressure-gradient terms cancel after integration, and the componentwise spherical Laplacian has zero integral. Integrating (1) gives
 \[
-\int D_BA=0,\qquad
-\int\nabla_Sq=2\int q\theta,\qquad
-\int\Delta_SA=0
+\boxed{m'(s)=0.} \tag{3}
 \]
-give the exact relation
-\[
-\boxed{m'(s)=c(s).} \tag{2}
-\]
-Thus the stationary cancellation \(\int aA=0\) is not generally valid phase by phase for a time-dependent DSS tail. The correct replacement is that the integrated convective vector flux is the similarity-time derivative of the angular vector mean.
+This does not imply that the convective stress moment \(\int aA\) vanishes. It only states that the integrated convective term \(D_BA-aA\) vanishes.
 
-## 3. Scalar pressure-mean evolution
+## 3. Pressure mean
 
-Take the dot product of (1) with \(\theta\) and integrate. As in the stationary calculation,
+Taking the dot product of (1) with \(\theta\) and integrating gives
 \[
-\int\theta\cdot D_BA=-\int|B|^2,\quad
-\theta\cdot(aA)=a^2,\quad
-\theta\cdot\nabla_Sq=0,\quad
-\int\theta\cdot\Delta_SA=-2\int a.
+\int\theta\cdot D_BA
+=\int a^2-\int|B|^2,
 \]
-The time derivative contributes \(\frac{d}{ds}\int a\). Therefore
+because \(\operatorname{div}_SB=-a\). The \(a^2\) term cancels the radial part of \(-aA\); also \(\int a=0\), \(\theta\cdot\nabla_Sq=0\), and \(\int\theta\cdot\Delta_SA=-2\int a=0\). Therefore
 \[
-\boxed{
-\int_{S^2}q\,dS
-=\nu\int_{S^2}a\,dS
-+\frac12\frac{d}{ds}\int_{S^2}a\,dS
--\frac12\int_{S^2}|A|^2\,dS.
-} \tag{3}
+\boxed{\int_{S^2}q(\theta,s)\,dS
+=-\frac12\int_{S^2}|B(\theta,s)|^2\,dS.} \tag{4}
 \]
-For a stationary angular mode, (3) reduces to the stationary pressure-mean identity.
+The pressure mean is phasewise nonpositive and fixed by the tangential velocity energy.
 
 ## 4. Rotation-twisted discrete self-similarity
 
-Suppose
+Assume
 \[
-A(\theta,s+P)=R A(R^{-1}\theta,s),
+A(\theta,s+P)=R A(R^{-1}\theta,s),\qquad R\in SO(3).
 \]
-where \(R\in SO(3)\) is a fixed orthogonal rotation. Then
+Then \(m(s+P)=Rm(s)\). Since (3) makes \(m(s)\) constant,
 \[
-m(s+P)=R\,m(s).
+\boxed{Rm=m.} \tag{5}
 \]
-Integrating (2) over one period yields
+Thus the angular vector mean must lie in the fixed subspace of the monodromy. For a nontrivial three-dimensional rotation it lies on the rotation axis. If the exact symmetry group contains rotations about two nonparallel axes, the vector mean must vanish.
+
+The scalar pressure mean in (4) is rotation invariant and periodic in \(s\). There is no justified telescoping formula for \(\int aA\); that convective stress moment remains a separate quantity.
+
+## 5. Force-matching implication
+
+The degree-minus-one stationary stress flux is
 \[
-\boxed{\int_s^{s+P}c(\tau)\,d\tau=(R-I)m(s).} \tag{4}
+\mathcal F=\int_{S^2}(aA+q\theta+\nu A)\,dS.
 \]
-Over \(N\) periods,
-\[
-\boxed{\int_s^{s+NP}c(\tau)\,d\tau=(R^N-I)m(s).} \tag{5}
-\]
-Since \(R\) is orthogonal, the right side is uniformly bounded by \(2|m(s)|\). Hence the long-time Cesàro mean of \(c\) vanishes:
-\[
-\boxed{
-\lim_{N\to\infty}\frac1{NP}
-\int_s^{s+NP}c(\tau)\,d\tau=0.
-} \tag{6}
-\]
-This conclusion does not require \(R\) to have finite order. It is stronger than claiming a zero integral over one DSS period, which is generally false unless \((R-I)m(s)=0\).
+The corrected identities do not eliminate its convective term. They constrain the angular vector mean and the scalar pressure mean, while the full vector flux must still be matched to the regular core. A smooth entire unforced stationary profile requires zero full stress flux; a punctured Landau profile can carry a nonzero point-force defect.
 
-The scalar quantities \(\int a\), \(\int q\), and \(\int|A|^2\) are invariant under the rotation twist and are \(P\)-periodic. Integrating (3) over one period therefore gives
-\[
-\boxed{
-\frac1P\int_s^{s+P}\int_{S^2}q\,dS\,d\tau
-=
-\frac{\nu}{P}\int_s^{s+P}\int_{S^2}a\,dS\,d\tau
--\frac1{2P}\int_s^{s+P}\int_{S^2}|A|^2\,dS\,d\tau.
-} \tag{7}
-\]
-The total derivative in (3) drops out because the scalar radial mean is periodic.
+## 6. Proof boundary
 
-## 5. Interpretation
+**Proved:** (2)–(5), conditional on the exact smooth homogeneous angular equation and the rotation-twisted symmetry.
 
-Equations (2)–(7) correct a common shortcut in rotation-twisted DSS arguments:
+**Not proved:** existence of a nonzero global profile; convergence of the stress flux for an asymptotic tail; smooth core matching; or finite-time blow-up.
 
-- A twisted profile is not necessarily periodic as a vector field in a fixed frame.
-- Its vector mean transforms by \(R\), not necessarily by the identity.
-- The convective vector moment need not vanish over one period.
-- Its long-time Cesàro mean does vanish, because it is a telescoping difference of bounded rotated means.
-- The scalar pressure-mean identity does average over one period without a monodromy correction.
-
-These facts are useful for any proposed pressure-dipole or stress-flux matching argument. They do not themselves establish convergence of the actual profile's far-field expansion or of its stress trace.
-
-## 6. Verification
-
-`check_dss_rotation_twisted_degree_minus_one_moments.py` uses exact rational arithmetic to test the telescoping identity and the orthogonal bound \(\|(R^N-I)m\|^2\leq4\|m\|^2\) for a nontrivial rational rotation and 40 period counts. This validates the finite-dimensional monodromy algebra only; the angular PDE identities above are established by the displayed integrations by parts, not by this script.
-
-## 7. Proof boundary and next tasks
-
-**Proved:** the angular moment identities (2)–(7), conditional on the exact smooth homogeneous angular equation and the stated rotation-twisted DSS relation.
-
-**Not proved:** existence of such a coefficient for a global profile; validity of the leading equation for a merely asymptotic tail; stress-flux convergence; smooth core matching; or finite-time blow-up.
+For a merely asymptotic expansion \(U=r^{-1}A+E\), the leading angular equation and all integrated identities require differentiated remainder estimates. The energy-class information \(U\in L^6\), \(\nabla U\in L^2\) alone does not supply the required weighted stress trace.
 
 Next:
-1. Derive the same identities with explicit remainder terms for \(U=r^{-1}A+E\).
-2. Find the weakest weighted trace hypotheses that make the remainder contributions vanish.
-3. Insert the monodromy-correct vector mean into the full-ball momentum-defect identity.
-4. Compare the resulting long-time mean with the Landau pressure-viscous force coefficient.
+1. Evaluate the corrected moments on the explicit Landau angular family.
+2. Derive the phase-dependent remainder terms for \(U=r^{-1}A+E\).
+3. Determine whether the actual symmetry group forces the conserved vector mean to vanish.
+4. Compute the full vector stress flux, retaining all three channels.

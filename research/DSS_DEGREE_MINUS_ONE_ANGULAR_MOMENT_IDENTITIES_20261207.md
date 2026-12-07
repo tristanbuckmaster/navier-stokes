@@ -1,122 +1,126 @@
-# Degree-minus-one angular moment identities: pressure mean and force channel
+# Corrected degree-minus-one angular moments: solenoidal constraint and pressure mean
 
 **Date:** 2026-12-07 UTC  
-**Status:** exact necessary identities for a smooth homogeneous degree-minus-one exterior solution; not an existence result or a blow-up theorem.
+**Status:** exact necessary identities for a smooth homogeneous degree-minus-one exterior mode; not an existence result or a blow-up theorem.
 
-## 1. Setting
+## 1. Setting and the essential solenoidal constraint
 
 Let, on \(\mathbb R^3\setminus\{0\}\),
 \[
-U(r,\theta)=r^{-1}A(\theta),\qquad
-P(r,\theta)=r^{-2}q(\theta),
+U(r,\theta,s)=r^{-1}A(\theta,s),\qquad
+P(r,\theta,s)=r^{-2}q(\theta,s),
 \]
-where \(A=a\theta+B\), \(B\cdot\theta=0\), and \(A,q\) are smooth on \(S^2\). Assume the stationary unforced profile equation
+where \(A=a\theta+B\), \(B\cdot\theta=0\), and \(A,q\) are smooth on \(S^2\). The spherical divergence is
 \[
-\frac12(U+y\cdot\nabla U)+(U\cdot\nabla)U+\nabla P=\nu\Delta U,
-\qquad \nabla\cdot U=0.
+\operatorname{div}U=r^{-2}(a+\operatorname{div}_S B).
 \]
-The degree-minus-one dilation term vanishes. The exact angular system is
+Therefore incompressibility requires
 \[
-D_BA-aA-2q\theta+\nabla_Sq=\nu\Delta_SA,
-\qquad \operatorname{div}_S B=0. \tag{1}
+\boxed{\operatorname{div}_S B=-a.} \tag{1}
 \]
+In particular, \(\int_{S^2}a\,dS=0\). The condition \(\operatorname{div}_S B=0\) is generally wrong when the radial component \(a\) is nonzero; it removes the poloidal sector and invalidates the identities that depend on it.
 
-All integrals below are over the unit sphere with its standard area measure.
-
-## 2. Vector moment: the convective flux has zero spherical mean
-
-Integrate (1) componentwise. Since \(\operatorname{div}_S B=0\),
+For the backward self-similar profile equation, the exact angular equation for an exact homogeneous degree-minus-one mode is
 \[
-\int_{S^2}D_BA\,dS=0.
+\partial_s A+D_BA-aA-2q\theta+\nabla_Sq
+=\nu\Delta_SA,\qquad \operatorname{div}_SB=-a. \tag{2}
 \]
-For the embedded tangential gradient,
+For a merely asymptotic tail this is only the leading equation after all differentiated remainder terms have been controlled.
+
+## 2. Vector mean is conserved; convective flux is not forced to vanish
+
+Define
+\[
+m(s)=\int_{S^2}A(\theta,s)\,dS.
+\]
+Using (1) and integration by parts,
+\[
+\int_{S^2}D_BA\,dS
+=-\int_{S^2}A\,\operatorname{div}_SB\,dS
+=\int_{S^2}aA\,dS.
+\]
+Thus the integrated nonlinear angular term cancels:
+\[
+\int_{S^2}(D_BA-aA)\,dS=0.
+\]
+Also
 \[
 \int_{S^2}\nabla_Sq\,dS=2\int_{S^2}q\theta\,dS,
+\qquad
+\int_{S^2}\Delta_SA\,dS=0.
 \]
-because \(\Delta_S\theta=-2\theta\). Also
+Integrating (2) componentwise therefore gives
 \[
-\int_{S^2}\Delta_SA\,dS=0
-\]
-componentwise. The pressure terms therefore cancel, leaving
-\[
-\boxed{\int_{S^2}a(\theta)A(\theta)\,dS=0.} \tag{2}
+\boxed{m'(s)=0.} \tag{3}
 \]
 
-This is a vector identity. It says that the degree-minus-one angular equation forces the net convective momentum flux to vanish. It does **not** say that the full stress flux vanishes.
+This is the correct vector moment law. It does **not** imply
+\(\int aA=0\): rather, \(\int D_BA=\int aA\). The degree-minus-one convective stress flux may remain nonzero and must be retained in any force-matching calculation.
 
 For the stationary stress tensor
 \[
 \mathsf T=U\otimes U+PI-\nu\nabla U,
+\qquad (\nabla U)_{ij}=\partial_jU_i,
 \]
-with \((\nabla U)_{ij}=\partial_jU_i\), the exterior spherical flux is
+the exterior spherical flux is
 \[
 \mathcal F
-=\int_{S^2}\big(aA+q\theta+\nu A\big)\,dS.
+=\int_{S^2}\big(aA+q\theta+\nu A\big)\,dS. \tag{4}
 \]
-Using (2),
-\[
-\boxed{\mathcal F=\int_{S^2}(q\theta+\nu A)\,dS.} \tag{3}
-\]
-Thus any nonzero Landau point-force defect in this homogeneous class is carried entirely by the pressure and viscous traction channels after angular integration; it cannot be attributed to a nonzero net convective vector flux.
+No term in (4) may be dropped using (3). For a smooth entire stationary solution, the full flux must vanish; for a punctured homogeneous solution it is the point-force defect.
 
-## 3. Scalar moment: an exact formula for the mean pressure
+## 3. Scalar pressure-mean identity
 
-Take the Euclidean dot product of (1) with \(\theta\), then integrate.
-
-First,
+Take the Euclidean dot product of (2) with \(\theta\), then integrate. Since
 \[
-\theta\cdot D_BA
-=B\cdot\nabla_S a-|B|^2,
+\theta\cdot D_BA=B\cdot\nabla_Sa-|B|^2,
 \]
-so its integral is \(-\int|B|^2\), using \(\operatorname{div}_SB=0\).
-
-Next,
+and \(\operatorname{div}_SB=-a\),
 \[
-\theta\cdot(aA)=a^2,\qquad
-\theta\cdot\nabla_Sq=0.
+\int_{S^2}\theta\cdot D_BA\,dS
+=-\int a\,\operatorname{div}_SB-\int|B|^2
+=\int a^2-\int|B|^2.
 \]
-Finally, self-adjointness of \(\Delta_S\) and \(\Delta_S\theta=-2\theta\) give
+The term \(-aA\cdot\theta=-a^2\) cancels the first contribution, leaving \(-\int|B|^2\). Moreover,
 \[
-\int_{S^2}\theta\cdot\Delta_SA\,dS
-=-2\int_{S^2}a\,dS.
+\theta\cdot\nabla_Sq=0,\qquad
+\int\theta\cdot\Delta_SA=-2\int a=0,
 \]
-Consequently,
-\[
--\int|B|^2-\int a^2-2\int q
-=-2\nu\int a,
-\]
-and hence
+and \(\int a=0\) also makes the integrated time derivative \(\frac{d}{ds}\int a\) vanish. Equation (2) therefore yields
 \[
 \boxed{
-\int_{S^2}q\,dS
-=\nu\int_{S^2}a\,dS
--\frac12\int_{S^2}|A|^2\,dS.
-} \tag{4}
+\int_{S^2}q(\theta,s)\,dS
+=-\frac12\int_{S^2}|B(\theta,s)|^2\,dS.
+} \tag{5}
 \]
+This holds phase by phase for an exact smooth homogeneous degree-minus-one angular solution, including a time-dependent one. The pressure mean is nonpositive and is fixed by the tangential velocity energy.
 
-The identity is insensitive to adding an admissible degree-minus-two harmonic pressure mode \(c\cdot\theta\), whose spherical mean is zero. It does depend on the pressure having the stated homogeneous degree and on the smooth angular integrations being justified.
+## 4. Rotation-twisted DSS consequence
 
-## 4. Interpretation and use
+Suppose
+\[
+A(\theta,s+P)=R A(R^{-1}\theta,s),
+\]
+where \(R\in SO(3)\). Then (3) says \(m(s)\) is constant, while the twist says \(m(s+P)=Rm(s)\). Hence
+\[
+\boxed{Rm=m.} \tag{6}
+\]
+For a nontrivial rotation in three dimensions, the constant angular vector mean must lie on its rotation axis. If the symmetry group contains rotations about two nonparallel axes, then \(m=0\).
 
-Equations (2)–(4) add two independent global moment constraints to the pointwise angular system:
+The scalar pressure mean (5) is rotation invariant and is \(P\)-periodic. No telescoping identity for the convective moment \(\int aA\) follows from (3); it is not the derivative of \(m\).
 
-- (2) removes the integrated convective contribution from the degree-minus-one stress flux.
-- (3) identifies the remaining point-force channel as pressure plus viscosity.
-- (4) fixes the scalar mean of the homogeneous pressure from the radial velocity component and total angular amplitude.
+## 5. Interpretation and proof boundary
 
-These identities sharpen the global matching problem. A smooth entire unforced profile cannot carry a nonzero limiting stress flux through large spheres: its full stress flux must be zero. Therefore a candidate exterior angular mode must have its pressure-viscous flux canceled by the core and by any non-homogeneous correction. The identities do not show that this cancellation is impossible.
+**Proved:** (1), (3), (5), and (6), conditional on the exact smooth homogeneous angular equation and the stated rotation-twisted symmetry. The proof uses spherical divergence, integration by parts, and \(\Delta_S\theta=-2\theta\).
 
-## 5. Proof boundary
+**Not proved:** existence of a nonzero angular solution; compatibility with a smooth global core; stress-flux convergence for a merely asymptotic tail; a DSS profile; or finite-time blow-up.
 
-**Proved:** (2), (3), and (4), conditional only on a smooth solution of the homogeneous angular system (1). The proof uses integration by parts on the compact sphere and the eigenvalue identity \(\Delta_S\theta=-2\theta\).
-
-**Not proved:** existence of a nonzero global profile; compatibility of a Landau tail with a smooth core; existence of a DSS solution; finite-time blow-up; or global regularity.
+The full force-matching target remains (4). A global unforced profile must match its exterior convective, pressure, and viscous contributions to a zero full stress flux. The pressure-mean constraint (5) is an additional scalar restriction, but it does not determine the vector force coefficient.
 
 ## 6. Next decisive checks
 
-1. Evaluate (2)–(4) directly on the explicit Landau angular family, with one fixed pressure and force normalization, to confirm the pressure-viscous decomposition of its point-force coefficient.
-2. Derive the corresponding phase-averaged identities for rotation-twisted DSS profiles; retain the time derivative and the action of the monodromy.
-3. Prove convergence of the actual profile's stress flux to the homogeneous angular flux. The energy-class bounds \(U\in L^6\), \(\nabla U\in L^2\) alone do not supply this trace convergence.
-4. Match the resulting flux against the regular core, rather than trying to exclude the angular Landau mode in isolation.
-5. Keep all conclusions conditional until the profile, pressure normalization, and remainder estimates are verified.
-
+1. Evaluate (3)–(5) on the explicit Landau angular family with a fixed pressure and force normalization.
+2. Compute the vector stress flux (4) without discarding the convective term.
+3. For an asymptotic tail \(U=r^{-1}A+E\), derive explicit remainder bounds sufficient to pass the stress trace to the limit.
+4. Use the rotation-axis restriction (6) only when the exact group action on velocity and pressure has been verified.
+5. Keep the stationary homogeneous identities separate from time-periodic or merely asymptotic DSS claims until the remainder and time-dependence estimates are proved.
