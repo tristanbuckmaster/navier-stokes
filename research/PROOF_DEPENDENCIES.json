@@ -350,6 +350,14 @@
         {
           "id": "covariance_weighted_Fisher_effective_rank",
           "status": "derived_R1"
+        },
+        {
+          "id": "conserved_lifted_swirl_mass",
+          "status": "conditional_conservative_R5_lift; canonical_Q5_source_pins_pending"
+        },
+        {
+          "id": "sharp_mass_moment_lp_normalizer",
+          "status": "derived_R1_sharp_global_KKT; p365_observer_and_same_trajectory_Q_pending"
         }
       ],
       "edges": [
@@ -383,6 +391,18 @@
         ],
         [
           "covariance_weighted_Fisher_effective_rank",
+          "coupled_Riccati_Fisher_feedback"
+        ],
+        [
+          "conserved_lifted_swirl_mass",
+          "sharp_mass_moment_lp_normalizer"
+        ],
+        [
+          "radial_axial_moment_control",
+          "sharp_mass_moment_lp_normalizer"
+        ],
+        [
+          "sharp_mass_moment_lp_normalizer",
           "coupled_Riccati_Fisher_feedback"
         ]
       ]

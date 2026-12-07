@@ -270,6 +270,13 @@
 
 - [Summable DSS recurrence defects at the critical gradient endpoint](DSS_SUMMABLE_RECURRENCE_CRITICAL_ENDPOINT_20261207.md) — derives strong cellwise convergence from summable successive recurrence defects and a nonzero limit; distinguishes this from approximate recurrence without summability and records the zero-limit counterexample. Exact-rational regression included.
 
+### 2026-12-07 NS-11-S1 sharp p365 mass–moment normalizer
+
+- `NS-11-S1_SHARP_P365_MASS_MOMENT_NORMALIZER_20261207.md` proves the sharp global lower bound for `integral f^p` at fixed nonnegative mass and second moment, by a global convex KKT certificate. The Q5 specialization is `Z_365 >= C_{5,365} M^1275 Q^-910`.
+- Regression: `check_ns11_s1_q5_p365_sharp_mass_moment_20261207.py`; exact rational exponent/radius/KKT checks and logarithmic constant diagnostics pass in normal, `-O`, and `-OO` modes.
+- Evidence: R1 variational theorem and conditional receiver only. The canonical Q5 initial/source hashes, final observer selection, same-trajectory moment/peak/relative-Fisher bounds, pressure closure and Picone margin remain open. No blow-up theorem is claimed.
+- Canonical publication: PR #1174 from `research/NS-11-S1-q5-sharp-mass-moment-20261207`; submitted mathematical commit `8e60b4c6e2d7db6b9d3d17ea5a5fe3f523af0cc7`.
+
 
 ### 2026-12-07 NS-32 log-periodic scalar pressure identity
 
