@@ -792,13 +792,16 @@
       "id": "NS-37",
       "priority": "P1",
       "title": "Close the infinite angular-mode sum for periodic DSS pressure resolvents with a sharp one-derivative Sobolev gain",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-37-angular-sobolev-correction-20261207",
       "base_sha": "4b03a940fa8cd4dac9e1df35e7e30f9ee7763eb9",
       "evidence_level": "R1",
       "artifact": "research/DSS_ALL_DEGREE_ANGULAR_SOBOLEV_RESOLVENT_20261207_GPT62.md",
       "checker": "research/test_dss_all_degree_angular_sobolev_resolvent.py",
-      "notes": "Exact Fourier-multiplier theorem: for every spherical degree l, zero-time-mean periodic pressure source, Q and Q-prime gain one angular Sobolev derivative with sharp period-explicit norms. Correction audit: C_Q(P)~P/(2*pi), not P^2, and C_D(P)->1, not O(P); exact-rational large-period regression added. R1 linear conditional result only; nonlinear source mean-zero, angular Sobolev regularity, co-rotating frame, global harmonic pressure/core matching remain open. No profile or blow-up is constructed."
+      "notes": "Exact Fourier-multiplier theorem: for every spherical degree l, zero-time-mean periodic pressure source, Q and Q-prime gain one angular Sobolev derivative with sharp period-explicit norms. Correction audit: C_Q(P)~P/(2*pi), not P^2, and C_D(P)->1, not O(P); exact-rational large-period regression added. R1 linear conditional result only; nonlinear source mean-zero, angular Sobolev regularity, co-rotating frame, global harmonic pressure/core matching remain open. No profile or blow-up is constructed.",
+      "merge_sha": "ae1342e7622a15a6696ae108ae266d81286cb39e",
+      "pr": 1250,
+      "merged_at": "2026-12-07T01:46:00Z"
     },
     {
       "id": "NS-39",
@@ -806,7 +809,7 @@
       "title": "Derive the degree-one pressure-source remainder from a C2 differentiated homogeneous solenoidal tail",
       "status": "merged_R1",
       "branch": "research/NS-39-c2-tail-pressure-source-remainder-20261207",
-      "base_sha": "90dfb796a73f6e75a1754376e30d81f74ba85ccf",
+      "base_sha": "4f0550f1c7c352211ac95695771d804bdfcf7306",
       "evidence_level": "R1",
       "artifact": "research/NS-39_C2_TAIL_PRESSURE_SOURCE_REMAINDER_20261207.md",
       "checker": "research/test_dss_c2_tail_pressure_source_remainder.py",
@@ -814,7 +817,7 @@
         1241,
         1248
       ],
-      "notes": "Conditional analytic lemma: for W=r^-1 V+R with divergence-free homogeneous W0 and |nabla^k R|<=C_k r^(-1-delta-k), k<=2, the leading convective coefficient N0=r^-3 G has zero angular vector mean by an annular tensor-flux identity. The degree-one projection of div N0 therefore vanishes; the C2 remainder gives div(N-N0)=O(r^(-4-delta)), yielding h_a(r)=O(r^(-4-delta)) required by the global Green dipole formula. Exact-rational non-axisymmetric witnesses with nonzero radial component verify the angular mean cancellation. R1 theorem/R2 explicit regression only; the candidate profile C2 tail remains unproved.",
+      "notes": "Conditional analytic lemma: for W=r^-1 V+R with divergence-free homogeneous W0 and |nabla^k R|<=C_k r^(-1-delta-k), k<=2, the leading convective coefficient N0=r^-3 G has zero angular vector mean by an annular tensor-flux identity. The degree-one projection of div N0 therefore vanishes; the C2 remainder gives div(N-N0)=O(r^(-4-delta)), yielding h_a(r)=O(r^(-4-delta)) required by the global Green dipole formula. Exact-rational non-axisymmetric witnesses with nonzero radial component verify the angular mean cancellation. R1 theorem/R2 explicit regression only; the candidate profile C2 tail remains unproved. Exact sharpness regression: a divergence-free toroidal r^-2 remainder gives degree-one cross-source coefficient r^-5(0,-2,0), so the delta=1 decay rate is attained.",
       "merge_sha": "eac1bed756998bf19679bdbd7c2f7745050a37e1",
       "pr": 1254,
       "merged_at": "2026-12-07T01:46:31Z"
@@ -845,5 +848,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T01:50:00Z"
+  "last_updated": "2026-12-07T01:55:00Z"
 }

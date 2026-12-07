@@ -68,7 +68,7 @@ The global Green-function identity in PR #1241 assumes the degree-one source rem
 ## Exact-rational regression
 
 The companion checker uses the non-axisymmetric degree-two spherical harmonics phi=xy and psi=xz, with
-\(A=6phi\), \(B=grad_S phi+omega\times grad_S psi\), and \(V=A omega+B\). This profile has nonzero radial component A and is exactly solenoidal. It computes the homogeneous convective coefficient \(G=-AV+B\cdot\nabla V\) and verifies all three exact spherical means vanish. The regression also checks coordinate-permuted witnesses.
+\(A=6phi\), \(B=grad_S phi+omega\times grad_S psi\), and \(V=A omega+B\). This profile has nonzero radial component A and is exactly solenoidal. It computes the homogeneous convective coefficient \(G=-AV+B\cdot\nabla V\) and verifies all three exact spherical means vanish. The regression also checks coordinate-permuted witnesses. The test additionally constructs a divergence-free toroidal remainder \(R=r^{-2}T(omega)\), with \(T=omega\times grad_S(yz)\). The exact degree-one projection of the cross term in \(div N(W_0+R)\) is \(r^{-5}(0,-2,0)\). Thus the \(r^{-4-delta}\) source remainder rate is attained for delta=1 by an explicit non-axisymmetric solenoidal example; the exponent cannot generally be improved without stronger cancellation assumptions.
 
 ## Limitations
 
