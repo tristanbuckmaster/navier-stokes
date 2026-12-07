@@ -1110,6 +1110,50 @@
           "unforced_finite_time_blowup"
         ]
       ]
+    },
+    {
+      "id": "stationary-axisymmetric-degree-minus-one-obstruction",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "axisymmetric_stationary_swirl_vanishes",
+          "status": "R1_derived_from_angular_momentum_ODE_and_axis_regularity"
+        },
+        {
+          "id": "finite_polynomial_meridional_profile_obstruction",
+          "status": "R1_leading_degree_mismatch_R2_exact_rational_regression"
+        },
+        {
+          "id": "landau_infinite_mode_stationary_base",
+          "status": "R1_exact_formula_and_profile_equation_regression"
+        },
+        {
+          "id": "landau_point_force_and_origin_singularity",
+          "status": "established_distributional_Landau_structure; not_unforced_smooth_data"
+        },
+        {
+          "id": "time_dependent_DSS_or_core_outer_matching",
+          "status": "open"
+        }
+      ],
+      "edges": [
+        [
+          "axisymmetric_stationary_swirl_vanishes",
+          "finite_polynomial_meridional_profile_obstruction"
+        ],
+        [
+          "finite_polynomial_meridional_profile_obstruction",
+          "landau_infinite_mode_stationary_base"
+        ],
+        [
+          "landau_infinite_mode_stationary_base",
+          "landau_point_force_and_origin_singularity"
+        ],
+        [
+          "landau_point_force_and_origin_singularity",
+          "time_dependent_DSS_or_core_outer_matching"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."
