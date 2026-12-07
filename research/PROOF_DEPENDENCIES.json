@@ -226,6 +226,10 @@
         {
           "id": "infinite_dimensional_resonant_Schur_tail_control",
           "status": "unproved"
+        },
+        {
+          "id": "axisymmetric_toroidal_resonance_cancellation_functional",
+          "status": "conditional_R1_NS-56; actual_candidate_angular_coefficients_unverified"
         }
       ],
       "edges": [
@@ -312,6 +316,10 @@
         [
           "infinite_dimensional_resonant_Schur_tail_control",
           "stable_manifold"
+        ],
+        [
+          "axisymmetric_toroidal_resonance_cancellation_functional",
+          "pressure_reconstruction"
         ]
       ]
     },
