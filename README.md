@@ -285,3 +285,8 @@ The session also reconciles the available p=4/p=365 observer formulas and record
 ## 2026-12-07 — NS-103 orientation-reversing Floquet extension
 
 For det(Q)=-1, factor Q=-R with R in SO(3) and choose exp(PA)=R. The co-rotating degree-one coefficients are anti-periodic over P, so their unweighted 2P mean is zero; the nontrivial identity is the one-period anti-Floquet average, which retains the endpoint term +4 f_tilde(0)/P. A correction to the first merged version records the exact formula and rational sign checks. The candidate monodromy and source tails remain unverified; no blow-up result is claimed. See `research/NS-103_ORIENTATION_REVERSING_FLOQUET_DOUBLE_PERIOD_20261207.md`.
+
+
+## 2026-12-07 — NS-104 unified parity-aware Floquet identity
+
+For any orthogonal DSS monodromy Q in O(3), let delta=det(Q) and R=delta Q in SO(3). A real skew logarithm A of R yields co-rotating degree-one coefficients with Floquet parity delta. The single one-period average has endpoint correction `2(1-delta) f_tilde(0)/P`, recovering the proper-rotation NS-78 formula and the corrected improper NS-103 formula in one statement. Exact-rational regressions check both parity cases; no candidate profile or blow-up result is claimed. See `research/NS-104_UNIFIED_PARITY_AWARE_FLOQUET_AVERAGE_20261207.md`.
