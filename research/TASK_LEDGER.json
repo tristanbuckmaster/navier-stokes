@@ -161,7 +161,7 @@
       "parent": "NS-12",
       "priority": "P0",
       "title": "Add fail-closed Linux PSI, effective CPU capacity, and D-state pressure preflight",
-      "status": "in_review",
+      "status": "merged_R2",
       "branch": "research/NS-12-S3-resource-pressure-preflight-20261207",
       "base_sha": "ff3839d9591b6266e43d6e86e0d63a87de94eb2d",
       "evidence_level": "N/A — infrastructure change; software tests only, no mathematical theorem claimed",
@@ -177,7 +177,9 @@
         "NS-33"
       ],
       "validation": "10 focused tests pass in normal, -O and -OO; complete Moana fleet suite: 120 tests pass. Python compilation and git diff --check pass. Dispatch remains categorically disabled.",
-      "notes": "Adds strict Linux CPU/I/O/memory PSI parsing, load normalized by the intersection of current cgroup-v2 cpuset and all ancestor cpu.max quotas, complete D-state process scanning, and two same-boot snapshots 5-15 seconds apart. Missing, stale, malformed, partial or over-limit telemetry denies preflight. This module never authenticates workers, verifies routes, acquires leases, or authorizes dispatch; trusted signed collection and the existing NS-12 holds remain mandatory."
+      "notes": "Adds strict Linux CPU/I/O/memory PSI parsing, load normalized by the intersection of current cgroup-v2 cpuset and all ancestor cpu.max quotas, complete D-state process scanning, and two same-boot snapshots 5-15 seconds apart. Missing, stale, malformed, partial or over-limit telemetry denies preflight. This module never authenticates workers, verifies routes, acquires leases, or authorizes dispatch; trusted signed collection and the existing NS-12 holds remain mandatory.",
+      "merge_sha": "3bc86ab3e82646508193232ded31953a04d51703",
+      "merged_at": "2026-12-07T04:57:02Z"
     },
     {
       "id": "NS-13",
@@ -1899,6 +1901,28 @@
         "NS-07-S38"
       ],
       "notes": "Derives the exact forced similarity-time perturbation energy identity and a conditional gradient-retaining coercivity criterion which would make the BKM tracking error integrable when the exact H^-1 residual is square-integrable. Proves a low-frequency dilation-sequence obstruction: if S(W) is L2 and the admissible class contains all dilates of one compactly supported divergence-free seed, then the full-space spectral infimum is <= -1/4. Thus the global L2 gap in PR #1006 cannot hold on the unrestricted L2_sigma intersect dot-H1_sigma class for finite-enstrophy W. The obstruction does not apply to a precisely restricted Floquet/symmetry/weighted class or a trajectory-specific estimate. Also records why e^{-s/2}-weighted physical dissipation does not imply the unweighted BKM tracking average. No blow-up theorem is established."
+    },
+    {
+      "id": "NS-11-S5",
+      "parent_task": "NS-11",
+      "priority": "P1",
+      "title": "Establish sharp pointwise obstruction and debt receiver for Q5 quartic viscous term",
+      "status": "in_review",
+      "branch": "research/NS-11-S5-quartic-viscous-covariance-obstruction-20261207-rebase",
+      "base_sha": "5be3ccc09245ff6a6ba1b3ab4ba327e141d00aae",
+      "evidence_level": "R1 pointwise algebraic obstruction / R2 exact-rational regression",
+      "artifact": "research/NS-11-S5_QUARTIC_VISCOUS_COVARIANCE_POINTWISE_OBSTRUCTION_20261207.md",
+      "checker": "research/test_ns11_s5_quartic_viscous_covariance_obstruction.py",
+      "related_tasks": [
+        "NS-11",
+        "NS-11-S1",
+        "NS-11-S4",
+        "NS-83"
+      ],
+      "validation": "Six exact-rational tests pass in normal, -O and -OO modes; py_compile, JSON parsing and git diff --check pass. Added the sharp completed-square receiver Q_a >= -4|X|^2/(3a0) conditional on a=A+m>=a0>0; the required barrier and weighted strain-gradient debt remain unproved.",
+      "notes": "For the quartic-moment Riccati identity, the combined viscous pointwise integrand is Q_a(X,Y)=8 X·Y+12a|Y|^2 with X=eta^2 grad A, Y=eta grad eta, a=A+m. Its 2x2 aligned-direction matrix has determinant -16 for every a; the exact witness Y=e, X=-(3a/2+1)e gives Q=-8. Therefore no pointwise nonnegativity argument can follow from a lower bound on A+m alone. This is an algebraic obstruction only: it does not show PDE gradients are independently realizable and does not rule out integrated PDE cancellations or trajectory-level estimates. The remaining Q5 requirement is a same-trajectory bound for the full viscous term together with pressure/swirl debt. Sharp completion: for a>0, Q_a=12a|Y+X/(3a)|^2-4|X|^2/(3a), so a same-trajectory barrier a>=a0>0 yields Q_a>=-4|X|^2/(3a0). This is only a debt receiver; the barrier and weighted integral bound remain open.",
+      "pr": 1504,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1504"
     }
   ],
   "evidence_levels": [
@@ -1910,5 +1934,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:56:18Z"
+  "last_updated": "2026-12-07T05:08:26Z"
 }
