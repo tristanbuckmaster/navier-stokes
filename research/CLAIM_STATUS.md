@@ -115,3 +115,12 @@ The fixed half-loss is removed without a quantitative tracking rate. The checker
 **Established conditionally:** the D19 fixed-shell lower bound and finite-measure Holder imply, for every critical pair 2/p+3/q=2 with 2<=q<=infinity, a moving-shell estimate ||omega(t)||_Lq(E_t) >= c_q (T-t)^(-1+3/(2q)). Integrating gives integral_{t0}^{T-epsilon} ||omega(t)||_Lq(E_t)^p dt >= c_q^p log((T-t0)/epsilon). The global-space integral is at least as large.
 
 **Classification:** conditional on the exact profile, D19 symmetries, certified constants, and profile-to-solution tracking. The result quantifies the necessary divergence required by continuation criteria; it does not prove the profile exists.
+
+
+## 2026-12-07 — Landau pressure sign and force-flux normalization
+
+**Established exact A=2 check:** Under the convention -Delta U + div(U tensor U) + grad P = beta(A) e3 delta_0, the intrinsic stationary sphere relation gives q=4(A mu-1)/(A-mu)^2. At A=2, the radial angular equation at the equator is satisfied with this sign and has residual -4 with the opposite sign. Exact Laurent integration gives the pressure mean integral q = -(1/2) integral |B|^2 and the three axial stress-flux contributions; their sum is beta(2)=416 pi/9 - 32 pi log 3.
+
+**Literature normalization issue:** Korolev–Šverák (2011), Eq. (3.1), as printed in the accessible PDF, displays the opposite pressure sign while the same paper states the + grad P PDE and force coefficient. Šverák's intrinsic sphere equations and the exact radial/flux checks support the positive sign for the convention used here. Treat this as an apparent printed sign/convention conflict pending author clarification, not as a theorem about the paper's intent.
+
+**Classification:** exact one-parameter-point normalization check only. No new profile, core matching, or blow-up theorem is proved. See DSS_LANDAU_PRESSURE_SIGN_AND_FORCE_FLUX_AUDIT_20261207.md.

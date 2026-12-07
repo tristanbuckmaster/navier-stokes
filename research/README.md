@@ -40,3 +40,9 @@
 
 - `DSS_L1_MIXED_PARITY_DEFECT_BOUND_20261207.md` bounds the leading degree-one source by normalized angular `H1` norms of the even and odd tail sectors: `|c1| <= 24 ||A+||H1 ||A-||H1`. The bound follows from the pressure-eliminated formula and bilinear angular acceleration; it can screen certificate evaluations when one parity sector is small.
 - `check_dss_l1_mixed_parity_defect_bound.py` verifies the exact bilinear scaling of the nonzero l=1/l=2 witness. The bound is conditional and does not control viscosity or lower-order remainders.
+
+
+### 2026-12-07 Landau pressure-sign and force-flux audit
+
+- DSS_LANDAU_PRESSURE_SIGN_AND_FORCE_FLUX_AUDIT_20261207.md derives the pressure sign from Šverák's intrinsic stationary sphere equations and checks the full Landau force flux at A=2. It identifies an apparent sign conflict between the printed pressure formula in Korolev–Šverák (2011) Eq. (3.1) and the stated PDE/force conventions; no author-issued erratum is asserted.
+- check_landau_pressure_sign_and_flux_A2.py uses exact rational Laurent integration with a formal log(3) coefficient to verify the pressure mean, each stress-flux channel, beta(2), and the opposite-sign radial residual. This is a normalization audit, not a blow-up result.
