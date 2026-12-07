@@ -97,6 +97,8 @@ After integration, the viscous debt is bounded below by
 \mathcal V(t)\ge-\frac{4\nu}{3a_0 Z(t)}\int\eta^4|\nabla A|^2\,d\mu_5.
 \tag{6}
 \]
+**Global feasibility correction (NS-11-CURVATURE).** For this normalized quartic mean, \\(\\langle A+m\\rangle_4=0\\). Therefore a barrier \\(A+m\\ge a_0>0\\) almost everywhere for the quartic weight is impossible: averaging would give \\(0\\ge a_0\\). Equations (4)–(6) are valid conditional algebra, but the global positive-barrier route in this section is vacuous. A local positive region would require estimates for its complement and cutoff terms. See `NS-11-CURVATURE_WHOLE_VISCOUS_VARIANCE_DEBT_20261207.md` for a whole-viscosity covariance identity that imposes no such barrier.
+
 Thus a positive lower barrier does not make the viscous term nonnegative; it converts the indefinite mixed term into a precise weighted strain-gradient debt. The remaining PDE task is to prove both the barrier \(A+m\ge a_0\) and a same-trajectory bound on \(Z^{-1}\int\eta^4|\nabla A|^2\), with the pressure/swirl term included in the same Riccati ledger. If the barrier approaches zero, the coefficient \(1/a_0\) degenerates and this receiver gives no useful uniform bound.
 
 The exact checker now also verifies the completed-square identity and the sharp equality case over rational samples. This strengthens the algebraic diagnosis but does not supply either PDE estimate.
