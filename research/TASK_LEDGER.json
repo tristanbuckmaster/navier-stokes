@@ -1618,7 +1618,7 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Bridge characteristic DSS Laplacian tails to annular L2 control and isolate the pressure logarithm barrier",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-07-S34-annular-laplacian-pressure-log-obstruction-20261207",
       "base_sha": "f5e63f91ee2693a3665b32af504be08f56e0bab4",
       "evidence_level": "R1 exact rescaling and functional obstruction / R2 exact-rational regression",
@@ -1630,7 +1630,11 @@
         1446,
         1448
       ],
-      "notes": "Derives ||Delta_z V_R||_{L2(A1)}=R^(3/2)||Delta W||_{L2(A_R)}, translating S33 Case A/B to physical annular L2 thresholds R^-1/2 and R^-3/2. Gives a smooth radial-spike model showing the S32 raywise L1 tail alone cannot imply annular L2 control (explicitly not a PDE counterexample). Shows S31's grad q=O(r^-3 log r) becomes O(log R) in the moving frame: sufficient for Case A but not Case B. A finite first absolute moment of the zero-mass pressure Poisson source is a sufficient route to log-free grad q=O(r^-3), subject to the stated Newtonian normalization and regularity. Actual profile estimates remain unproved."
+      "notes": "Derives ||Delta_z V_R||_{L2(A1)}=R^(3/2)||Delta W||_{L2(A_R)}, translating S33 Case A/B to physical annular L2 thresholds R^-1/2 and R^-3/2. Gives a smooth radial-spike model showing the S32 raywise L1 tail alone cannot imply annular L2 control (explicitly not a PDE counterexample). Shows S31's grad q=O(r^-3 log r) becomes O(log R) in the moving frame: sufficient for Case A but not Case B. A finite first absolute moment of the zero-mass pressure Poisson source is a sufficient route to log-free grad q=O(r^-3), subject to the stated Newtonian normalization and regularity. Actual profile estimates remain unproved.",
+      "pr": 1456,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1456",
+      "submitted_math_sha": "826e5ba50178115a9ebaffa152e885ad111d6e90",
+      "validation": "7 exact-rational checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check passes."
     }
   ],
   "evidence_levels": [
