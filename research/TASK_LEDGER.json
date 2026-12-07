@@ -1446,6 +1446,23 @@
       "merge_sha": "5008a8bf72603c4e1aa2d0a1c6d72568b52625c6",
       "merged_at": "2026-12-07T03:19:43Z",
       "notes": "Structural role/capability contract only: x24-01 conditional compute; x24-02 observer-only; x24-i8g repository observation; x24-original/sparking-x24-spares control-plane witness; lanai2 auxiliary outside the pinned X24 roster. Role labels never grant admission. Validator always leaves dispatch/subagent dispatch false and admitted_workers empty. Parent NS-12 remains blocked pending authenticated physical identities, signed heartbeats, private route/transfer-cost evidence, telemetry, operator approval and fenced lease."
+    },
+    {
+      "id": "NS-60-S2",
+      "parent": "NS-60",
+      "priority": "P1",
+      "title": "Characterize nonperiodic critical radial-moment convergence and derivative obstruction",
+      "status": "in_progress",
+      "branch": "research/NS-60-S2-nonhomogeneous-radial-moment-criterion-20261207",
+      "base_sha": "a81fd0f432397d453fc98886c8d6745949070894",
+      "evidence_level": "R1 analytic theorem / R2 exact structural regression",
+      "artifact": "research/NS-60_S2_NONPERIODIC_RADIAL_MOMENT_CRITERION_20261207.md",
+      "checker": "research/test_ns60_s2_nonperiodic_radial_moment_criterion.py",
+      "related_tasks": [
+        "NS-60-S1",
+        "NS-70"
+      ],
+      "notes": "For bounded m(s)=r^3 c_E(r), the full-ball defect is H_R=-1/2(m\\u2032-2m). Proves H_R converges iff m converges and m\\u2032 tends to zero, with a quantitative terminal-kernel bound. Constructs a smooth divergence-free curl field with m(s) -> M but m\\u2032 bounded and nonconvergent, so the momentum defect has two distinct subsequential limits despite L6 and homogeneous-gradient L2 tail control. Distinct from NS-70 exact periodic obstruction; no candidate-profile or blow-up conclusion."
     }
   ],
   "evidence_levels": [
@@ -1457,5 +1474,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:20:27Z"
+  "last_updated": "2026-12-07"
 }

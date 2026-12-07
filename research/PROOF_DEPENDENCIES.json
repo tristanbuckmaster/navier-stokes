@@ -1094,6 +1094,66 @@
           "unforced_finite_time_blowup"
         ]
       ]
+    },
+    {
+      "id": "DSS-momentum-tail-compatibility",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "divergence_free_degree_minus_three_endpoint",
+          "status": "merged_PR1377_NS-60-S1"
+        },
+        {
+          "id": "periodic_logradial_moment_obstruction",
+          "status": "open_PR1396_NS-70"
+        },
+        {
+          "id": "bounded_nonperiodic_radial_moment_criterion",
+          "status": "R1_NS-60-S2"
+        },
+        {
+          "id": "smooth_energy_class_derivative_counterexample",
+          "status": "R1_NS-60-S2_R2_structural_regression"
+        },
+        {
+          "id": "candidate_profile_radial_moment_control",
+          "status": "unproved"
+        },
+        {
+          "id": "core_transition_momentum_matching",
+          "status": "unproved"
+        },
+        {
+          "id": "actual_unforced_finite_time_blowup",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "divergence_free_degree_minus_three_endpoint",
+          "bounded_nonperiodic_radial_moment_criterion"
+        ],
+        [
+          "periodic_logradial_moment_obstruction",
+          "bounded_nonperiodic_radial_moment_criterion"
+        ],
+        [
+          "bounded_nonperiodic_radial_moment_criterion",
+          "candidate_profile_radial_moment_control"
+        ],
+        [
+          "smooth_energy_class_derivative_counterexample",
+          "candidate_profile_radial_moment_control"
+        ],
+        [
+          "candidate_profile_radial_moment_control",
+          "core_transition_momentum_matching"
+        ],
+        [
+          "core_transition_momentum_matching",
+          "actual_unforced_finite_time_blowup"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."
