@@ -60,16 +60,24 @@ In that case
 
 ### Proof
 
-First, finite kinetic energy controls a weighted radial-moment norm. By Cauchy–Schwarz on the sphere,
+First, finite kinetic energy controls a weighted radial-moment norm with a sharp angular constant. For every unit vector \(a\),
 \[
-|c_E(r)|^2\le4\pi\int_{S^2}|E(r\omega)|^2\,d\omega.
+|a\cdot c_E(r)|
+=\left|\int_{S^2}(a\cdot\omega)(E(r\omega)\cdot\omega)\,d\omega\right|
+\le\left(\frac{4\pi}{3}\right)^{1/2}
+\left(\int_{S^2}|E(r\omega)|^2\,d\omega\right)^{1/2},
 \]
-Since \(m(\log r)=r^3c_E(r)\), changing variables \(s=\log r\) gives
+because \(\int_{S^2}(a\cdot\omega)^2\,d\omega=4\pi/3\). Taking the supremum over unit \(a\) gives
+\[
+|c_E(r)|^2\le\frac{4\pi}{3}\int_{S^2}|E(r\omega)|^2\,d\omega.
+\]
+Since \(m(\log r)=r^3c_E(r)\), changing variables \(s=\log r\) gives the sharp weighted estimate
 \[
 \boxed{\int_{\log r_0}^{\infty}e^{-3s}|m(s)|^2\,ds
 =\int_{r_0}^{\infty}r^2|c_E(r)|^2\,dr
-\le4\pi\int_{|x|>r_0}|E(x)|^2\,dx<\infty.}
+\le\frac{4\pi}{3}\int_{|x|>r_0}|E(x)|^2\,dx<\infty.}
 \]
+The constant \(4\pi/3\) is sharp: equality holds for a radial field \(E(r\omega)=f(r)(a\cdot\omega)\omega\).
 
 Now suppose \(q(s)\to q_\infty\). The ODE \(m'-2m=q\) has the representation
 \[

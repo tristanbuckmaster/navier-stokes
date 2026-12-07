@@ -1502,7 +1502,7 @@
         "NS-60-S1",
         "NS-70"
       ],
-      "notes": "For smooth divergence-free E in the finite kinetic-energy class, define m(s)=r^3 c_E(r) and q=m\\u2032-2m. Proves the exact full-ball defect identity H_R=-q(log R)/2 and the finite-energy convergence criterion: H_R converges iff m converges and m\\u2032 tends to zero. The weighted radial-moment L2 bound excludes the e^(2s) homogeneous ODE mode when q converges, so pointwise boundedness of m is not an extra hypothesis. Gives a quantitative terminal-kernel bound and a smooth curl counterexample with m convergent but m\\u2032 oscillatory; also gives an energy-class example with unbounded m and divergent defect. 10 structural regression tests pass in normal, -O and -OO modes. This is a compatibility criterion only; no actual DSS profile tail or blow-up is established.",
+      "notes": "For smooth divergence-free E in the finite kinetic-energy class, define m(s)=r^3 c_E(r) and q=m\\u2032-2m. Proves the exact full-ball defect identity H_R=-q(log R)/2 and the finite-energy convergence criterion: H_R converges iff m converges and m\\u2032 tends to zero. The sharp angular constant 4pi/3 is attained by the radial witness; the weighted radial-moment L2 bound excludes the e^(2s) homogeneous ODE mode when q converges, so pointwise boundedness of m is not an extra hypothesis. Gives a quantitative terminal-kernel bound and a smooth curl counterexample with m convergent but m\\u2032 oscillatory; also gives an energy-class example with unbounded m and divergent defect. 11 structural regression tests pass in normal, -O and -OO modes. This is a compatibility criterion only; no actual DSS profile tail or blow-up is established.",
       "pr": 1417
     }
   ],

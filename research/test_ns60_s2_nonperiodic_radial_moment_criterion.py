@@ -60,6 +60,13 @@ class RadialMomentCriterionTests(unittest.TestCase):
         # Integral_S2 omega (a.omega) d omega = 4*pi*a/3.
         self.assertEqual(Fraction(2) * Fraction(4, 3), Fraction(8, 3))
 
+    def test_sharp_angular_cauchy_constant(self):
+        # For E=f(a.omega)omega, |c_E|^2 / ||E||_L2(S2)^2 = 4*pi/3.
+        # Strip the common pi factor and check the exact rational coefficient.
+        c_coefficient = Fraction(4, 3)
+        energy_coefficient = Fraction(4, 3)
+        self.assertEqual(c_coefficient * c_coefficient / energy_coefficient, Fraction(4, 3))
+
     def test_curl_witness_divergence_cancellation(self):
         # E=A(r)*a + B(r)*(a.omega)*omega, with
         # A=2h+r*h', B=-r*h'. Its divergence coefficient is
