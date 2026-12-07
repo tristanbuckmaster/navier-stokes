@@ -91,3 +91,9 @@
 
 - `DSS_RELATIVE_PERIODIC_QUANTITATIVE_CESARO_BOUND_20261207.md` gives a sharp finite-cycle transverse averaging bound in terms of the twist angle, retaining the invariant-axis and instantaneous defects explicitly.
 - `check_dss_relative_periodic_quantitative_cesaro.py` verifies the rational rotation projector and the exact Frobenius Cesàro bound for 1–100 periods. This is a conditional symmetry estimate, not a profile construction or blow-up proof.
+
+
+### 2026-12-07 NS-52 energy bound for the pressure quadrupole
+
+- `NS-52_ENERGY_BOUND_PRESSURE_QUADRUPOLE_20261207.md` proves the sharp PSD stress inequality `|3 omega^T S omega-tr(S)| <= 2 tr(S)=4E`. Combined with NS-51, the compact-stress leading pressure quadrupole is bounded by `E/(pi r^3)`. The coefficient is therefore uniform along energy-bounded trajectories wherever the multipole expansion is valid.
+- Regression: `python3 research/test_ns52_energy_bound_pressure_quadrupole.py -v`; four exact-rational tests pass. The bound does not control local pressure gradients or vortex stretching; the compact-support far-field remainder is not generalized to arbitrary positive-time solutions.
