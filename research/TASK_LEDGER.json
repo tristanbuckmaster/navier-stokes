@@ -1559,6 +1559,23 @@
       "notes": "Use the exact identity ||P F||_2 = ||curl F||_{dot H^-1} to replace the nonlocal Leray projection of F=partial_s b_tilde by a curl norm. A compactly supported H1 dual witness gives a rigorous positive lower bound from one interval-certified pairing. For the S28 leading term, the pressure-only case is equivalent to phase-independent curl of the rescaled Bogovskii corrector. This is a certificate method; actual profile/corrector data are not yet evaluated.",
       "pr": 1437,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1437"
+    },
+    {
+      "id": "NS-78",
+      "priority": "P1",
+      "title": "Reconcile laboratory-frame and co-rotating Floquet averages for rotation-twisted DSS momentum defects",
+      "status": "in_review",
+      "branch": "research/NS-78-floquet-average-gauge-equivalence-20261207",
+      "base_sha": "8d93ab80f84e7f6e58a0fe148fad51fd5e5651ea",
+      "evidence_level": "R1 exact conditional gauge identities",
+      "artifact": "research/NS-78_FLOQUET_AVERAGING_GAUGE_EQUIVALENCE_20261207.md",
+      "related_tasks": [
+        "NS-36"
+      ],
+      "notes": "Derives the unweighted laboratory endpoint defect (Q-I)F(0)/P and the weighted co-rotating generator term Omega*Ftilde_bar from two distinct averages of the full projected equation. Shows they must not be substituted or double-counted; all nonlinear and pressure coefficients transform with the velocity coefficient. Conditional mode identity only; no DSS profile or blow-up theorem.",
+      "pr": 1444,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1444",
+      "validation": "Task ledger JSON parses; git diff --check passes; manual exact derivation verifies the unweighted and weighted period identities separately. No numerical or PDE profile computation was run."
     }
   ],
   "evidence_levels": [
@@ -1570,5 +1587,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:50:16Z"
+  "last_updated": "2026-12-07T03:59:00Z"
 }
