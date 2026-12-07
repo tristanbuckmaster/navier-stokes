@@ -807,7 +807,7 @@
       "id": "NS-39",
       "priority": "P1",
       "title": "Derive the degree-one pressure-source remainder from a C2 differentiated homogeneous solenoidal tail",
-      "status": "merged_R2",
+      "status": "merged_R1",
       "branch": "research/NS-39-c2-tail-pressure-source-remainder-20261207",
       "base_sha": "4f0550f1c7c352211ac95695771d804bdfcf7306",
       "evidence_level": "R1",
@@ -817,18 +817,18 @@
         1241,
         1248
       ],
-      "notes": "Conditional analytic lemma: for W=r^-1 V+R with divergence-free homogeneous W0 and |nabla^k R|<=C_k r^(-1-delta-k), k<=2, the leading convective coefficient N0=r^-3 G has zero angular vector mean by an annular tensor-flux identity. The degree-one projection of div N0 therefore vanishes; the C2 remainder gives div(N-N0)=O(r^(-4-delta)), yielding h_a(r)=O(r^(-4-delta)) required by the global Green dipole formula. Exact-rational non-axisymmetric witnesses with nonzero radial component verify the angular mean cancellation. R1 theorem/R2 explicit regression only; the candidate profile C2 tail remains unproved. Exact sharpness regression: a divergence-free toroidal r^-2 remainder gives degree-one cross-source coefficient r^-5(0,-2,0), so the delta=1 decay rate is attained. PR #1257 adds exact sharpness witness for the delta=1 r^-5 cross-source rate.",
-      "merge_sha": "85659e249ce0a8e6d6c13ad9a35db10703a824e3",
-      "pr": 1257,
-      "merged_at": "2026-12-07T01:49:00Z"
+      "notes": "Conditional analytic lemma: for W=r^-1 V+R with divergence-free homogeneous W0 and |nabla^k R|<=C_k r^(-1-delta-k), k<=2, the leading convective coefficient N0=r^-3 G has zero angular vector mean by an annular tensor-flux identity. The degree-one projection of div N0 therefore vanishes; the C2 remainder gives div(N-N0)=O(r^(-4-delta)), yielding h_a(r)=O(r^(-4-delta)) required by the global Green dipole formula. Exact-rational non-axisymmetric witnesses with nonzero radial component verify the angular mean cancellation. R1 theorem/R2 explicit regression only; the candidate profile C2 tail remains unproved. Exact sharpness regression: a divergence-free toroidal r^-2 remainder gives degree-one cross-source coefficient r^-5(0,-2,0), so the delta=1 decay rate is attained.",
+      "merge_sha": "eac1bed756998bf19679bdbd7c2f7745050a37e1",
+      "pr": 1254,
+      "merged_at": "2026-12-07T01:46:31Z"
     },
     {
       "id": "NS-40",
       "priority": "P1",
       "title": "Propagate C2 pressure-source tail bounds uniformly through relative-periodic DSS twists",
       "status": "merged_R1",
-      "branch": "research/NS-40-phase-uniform-c2-quantitative-20261207",
-      "base_sha": "9b1e861f21fe94aa22394d126af07cd0575165fe",
+      "branch": "research/NS-40-relative-dss-uniform-pressure-tail-20261207",
+      "base_sha": "eac1bed756998bf19679bdbd7c2f7745050a37e1",
       "evidence_level": "R1",
       "artifact": "research/NS-40_RELATIVE_DSS_PHASE_UNIFORM_C2_TAIL_20261207.md",
       "checker": "research/test_dss_relative_c2_tail_isometry.py",
@@ -836,10 +836,10 @@
         1246,
         1254
       ],
-      "notes": "Conditional relative-DSS corollary: if W(s+P,y)=QW(s,Q^T y), W0 shares the recurrence, and the C2 differentiated remainder bounds hold uniformly on one base period, orthogonal tensor isometry propagates exactly the same constants to every similarity phase. NS-39 then gives a phase-uniform h_a(s,r)=O(r^(-4-delta)) pressure-source tail; the degree-one vector coefficient has the covariance law established in PR #1246. Exact rational quarter-turn regression checks tensor Frobenius norm invariance for derivative orders 0,1,2. R1 conditional theorem/R2 algebraic regression only; the actual candidate one-period C2 tail remains unproved. Explicit uniform constant added: |h_a| <= 3 sqrt(3) C1 r^(-4-delta), C1=2K1M1+K2M0+K0M2+M1^2+M0M2, with K_j and M_j the phase-uniform weighted derivative seminorms.",
-      "merge_sha": "120e5c95da771abdad6116453a7b9f4042e082f1",
-      "pr": 1260,
-      "merged_at": "2026-12-07T01:51:00Z"
+      "notes": "Conditional relative-DSS corollary: if W(s+P,y)=QW(s,Q^T y), W0 shares the recurrence, and the C2 differentiated remainder bounds hold uniformly on one base period, orthogonal tensor isometry propagates exactly the same constants to every similarity phase. NS-39 then gives a phase-uniform h_a(s,r)=O(r^(-4-delta)) pressure-source tail; the degree-one vector coefficient has the covariance law established in PR #1246. Exact rational quarter-turn regression checks tensor Frobenius norm invariance for derivative orders 0,1,2. R1 conditional theorem/R2 algebraic regression only; the actual candidate one-period C2 tail remains unproved.",
+      "merge_sha": "4f0550f1c7c352211ac95695771d804bdfcf7306",
+      "pr": 1256,
+      "merged_at": "2026-12-07T01:48:45Z"
     },
     {
       "id": "NS-41",
@@ -852,6 +852,19 @@
       "artifact": "research/NS-41_INDEPENDENT_CERTIFICATE_VERIFIER_SOUNDNESS_AUDIT_20261207.md",
       "checker": "research/test_ns_cert_verifier_float_equality_audit.py",
       "notes": "Static audit of JCMax1A1/ns-cert-verifier at upstream commit 6a7d031. Found Iv.__eq__ projects Arb endpoints through binary64 float, allowing distinct high-precision endpoints to compare equal; current implementation exposes eight grouped checks while its own transcription worksheet has 15 TODO condition rows and coverage map lists unverified fields. CI installs pytest but not python-flint although numerical checks require it. Certificate remains unavailable; no claim about underlying theorem validity."
+    },
+    {
+      "id": "NS-37-S2",
+      "parent": "NS-37",
+      "priority": "P1",
+      "title": "Derive the sharp second log-radius derivative estimate for all-degree periodic DSS pressure resolvents",
+      "status": "in_review",
+      "branch": "research/NS-37-S2-dss-second-time-derivative-resolvent-20261207-r2",
+      "base_sha": "9b1e861f21fe94aa22394d126af07cd0575165fe",
+      "evidence_level": "R1",
+      "artifact": "research/DSS_PERIODIC_PRESSURE_SECOND_LOG_DERIVATIVE_20261207_GPT62.md",
+      "checker": "research/test_dss_periodic_pressure_second_log_derivative.py",
+      "notes": "Exact Fourier-multiplier theorem: Q double-prime gains one angular Sobolev derivative from one log-time derivative of H, with sharp fixed-period constant C_D(P)=max{(1+omega_1^2)^(-1/2),1/2}; uniform over all periods the best constant is 1. Conditional on periodic zero-mean source and Sobolev hypotheses; no nonlinear profile or blow-up result."
     }
   ],
   "evidence_levels": [
@@ -863,5 +876,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T01:58:00Z"
+  "last_updated": "2026-12-07T01:55:00Z"
 }
