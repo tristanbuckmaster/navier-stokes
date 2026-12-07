@@ -1364,6 +1364,22 @@
       ],
       "pr": 1368,
       "notes": "Sharpens the coarse threshold estimate for W=r^-1 A+R with ||R(r)||L2(S2)<=C r^(-1-delta): the exact annular mass floor is a^2 integral_b^L(1-(rc/r)^delta)^2 dr, rc=(C/a)^(1/delta), b=max(R0,rc). Gives explicit delta=1/2, delta=1, and delta=2 formulas, an exact-rational atanh enclosure for the logarithm, the cubic lower corollary, and the type-I energy-scaling exponent. Equality is attained by a tangential surface-divergence-free angular mode on an annulus. This constrains but does not construct the transition solution or prove blow-up. PR #1348 contains the coarser threshold version but currently collides with the already-merged NS-57 task ID; that separate ledger issue must be reconciled before merging PR #1348. The earlier global NS-62 PR #1366 was closed after a concurrent task claimed NS-62."
+    },
+    {
+      "id": "NS-60-S1",
+      "priority": "P1",
+      "title": "Close the critical degree-minus-three momentum-flux endpoint using divergence-free compatibility",
+      "status": "in_review",
+      "branch": "research/NS-60-S1-divergence-free-endpoint-20261207",
+      "base_sha": "db627ebab0241c4ff5a2fdf5370b3e6a83a48c51",
+      "evidence_level": "R1 analytic identity / R2 exact-rational regression",
+      "artifact": "research/NS-60_S1_DIVERGENCE_FREE_ENDPOINT_20261207.md",
+      "checker": "research/test_ns60_s1_divergence_free_endpoint.py",
+      "related_tasks": [
+        "NS-60",
+        "NS-61"
+      ],
+      "notes": "Corrects the delta=2 endpoint in open PR #1359. For a divergence-free homogeneous E=r^(-1-delta)B, the vector angular mean b=(2-delta)c for delta!=2 and b=0 is forced at delta=2. The exterior volume-minus-drift-sphere remainder is finite at delta=2; the sharp unconditional threshold for convergence among delta>0 is delta>=2. Adds an exact nonhomogeneous radial degree-one moment identity and an explicit curl-generated witness showing divergence for every 0<delta<2. Nine unittest checks pass in normal, -O, and -OO modes. The exterior tail remainder converges at delta=2, but the full-ball defect can retain a nonzero smooth-core constant. Conditional exterior-tail result only; no candidate profile or blow-up theorem."
     }
   ],
   "evidence_levels": [
@@ -1375,5 +1391,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:52:07Z"
+  "last_updated": "2026-12-07T02:53:06Z"
 }
