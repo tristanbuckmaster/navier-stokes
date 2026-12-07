@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from signed_picone_global import minimize_global_source_budget
 from signed_picone_joint_budget import (
@@ -133,6 +134,64 @@ class JointBudgetTests(unittest.TestCase):
                                      [budget([7, 14], 21)], [F(3, 7)])
         self.assertEqual(a.lower_bound, b.lower_bound)
         self.assertEqual(a.effective_prices, b.effective_prices)
+
+    def test_zero_dual_rows_preserve_exact_receipt(self):
+        lower, upper, masses = [1, 0], [3, 4], [F(-1, 2), F(1, 2)]
+        active = [budget([1, 1], 1)]
+        negative = [F(1, 4), F(1, 4)]
+        reference = check_joint_source_bound(
+            lower, upper, masses, active, [4], negative).as_dict()
+        rows = active + [budget([2, 2], 2), budget([0, 0], 0)]
+        actual = check_joint_source_bound(
+            lower, upper, masses, rows, [4, 0, 0], negative).as_dict()
+        reference["dual_multipliers"] = ["4", "0", "0"]
+        self.assertEqual(actual, reference)
+        self.assertEqual(actual["weighted_source_lower_bound"], "-4")
+        self.assertEqual(actual["feasible_primal_value"], "-7/4")
+        self.assertEqual(actual["primal_dual_gap"], "9/4")
+        # All-zero multipliers remain valid when every weight is constant.
+        constant = check_joint_source_bound(
+            [2], [2], [-3], [budget([1], 3)], [0], [3])
+        self.assertEqual(constant.lower_bound, -6)
+        self.assertEqual(constant.effective_prices, (F(0),))
+        self.assertEqual(constant.primal_dual_gap, 0)
+
+    def test_malformed_zero_dual_rows_are_still_rejected(self):
+        malformed = (
+            {"weights": [[0, 1], [0, 2]], "upper": 1},
+            {"weights": [[True, 1]], "upper": 1},
+            {"weights": [[1, 1]], "upper": 1},
+            {"weights": [[0, 0]], "upper": 1},
+            {"weights": [[0, -1]], "upper": 1},
+            {"weights": [[0, 1.0]], "upper": 1},
+            {"weights": [[0, 1]], "upper": -1},
+            {"weights": "not a sparse list", "upper": 1},
+            {"weights": [[0, 1]], "upper": 1, "extra": 0},
+        )
+        for row in malformed:
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                check_joint_source_bound(
+                    [0], [1], [0], [budget([1], 1), row], [1, 0])
+        # Inactive rows also count against the total sparse-input limit.
+        with patch("signed_picone_joint_budget.MAX_NONZEROS", 1):
+            with self.assertRaisesRegex(ValueError, "sparse budget entries"):
+                check_joint_source_bound(
+                    [0], [1], [0], [budget([1], 1), budget([1], 1)], [1, 0])
+
+    def test_zero_dual_row_still_restricts_primal_allocation(self):
+        rows = [budget([1, 1], 1), budget([1, 0], 0)]
+        with self.assertRaisesRegex(ValueError, "violates a joint budget"):
+            check_joint_source_bound(
+                [1, 0], [3, 4], [F(-1, 2), F(1, 2)], rows, [4, 0],
+                [F(1, 4), F(1, 4)])
+
+    def test_tiny_nonzero_dual_multiplier_retains_its_contribution(self):
+        scale = 2**80
+        result = check_joint_source_bound(
+            [0], [1], [0], [budget([scale], scale)], [F(1, scale)], [1])
+        self.assertEqual(result.effective_prices, (F(1),))
+        self.assertEqual(result.lower_bound, -1)
+        self.assertEqual(result.primal_dual_gap, 0)
 
     def test_time_stretch_does_not_rescale_integrated_masses(self):
         p, c = example()
