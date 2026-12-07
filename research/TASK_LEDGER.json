@@ -780,10 +780,27 @@
       "branch": "research/NS-28-projected-coarea-momentum-flux-20261207",
       "base_sha": "ef90703bc4503fff1ebfbc3ca3b57fa764e6cdf3",
       "parent_task": "NS-07",
-      "related_prs": [1219],
+      "related_prs": [
+        1219
+      ],
       "evidence_level": "R1",
       "artifact": "research/DSS_PROJECTED_COAREA_L1_MOMENTUM_FLUX_CRITERION_20261207.md",
       "notes": "R1 conditional analytic lemma: replaces full-vector L1 tail by weighted radial L1 of the spherical vector mean m(r)=int_S2 Z(r omega)domega. Proves a sequence R_k^3|m(R_k)|->0, identifies any full limiting ball flux with the finite projected moment M_infinity, and gives a divergence-free toroidal counterexample showing strict weakening. Remaining gates: derive projected integrability and M_infinity=0 from the actual profile equation/symmetries and establish the full stress-flux limit. No profile existence or blow-up theorem."
+    },
+    {
+      "id": "NS-38",
+      "priority": "P1",
+      "title": "Independently audit the global DSS pressure dipole identity on non-axisymmetric solenoidal polynomial tails",
+      "status": "in_review",
+      "branch": "research/NS-38-nonaxisymmetric-global-dipole-audit-20261207",
+      "base_sha": "4b03a940fa8cd4dac9e1df35e7e30f9ee7763eb9",
+      "evidence_level": "R2",
+      "artifact": "research/NS-38_NONAXISYMMETRIC_GLOBAL_PRESSURE_DIPOLE_AUDIT_20261207.md",
+      "checker": "research/test_dss_global_pressure_dipole_nonaxisymmetric.py",
+      "related_prs": [
+        1241
+      ],
+      "notes": "Independent exact-rational non-axisymmetric regression of the conditional degree-one global pressure-dipole formula in PR #1241. Uses phi=xy, psi=xz, A=6phi, B=grad_S phi + omega cross grad_S psi, V=A omega+B. Verifies solenoidal homogeneous tail, vector flux and quadratic dipole expressions componentwise, obtaining b=(-4/5,0,0), c=(6/5,0,0), d=(-2/3,0,0); coordinate-permuted witnesses also pass. R2 for this explicit polynomial identity only. Does not establish the actual profile tail/source hypotheses, global core matching, certificate values, or blow-up."
     }
   ],
   "evidence_levels": [
@@ -795,5 +812,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T20:30:42Z"
+  "last_updated": "2026-12-07T01:45:00Z"
 }
