@@ -7,5 +7,6 @@
 - [Interface audit status](INTERFACE_JUMP_AUDIT_STATUS.md) — corrected conditional conclusion.
 - [Independent verifier audit](INDEPENDENT_VERIFIER_AUDIT.md) — static audit of the proposed external certificate verifier.
 - [Floquet transverse-tail obstruction](DSS_FLOQUET_TRANSVERSE_TAIL_OBSTRUCTION_20261207_GPT62.md) — exact conditional cubic-tail necessity from the Floquet-corrected momentum defect.
+- [DSS expanding-domain pressure matching](DSS_EXPANDING_SIMILARITY_PRESSURE_MATCHING_20261207.md) — exact weighted pressure-monopole mismatch bound and the sharp physical-reach threshold.
 
 Research notes are evidence-led. They do not replace the source paper, formal code, numerical certificate, or an independent mathematical review.
