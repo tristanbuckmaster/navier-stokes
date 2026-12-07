@@ -290,3 +290,5 @@ For det(Q)=-1, factor Q=-R with R in SO(3) and choose exp(PA)=R. The co-rotating
 ## 2026-12-07 — NS-104 unified parity-aware Floquet identity
 
 For any orthogonal DSS monodromy Q in O(3), let delta=det(Q) and R=delta Q in SO(3). A real skew logarithm A of R yields co-rotating degree-one coefficients with Floquet parity delta. The single one-period average has endpoint correction `2(1-delta) f_tilde(0)/P`, recovering the proper-rotation NS-78 formula and the corrected improper NS-103 formula in one statement. Exact-rational regressions check both parity cases; no candidate profile or blow-up result is claimed. See `research/NS-104_UNIFIED_PARITY_AWARE_FLOQUET_AVERAGE_20261207.md`.
+
+- `research/NS-105_FLOQUET_INVERSE_DOMAIN_OBSTRUCTION_20261207.md` gives an explicit diagonal-unitary counterexample showing that L2 forcing and uniform derivative smoothing do not imply an L2 inverse when Floquet eigenphases accumulate at zero; `research/test_ns105_floquet_inverse_domain_obstruction.py` checks exact-rational finite truncations. This is an abstract receiver-domain obstruction, not a Navier–Stokes profile or blow-up result.
