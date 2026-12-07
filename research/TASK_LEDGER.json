@@ -1660,6 +1660,25 @@
       "validation": "5 exact-rational checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check passes.",
       "merge_sha": "727f44564202fa95e8727296985bfcf796372b85",
       "merged_at": "2026-12-07T04:19:48Z"
+    },
+    {
+      "id": "NS-13-S2",
+      "title": "Certify Arb endpoint ordering, exact interval equality, and strict zero exclusion",
+      "priority": "P0",
+      "status": "in_progress",
+      "base_sha": "46d9228346a602ae710140950bcc5fce87e4e619",
+      "branch": "research/NS-13-S2-arb-endpoint-order-zero-20261207",
+      "artifact": "research/NS-13-S2_ARB_ENDPOINT_ORDER_ZERO_EXCLUSION_20261207.md",
+      "checker": "research/test_exact_rational_interval.py",
+      "evidence_level": "R1 interval-semantics lemma; R2 exact-rational fake-Arb regression",
+      "related_tasks": [
+        "NS-13",
+        "NS-13-S1",
+        "NS-41",
+        "NS-02"
+      ],
+      "notes": "Adds a universal endpoint-order precondition, strict interval zero-exclusion, and exact singleton endpoint-pair equality to the exact-rational reference adapter. This does not patch the external verifier or replay the missing Appendix B certificate. Real python-flint differential tests remain pending.",
+      "validation": "39 tests pass in direct and unittest module modes, each in normal, -O, and -OO; py_compile, TASK_LEDGER/PROOF_DEPENDENCIES JSON parsing, and git diff --check pass. Fake-Arb reference only; python-flint unavailable."
     }
   ],
   "evidence_levels": [
@@ -1671,5 +1690,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:20:00Z"
+  "last_updated": "2026-12-07T04:23:32Z"
 }

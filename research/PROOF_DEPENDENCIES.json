@@ -38,6 +38,10 @@
         {
           "id": "plane_join_coefficient_jet_criterion",
           "status": "R1_exact_rational_common_refinement_checker; actual_certificate_mapping_unavailable"
+        },
+        {
+          "id": "arb_endpoint_order_zero_exclusion",
+          "status": "in_progress_NS-13-S2_exact_rational_reference_only"
         }
       ],
       "edges": [
@@ -68,6 +72,10 @@
         [
           "plane_join_coefficient_jet_criterion",
           "appendix_B_predicate_coverage"
+        ],
+        [
+          "arb_endpoint_order_zero_exclusion",
+          "interval_verifier_soundness"
         ]
       ]
     },
