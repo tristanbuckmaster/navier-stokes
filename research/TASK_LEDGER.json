@@ -731,6 +731,63 @@
       "notes": "Sharp radial Lp criterion for two-sided r^-alpha(log r)^-beta tails: at p alpha=3, integrability iff p beta>1. No logarithmic correction makes a nonzero r^-1 tail finite-energy in L2, while beta>1/3 can make it strong-L3; the L2 borderline r^-3/2 requires beta>1/2. Five exact/algebraic regression tests pass. Conditional asymptotic lemma only; it does not construct a PDE profile or close time-dependent solenoidal gluing."
     },
     {
+      "id": "NS-11-S1",
+      "priority": "P1",
+      "title": "Derive sharp mass-second-moment lower bound for the Q5 p=365 normalizer",
+      "status": "PR_OPEN",
+      "branch": "research/NS-11-S1-q5-sharp-mass-moment-20261207",
+      "base_sha": "8c18a710aa3d06d2c591f43331341d8b9ed475ff",
+      "pr": 1174,
+      "evidence": "R1",
+      "notes": "Sharp global convex KKT minimizer for integral f^p at fixed nonnegative mass and second moment; p=365,n=5 coefficient and exact-rational structural checker added. Normal, -O, -OO checks pass. General inequality only: canonical Q5 initial/source hashes and observer selection remain unpinned; same-trajectory Q, peak, relative-Fisher, pressure, and Picone closure are open.",
+      "head_sha": "519bfdb8ff6281cca4275eadd2cdc68a80dcb757",
+      "submitted_math_sha": "8e60b4c6e2d7db6b9d3d17ea5a5fe3f523af0cc7",
+      "reviewed_head_sha": "d851cfecd7fdf202b556e7946d0f5fe330729429",
+      "reconciled_main_sha": "8c18a710aa3d06d2c591f43331341d8b9ed475ff"
+    },
+    {
+      "id": "NS-05-S2",
+      "parent_task": "NS-05",
+      "priority": "P1",
+      "title": "Independently certify an exact polynomial Rayleigh upper bound for the D19 constrained Neumann gap",
+      "status": "in_review",
+      "branch": "research/NS-05-S2-d19-neumann-variational-bound-20261207-v2",
+      "base_sha": "360f4f1cd42dedf2db79d9d53e7be8ac4ff1d400",
+      "notes": "Master-chat claim. Builds F_0,...,F_4 from their divergence-free D19-equivariant definitions, derives exact unit-ball Gram matrices from rational monomial moments, and verifies an exact degree-nine Rayleigh quotient < 4.452670068. R2 finite-dimensional certificate only; no DSS profile or blow-up theorem. Published as PR #1191 at head 439fe82da7a7178f575dd83468e6b109fc7a53fc; exact-rational checker and JSON/diff checks pass. PR remains open pending merge review.",
+      "pr": 1191
+    },
+    {
+      "id": "NS-32",
+      "priority": "P1",
+      "title": "Derive exact scalar mean-pressure and log-periodic pressure-source identity for DSS tails",
+      "status": "in_review",
+      "branch": "research/NS-32-logperiodic-mean-pressure-source-20261207",
+      "base_sha": "5e993e165e06bdf216da45c887b1d541851df8ea",
+      "evidence_level": "R1",
+      "artifact": "research/NS32_LOGPERIODIC_MEAN_PRESSURE_SOURCE_IDENTITY_20261207.md",
+      "checker": "research/check_ns32_logperiodic_mean_pressure_source_20261207.py",
+      "pr": 1189,
+      "submitted_math_sha": "0ee876ca15e41cc1fa896d93901b4b0dab77d8ea",
+      "branch_update_commit": "bc5affbe8b3f880be6796879d9c61b16f5c8bd10",
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1189",
+      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2\u222bQ=-\u222b|A_t|\u00b2 and \u222bg=\u222b|A_t|\u00b2. This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
+    },
+    {
+      "id": "NS-28",
+      "priority": "P1",
+      "title": "Derive projected coarea criterion for the DSS momentum-flux detector",
+      "status": "in_progress",
+      "branch": "research/NS-28-projected-coarea-momentum-flux-20261207",
+      "base_sha": "ef90703bc4503fff1ebfbc3ca3b57fa764e6cdf3",
+      "parent_task": "NS-07",
+      "related_prs": [
+        1219
+      ],
+      "evidence_level": "R1",
+      "artifact": "research/DSS_PROJECTED_COAREA_L1_MOMENTUM_FLUX_CRITERION_20261207.md",
+      "notes": "R1 conditional analytic lemma: replaces full-vector L1 tail by weighted radial L1 of the spherical vector mean m(r)=int_S2 Z(r omega)domega. Proves a sequence R_k^3|m(R_k)|->0, identifies any full limiting ball flux with the finite projected moment M_infinity, and gives a divergence-free toroidal counterexample showing strict weakening. Remaining gates: derive projected integrability and M_infinity=0 from the actual profile equation/symmetries and establish the full stress-flux limit. No profile existence or blow-up theorem."
+    },
+    {
       "id": "NS-37",
       "priority": "P1",
       "title": "Strengthen Hodge residual control with a Hilbert-space pairing lemma and periodic mean qualification",

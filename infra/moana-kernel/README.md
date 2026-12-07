@@ -110,3 +110,18 @@ Private VPC peering and transit gateway avoid public-network fallback when corre
 ## 2026-12-06 live fleet recheck
 
 See `FLEET_RECHECK_20261206T1020Z.md` for the latest observed four-X24/X48 resource and admission status. The decision is HOLD: two X24 root filesystems are effectively full, one has severe I/O pressure and D-state processes, another has high CPU pressure, and authenticated Moana identities/private-route attestations are absent. This is an observation record, not a dispatch authorization.
+
+
+## Domain plugin registry (2026-12-07)
+
+`domain_plugins.py` validates a versioned, architecture-aware plugin registry for three research domains: Navier–Stokes, mathematics, and physics. The example manifest deliberately enables only `navier-stokes`; mathematics and physics are registered but gated until an independently recorded primary-objective completion decision. This prevents future extensibility from diverting compute before the unforced blow-up objective is resolved.
+
+The registry is metadata-only. It does not load native code or dispatch work. A plugin may be marked `verified` only when it has a versioned C-compatible ABI, a target matching the host architecture, a content hash, an opaque signature reference, an OS/container sandbox profile, and both self-test and differential-test receipts. A SHA-256 hash is integrity metadata, not a signature. Native execution remains blocked until a trusted signature verifier and sandbox launcher are integrated. Plugin swaps are permitted only at task boundaries; hot-patching a running process or kernel memory is prohibited.
+
+On the observed Graviton/ARM64 research hosts, the target architecture is `aarch64`. Python remains the exploration/orchestration layer; Zig modules must expose the versioned C ABI and pass the same differential regression corpus before they are eligible. The current accessible host has no Zig compiler installed and sustained I/O pressure is above the coordinator gate, so no toolchain installation, compilation, or native plugin execution was attempted.
+
+Validate the example registry with:
+
+    PYTHONPATH=infra/moana-kernel python3 -B -m unittest discover -s infra/moana-kernel -p 'test_*.py' -v
+
+The registry tests include duplicate IDs, path traversal, ABI mismatch, architecture mismatch, missing signature/sandbox attestations, and attempts to enable mathematics/physics before the primary objective is complete.
