@@ -226,15 +226,68 @@ def arb_ball_to_interval(ball):
 
 
 
+def _arb_ordered_endpoint_bounds(lower_endpoint_ball, upper_endpoint_ball):
+    """Return endpoint enclosures only when every represented interval is ordered."""
+    lower = arb_ball_to_interval(lower_endpoint_ball)
+    upper = arb_ball_to_interval(upper_endpoint_ball)
+    # Every possible lower endpoint must be <= every possible upper endpoint.
+    # Overlapping endpoint balls cannot certify this ordering and fail closed.
+    if lower.hi > upper.lo:
+        raise ValueError(
+            "cannot certify lower endpoint <= upper endpoint for all Arb values"
+        )
+    return lower, upper
+
+
 def arb_endpoint_interval_to_rational(lower_endpoint_ball, upper_endpoint_ball):
-    """Enclose a custom [lo, hi] whose endpoints are themselves Arb balls."""
-    lo = arb_ball_to_interval(lower_endpoint_ball).lo
-    hi = arb_ball_to_interval(upper_endpoint_ball).hi
-    return RationalInterval(lo, hi)
+    """Return the exact rational hull of all intervals represented by two Arb balls.
+
+    If L=[l-,l+] encloses the lower endpoint and U=[u-,u+] encloses the
+    upper endpoint, require l+ <= u-. The returned [l-,u+] then contains
+    every point in every admissible interval [l,u].
+    """
+    lower, upper = _arb_ordered_endpoint_bounds(
+        lower_endpoint_ball, upper_endpoint_ball
+    )
+    return RationalInterval(lower.lo, upper.hi)
+
+
+def arb_interval_certifiably_nonzero(lower_endpoint_ball, upper_endpoint_ball):
+    """Prove that every value in every represented interval is strictly nonzero."""
+    interval = arb_endpoint_interval_to_rational(
+        lower_endpoint_ball, upper_endpoint_ball
+    )
+    return interval.is_positive or interval.is_negative
+
+
+def arb_intervals_have_equal_exact_endpoints(
+    a_lower_endpoint_ball,
+    a_upper_endpoint_ball,
+    b_lower_endpoint_ball,
+    b_upper_endpoint_ball,
+):
+    """Compare two interval endpoint pairs only when all four Arb balls are exact.
+
+    Identical or overlapping non-point enclosures do not prove equality of the
+    represented real endpoints. Such cases return False rather than treating
+    equality of enclosures as equality of the enclosed values.
+    """
+    a_lower, a_upper = _arb_ordered_endpoint_bounds(
+        a_lower_endpoint_ball, a_upper_endpoint_ball
+    )
+    b_lower, b_upper = _arb_ordered_endpoint_bounds(
+        b_lower_endpoint_ball, b_upper_endpoint_ball
+    )
+    if not all(
+        endpoint.is_singleton
+        for endpoint in (a_lower, a_upper, b_lower, b_upper)
+    ):
+        return False
+    return a_lower.lo == b_lower.lo and a_upper.lo == b_upper.lo
 
 
 def arb_interval_product_hull(a_lo_ball, a_hi_ball, b_lo_ball, b_hi_ball):
-    """Rigorous exact-rational hull for products of two Arb-endpoint intervals."""
+    """Rigorous exact-rational hull for products of two ordered Arb-endpoint intervals."""
     a = arb_endpoint_interval_to_rational(a_lo_ball, a_hi_ball)
     b = arb_endpoint_interval_to_rational(b_lo_ball, b_hi_ball)
     return a * b

@@ -217,3 +217,11 @@ X48 is the coordinator. The four connected X24 hosts were inspected read-only. A
 - Fleet: X48 used for small single-core analytic tests only. No X24 dispatch or cross-host transfer: the connected inventory still does not authenticate the four pinned worker identities/roles. No subagent was spawned because no actual delegation tool is exposed; Moana/Kūkülü live admission remains fail-closed.
 
 - PR #1449 opened against current main for NS-13-S1; exact reviewed head at creation: `12c12e91500e4ff1279886d6a75a09d32731556e`. The branch was synchronized with main `ff3839d9591b6266e43d6e86e0d63a87de94eb2d` without force-pushing. Merge remains pending exact-head gate/checks.
+
+## 2026-12-07 — NS-13-S2 Arb endpoint-order and zero-exclusion hardening
+
+- Base: `46d9228346a602ae710140950bcc5fce87e4e619`; isolated branch: `research/NS-13-S2-arb-endpoint-order-zero-20261207`.
+- Added a fail-closed universal endpoint-order check for Arb balls: for lower-endpoint enclosure `L=[l_-,l_+]` and upper-endpoint enclosure `U=[u_-,u_+]`, require `l_+ <= u_-`. The returned exact rational hull is `[l_-,u_+]`.
+- Added strict zero exclusion (the complete hull must lie strictly above or below zero) and exact endpoint-pair equality that returns true only when all four Arb endpoint balls are singleton exact values. Identical non-point enclosures do not establish equality.
+- Added deterministic exact-dyadic fake-Arb regressions, including touching/overlapping endpoint enclosures, zero-containing intervals, uncertain but positive intervals, and the binary64 collision at (1+2^{-100}).
+- Validation: 39 tests pass in normal, `-O`, and `-OO` modes; byte-compilation, JSON parsing and `git diff --check` pass. python-flint is not installed on X48, so no live Arb differential test is claimed. This reference-kernel work does not patch the external verifier, replay the missing Appendix B certificate, or establish a Navier–Stokes profile or blow-up.

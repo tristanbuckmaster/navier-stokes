@@ -449,5 +449,73 @@ class RationalBallTests(unittest.TestCase):
                     self.assertLessEqual(dyadic_significand_bits(endpoint), precision)
 
 
+class ArbEndpointPredicateTests(unittest.TestCase):
+    @staticmethod
+    def point(mantissa, exponent=0):
+        endpoint = FakeArbEndpoint(mantissa, exponent)
+        return FakeArbBall(endpoint, endpoint)
+
+    @staticmethod
+    def bounds(lo_mantissa, lo_exponent, hi_mantissa, hi_exponent):
+        return FakeArbBall(
+            FakeArbEndpoint(lo_mantissa, lo_exponent),
+            FakeArbEndpoint(hi_mantissa, hi_exponent),
+        )
+
+    def test_endpoint_hull_requires_universal_order(self):
+        from exact_rational_interval import arb_endpoint_interval_to_rational
+
+        lower = self.bounds(0, 0, 1, 0)       # [0, 1]
+        touching_upper = self.bounds(1, 0, 2, 0)  # [1, 2]
+        result = arb_endpoint_interval_to_rational(lower, touching_upper)
+        self.assertTrue(result.same_enclosure(RationalInterval(0, 2)))
+
+        overlapping_upper = self.bounds(1, -1, 2, 0)  # [1/2, 2]
+        with self.assertRaises(ValueError):
+            arb_endpoint_interval_to_rational(lower, overlapping_upper)
+
+    def test_nonzero_predicate_requires_strict_separation_from_zero(self):
+        from exact_rational_interval import arb_interval_certifiably_nonzero
+
+        point = self.point
+        self.assertTrue(arb_interval_certifiably_nonzero(point(1), point(2)))
+        self.assertTrue(arb_interval_certifiably_nonzero(point(-2), point(-1)))
+        self.assertFalse(arb_interval_certifiably_nonzero(point(-1), point(1)))
+        self.assertFalse(arb_interval_certifiably_nonzero(point(0), point(1)))
+        self.assertFalse(arb_interval_certifiably_nonzero(point(-1), point(0)))
+
+    def test_uncertain_but_strictly_positive_interval_is_certified_nonzero(self):
+        from exact_rational_interval import arb_interval_certifiably_nonzero
+
+        lower = self.bounds(1, 0, 3, -1)  # lower endpoint lies in [1, 3/2]
+        upper = self.bounds(2, 0, 3, 0)   # upper endpoint lies in [2, 3]
+        self.assertTrue(arb_interval_certifiably_nonzero(lower, upper))
+
+    def test_exact_endpoint_equality_preserves_sub_binary64_difference(self):
+        from exact_rational_interval import arb_intervals_have_equal_exact_endpoints
+
+        point = self.point
+        one = point(1)
+        two = point(2)
+        near_one = point((1 << 100) + 1, -100)
+        self.assertEqual(
+            float(Fraction(1)),
+            float(Fraction((1 << 100) + 1, 1 << 100)),
+        )
+        self.assertTrue(arb_intervals_have_equal_exact_endpoints(one, two, one, two))
+        self.assertFalse(
+            arb_intervals_have_equal_exact_endpoints(one, two, near_one, two)
+        )
+
+    def test_uncertain_endpoint_enclosures_do_not_prove_exact_equality(self):
+        from exact_rational_interval import arb_intervals_have_equal_exact_endpoints
+
+        uncertain_lower = self.bounds(1, 0, (1 << 100) + 1, -100)
+        exact_upper = self.point(2)
+        self.assertFalse(arb_intervals_have_equal_exact_endpoints(
+            uncertain_lower, exact_upper, uncertain_lower, exact_upper
+        ))
+
+
 if __name__ == "__main__":
     unittest.main()

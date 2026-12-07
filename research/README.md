@@ -203,3 +203,10 @@
 - `NS-07-S27_PRESSURE_SIGNED_ANGULAR_MEAN_20261207.md` derives the exact identity `int_S2 r^3 partial_k(W_i W_j) d omega = partial_logr int_S2 omega_k r^2 W_i W_j d omega`. The angular moment is bounded by the `W=O(r^-1)` envelope, so the signed inner integral is uniformly bounded and removes the logarithm in the canonical double-Riesz pressure-gradient estimate under the S4 derivative bounds.
 - The resulting conditional estimate is `grad p=O(r^-3)` rather than `O(r^-3 log r)`. It improves the moving-cutoff similarity residual to `O(R^-3/2)`, but physical L2 remains only `O(1)`; leading-order cancellation or stronger decay is still required.
 - Regression: `test_ns07_s27_pressure_signed_angular_mean.py` checks the angular identity and radial telescoping with exact rational sphere moments in normal, `-O`, and `-OO` modes. The singular-integral estimate is analytic, not numerically certified.
+
+### 2026-12-07 NS-13-S2 certified Arb endpoint order and predicates
+
+- `NS-13-S2_ARB_ENDPOINT_ORDER_ZERO_EXCLUSION_20261207.md` derives the universal endpoint-order condition for two Arb endpoint balls, the exact rational hull of all represented intervals, strict zero exclusion, and conservative exact endpoint equality.
+- `exact_rational_interval.py` now rejects overlapping endpoint enclosures before constructing an interval; it exposes fail-closed helpers for strict nonzero certification and exact singleton endpoint-pair equality. No float projection is used.
+- Regression tests cover touching/overlapping endpoint balls, zero-crossing and zero-touching intervals, uncertain but strictly positive intervals, and a dyadic endpoint distinction below binary64 resolution.
+- Evidence: R1 interval-semantics lemma with R2 exact-rational fake-Arb regression. Real python-flint differential tests remain pending; the actual Appendix B certificate remains unavailable. This does not repair the external verifier or prove Navier–Stokes blow-up.
