@@ -34,3 +34,9 @@
 
 - `DSS_RELATIVE_PERIODIC_MEAN_ERGODIC_PROJECTION_20261207.md` extends finite-order relative-DSS averaging to arbitrary orthogonal twists. The Cesàro mean of `Q^k` converges to the orthogonal projector onto `Fix(Q)`, including irrational-angle rotations; an exact rational infinite-order rotation example and a no-fixed-vector case are included.
 - `check_dss_relative_periodic_mean_ergodic.py` verifies the projector limit with exact rational matrices and a certified transverse-error bound. This controls only the long-cycle averaged l=1 source, not instantaneous or higher-mode terms.
+
+
+### 2026-12-07 quantitative mixed-parity DSS degree-one defect bound
+
+- `DSS_L1_MIXED_PARITY_DEFECT_BOUND_20261207.md` bounds the leading degree-one source by normalized angular `H1` norms of the even and odd tail sectors: `|c1| <= 24 ||A+||H1 ||A-||H1`. The bound follows from the pressure-eliminated formula and bilinear angular acceleration; it can screen certificate evaluations when one parity sector is small.
+- `check_dss_l1_mixed_parity_defect_bound.py` verifies the exact bilinear scaling of the nonzero l=1/l=2 witness. The bound is conditional and does not control viscosity or lower-order remainders.
