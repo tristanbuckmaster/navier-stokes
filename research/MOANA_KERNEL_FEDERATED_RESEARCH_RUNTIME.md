@@ -37,7 +37,8 @@ A result records task and worker identities, kernel and input digests, output di
 Evidence levels are deliberately distinct:
 1. exploratory;
 2. numerical;
-3. interval-validated, with certificate digest and precision;
+3. interval-validated, with a certificate digest and either finite precision
+   or an explicit exact-rational arithmetic declaration;
 4. Lean-kernel-checked, with Lean version and theorem/proof digests;
 5. independently-proved, with a proof artifact and recorded independent review.
 
@@ -51,6 +52,13 @@ tests but cannot be upgraded by classification. The classifier requires the
 explicit output of result validation and fails closed when it is omitted.
 These gates establish result-record integrity only; they do not independently
 verify numerical certificates or paper-to-formalization correspondence.
+
+An omitted `proof_artifacts.interval_arithmetic_kind` keeps the legacy positive
+integer `interval_precision_bits` requirement. Explicit `finite-precision`
+uses the same rule; `exact-rational` requires the precision field to be absent.
+All existing evidence checks remain. The declaration does not verify the
+certificate's rational inputs or discharge PDE hypotheses; see the
+[exact-arithmetic receipt contract](NS-MOANA_EXACT_ARITHMETIC_RECEIPTS_20261207.md).
 
 ## Admission and resource policy
 
