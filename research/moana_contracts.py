@@ -274,9 +274,23 @@ def validate_result_manifest(
     if proof_status == "interval-validated":
         if not _is_sha256(artifacts.get("interval_certificate_sha256")):
             errors.append("interval_certificate_missing_or_invalid")
-        bits = artifacts.get("interval_precision_bits")
-        if type(bits) is not int or bits <= 0:
-            errors.append("interval_precision_missing_or_invalid")
+        # An absent discriminator preserves the original finite-precision
+        # contract. Exact rational arithmetic has no floating precision to
+        # declare; even a null/zero sentinel would conflate the two modes.
+        # This declaration does not check the certificate's mathematical
+        # predicates or establish the provenance of its rational inputs.
+        arithmetic = artifacts.get("interval_arithmetic_kind", "finite-precision")
+        if type(arithmetic) is not str or arithmetic not in {
+            "finite-precision", "exact-rational",
+        }:
+            errors.append("interval_arithmetic_kind_invalid")
+        elif arithmetic == "exact-rational":
+            if "interval_precision_bits" in artifacts:
+                errors.append("interval_precision_forbidden_for_exact_rational")
+        else:
+            bits = artifacts.get("interval_precision_bits")
+            if type(bits) is not int or bits <= 0:
+                errors.append("interval_precision_missing_or_invalid")
     elif proof_status == "lean-kernel-checked":
         if not _nonempty_string(artifacts.get("lean_version")):
             errors.append("lean_version_missing")
