@@ -1,8 +1,8 @@
 # NS-07-S34 — Annular Laplacian norm and the pressure logarithm barrier
 
-**Date:** 2026-12-07  
-**Parent:** NS-07  
-**Evidence level:** R1 exact rescaling / R1 functional obstruction / R2 rational regression  
+**Date:** 2026-12-07
+**Parent:** NS-07
+**Evidence level:** R1 exact rescaling / R1 functional obstruction / R2 rational regression
 **Related review targets:** NS-07-S30 (#1442), S31 (#1443), S32 (#1446), S33 (#1448)
 
 ## Objective
