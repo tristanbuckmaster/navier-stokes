@@ -10,3 +10,9 @@
 
 - `DSS_L1_PRESSURE_POISSON_ELIMINATION_20261207.md` projects the canonical homogeneous pressure Poisson equation onto spherical harmonics and eliminates the explicit pressure solve from the degree-one radial momentum-defect coefficient: `c1 = 3/(8*pi) integral(3 B_r omega + B_T) d omega`. Conditional on a homogeneous `r^-1` leading velocity tail, a homogeneous `r^-2` canonical pressure, and controlled lower-order terms.
 - `check_dss_l1_pressure_poisson_elimination.py` verifies the l=1 eigenvalue/sign, pressure-eliminated coefficient algebra, and rotational-tail parity witness with exact rational arithmetic. It does not evaluate the candidate certificate or establish blow-up.
+
+
+### 2026-12-07 DSS degree-one antipodal parity selection
+
+- `DSS_L1_PARITY_SELECTION_RULE_20261207.md` proves that a homogeneous divergence-free velocity tail with definite antipodal parity has zero leading degree-one radial nonlinear-plus-canonical-pressure source. For a mixed-parity tail, only the even/odd cross interaction can contribute. An explicit divergence-free l=1/l=2 poloidal cross witness has canonical pressure `(18/7)P3` and exact degree-one coefficient `-12/5 e3`, showing the selection rule is sharp.
+- `check_dss_l1_parity_selection.py` checks parity signs, spherical-harmonic pressure eigenvalues, and the exact mixed-mode projection with rational arithmetic. It is an angular model, not the candidate certificate or a blow-up proof.
