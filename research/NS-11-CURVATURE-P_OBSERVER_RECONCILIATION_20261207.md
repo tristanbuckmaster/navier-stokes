@@ -216,6 +216,7 @@ No compute workload was dispatched and no peer files were changed.
 | Canonical lifted equations and p=4 Riccati identity | Canonical notes [1,2] and merged CURVATURE proof [3] | Conditional regularity, decay and integral hypotheses still need verification for a specified solution |
 | Candidate p=365 launch expectation | Package [4] reports exact lower fraction 71469871763056925588869727040779/12365662401000000000000000000000, exceeding 5777/1000, for a heat-filtered meridional streamfunction | RESULT says seed_identity=NOT_RECONCILED_WITH_CANONICAL_MAIN; source pins point to a staging-host formula; cannot adopt this as the canonical m_p(0) |
 | Initial Gaussian swirl and normalizer | The same package states eta_0=M exp[-(a r^2+z^2)/2], a=1/10000, p=365 | Formula identity with the fixed canonical IVP and its parameters is unverified; the normalizer is observer-specific |
+| Canonical p=365 mass–moment fallback | Canonical NS-11-S1 [7] proves the conditional sharp inequality Z_365 >= C_5,365 M^1275 Q^(-910) for nonnegative lifted density | The note explicitly states that original Q5 initial-data/source hashes are absent and p=365 is not certified as the final canonical observer; same-trajectory second-moment, compression, Fisher and source budgets remain missing |
 | Pressure/swirl re-expression | Package [5] states two signed H-minus-one Hodge pairings for P_p | It is labeled unreviewed, pins AvenueCo/nat-navier-stokes-no-29 at stale 9ed04d4e4f9733c880ee01258a369cda0a7e432f, and supplies no trajectory lower mass or negative-part cap |
 | Curvature | Equation (11) supplies an exact initial Gaussian snapshot for either stated observer | No same-solution estimate of integral Var_p(B_p) over a positive time horizon was located in these inspected artifacts |
 | Canonical degree-10 seed constants | Canonical initial-seed note [6] has exact positive one-event source slope and improved debit/source ratio | Its V_4 is integral (u^theta)^4 r dr dz, proportional to integral r^5 eta^4 dr dz; this is not Z_4 proportional to integral r^3 eta^4 dr dz. It is also a pure-swirl initial seed with A_0=0, not the heat-filtered meridional launch |
@@ -233,6 +234,15 @@ The canonical degree-10 constants and a p=365 launch bound must therefore
 not be pooled as if they described one observed trajectory. In particular,
 the positive initial source slope in [6] does not supply a later signed
 source history, and an initial curvature number does not supply its time cap.
+
+This provenance gap is independently corroborated in canonical main by [7],
+whose Section 5 explicitly declines to identify the fixed initial data or
+final observer power. Its sharp normalizer theorem is available, but applying
+it still requires simultaneous mass and second-moment data. In its notation,
+M is the mass of the nonnegative density, not the swirl-amplitude parameter
+M in the Gaussian launch formula. Those two meanings must also be separated.
+Section 6 of [7] lists second-moment, negative-strain exposure, peak/Fisher,
+pressure/swirl/viscosity and complete Picone estimates as outstanding.
 
 ## 6. Verification and next concrete obligation
 
@@ -273,6 +283,10 @@ its own criterion; it does not remove the source or normalizer obligations.
    PROOF.md and SOURCE_PINS.tsv.
 6. Canonical research/Q5_DEGREE10_SEED_RATIONAL_OPTIMUM_20261206.md,
    Git blob 1b8313682af83f051b36514cef11b24867833744.
+7. Canonical research/NS-11-S1_SHARP_P365_MASS_MOMENT_NORMALIZER_20261207.md,
+   Git blob 3e177a00520e394f636a155b9cbf0822973220d9 at the source base above.
+   Its Sections 5–6 explicitly identify absent original initial-data/source
+   hashes, unconfirmed final observer selection, and missing trajectory budgets.
 
 Canonical source tree:
 https://github.com/MatthewUtzig/navier-stokes/tree/c22d28b5a2519688c454af2e13a18ba1ff8c3d10/research
