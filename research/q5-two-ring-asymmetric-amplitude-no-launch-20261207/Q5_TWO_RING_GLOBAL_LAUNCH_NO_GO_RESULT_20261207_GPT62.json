@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "claim": "Phi(delta) < 0 for every delta >= 0 in the symmetric equal-width equal-amplitude two-Gaussian pure-swirl family",
+  "compact_range": {
+    "delta_min": 0,
+    "delta_max": 4,
+    "grid_cells": 400,
+    "grid_step": "0.01",
+    "f_upper_riemann_panels": 100,
+    "exponential_majorant_order": 8,
+    "interval_precision_decimal_digits": 50,
+    "worst_cell": ["1.19", "1.20"],
+    "minimum_gap_lower_bound": "0.08306004843700819698844837297154399269917153219776",
+    "conservative_uniform_normalized_phi_upper": "-0.002075"
+  },
+  "tail_range": {
+    "delta_min": 4,
+    "c_upper_exact": "1049353/1048576",
+    "c_upper_decimal": "1.00074100494384765625",
+    "b_lower": "2",
+    "normalized_phi_upper_exact": "-261367/41943040",
+    "normalized_phi_upper_decimal": "-0.00623147487640380859375"
+  },
+  "execution": {
+    "interval_arithmetic_reproduced_in_local_analysis": true,
+    "remote_x24_checker_executed": false,
+    "reason_remote_checker_not_executed": "X24 I/O pressure above admission threshold and an existing Moana safe-soak process was active",
+    "repository_commit": false,
+    "github_push": false
+  },
+  "scope": "Launch-time no-go for this specified family only; not a no-go for all pure-swirl data, not a positive-time estimate, and not a blow-up theorem"
+}
+
+[executed on device: ip-10-74-16-72 (f5ddb279-0888-4d7c-b4b9-6027a8226ea8)]

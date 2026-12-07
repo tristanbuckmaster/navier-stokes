@@ -1,0 +1,19 @@
+{
+  "checker": "check_q5_two_ring_asymmetric_amplitude_no_launch.py",
+  "checker_validation": "normal/-O/-OO byte-identical; exact Fraction algebra",
+  "classification": "exact_initial_time_amplitude_majorization_no_launch_theorem",
+  "conclusion": "all nonnegative amplitude ratios are strictly anti-compressive at launch",
+  "family": "two equal-width Gaussian pure-swirl lobes centered at +/-delta with arbitrary nonnegative amplitudes",
+  "full_blowup_established": false,
+  "main_result": "normalized quartic launch numerator strictly increases with p for every delta>0",
+  "maximizer": "equal amplitudes p=1/4",
+  "parameter": "p=a*b/(a+b)^2 in [0,1/4]",
+  "parent_result": "equal-amplitude symmetric family has strictly negative launch numerator for every delta>=0",
+  "scope_limitations": [
+    "equal radial/axial Gaussian widths",
+    "symmetric lobe centers",
+    "zero initial meridional velocity",
+    "initial-time sign only",
+    "no unequal-width or 3+ lobe claim"
+  ]
+}

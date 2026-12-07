@@ -1,0 +1,1 @@
+PASS: new checker normal/-O/-OO byte-identical; all pins and package SHA256 verified
