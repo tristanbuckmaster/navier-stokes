@@ -1790,6 +1790,25 @@
       "validation": "13 exact-rational tests pass in normal, -O and -OO; pack self-test passes; registry manifest/artifact hashes valid; ledger JSON parses; git diff --check passes.",
       "merge_sha": "ee259a3be349af4ad368e8ede0049d8b62ff2837",
       "merged_at": "2026-12-07T04:36:01Z"
+    },
+    {
+      "id": "NS-87",
+      "priority": "P1",
+      "title": "Derive the exact operator norm and sharp asymptotic constant for twisted DSS Fourier-tail truncation",
+      "status": "in_review",
+      "branch": "research/NS-87-exact-twisted-tail-operator-norm-20261207",
+      "base_sha": "860498f2151eaed83cddc411bc149a0f17881ddb",
+      "evidence_level": "R1 exact Hilbert-space operator norm and asymptotic constant; finite-mode floating-point regression",
+      "artifact": "research/NS-87_EXACT_TWISTED_DSS_TAIL_OPERATOR_NORM_20261207.md",
+      "checker": "research/check_ns87_exact_twisted_dss_tail_operator_norm.py",
+      "related_tasks": [
+        "NS-85",
+        "NS-86"
+      ],
+      "notes": "Replaces the NS-86 integral-comparison prefactor with the exact multiplier singular-value series; proves finite-block sharpness and the asymptotic prefactor sqrt(2) sin(theta/2)/(pi sqrt(2s+1)). The phase-uniform H^s bound for the actual nonlinear-plus-pressure source remains unproved; no DSS profile or blow-up result follows.",
+      "pr": 1491,
+      "head_sha": "452c05f834f0da55d74575fafa172aef45247a0a",
+      "validation": "4 targeted tests pass in normal, -O, and -OO; Python byte-compilation, JSON parsing, and git diff --check pass."
     }
   ],
   "evidence_levels": [

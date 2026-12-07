@@ -258,6 +258,10 @@
         {
           "id": "Sobolev_improved_laboratory_Fourier_tail_NS86",
           "status": "proved_R1_NS86"
+        },
+        {
+          "id": "exact_twisted_fourier_tail_operator_norm_NS87",
+          "status": "R1_exact_series_and_sharp_asymptotic; actual_source_Hs_bound_unproved"
         }
       ],
       "edges": [
@@ -372,6 +376,10 @@
         [
           "Sobolev_improved_laboratory_Fourier_tail_NS86",
           "candidate_profile_source_Fourier_tail_bounds_NS85"
+        ],
+        [
+          "Sobolev_improved_laboratory_Fourier_tail_NS86",
+          "exact_twisted_fourier_tail_operator_norm_NS87"
         ]
       ]
     },
