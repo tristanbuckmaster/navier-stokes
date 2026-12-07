@@ -16,3 +16,9 @@
 
 - `DSS_L1_PARITY_SELECTION_RULE_20261207.md` proves that a homogeneous divergence-free velocity tail with definite antipodal parity has zero leading degree-one radial nonlinear-plus-canonical-pressure source. For a mixed-parity tail, only the even/odd cross interaction can contribute. An explicit divergence-free l=1/l=2 poloidal cross witness has canonical pressure `(18/7)P3` and exact degree-one coefficient `-12/5 e3`, showing the selection rule is sharp.
 - `check_dss_l1_parity_selection.py` checks parity signs, spherical-harmonic pressure eigenvalues, and the exact mixed-mode projection with rational arithmetic. It is an angular model, not the candidate certificate or a blow-up proof.
+
+
+### 2026-12-07 exact mixed-parity witness for the pressure-eliminated l=1 coefficient
+
+- `DSS_L1_PRESSURE_ELIMINATION_MIXED_PARITY_WITNESS_20261207.md` gives an explicit divergence-free l=1/l=2 poloidal cross interaction with `B_r=30 mu-54 mu^3`, canonical pressure `Q=(18/7)P3`, and nonzero degree-one coefficient `c1=-12/5 e3`. It independently evaluates the direct pressure projection and the pressure-eliminated vector formula, obtaining the same result.
+- `check_dss_l1_pressure_elimination_witness.py` verifies both expressions, the l=3 pressure equation, and the limiting defect coefficient with exact rational moments. The example is an angular model, not a profile solution or blow-up proof.
