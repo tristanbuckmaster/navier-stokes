@@ -137,3 +137,16 @@ The proof does not require a pointwise tail bound on the full tensor or a first-
 **Explicit obstruction (R1):** a locally finite sum of separated, shrinking, smooth divergence-free pure-swirl bumps gives a smooth finite-energy field with finite first weighted energy moment but pressure bounded away from zero at the bump centers. Its global stress moment is finite, so the predicted quadrupole term decays there. Thus energy plus a first moment alone cannot provide the far-field expansion.
 
 **Classification:** R1 conditional pressure theorem and field-space counterexample; R2 exact-rational structural/scaling regression. This is not a Navier–Stokes trajectory. The \(r^{-1}\) DSS velocity tail does not meet the trace/Hessian tail hypotheses. No actual-solution tail propagation, finite-energy gluing, candidate-profile verification, or blow-up theorem follows.
+
+
+## NS-90-S1 — critical scaling obstruction for the adjoint-observer transport mismatch
+
+**Status:** R1 analytic scaling obstruction and conditional estimates; R2 exact-rational scaling regressions (8/8 passing).
+
+The NS-90 transport mismatch
+\[
+D_\rho=\int |\eta|\,|\delta U|\,|\nabla\rho|\,dy
+\]
+cannot be bounded by the kinetic-energy norm \(\|\delta U\|_2\) alone on the full smooth divergence-free field class. A Navier–Stokes-scaled concentration sequence has \(\|\delta U_\lambda\|_2\to0\) while \(D_\rho(\lambda)\to |\nabla\rho(y_0)|C_\phi>0\). The note also records valid energy–enstrophy and critical Lorentz upper bounds.
+
+This is a field-space obstruction to an energy-only estimate. It does not prove a positive lower bound for the signed transport term on an actual trajectory, close the same-trajectory damping gap, construct the reference profile, or establish finite-time blow-up.

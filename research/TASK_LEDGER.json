@@ -2236,6 +2236,39 @@
       "validation": "Focused suite: 6 tests; independently reviewed proof/code and exact remote blob binding. See session receipt for environment and overlap.",
       "notes": "Same-trajectory PDE inputs and Navier-Stokes blowup remain unproved; full assumptions and limitations are in the linked source note.",
       "session_audit": "research/NS_MASTER_SESSION_20261207_0448.md"
+    },
+    {
+      "id": "NS-90",
+      "priority": "P0",
+      "title": "Derive PDE-level adjoint-observer defect estimate for DSS profiles",
+      "status": "in_review",
+      "branch": "research/NS-90-pde-level-adjoint-observer-defect-20261207",
+      "base_sha": "c22d28b5a2519688c454af2e13a18ba1ff8c3d10",
+      "head_sha": "852a95abef626a0f4a71acfce7dd084b43b01503",
+      "evidence_level": "R1 conditional analytic identity/inequality; R2 exact-rational structural regressions",
+      "pr": 1539,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1539",
+      "notes": "PR #1539 is open and not currently mergeable. It supplies a conditional PDE-level adjoint-observer error bridge; the same-trajectory strain/transport gap, profile existence, and smooth finite-energy reconstruction remain open. No blow-up theorem is established."
+    },
+    {
+      "id": "NS-90-S1",
+      "parent_task": "NS-90",
+      "priority": "P1",
+      "title": "Prove critical scaling obstruction and Lorentz controls for adjoint-observer transport mismatch",
+      "status": "in_review",
+      "branch": "research/NS-90-S1-observer-transport-mismatch-20261207",
+      "base_sha": "5b59c60e74718c91c15e6710a418a288a8782315",
+      "evidence_level": "R1 analytic scaling obstruction and conditional estimates; R2 exact-rational scaling regression",
+      "artifact": "research/NS-90-S1_OBSERVER_TRANSPORT_MISMATCH_SCALING_20261207.md",
+      "checker": "research/test_ns90_s1_observer_transport_mismatch_scaling_20261207.py",
+      "related_tasks": [
+        "NS-90",
+        "NS-07-S39"
+      ],
+      "validation": "Eight exact-rational scaling tests pass; git diff --check clean.",
+      "notes": "For a fixed positive smooth observer density with nonzero gradient at one point, a smooth divergence-free concentration sequence has D_rho converging to a positive constant while the velocity-error L2 norm tends to zero. Thus the absolute-value transport-mismatch term has no kinetic-energy-only bound on the full field class. Energy-enstrophy and critical Lorentz upper bounds are derived. This is a field-space obstruction, not an actual Navier-Stokes trajectory or a blow-up result.",
+      "pr": 1572,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1572"
     }
   ],
   "evidence_levels": [
