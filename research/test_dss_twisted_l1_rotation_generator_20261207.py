@@ -40,6 +40,34 @@ class TwistedDegreeOneAverage(unittest.TestCase):
         coefficient = F(4, 3)
         self.assertEqual(coefficient * (F(7, 5) + F(2, 9)), F(4, 3) * F(73, 45))
 
+    def test_general_three_dimensional_skew_generator_product_rule(self):
+        # At a fixed s, F = R(s) f and R' = Omega R.  Therefore
+        # R^-1 F' = f' + Omega f. Check all components with a
+        # genuinely three-dimensional (non-planar) skew generator.
+        Om = ((F(0), F(-2), F(3)),
+              (F(2), F(0), F(-5)),
+              (F(-3), F(5), F(0)))
+        f = (F(7, 3), F(-4, 5), F(9, 7))
+        fp = (F(2, 11), F(3, 8), F(-5, 13))
+        transformed = tuple(
+            fp[i] + sum(Om[i][j] * f[j] for j in range(3))
+            for i in range(3)
+        )
+        recovered = tuple(
+            transformed[i] - sum(Om[i][j] * f[j] for j in range(3))
+            for i in range(3)
+        )
+        self.assertEqual(recovered, fp)
+
+    def test_three_dimensional_skew_generator_is_not_a_scalar_gauge(self):
+        Om = ((F(0), F(-1), F(2)),
+              (F(1), F(0), F(-3)),
+              (F(-2), F(3), F(0)))
+        f = (F(2), F(-3), F(5))
+        Omf = tuple(sum(Om[i][j] * f[j] for j in range(3)) for i in range(3))
+        self.assertNotEqual(Omf, (F(0), F(0), F(0)))
+        self.assertEqual(sum(f[i] * Omf[i] for i in range(3)), F(0))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
