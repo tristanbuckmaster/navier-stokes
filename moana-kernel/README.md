@@ -11,6 +11,10 @@ a dynamic library loader, or a mechanism for patching executable memory.
 
 - Pack manifests and declared artifacts are read without following symlinks.
 - SHA-256 digests are checked before a pack can be staged.
+- Staging reads `manifest.json` once and binds schema validation, artifact
+  hash checks, signature input and generation metadata to those same bytes.
+  The host signature callback receives a defensive copy of parsed metadata;
+  mutating that copy cannot change the staged resource contract.
 - A host-supplied signature verifier is mandatory before a signed pack can
   enter the trusted generation lifecycle.
 - The host initializer is a trusted compatibility/preparation callback; it
@@ -67,6 +71,21 @@ bytes using a pinned trust store. The initializer must perform only trusted
 host-side preparation/ABI checks. Neither callback is implemented by this
 reference package; tests use fake callbacks and do not establish production
 cryptographic trust.
+
+The registry's `validate_pack_bytes(pack_root, raw)` validates an immutable
+manifest snapshot supplied by a trusted caller and returns its
+`manifest_sha256`. The existing `validate_pack(pack_root)` API performs the
+safe file read and then calls the same validator. Neither API authenticates
+the snapshot. Artifact hashes are checked against the snapshot's declared
+paths/hashes. A concurrent change to the manifest path cannot substitute a
+different resource contract between validation and staging.
+
+This byte binding does not make a mutable directory immutable. Artifact
+contents can still change after their hashes were read. M1 never executes
+those artifacts; any future loader must pin or revalidate the exact loaded
+bytes against the staged digest and artifact identifiers in an immutable
+deployment. The runtime must not infer safe native execution from a staging
+receipt. See [manifest snapshot correction](../research/NS-MOANA-MANIFEST_BINDING_20261207.md).
 
 ## Read-only worker observation probe
 
