@@ -28,3 +28,9 @@
 
 - `DSS_RELATIVE_PERIODIC_ORTHOGONAL_AVERAGING_20261207.md` derives the covariance `c(s+P)=Q c(s)` for the degree-one radial source under a twisted DSS recurrence. For finite-order twists, the full-cycle average is the exact orthogonal projector onto `Fix(Q)`; for a finite symmetry group, the Reynolds operator projects onto its common invariant subspace. This generalizes the antipodal parity selection rule to relative-periodic profiles.
 - `check_dss_relative_periodic_orthogonal_average.py` verifies a quarter-turn axis projector and a Klein-four group with zero invariant vectors using exact rational matrices. This is a symmetry reduction of an averaged coefficient, not a profile construction or blow-up proof.
+
+
+### 2026-12-07 mean-ergodic projection for arbitrary orthogonal DSS twists
+
+- `DSS_RELATIVE_PERIODIC_MEAN_ERGODIC_PROJECTION_20261207.md` extends finite-order relative-DSS averaging to arbitrary orthogonal twists. The Cesàro mean of `Q^k` converges to the orthogonal projector onto `Fix(Q)`, including irrational-angle rotations; an exact rational infinite-order rotation example and a no-fixed-vector case are included.
+- `check_dss_relative_periodic_mean_ergodic.py` verifies the projector limit with exact rational matrices and a certified transverse-error bound. This controls only the long-cycle averaged l=1 source, not instantaneous or higher-mode terms.
