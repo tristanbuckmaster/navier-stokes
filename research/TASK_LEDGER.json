@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-10-S6-G",
@@ -755,6 +755,22 @@
       "base_sha": "360f4f1cd42dedf2db79d9d53e7be8ac4ff1d400",
       "notes": "Master-chat claim. Builds F_0,...,F_4 from their divergence-free D19-equivariant definitions, derives exact unit-ball Gram matrices from rational monomial moments, and verifies an exact degree-nine Rayleigh quotient < 4.452670068. R2 finite-dimensional certificate only; no DSS profile or blow-up theorem. Published as PR #1191 at head 439fe82da7a7178f575dd83468e6b109fc7a53fc; exact-rational checker and JSON/diff checks pass. PR remains open pending merge review.",
       "pr": 1191
+    },
+    {
+      "id": "NS-32",
+      "priority": "P1",
+      "title": "Derive exact scalar mean-pressure and log-periodic pressure-source identity for DSS tails",
+      "status": "in_review",
+      "branch": "research/NS-32-logperiodic-mean-pressure-source-20261207",
+      "base_sha": "5e993e165e06bdf216da45c887b1d541851df8ea",
+      "evidence_level": "R1",
+      "artifact": "research/NS32_LOGPERIODIC_MEAN_PRESSURE_SOURCE_IDENTITY_20261207.md",
+      "checker": "research/check_ns32_logperiodic_mean_pressure_source_20261207.py",
+      "pr": 1189,
+      "submitted_math_sha": "0ee876ca15e41cc1fa896d93901b4b0dab77d8ea",
+      "branch_update_commit": "bc5affbe8b3f880be6796879d9c61b16f5c8bd10",
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1189",
+      "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2\u222bQ=-\u222b|A_t|\u00b2 and \u222bg=\u222b|A_t|\u00b2. This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
     }
   ],
   "evidence_levels": [

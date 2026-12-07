@@ -276,3 +276,10 @@
 - Regression: `check_ns11_s1_q5_p365_sharp_mass_moment_20261207.py`; exact rational exponent/radius/KKT checks and logarithmic constant diagnostics pass in normal, `-O`, and `-OO` modes.
 - Evidence: R1 variational theorem and conditional receiver only. The canonical Q5 initial/source hashes, final observer selection, same-trajectory moment/peak/relative-Fisher bounds, pressure closure and Picone margin remain open. No blow-up theorem is claimed.
 - Canonical publication: PR #1174 from `research/NS-11-S1-q5-sharp-mass-moment-20261207`; submitted mathematical commit `8e60b4c6e2d7db6b9d3d17ea5a5fe3f523af0cc7`.
+
+
+### 2026-12-07 NS-32 log-periodic scalar pressure identity
+
+- NS32_LOGPERIODIC_MEAN_PRESSURE_SOURCE_IDENTITY_20261207.md proves that, for a smooth periodic degree-(-1) leading DSS tail satisfying the stated divergence, radial-pressure, and canonical pressure-Poisson equations, the period/sphere means obey 2∫Q=-∫|A_t|² and ∫g=∫|A_t|². Thus the scalar mean pressure is nonpositive (strictly negative for nonzero tangential tail) and the mean scalar pressure source is nonnegative. This is a compatibility identity, not a pointwise sign estimate, profile construction, certificate verification, or blow-up theorem.
+- Regression: check_ns32_logperiodic_mean_pressure_source_20261207.py; exact-rational algebra checks cover the periodic radial cancellation, radial-energy cancellation, scalar Fourier multiplier factorization/resolvent bound, and mean-pressure normalization.
+- Evidence: R1 conditional identity. The exact profile, pressure normalization against the full candidate equations, Appendix B certificate, and profile-to-smooth-data bridge remain open.
