@@ -1,0 +1,36 @@
+{
+  "basis_convention": "d19.legendre-constant-or-leading.floquet.v1",
+  "modes": [
+    {
+      "amplitude": {
+        "imag": "0",
+        "real": "1"
+      },
+      "ell": 19,
+      "family": "poloidal",
+      "m": 19,
+      "mode_id": "a",
+      "n": 1,
+      "radial_order": 9
+    },
+    {
+      "amplitude": {
+        "imag": "0",
+        "real": "1"
+      },
+      "ell": 20,
+      "family": "poloidal",
+      "m": 19,
+      "mode_id": "b",
+      "n": -1,
+      "radial_order": 10
+    }
+  ],
+  "schema_version": "ns.d19.finite-mode-inventory.v1",
+  "target": {
+    "ell": 39,
+    "m": 38,
+    "n": 0,
+    "radial_order": 19
+  }
+}

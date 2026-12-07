@@ -1,0 +1,161 @@
+{
+  "P_equals_NP_assumed": false,
+  "anchor_finite_model_replay_verified": true,
+  "anchor_replay_status": "finite-couplings-replayed",
+  "basis_convention": "d19.legendre-constant-or-leading.floquet.v1",
+  "binding_sha256": "ebabd82d7f4df8474cc18033d72dda2306fe71b7de1d52e96763f4dbd848f7c6",
+  "blowup_claim": false,
+  "certificate_sha256": "0bc15d86a93c714138e6354f9d4f3a3ac7121434ec80a17bb4c68a51b8a0a4c1",
+  "conditional_nonzero_from_supplied_uniform_tail": false,
+  "degree_bound": 4,
+  "example_only": true,
+  "finite_model_nonzero_for_entire_interval": true,
+  "finite_pair_coverage_verified": true,
+  "finite_polynomial_identically_zero": false,
+  "fixed_amplitudes_over_frequency_interval": true,
+  "frequency_interval": {
+    "lower": "1/3",
+    "upper": "2/3"
+  },
+  "full_D19_half_turn_and_reality_verified": false,
+  "interval_request_sha256": "7bac2a1956a6343cb48e7ee367f8e24e9a6f08b915904673a5cde8d6491411ec",
+  "inventory_sha256": "fbb63bb7614c0d63748b326e674d795b3daa4161799283ecb0eb227918c85da9",
+  "kappa_anchor": "1/2",
+  "pair_polynomials": [
+    {
+      "coupling_power_coefficients": [
+        {
+          "imag": "0",
+          "real": "6403/210"
+        },
+        {
+          "imag": "-267/35",
+          "real": "0"
+        },
+        {
+          "imag": "0",
+          "real": "223/30"
+        },
+        {
+          "imag": "0",
+          "real": "0"
+        },
+        {
+          "imag": "0",
+          "real": "0"
+        }
+      ],
+      "mode_ids": [
+        "a",
+        "b"
+      ],
+      "pair_id": "synthetic-a9-b10-l19-l20"
+    }
+  ],
+  "polynomial_range_enclosure_verified": true,
+  "power_coefficients": [
+    {
+      "imag": "0",
+      "real": "6403/210"
+    },
+    {
+      "imag": "-267/35",
+      "real": "0"
+    },
+    {
+      "imag": "0",
+      "real": "223/30"
+    },
+    {
+      "imag": "0",
+      "real": "0"
+    },
+    {
+      "imag": "0",
+      "real": "0"
+    }
+  ],
+  "profile_basis_and_period_verified": false,
+  "profile_coefficients_verified": false,
+  "profile_inventory_completeness_verified": false,
+  "range_certificate": {
+    "cells": [
+      {
+        "distance_squared_lower": "176315849/178605",
+        "enclosure": {
+          "imag": {
+            "bernstein_coefficients": [
+              "-89/35",
+              "-801/280",
+              "-89/28",
+              "-979/280",
+              "-267/70"
+            ],
+            "lower": "-267/70",
+            "upper": "-89/35"
+          },
+          "real": {
+            "bernstein_coefficients": [
+              "29594/945",
+              "238313/7560",
+              "288161/9072",
+              "161477/5040",
+              "27173/840"
+            ],
+            "lower": "29594/945",
+            "upper": "27173/840"
+          }
+        },
+        "kappa_lower": "1/3",
+        "kappa_upper": "1/2",
+        "uniform_tail_margin_squared_lower": "176315849/178605"
+      },
+      {
+        "distance_squared_lower": "149727509/141120",
+        "enclosure": {
+          "imag": {
+            "bernstein_coefficients": [
+              "-267/70",
+              "-1157/280",
+              "-89/20",
+              "-267/56",
+              "-178/35"
+            ],
+            "lower": "-178/35",
+            "upper": "-267/70"
+          },
+          "real": {
+            "bernstein_coefficients": [
+              "27173/840",
+              "164599/5040",
+              "1497001/45360",
+              "126181/3780",
+              "63871/1890"
+            ],
+            "lower": "27173/840",
+            "upper": "63871/1890"
+          }
+        },
+        "kappa_lower": "1/2",
+        "kappa_upper": "2/3",
+        "uniform_tail_margin_squared_lower": "149727509/141120"
+      }
+    ],
+    "finite_polynomial_excludes_zero": true,
+    "minimum_distance_squared_lower": "176315849/178605",
+    "uniform_tail_margin_positive": true,
+    "uniform_tail_margin_squared_lower": "176315849/178605"
+  },
+  "schema_version": "ns.d19.floquet-frequency-interval-result.v1",
+  "status": "finite-frequency-interval-replayed",
+  "subdivisions": 2,
+  "target": {
+    "ell": 39,
+    "m": 38,
+    "n": 0,
+    "radial_order": 19
+  },
+  "uniform_tail_error_bound": "0",
+  "uniform_tail_error_bound_verified": false,
+  "uniform_tail_evidence_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+}

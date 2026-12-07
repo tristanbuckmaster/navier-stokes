@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import time
 from fractions import Fraction
 from pathlib import Path
@@ -43,6 +44,8 @@ _PSI_CHECKS = (
     ("memory", "some", "memory_some_pct_max"),
     ("memory", "full", "memory_full_pct_max"),
 )
+_CGROUP_RECORD_BYTES_LIMIT = 65536
+_MOUNTINFO_BYTES_LIMIT = 1024 * 1024
 
 
 def _finite_number(value: Any) -> bool:
@@ -230,6 +233,74 @@ def _count_cpu_list(value: str) -> int:
     return sum(last - first + 1 for first, last in _cpu_list_ranges(value))
 
 
+def _bounded_proc_text(path: Path, maximum: int) -> str:
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(maximum + 1)
+        if len(raw) > maximum:
+            raise ValueError("cgroup discovery record exceeds its read budget")
+        return raw.decode("utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise ValueError("calling-thread cgroup discovery unavailable") from exc
+
+
+def _mountinfo_path(value: str) -> str:
+    # These are the kernel's mountinfo field escapes. Decode once: a literal
+    # backslash followed by 040 must not become a space on a second pass.
+    if re.search(r"\\(?!040|011|012|134)", value):
+        raise ValueError("invalid mountinfo path escape")
+    for source, replacement in ((r"\040", " "), (r"\011", "\t"),
+                                (r"\012", "\n"), (r"\134", "\\")):
+        value = value.replace(source, replacement)
+    return value
+
+
+def _discover_cgroup_path(proc_root: Path, cgroup_root: Path) -> str:
+    """Find the collecting thread's v2 cgroup under a complete visible mount.
+
+    The trusted collector must run in the host PID/cgroup namespaces. A
+    namespace-relative '/' cannot establish visibility of host ancestors.
+    Subtree mounts are rejected because ancestor quotas would be hidden.
+    """
+    membership = _bounded_proc_text(
+        proc_root / "thread-self/cgroup", _CGROUP_RECORD_BYTES_LIMIT
+    )
+    unified: list[str] = []
+    for line in membership.splitlines():
+        fields = line.split(":", 2)
+        if (len(fields) != 3 or not fields[0].isascii()
+                or not fields[0].isdecimal() or not fields[2].startswith("/")):
+            raise ValueError("malformed calling-thread cgroup membership")
+        if fields[0] == "0":
+            if fields[1]:
+                raise ValueError("malformed unified cgroup membership")
+            unified.append(fields[2])
+    if len(unified) != 1:
+        raise ValueError("exactly one calling-thread cgroup-v2 membership is required")
+    current = unified[0]
+    if ("\x00" in current or (current != "/" and any(
+            part in ("", ".", "..") for part in current.split("/")[1:]))):
+        raise ValueError("calling-thread cgroup path is not canonical")
+
+    mountinfo = _bounded_proc_text(
+        proc_root / "thread-self/mountinfo", _MOUNTINFO_BYTES_LIMIT
+    )
+    target = str(cgroup_root.resolve())
+    matches: list[tuple[str, str]] = []
+    for line in mountinfo.splitlines():
+        left, separator, right = line.partition(" - ")
+        before, after = left.split(), right.split()
+        if not separator or len(before) < 6 or len(after) < 3:
+            raise ValueError("malformed calling-thread mountinfo")
+        if _mountinfo_path(before[4]) == target:
+            matches.append((_mountinfo_path(before[3]), after[0]))
+    if len(matches) != 1 or matches[0][1] != "cgroup2":
+        raise ValueError("cgroup-v2 mount is missing, ambiguous, or hidden")
+    if matches[0][0] != "/":
+        raise ValueError("cgroup subtree mount hides ancestor CPU quotas")
+    return current
+
+
 def _effective_cpu_capacity(cgroup_root: Path, cgroup_path: str = "/") -> float:
     """Intersect caller affinity, trusted cpuset, and ancestor CPU quotas.
 
@@ -300,10 +371,14 @@ def sample_local_resources(
     proc_root: str | Path = "/proc",
     *,
     cgroup_root: str | Path = "/sys/fs/cgroup",
-    cgroup_path: str = "/",
+    cgroup_path: str | None = None,
     monotonic_ns: int | None = None,
 ) -> dict[str, Any]:
-    """Capture one local snapshot; caller must authenticate it before use."""
+    """Capture local pressure using the calling thread's cgroup by default.
+
+    An explicit cgroup_path is a trusted launcher/fixture override relative
+    to cgroup_root, not a field to accept from worker-controlled JSON.
+    """
     # Date the snapshot from its earliest acquisition, not completion. A
     # slow /proc census must not make already-stale load/PSI appear fresh.
     captured = time.monotonic_ns() if monotonic_ns is None else monotonic_ns
@@ -314,6 +389,9 @@ def sample_local_resources(
     if not boot_id:
         raise ValueError("boot identity unavailable")
     load_1m, runnable, total_tasks = _parse_loadavg((root / "loadavg").read_text(encoding="utf-8"))
+    discovered = cgroup_path is None
+    if discovered:
+        cgroup_path = _discover_cgroup_path(root, Path(cgroup_root))
     effective_cpu_capacity = _effective_cpu_capacity(Path(cgroup_root), cgroup_path)
     if not _finite_number(effective_cpu_capacity) or float(effective_cpu_capacity) <= 0:
         raise ValueError("effective CPU capacity must be positive and finite")
@@ -330,6 +408,8 @@ def sample_local_resources(
         windows[resource] = {"started": started, "finished": finished}
         psi[resource] = parse_psi_text(raw, require_full=resource != "cpu")
     census = _process_census(root)
+    if discovered and _discover_cgroup_path(root, Path(cgroup_root)) != cgroup_path:
+        raise ValueError("calling-thread cgroup changed during resource collection")
     completed = clock()
     return {
         "schema_version": 3,
