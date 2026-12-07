@@ -196,7 +196,8 @@ class PSIReadWindowTests(unittest.TestCase):
                 patch.object(Path, "read_text", read), \
                 patch("moana.fleet.resource_pressure._effective_cpu_capacity", return_value=4.0), \
                 patch("moana.fleet.resource_pressure._process_census", return_value=census):
-            snapshot = sample_local_resources("/proc-fixture", monotonic_ns=1_000_000_000)
+            snapshot = sample_local_resources("/proc-fixture", cgroup_path="/",
+                                              monotonic_ns=1_000_000_000)
         self.assertEqual(snapshot["sampled_monotonic_ns"], 1_000_000_000)
         self.assertEqual(snapshot["psi_read_windows_ns"]["cpu"],
                          {"started": 1_200_000_000, "finished": 1_300_000_000})

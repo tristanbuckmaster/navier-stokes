@@ -16,14 +16,26 @@ authorize dispatch. A passing report must never be treated as a dispatch token.
 
 The collector samples Linux /proc/pressure/{cpu,io,memory}, /proc/loadavg,
 the effective CPU capacity, the boot ID and process states under /proc.
-Effective capacity is computed for a caller-selected absolute cgroup path
-(default /, the cgroup mount root) by intersecting that cgroup's effective
+By default the collector discovers the calling thread's unified membership
+from `/proc/thread-self/cgroup` and verifies the configured cgroup root against
+that thread's `mountinfo`. It never assumes the thread belongs to the mount
+root. Missing or ambiguous v2 membership, noncanonical paths, inaccessible
+records, the wrong filesystem, stacked mounts at that path, and subtree
+mounts with hidden ancestor quotas fail closed. Discovery reads at most 64 KiB
+of membership and 1 MiB of mount information. It repeats discovery after the
+census and rejects a membership change during collection.
+
+Effective capacity is computed by intersecting the discovered cgroup's effective
 cpuset with the collecting thread's `sched_getaffinity(0)` mask, then capping
 the resulting count by every ancestor `cpu.max` quota. The CPU identities are
 intersected, not just the two counts. Missing affinity or an empty intersection
 fails closed. If the cpuset controller file is absent, affinity supplies the
-CPU set and ancestor quotas still apply. The path must come from trusted
-control-plane configuration, never worker-controlled JSON.
+CPU set and ancestor quotas still apply. A trusted launcher or test fixture may
+still supply an explicit absolute `cgroup_path` relative to `cgroup_root`;
+that override bypasses discovery and must name the intended execution cgroup
+with its complete ancestor hierarchy visible. It must never come from
+worker-controlled JSON. Explicit `/` is appropriate only when the intended
+task actually runs in that root cgroup.
 
 This is the collecting thread's execution capacity. The trusted launcher must
 sample in the intended task execution context, use the task's actual cgroup,
@@ -69,9 +81,14 @@ Permission failures, malformed records and a scan exceeding its budget mark
 the census incomplete and deny admission. Processes that exit between `/proc`
 enumeration and reading their `stat` file are ignored as normal races. Counts
 from incomplete scans are lower bounds, never evidence that a host is idle.
-The collector must run in the host PID namespace with sufficient procfs
-visibility; a passing name-based census cannot authenticate processes or
-detect hidden/renamed processes.
+The collector must run in the host PID and cgroup namespaces with sufficient
+procfs/cgroupfs visibility. A namespace-relative `/` does not prove that
+quotas outside that namespace are visible. Host context is a trusted
+deployment prerequisite, not something this parser authenticates. A passing
+name-based census cannot authenticate processes or detect hidden/renamed
+processes. A trusted launcher must stabilize and enforce cgroup configuration
+through collection and launch; separate procfs reads are not an atomic kernel
+snapshot.
 
 Snapshot schema **3** retains the instantaneous counts and process census
 and additionally requires `sample_completed_monotonic_ns` and
@@ -196,6 +213,10 @@ The CPU-affinity regressions run with:
 
     python3 -B -m unittest moana.tests.test_resource_cpu_affinity -v
 
+The default-cgroup discovery regressions run with:
+
+    python3 -B -m unittest moana.tests.test_resource_cgroup_discovery -v
+
 ## Linux interface references
 
 - [Linux procfs documentation](https://docs.kernel.org/filesystems/proc.html)
@@ -208,6 +229,11 @@ The CPU-affinity regressions run with:
   specifies `cpuset.cpus.effective` and ancestor CPU quota constraints.
 - [Linux sched_setaffinity/sched_getaffinity manual](https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html)
   describes per-thread affinity and its interaction with cpuset restrictions.
+- [Linux thread-self manual](https://man7.org/linux/man-pages/man5/proc_thread-self.5.html)
+  identifies the accessing thread, which matters when threaded cgroups differ
+  from the thread-group leader's membership.
+- [Linux mountinfo manual](https://man7.org/linux/man-pages/man5/proc_pid_mountinfo.5.html)
+  defines the filesystem root, mountpoint and mount stacking fields.
 
 The microsecond quantization follows `psi_show` in the pinned upstream
 [Linux PSI implementation](https://code.googlesource.com/linux/torvalds/linux/+/69555549cfa42e10f2fdd2699ed4e34d9d4f392b/kernel/sched/psi.c),
