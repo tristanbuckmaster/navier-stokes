@@ -1029,7 +1029,7 @@
       "id": "NS-51",
       "priority": "P1",
       "title": "Derive the compact finite-energy stress quadrupole as the first allowed pressure far-field multipole",
-      "status": "local_validated_unpublished",
+      "status": "merged_R1",
       "branch": "research/NS-51-finite-energy-pressure-quadrupole-20261207",
       "base_sha": "9552bb887a199a2109d121915df7338c68234f6a",
       "evidence_level": "R1",
@@ -1040,7 +1040,26 @@
         "NS-40",
         "NS-50"
       ],
-      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S\u00b0 omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result."
+      "notes": "For compactly supported L1 stress T, exact Newtonian kernel expansion gives p(r omega)=3 omega^T S\u00b0 omega/(4 pi r^3)+O(R||T||1 r^-4), S=int T. Thus monopole/dipole vanish and the first possible far field is the traceless integrated-stress quadrupole. Four exact-rational tensor regressions pass. Noncompact extension requires extra weighted tails; no profile coefficient or blow-up result.",
+      "merge_sha": "ad1cad5ac8e3edea8e44decbfc95b410aeee08e7",
+      "pr": 1315,
+      "merged_at": "2026-12-07T02:15:05Z"
+    },
+    {
+      "id": "NS-52",
+      "priority": "P1",
+      "title": "Derive sharp kinetic-energy bound for the finite-energy pressure quadrupole coefficient",
+      "status": "local_validated_unpublished",
+      "branch": "research/NS-52-energy-bound-pressure-quadrupole-20261207",
+      "base_sha": "abe881c215691a453fde2aa96b75f457f17de0a3",
+      "evidence_level": "R1",
+      "artifact": "research/NS-52_ENERGY_BOUND_PRESSURE_QUADRUPOLE_20261207.md",
+      "checker": "research/test_ns52_energy_bound_pressure_quadrupole.py",
+      "related_tasks": [
+        "NS-50",
+        "NS-51"
+      ],
+      "notes": "For S=int u tensor u PSD, trace S=2E. For every unit omega, |3 omega^T S omega-tr S|<=2 tr S=4E, sharp over PSD tensors. Under NS-51 compact-stress multipole expansion, leading quadrupole obeys |p2|<=E/(pi r^3). Energy inequality makes coefficient uniform in time where expansion applies. Four exact-rational checks pass. No local pressure-gradient/vortex-stretching bound; compact-support remainder not generalized to positive-time NS."
     }
   ],
   "evidence_levels": [
@@ -1052,5 +1071,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:05:00Z"
+  "last_updated": "2026-12-07T03:10:00Z"
 }
