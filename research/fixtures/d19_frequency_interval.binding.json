@@ -1,0 +1,12 @@
+{
+  "certificate_sha256": "0bc15d86a93c714138e6354f9d4f3a3ac7121434ec80a17bb4c68a51b8a0a4c1",
+  "inventory_sha256": "fbb63bb7614c0d63748b326e674d795b3daa4161799283ecb0eb227918c85da9",
+  "pairs": [
+    {
+      "mode_a_id": "a",
+      "mode_b_id": "b",
+      "pair_id": "synthetic-a9-b10-l19-l20"
+    }
+  ],
+  "schema_version": "ns.d19.pair-inventory-binding.v1"
+}
