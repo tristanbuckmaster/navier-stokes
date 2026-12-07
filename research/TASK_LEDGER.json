@@ -1598,8 +1598,7 @@
         "NS-33"
       ],
       "validation": "10 focused tests pass in normal, -O and -OO; complete Moana fleet suite: 120 tests pass. Python compilation and git diff --check pass. Dispatch remains categorically disabled.",
-      "notes": "Adds strict Linux CPU/I/O/memory PSI parsing, load normalized by the intersection of current cgroup-v2 cpuset and all ancestor cpu.max quotas, complete D-state process scanning, and two same-boot snapshots 5-15 seconds apart. Missing, stale, malformed, partial or over-limit telemetry denies preflight. This module never authenticates workers, verifies routes, acquires leases, or authorizes dispatch; trusted signed collection and the existing NS-12 holds remain mandatory.",
-      "last_reviewed_head": "6077cf41b216f166999e44d42deaad42b4f8c2e2"
+      "notes": "Adds strict Linux CPU/I/O/memory PSI parsing, load normalized by the intersection of current cgroup-v2 cpuset and all ancestor cpu.max quotas, complete D-state process scanning, and two same-boot snapshots 5-15 seconds apart. Missing, stale, malformed, partial or over-limit telemetry denies preflight. This module never authenticates workers, verifies routes, acquires leases, or authorizes dispatch; trusted signed collection and the existing NS-12 holds remain mandatory."
     }
   ],
   "evidence_levels": [
@@ -1611,5 +1610,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:07:08Z"
+  "last_updated": "2026-12-07T04:07:49Z"
 }
