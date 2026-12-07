@@ -12,6 +12,7 @@ import json
 import math
 import os
 import time
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +35,14 @@ _PROCESS_SCAN_LIMIT = 8192
 _PROC_STAT_BYTES_LIMIT = 4096
 _TASK_COUNT_LIMIT = (1 << 63) - 1
 _PROCESS_STATES = frozenset("RSDZTtXxKWPI")
+_PSI_TOTAL_LIMIT = (1 << 64) - 1
+_PSI_CHECKS = (
+    ("cpu", "some", "cpu_some_pct_max"),
+    ("io", "some", "io_some_pct_max"),
+    ("io", "full", "io_full_pct_max"),
+    ("memory", "some", "memory_some_pct_max"),
+    ("memory", "full", "memory_full_pct_max"),
+)
 
 
 def _finite_number(value: Any) -> bool:
@@ -91,8 +100,8 @@ def parse_psi_text(text: str, *, require_full: bool = False) -> dict[str, dict[s
                     value = int(raw_value)
                 except ValueError as exc:
                     raise ValueError("PSI total must be a nonnegative integer") from exc
-                if value < 0:
-                    raise ValueError("PSI total must be nonnegative")
+                if not 0 <= value <= _PSI_TOTAL_LIMIT:
+                    raise ValueError("PSI total must be an unsigned 64-bit integer")
             else:
                 try:
                     value = float(raw_value)
@@ -309,21 +318,32 @@ def sample_local_resources(
     if not _finite_number(effective_cpu_capacity) or float(effective_cpu_capacity) <= 0:
         raise ValueError("effective CPU capacity must be positive and finite")
 
-    cpu = parse_psi_text((root / "pressure/cpu").read_text(encoding="utf-8"))
-    io = parse_psi_text((root / "pressure/io").read_text(encoding="utf-8"), require_full=True)
-    memory = parse_psi_text((root / "pressure/memory").read_text(encoding="utf-8"), require_full=True)
+    # A caller-supplied initial timestamp never replaces the actual clocks
+    # around reads. Tests may patch the clock itself, not fabricate brackets.
+    clock = time.monotonic_ns
+    psi: dict[str, Any] = {}
+    windows: dict[str, Any] = {}
+    for resource in ("cpu", "io", "memory"):
+        started = clock()
+        raw = (root / f"pressure/{resource}").read_text(encoding="utf-8")
+        finished = clock()
+        windows[resource] = {"started": started, "finished": finished}
+        psi[resource] = parse_psi_text(raw, require_full=resource != "cpu")
     census = _process_census(root)
+    completed = clock()
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "boot_id": boot_id,
         "sampled_monotonic_ns": captured,
+        "sample_completed_monotonic_ns": completed,
+        "psi_read_windows_ns": windows,
         "effective_cpu_capacity": float(effective_cpu_capacity),
         "load_1m": load_1m,
         "runnable_tasks": runnable,
         "total_tasks": total_tasks,
         **census,
         "d_state_scan_complete": census["process_scan_complete"],
-        "psi": {"cpu": cpu, "io": io, "memory": memory},
+        "psi": psi,
     }
 
 
@@ -338,9 +358,28 @@ def _psi_max_avg(snapshot: dict[str, Any], resource: str, row: str) -> float | N
     averages = [values.get(key) for key in AVG_KEYS]
     if any(not _finite_number(value) or not 0 <= float(value) <= 100 for value in averages):
         return None
-    if not _strict_int(values.get("total"), 0):
+    if (not _strict_int(values.get("total"), 0)
+            or values["total"] > _PSI_TOTAL_LIMIT):
         return None
     return max(float(value) for value in averages)
+
+
+def _psi_read_window(snapshot: dict[str, Any], resource: str) -> tuple[int, int] | None:
+    """Validate one read bracket against the complete acquisition interval."""
+    captured = snapshot.get("sampled_monotonic_ns")
+    completed = snapshot.get("sample_completed_monotonic_ns")
+    windows = snapshot.get("psi_read_windows_ns")
+    if (not _strict_int(captured, 1) or not _strict_int(completed, 1)
+            or completed < captured or not isinstance(windows, dict)):
+        return None
+    window = windows.get(resource)
+    if not isinstance(window, dict) or set(window) != {"started", "finished"}:
+        return None
+    start, finish = window["started"], window["finished"]
+    if (not _strict_int(start, 1) or not _strict_int(finish, 1)
+            or not captured <= start <= finish <= completed):
+        return None
+    return start, finish
 
 
 def assess_snapshot(
@@ -357,7 +396,7 @@ def assess_snapshot(
     reasons: list[str] = []
     if not isinstance(snapshot, dict):
         return {"passed": False, "reasons": ["snapshot_missing_or_invalid"]}
-    if type(snapshot.get("schema_version")) is not int or snapshot.get("schema_version") != 2:
+    if type(snapshot.get("schema_version")) is not int or snapshot.get("schema_version") != 3:
         reasons.append("snapshot_schema_invalid")
     if not isinstance(snapshot.get("boot_id"), str) or not snapshot["boot_id"].strip():
         reasons.append("snapshot_boot_id_missing")
@@ -401,15 +440,18 @@ def assess_snapshot(
     age_ok = _finite_number(age_sec) and 0 <= float(age_sec) <= float(limits["snapshot_age_sec_max"])
     if not age_ok:
         reasons.append("snapshot_age_unknown_or_stale")
+    captured = snapshot.get("sampled_monotonic_ns")
+    completed = snapshot.get("sample_completed_monotonic_ns")
+    if (not _strict_int(captured, 1) or not _strict_int(completed, 1)
+            or completed < captured):
+        reasons.append("snapshot_acquisition_interval_invalid")
+    elif age_ok and Fraction(completed - captured, 1_000_000_000) > Fraction(age_sec):
+        reasons.append("snapshot_acquisition_exceeds_age")
+    for resource in ("cpu", "io", "memory"):
+        if _psi_read_window(snapshot, resource) is None:
+            reasons.append(f"{resource}_psi_read_window_invalid")
 
-    checks = (
-        ("cpu", "some", "cpu_some_pct_max"),
-        ("io", "some", "io_some_pct_max"),
-        ("io", "full", "io_full_pct_max"),
-        ("memory", "some", "memory_some_pct_max"),
-        ("memory", "full", "memory_full_pct_max"),
-    )
-    for resource, row, limit_key in checks:
+    for resource, row, limit_key in _PSI_CHECKS:
         value = _psi_max_avg(snapshot, resource, row)
         if value is None:
             reasons.append(f"{resource}_{row}_psi_missing_or_invalid")
@@ -446,11 +488,43 @@ def assess_snapshot_pair(
             reasons.append("snapshot_pair_cpu_capacity_mismatch")
         t1, t2 = first.get("sampled_monotonic_ns"), second.get("sampled_monotonic_ns")
         if _strict_int(t1, 1) and _strict_int(t2, 1):
-            gap = (t2 - t1) / 1_000_000_000
-            if not _STABLE_GAP_MIN_SEC <= gap <= _STABLE_GAP_MAX_SEC:
+            gap_ns = t2 - t1
+            if not (_STABLE_GAP_MIN_SEC * 1_000_000_000
+                    <= gap_ns <= _STABLE_GAP_MAX_SEC * 1_000_000_000):
                 reasons.append("snapshot_pair_gap_out_of_range")
         else:
             reasons.append("snapshot_pair_monotonic_time_invalid")
+        # Kernel PSI totals are cumulative microseconds. Lagging averages
+        # alone can hide a recent burst. Bound the actual rate from above:
+        # the elapsed read time is at least second.start - first.finish.
+        # Exact cross multiplication avoids binary64 loss for large totals.
+        try:
+            limits = _resolved_policy(policy)
+        except ValueError:
+            limits = None
+        for resource, row, limit_key in _PSI_CHECKS:
+            first_window = _psi_read_window(first, resource)
+            second_window = _psi_read_window(second, resource)
+            if first_window is None or second_window is None or limits is None:
+                continue  # The single-snapshot reports already deny these.
+            separation_ns = second_window[0] - first_window[1]
+            if separation_ns <= 0:
+                reasons.append(f"{resource}_psi_read_windows_overlap")
+                continue
+            if (_psi_max_avg(first, resource, row) is None
+                    or _psi_max_avg(second, resource, row) is None):
+                continue
+            delta_us = (second["psi"][resource][row]["total"]
+                        - first["psi"][resource][row]["total"])
+            if delta_us < 0:
+                reasons.append(f"{resource}_{row}_psi_counter_decreased")
+                continue
+            # psi_show floors cumulative nanoseconds to microseconds.
+            # Differencing two floors can lose up to 999 ns of stall time.
+            # Keep that uncertainty on the upper side, including d == 0.
+            stall_upper_ns = delta_us * 1000 + 999
+            if stall_upper_ns * 100 > Fraction(limits[limit_key]) * separation_ns:
+                reasons.append(f"{resource}_{row}_psi_interval_exceeded")
         if _snapshot_digest(first) == _snapshot_digest(second):
             reasons.append("snapshot_pair_not_independent")
     else:
