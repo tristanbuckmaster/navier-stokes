@@ -611,20 +611,18 @@
     },
     {
       "id": "NS-28",
-      "priority": "P0",
-      "title": "Derive and test exact half-space coefficient-jet joins for Appendix B plane fields",
-      "status": "in_review",
-      "branch": "research/NS-28-appendix-b-halfspace-jet-joins-20261206",
-      "base_sha": "a5d95efe152c6efb5731e7856187fe027caf2499",
-      "related_tasks": [
-        "NS-02",
-        "NS-04"
+      "priority": "P1",
+      "title": "Derive projected coarea criterion for the DSS momentum-flux detector",
+      "status": "in_progress",
+      "branch": "research/NS-28-projected-coarea-momentum-flux-20261207",
+      "base_sha": "ef90703bc4503fff1ebfbc3ca3b57fa764e6cdf3",
+      "parent_task": "NS-07",
+      "related_prs": [
+        1219
       ],
       "evidence_level": "R1",
-      "notes": "Conditional coefficient-jet theorem for upper/lower eta-polynomial fields in one common physical sigma coordinate and global monomial basis: J0=c0+-c0-, J1=c1++c1-, J2=c2+-c2-. Added exact-rational checker using common refinement of different sigma partitions and adversarial tests. R1 only: actual certificate bytes, sigma-map transcription, within-side spline joins, and external interval replay remain unverified.",
-      "pr": 1083,
-      "head_sha": "30343e79794e346cbb87bcf8d73c895b3a2741a3",
-      "integration_note": "PR #1083 opened against main; exact reviewed head before ledger follow-up was 30343e79794e346cbb87bcf8d73c895b3a2741a3."
+      "artifact": "research/DSS_PROJECTED_COAREA_L1_MOMENTUM_FLUX_CRITERION_20261207.md",
+      "notes": "R1 conditional analytic lemma: replaces full-vector L1 tail by weighted radial L1 of the spherical vector mean m(r)=int_S2 Z(r omega)domega. Proves a sequence R_k^3|m(R_k)|->0, identifies any full limiting ball flux with the finite projected moment M_infinity, and gives a divergence-free toroidal counterexample showing strict weakening. Remaining gates: derive projected integrability and M_infinity=0 from the actual profile equation/symmetries and establish the full stress-flux limit. No profile existence or blow-up theorem."
     },
     {
       "id": "NS-29",
@@ -773,25 +771,10 @@
       "notes": "Under the smooth periodic log-tail ansatz and canonical pressure/source equations, period-sphere integration gives 2\u222bQ=-\u222b|A_t|\u00b2 and \u222bg=\u222b|A_t|\u00b2. This fixes the sign and exact value of the scalar mean pressure and gives a nonnegative scalar source compatibility check. The result is conditional on the leading profile equations and pressure gauge; the exact-rational checker verifies algebra and scalar Fourier multiplier factorization only. It does not construct a profile, verify the external certificate, or prove blow-up."
     },
     {
-      "id": "NS-28",
-      "priority": "P1",
-      "title": "Derive projected coarea criterion for the DSS momentum-flux detector",
-      "status": "in_progress",
-      "branch": "research/NS-28-projected-coarea-momentum-flux-20261207",
-      "base_sha": "ef90703bc4503fff1ebfbc3ca3b57fa764e6cdf3",
-      "parent_task": "NS-07",
-      "related_prs": [
-        1219
-      ],
-      "evidence_level": "R1",
-      "artifact": "research/DSS_PROJECTED_COAREA_L1_MOMENTUM_FLUX_CRITERION_20261207.md",
-      "notes": "R1 conditional analytic lemma: replaces full-vector L1 tail by weighted radial L1 of the spherical vector mean m(r)=int_S2 Z(r omega)domega. Proves a sequence R_k^3|m(R_k)|->0, identifies any full limiting ball flux with the finite projected moment M_infinity, and gives a divergence-free toroidal counterexample showing strict weakening. Remaining gates: derive projected integrability and M_infinity=0 from the actual profile equation/symmetries and establish the full stress-flux limit. No profile existence or blow-up theorem."
-    },
-    {
       "id": "NS-38",
       "priority": "P1",
       "title": "Independently audit the global DSS pressure dipole identity on non-axisymmetric solenoidal polynomial tails",
-      "status": "in_review",
+      "status": "merged_R2",
       "branch": "research/NS-38-nonaxisymmetric-global-dipole-audit-20261207",
       "base_sha": "4b03a940fa8cd4dac9e1df35e7e30f9ee7763eb9",
       "evidence_level": "R2",
@@ -800,7 +783,10 @@
       "related_prs": [
         1241
       ],
-      "notes": "Independent exact-rational non-axisymmetric regression of the conditional degree-one global pressure-dipole formula in PR #1241. Uses phi=xy, psi=xz, A=6phi, B=grad_S phi + omega cross grad_S psi, V=A omega+B. Verifies solenoidal homogeneous tail, vector flux and quadratic dipole expressions componentwise, obtaining b=(-4/5,0,0), c=(6/5,0,0), d=(-2/3,0,0); coordinate-permuted witnesses also pass. R2 for this explicit polynomial identity only. Does not establish the actual profile tail/source hypotheses, global core matching, certificate values, or blow-up."
+      "notes": "Independent exact-rational non-axisymmetric regression of the conditional degree-one global pressure-dipole formula in PR #1241. Uses phi=xy, psi=xz, A=6phi, B=grad_S phi + omega cross grad_S psi, V=A omega+B. Verifies solenoidal homogeneous tail, vector flux and quadratic dipole expressions componentwise, obtaining b=(-4/5,0,0), c=(6/5,0,0), d=(-2/3,0,0); coordinate-permuted witnesses also pass. R2 for this explicit polynomial identity only. Does not establish the actual profile tail/source hypotheses, global core matching, certificate values, or blow-up.",
+      "merge_sha": "90dfb796a73f6e75a1754376e30d81f74ba85ccf",
+      "pr": 1248,
+      "merged_at": "2026-12-07T01:44:00Z"
     },
     {
       "id": "NS-37",
@@ -813,6 +799,22 @@
       "artifact": "research/DSS_ALL_DEGREE_ANGULAR_SOBOLEV_RESOLVENT_20261207_GPT62.md",
       "checker": "research/test_dss_all_degree_angular_sobolev_resolvent.py",
       "notes": "Exact Fourier-multiplier theorem: for every spherical degree l, zero-time-mean periodic pressure source, Q and Q-prime gain one angular Sobolev derivative with sharp period-explicit norms. Correction audit: C_Q(P)~P/(2*pi), not P^2, and C_D(P)->1, not O(P); exact-rational large-period regression added. R1 linear conditional result only; nonlinear source mean-zero, angular Sobolev regularity, co-rotating frame, global harmonic pressure/core matching remain open. No profile or blow-up is constructed."
+    },
+    {
+      "id": "NS-39",
+      "priority": "P1",
+      "title": "Derive the degree-one pressure-source remainder from a C2 differentiated homogeneous solenoidal tail",
+      "status": "in_review",
+      "branch": "research/NS-39-c2-tail-pressure-source-remainder-20261207",
+      "base_sha": "90dfb796a73f6e75a1754376e30d81f74ba85ccf",
+      "evidence_level": "R1",
+      "artifact": "research/NS-39_C2_TAIL_PRESSURE_SOURCE_REMAINDER_20261207.md",
+      "checker": "research/test_dss_c2_tail_pressure_source_remainder.py",
+      "related_prs": [
+        1241,
+        1248
+      ],
+      "notes": "Conditional analytic lemma: for W=r^-1 V+R with divergence-free homogeneous W0 and |nabla^k R|<=C_k r^(-1-delta-k), k<=2, the leading convective coefficient N0=r^-3 G has zero angular vector mean by an annular tensor-flux identity. The degree-one projection of div N0 therefore vanishes; the C2 remainder gives div(N-N0)=O(r^(-4-delta)), yielding h_a(r)=O(r^(-4-delta)) required by the global Green dipole formula. Exact-rational non-axisymmetric witnesses with nonzero radial component verify the angular mean cancellation. R1 theorem/R2 explicit regression only; the candidate profile C2 tail remains unproved."
     }
   ],
   "evidence_levels": [
@@ -824,5 +826,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T01:46:00Z"
+  "last_updated": "2026-12-07T01:48:00Z"
 }
