@@ -1743,6 +1743,26 @@
       ],
       "notes": "Derives the exact laboratory one-period average as a sum of rotation-twisted Fourier multipliers, proves absolute convergence for periodic L2 co-rotating coefficients and an explicit O(N^-1/2) transverse tail bound, and gives a real zero-mode counterexample. Repeated-period Cesaro averaging projects onto the rotation axis, but the one-period transverse mean need not vanish. This prevents an invalid zero-mode-only source closure in the DSS route. Conditional coefficient identity only; profile-specific source Fourier-tail bounds remain unproved.",
       "validation": "Nine finite-mode floating-point regression tests pass in normal, -O and -OO Python; byte-compilation, JSON parsing and git diff --check pass. Not an interval certificate or PDE computation."
+    },
+    {
+      "id": "NS-07-S37",
+      "parent": "NS-07",
+      "priority": "P1",
+      "title": "Extend the mean-profile BKM barrier to time-dependent observation windows",
+      "status": "in_review",
+      "branch": "research/NS-07-S37-moving-observation-set-bkm-20261207",
+      "base_sha": "c7972861a95a3631ebf9eff18f65368690c34358",
+      "evidence_level": "R1 conditional analytic inequality / R2 exact-rational algebraic regression",
+      "artifact": "research/NS-07-S37_MOVING_OBSERVATION_SET_BKM_20261207.md",
+      "checker": "research/test_ns07_s37_moving_observation_set_bkm_20261207.py",
+      "related_tasks": [
+        "NS-07",
+        "NS-07-S28"
+      ],
+      "pr": 1482,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1482",
+      "validation": "Seven exact-rational tests pass in normal, -O and -OO Python modes; Python byte-compilation and task-ledger JSON parsing pass; git diff --check passes.",
+      "notes": "For jointly measurable time-dependent observation sets A_s with positive finite volume, rho(s)=|A_s|^{-1/2}, derives the weighted finite-window BKM inequality and long-time tracking floor alpha^2/beta, where alpha is the lower mean of rho*||curl W||_{L2(A_s)} and beta is the upper mean of rho^2. Fixed and volume-preserving moving sets recover the original a^2 floor; uniformly varying volumes give (m_-/m_+)a^2. No time derivative or boundary regularity of A_s is needed for the inequality. Does not establish the positive profile mean, actual same-trajectory tracking estimate, or blow-up. This is a distinct task ID and does not reuse NS-07-S29, which the current ledger assigns to PR #1437."
     }
   ],
   "evidence_levels": [
