@@ -1,0 +1,62 @@
+{
+  "task_id": "NS-CERT-RECHECK-20261207T0554Z",
+  "observation_started_utc": "2026-12-07T05:52:03Z",
+  "observation_finished_utc": "2026-12-07T05:58:43Z",
+  "canonical_base_sha": "00b0859fca250acd1a8a1e1bd3afb525ccbe482e",
+  "expected_certificate_sha256": "3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5",
+  "certificate_located_in_inspected_sources": false,
+  "certificate_acquired": false,
+  "certificate_hash_verified": null,
+  "full_certificate_verification_run": false,
+  "formal_rebuild_run": false,
+  "navier_stokes_blowup_proved": false,
+  "repositories": [
+    {
+      "repository": "tristanbuckmaster/navier-stokes",
+      "main_sha": "ad53419de079eb8f95f60313473374624a348546",
+      "main_commit_date": "2026-11-20T13:33:17Z",
+      "tree_sha": "96db4860a29e55ea2dc3fb8929e76f128fcc1712",
+      "tree_entry_count": 2305,
+      "tree_truncated": false,
+      "release_count": 0,
+      "advertised_tag_ref_count": 0,
+      "paper_git_blob_sha": "50c0ec9d4150fd031357b66d7dbf32e238d88438",
+      "local_paper_git_blob_matches": true,
+      "hash_text_present_on_pages": [1, 4]
+    },
+    {
+      "repository": "JCMax1A1/ns-cert-verifier",
+      "main_sha": "6a7d031790627cfe888615526d04f6445b752c85",
+      "main_commit_date": "2026-12-02T18:52:03Z",
+      "tree_sha": "0d20cefddc68070a0c28c02d534426fe695f4f6f",
+      "tree_entry_count": 27,
+      "tree_truncated": false,
+      "release_count": 0,
+      "advertised_tag_ref_count": 0,
+      "verifier_git_blob_sha": "6e8d4bdc30d4e4485891e22d14fe4612a0450997",
+      "verifier_sha256": "571ad3009918affe2b48c4e3da769676cebffaa1639d29a4793b13e19093073f",
+      "verifier_bytes": 10937,
+      "local_verifier_git_blob_matches": true
+    }
+  ],
+  "direct_function_probes": {
+    "scope": "Pinned source's individual structural/presence functions only",
+    "hash_gate_invoked": false,
+    "run_function_invoked": false,
+    "flint_available": false,
+    "tree_none_matrix_passes": true,
+    "field_none_values_pass": true,
+    "structural_none_values_pass": true
+  },
+  "tag_evidence": {
+    "connector_tags_endpoint": "unsupported URL",
+    "connector_git_refs_tags": "404 on both repositories",
+    "web_tags_pages": "unavailable",
+    "successful_evidence": "git ls-remote returned exact main SHAs and no refs/tags/* rows"
+  },
+  "limits": [
+    "Absence is relative to inspected public repositories, release collections, and advertised tag refs.",
+    "No complete source audit, FLINT interval run, or Lean build was performed.",
+    "No candidate data artifact exists in this observation for comparison to the expected certificate hash."
+  ]
+}
