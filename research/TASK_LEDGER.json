@@ -1709,7 +1709,7 @@
       "id": "NS-84",
       "priority": "P1",
       "title": "Supply a C4 moving-filter kernel and strong-Lp approximate-identity theorem for the local energy defect route",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-84-c4-moving-filter-approximate-identity-20261207",
       "base_sha": "eede52789cd364e1f5547b375e46d615327e4aae",
       "evidence_level": "R1 analytic C4 kernel/approximate-identity theorem; R2 exact-rational regression",
@@ -1719,10 +1719,13 @@
         "NS-81"
       ],
       "notes": "Constructs an explicit degree-nine C4 radial cutoff, proves its inverse Fourier kernel is L1 by four integrations by parts, periodizes it on the torus, and obtains strong Lp convergence for the time-dependent moving filter. Supplies the exact dilation bound 315/128. Closes only the multiplier-regularity/approximate-identity obligation in the moving-shell local-energy-defect route; it does not construct a positive defect or prove blow-up. Initial worktree base was 727f44564202fa95e8727296985bfcf796372b85; branch was rebased onto current main eede52789cd364e1f5547b375e46d615327e4aae before publication.",
-      "validation": "Five exact-rational tests pass in normal, -O and -OO modes; git diff --check passes.",
+      "validation": "Five exact-rational tests pass in normal, -O and -OO modes; TASK_LEDGER and PROOF_DEPENDENCIES parse; git diff --check passes. PR #1475 reviewed at head 9ddacf2 and merged as 67b5268.",
       "pr": 1475,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1475",
-      "submitted_math_sha": "6cbe0c00c2757b8e22fc2b82ec32a75274de11ec"
+      "submitted_math_sha": "6cbe0c00c2757b8e22fc2b82ec32a75274de11ec",
+      "merge_sha": "67b5268b458c138207c4aef940a2046d9f17e5a1",
+      "merged_at": "2026-12-07T04:30:12Z",
+      "reviewed_head_sha": "9ddacf282cc31f615af5c491b17ea6de70a8645d"
     }
   ],
   "evidence_levels": [
@@ -1734,5 +1737,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:29:12Z"
+  "last_updated": "2026-12-07T04:31:01Z"
 }
