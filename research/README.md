@@ -139,3 +139,9 @@
 - NS-07-S24_EXACT_DSS_INNER_TAIL_ENERGY_ENVELOPE_20261207.md sharpens the coarse threshold estimate for a nonzero r^-1 A(omega) inner tail with a uniform angular L2 remainder. The exact annular energy floor is ||A||_2^2 integral_b^L (1-(rc/r)^delta)^2 dr, with rc=(C/||A||_2)^(1/delta) and b=max(R0,rc). It gives explicit formulas for delta=1/2, delta=1, and delta=2, a monotone inverse energy-budget radius, and the phasewise physical similarity cap.
 - The exact envelope is sharp even for an annular solenoidal model when A is tangential and surface-divergence-free. The rational cubic corollary is ||A||_2^2 min(1,delta)^2 (L-b)^3/(3L^2).
 - Twelve tests pass in normal, -O, and -OO modes. Evidence R1 with exact-rational regression only; no independent R2 review is claimed. The transition PDE, actual profile tail, stable-manifold persistence, and blow-up remain open.
+
+### NS-60-S1 — divergence-free cancellation at the critical momentum-flux endpoint
+
+- Corrects the homogeneous DSS momentum-flux endpoint: for divergence-free E=r^(-1-delta)B, the vector angular mean obeys b=(2-delta)c for delta != 2, while b=0 is forced at delta=2. Thus the sharp unconditional threshold for convergence of the exterior tail remainder among delta>0 is delta >= 2, not strictly delta > 2. The full-ball defect can still retain a nonzero smooth-core constant at delta=2.
+- Adds the exact nonhomogeneous radial degree-one moment identity and an optimization-safe exact-rational regression for the endpoint, subcritical witness, supercritical convergence, and energy-class compatibility.
+- Validation: python3 -B -W error -m unittest research.test_ns60_s1_divergence_free_endpoint -v in normal, -O, and -OO modes. This remains a conditional homogeneous-tail result; it does not establish an actual DSS profile or blow-up.
