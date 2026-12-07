@@ -56,10 +56,25 @@ class LogPeriodicCriticalTailTests(unittest.TestCase):
             out = fourier_defect_multiplier(n, omega, coefficient)
             self.assertNotEqual(out, (F(0), F(0)))
 
+    def test_fourier_multiplier_has_exact_positive_modulus(self):
+        for n in range(-5, 6):
+            if n == 0:
+                continue
+            omega = F(abs(n) + 1, 7)
+            coefficient = (F(n, 11), F(3, n + 7))
+            out = fourier_defect_multiplier(n, omega, coefficient)
+            input_norm_sq = sum(value * value for value in coefficient)
+            output_norm_sq = sum(value * value for value in out)
+            expected = (F(1) + (F(n) * omega / 2) ** 2) * input_norm_sq
+            self.assertEqual(output_norm_sq, expected)
+            self.assertGreater(output_norm_sq, F(0))
+
     def test_log_periodic_witness_lies_in_unweighted_energy_class(self):
         # |E|=O(r^-3), |grad E|=O(r^-4) in three dimensions.
+        kinetic_l2_radial_exponent = 2 - 6
         l6_radial_exponent = 2 - 18
         grad_l2_radial_exponent = 2 - 8
+        self.assertLess(kinetic_l2_radial_exponent, -1)
         self.assertLess(l6_radial_exponent, -1)
         self.assertLess(grad_l2_radial_exponent, -1)
 

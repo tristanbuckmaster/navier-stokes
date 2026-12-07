@@ -17,7 +17,11 @@ with div E=0 and period L>0. Define
 b(s)=\int_{S^2}B(s,\omega)\,d\omega,\qquad
 c(s)=\int_{S^2}\omega\,[B(s,\omega)\cdot\omega],d\omega.
 \]
-For r0>0, set s0=log r0 and let G_R(E) be the conservative similarity-momentum volume-minus-drift-sphere defect over r0<r<R.
+For r0>0, set s0=log r0 and define the velocity contribution to the conservative similarity-momentum defect by
+\[
+G_R(E):=\int_{r_0<|x|<R}E(x)\,dx-\frac R2\int_{\partial B_R}E\,dS.
+\]
+This is the isolated exterior velocity term; it does not include pressure, nonlinear-stress, or transition-annulus contributions.
 
 ## 2. Exact log-radius identity
 
@@ -94,7 +98,13 @@ c(s)=\frac{8\pi}{3}\phi(s)a.
 \]
 The compatibility b=c' holds exactly.
 
-Because phi and its derivatives are bounded, this witness has |E|=O(r^-3) and |grad E|=O(r^-4). Thus its exterior L6 integral is bounded by a constant times integral r^-16 dr, and its exterior gradient-L2 integral by integral r^-6 dr. The oscillatory defect therefore persists even for a smooth tail in the unweighted energy class.
+Because phi and its derivatives are bounded, this witness has |E|=O(r^-3) and |grad E|=O(r^-4). Its exterior kinetic-energy, L6, and gradient-L2 tails are respectively bounded by constants times
+\[
+\int_{r_0}^\infty r^{-4}\,dr,\qquad
+\int_{r_0}^\infty r^{-16}\,dr,\qquad
+\int_{r_0}^\infty r^{-6}\,dr,
+\]
+so all three converge. Multiplying the vector potential by a smooth radial cutoff that vanishes near the origin and equals one for r≥1 gives a smooth global divergence-free field with the same exact exterior tail for r≥1 and finite kinetic energy. Its full-ball moment differs from the exterior-annulus quantity only by a fixed core contribution; that constant cannot remove the oscillation in R. This remains a kinematic field, not a Navier–Stokes solution.
 
 Take phi(s)=cos(2 pi s/L), which is smooth and nonconstant. With s0=0, the defect is
 \[
@@ -107,6 +117,8 @@ It is periodic and nonconstant: it equals zero at s=0 and -16 pi a/3 at s=L/2. T
 
 **Established:** for an exact log-periodic critical tail, convergence of the isolated exterior momentum defect is equivalent to constancy of its radial degree-one moment. An explicit curl-generated solenoidal witness realizes every smooth periodic scalar moment profile up to a fixed vector factor.
 
-**Not established:** that a candidate DSS profile has a nonconstant degree-one radial moment, that other core or pressure contributions cannot cancel the oscillatory defect, or that the candidate profile exists. The criterion is a compatibility test for the exterior contribution, not a global nonexistence theorem.
+**Not established:** that a candidate DSS profile has a nonconstant degree-one radial moment, that the full nonlinear/pressure/transition terms cannot cancel the oscillatory velocity contribution, or that the candidate profile exists. The criterion is a compatibility test for the isolated exterior contribution, not a global nonexistence theorem.
+
+The exact-tail hypothesis is essential. This result is not inferred from a bare value estimate E=O(r^-3), nor from a decomposition W=W0+R with R=O(r^-3). Such a value bound does not imply the differentiated estimate ∇R=O(r^-4); the explicit kinematic counterexample `DSS_VALUE_TAIL_NOT_DIFFERENTIATED_TAIL_COUNTEREXAMPLE_20261207.md` is now on main.
 
 The next PDE obligation is to compute the candidate profile's radial moment from its actual profile equations and determine whether the nonzero log-periodic modes vanish or are balanced by rigorously controlled core/transition terms. This is not a blow-up proof.
