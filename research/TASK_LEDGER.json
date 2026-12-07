@@ -425,11 +425,19 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Derive the moving Bogovskii-corrector time-decay from the DSS profile equation",
-      "status": "branch_pushed_review_pending",
-      "branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-20261206",
-      "submitted_head_sha": "9cb7cd675bb4ada72ccf486236da273a00baf813",
-      "evidence_level": "R1",
-      "notes": "Conditional estimate: under uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), C1-in-s/C2-in-y profile regularity and a canonical Riesz pressure, the profile equation gives a pointwise pressure-gradient tail O(r^-3 log r), hence rescaled annular derivative O(R^-2 log R) and Bogovskii similarity residual O(R^-3/2 log R). Profile existence, those tails, transition matching, stable manifold, finite-energy reconstruction and blow-up remain open. PR number/status not independently confirmed."
+      "status": "in_review",
+      "branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-integration-20261207",
+      "submitted_head_sha": "4bce006987bd1dc06676a0ee257cc5ff895e4347",
+      "evidence_level": "R1 conditional profile-equation derivation / R2 exact-rational scaling regression",
+      "notes": "Under uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), C1-in-s/C2-in-y profile regularity and canonical Riesz pressure, a four-region Calderon-Zygmund split gives grad P=O(r^-3 log r). The DSS profile equation then gives rescaled annular derivative O(R^-2 log R), and the fixed-annulus Bogovskii lift has similarity residual O(R^-3/2 log R), which satisfies the required R^-sigma decay for any 1/2<sigma<2. This closes the moving-corrector time-decay implication conditionally. The spatial tail hypotheses, profile existence, transition matching, stable manifold, finite-energy reconstruction and blow-up remain open.",
+      "base_sha": "488607ea24a5040b01b1b04ad6d09b85706ac6ba",
+      "checker": "research/check_dss_profile_equation_bogovskii_time_decay.py",
+      "regression": "research/test_ns07_s4_profile_equation_bogovskii_time_decay.py",
+      "related_prs": [
+        1146
+      ],
+      "pr": 1392,
+      "source_branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-20261206"
     },
     {
       "id": "NS-07-S5",
@@ -1422,6 +1430,24 @@
       "merged_at": "2026-12-07T03:03:04Z"
     },
     {
+      "id": "NS-12-S2",
+      "parent": "NS-12",
+      "priority": "P0",
+      "title": "Encode the pinned X24 role/capability matrix and prohibit observer or auxiliary compute substitution",
+      "status": "merged_R1",
+      "branch": "research/NS-12-S2-pinned-role-capability-contract-20261207",
+      "base_sha": "2001de6072beaec436cc388e08a8f3fefc3da820",
+      "evidence_level": "R1",
+      "artifact": "research/NS-12-S2_PINNED_ROLE_CAPABILITY_CONTRACT_20261207.md",
+      "checker": "moana/tests/test_pinned_roster.py",
+      "pr": 1408,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1408",
+      "validation": "15 focused pinned-roster tests; 110 Moana fleet tests in normal, -O and -OO; 190 Moana Kernel tests; CLI role manifest validation; git diff --check. All pass.",
+      "merge_sha": "5008a8bf72603c4e1aa2d0a1c6d72568b52625c6",
+      "merged_at": "2026-12-07T03:19:43Z",
+      "notes": "Structural role/capability contract only: x24-01 conditional compute; x24-02 observer-only; x24-i8g repository observation; x24-original/sparking-x24-spares control-plane witness; lanai2 auxiliary outside the pinned X24 roster. Role labels never grant admission. Validator always leaves dispatch/subagent dispatch false and admitted_workers empty. Parent NS-12 remains blocked pending authenticated physical identities, signed heartbeats, private route/transfer-cost evidence, telemetry, operator approval and fenced lease."
+    },
+    {
       "id": "NS-70",
       "priority": "P1",
       "title": "Characterize log-periodic radial-moment obstruction for critical degree-minus-three DSS tails",
@@ -1437,7 +1463,8 @@
       ],
       "notes": "For an exact L-periodic critical tail E=r^-3 B(log r,omega), the solenoidal identity gives b(s)=c′(s) and the exterior momentum defect is c(s)-c′(s)/2-c(s0). Periodicity implies this defect converges iff c(s) is constant. A curl-generated solenoidal field A=r^-3 phi(log r)(a cross x) realizes c(s)=(8pi/3)phi(s), so nonconstant periodic moments yield a nonconvergent oscillatory defect. This is an exterior compatibility criterion only; profile equations, core cancellation, and blow-up remain open. Published in PR #1396; exact-head master review and merge pending.",
       "pr": 1396,
-      "submitted_math_sha": "03d6fbf7fda50ee1b2e3218cea848b4e5b885274"
+      "submitted_math_sha": "03d6fbf7fda50ee1b2e3218cea848b4e5b885274",
+      "validation": "7 exact-rational unittest checks pass in normal, -O, and -OO; py_compile, JSON validation, and git diff checks pass."
     }
   ],
   "evidence_levels": [
@@ -1449,5 +1476,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:09:03Z"
+  "last_updated": "2026-12-07T03:23:53Z"
 }

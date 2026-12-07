@@ -1,12 +1,15 @@
 # Moana X48/X24 fleet admission
 
-This is a fail-closed preflight gate for the requested topology:
+This is a fail-closed preflight gate for the user-pinned logical topology:
 
-- one X48 control-plane hub;
-- exactly four X24 compute workers;
-- private IPv4 transport within one VPC and one availability zone;
-- no public bulk-data egress;
-- one CPU thread and one concurrent job per worker.
+- one X48 control-plane hub, with compute disabled;
+- x24-01: conditional compute candidate (at most one bounded task after separate admission);
+- x24-02: observer-only;
+- x24-i8g: repository observation only;
+- x24-original (historical label `sparking-x24-spares`): control-plane witness only;
+- lanai2: auxiliary coordinator-compute node outside the pinned X24 roster, never a fourth X24 substitute.
+
+The role/capability contract is `moana/fleet/pinned_roster.py`. It validates logical roles only and contains no live device identities. The three observer/witness roles cannot be upgraded to compute through manifest edits. The generic four-compute broker schema is experimental and must not be treated as this roster.
 
 The module is deliberately a **static preflight validator, not a dispatcher**.
 It does not SSH, copy files, launch processes, authenticate identities, verify
@@ -17,10 +20,7 @@ No output of this module alone can authorize dispatch.
 
 ## Admission policy
 
-The roster must contain the exact five-node topology and be manually approved
-as the canonical device/IP roster. The network declaration must affirm that
-the private route has been verified, all nodes share a VPC and AZ, and bulk
-sync does not use public egress.
+The role roster and the physical device roster are separate. `pinned_roster.py` checks the exact logical roles; a trusted control plane must separately bind each role to an authenticated device ID and signed registration. Only x24-01 is a conditional compute candidate. x24-02, x24-i8g and x24-original are observation/witness roles and must remain non-compute. lanai2 is auxiliary and cannot fill a pinned X24 slot. The physical device/IP roster must be manually approved only after identity and private-route evidence are verified. The network declaration must affirm that the private route has been verified and bulk sync does not use public egress.
 
 A fresh probe must exist for every rostered node. Default hard limits:
 
@@ -54,10 +54,7 @@ The example roster intentionally has `canonical_roster_approved=false` and
 `private_route_verified=false`; it must be rejected. It contains placeholders,
 not actual device IDs, addresses, VPC identifiers or availability zones.
 
-To enable the real fleet, an operator must replace all placeholders with the
-canonical X48/X24 device IDs and private network data, verify the private route
-and same-AZ placement, approve the canonical roster, and generate a fresh probe
-for all five devices. The validator does not infer or invent those details.
+Before compute is enabled, an operator must authenticate the X48 identity and the x24-01 physical device binding, verify its private route and resource telemetry, approve the task manifest, and issue a fenced lease. Observer and witness roles may provide read-only evidence only after their own identities are authenticated. The validator does not infer or invent device identities, instance families, routes or approvals.
 
 ## AWS traffic note
 

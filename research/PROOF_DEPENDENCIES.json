@@ -601,7 +601,7 @@
         },
         {
           "id": "Bogovskii_corrector_time_derivative",
-          "status": "conditional_sigma_gt_1_over_2"
+          "status": "in_review_PR1392_sigma_gt_1_over_2_closed_conditionally"
         },
         {
           "id": "transition_annulus_nonlinear_matching",
@@ -621,7 +621,7 @@
         },
         {
           "id": "profile_equation_Bogovskii_time_decay",
-          "status": "branch_pushed_review_pending_NS-07-S4"
+          "status": "in_review_PR1392_conditional_on_spatial_tails"
         },
         {
           "id": "canonical_pressure_gradient_tail_constant",
