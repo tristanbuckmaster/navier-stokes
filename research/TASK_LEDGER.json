@@ -1428,6 +1428,22 @@
       "submitted_math_sha": "1681e648eb5acd5bd3be6fb374ec6d319a1b6be9",
       "merge_sha": "d9e975f1d8c6c2277833aa3551480e7f50f05bb7",
       "merged_at": "2026-12-07T03:03:04Z"
+    },
+    {
+      "id": "NS-12-S2",
+      "parent": "NS-12",
+      "priority": "P0",
+      "title": "Encode the pinned X24 role/capability matrix and prohibit observer or auxiliary compute substitution",
+      "status": "in_review",
+      "branch": "research/NS-12-S2-pinned-role-capability-contract-20261207",
+      "base_sha": "2001de6072beaec436cc388e08a8f3fefc3da820",
+      "evidence_level": "R1",
+      "artifact": "research/NS-12-S2_PINNED_ROLE_CAPABILITY_CONTRACT_20261207.md",
+      "checker": "moana/tests/test_pinned_roster.py",
+      "pr": 1408,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1408",
+      "validation": "15 focused pinned-roster tests; 110 Moana fleet tests in normal, -O and -OO; 190 Moana Kernel tests; CLI role manifest validation; git diff --check. All pass.",
+      "notes": "Structural role/capability contract only: x24-01 conditional compute; x24-02 observer-only; x24-i8g repository observation; x24-original/sparking-x24-spares control-plane witness; lanai2 auxiliary outside the pinned X24 roster. Role labels never grant admission. Validator always leaves dispatch/subagent dispatch false and admitted_workers empty. Parent NS-12 remains blocked pending authenticated physical identities, signed heartbeats, private route/transfer-cost evidence, telemetry, operator approval and fenced lease."
     }
   ],
   "evidence_levels": [
@@ -1439,5 +1455,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:08:44Z"
+  "last_updated": "2026-12-07T03:19:25Z"
 }

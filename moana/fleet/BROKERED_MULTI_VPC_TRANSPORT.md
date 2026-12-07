@@ -2,7 +2,9 @@
 
 ## Purpose
 
-The existing direct-worker admission path requires a worker and X48 to share a VPC/AZ and uses direct private-IP route attestations. The observed topology candidate has three X24 compute candidates in one VPC group and X48 in another. This add-on provides a separate, fail-closed preflight for a regional private-object-broker pattern: each worker and X48 independently reaches the same-region S3/SQS services through its own private endpoint; hosts never connect directly across VPCs.
+**Status: experimental transport schema only; not the current pinned X24 role roster.** This document describes a hypothetical four-compute-worker broker topology. The current user-pinned roles are x24-01 (conditional compute), x24-02 (observer-only), x24-i8g (repository observation), and x24-original (control-plane witness). lanai2 is auxiliary and is not an X24 slot. Do not populate this four-compute schema from those role labels or infer device identity from a hostname.
+
+The existing direct-worker admission path requires a worker and X48 to share a VPC/AZ and uses direct private-IP route attestations. The current pinned role contract has one conditional compute candidate; no authenticated physical inventory or private path is available, so this example must not be read as an observed topology. This add-on provides a separate, fail-closed preflight for a hypothetical regional private-object-broker pattern: each admitted compute worker and X48 independently reaches the same-region S3/SQS services through its own private endpoint; hosts never connect directly across VPCs.
 
 This is a source-level preflight extension only. It is not deployed, does not call AWS APIs, does not verify signatures, does not create endpoint policies, does not acquire queue leases, and cannot authorize dispatch.
 

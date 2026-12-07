@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Fail-closed preflight for Moana's brokered multi-VPC artifact transport.
+"""Experimental fail-closed preflight for a hypothetical four-compute broker.
 
-This validates self-reported receipts only. It never authenticates identities,
+This schema is not the current pinned X24 role roster; see pinned_roster.py.
+It validates self-reported receipts only. It never authenticates identities,
 checks AWS APIs, acquires leases, or authorizes/launches jobs.
 """
 from __future__ import annotations
