@@ -243,3 +243,9 @@ Q5 is an independent primary research route. The Alpöge–Buckmaster DSS constr
 - **Next work:** seek a more general seed with nonzero meridional strain and swirl; derive same-trajectory pressure/source estimates; close variance and circulation evolution; prove a trajectory-valid differential inequality; and establish finite-time breakdown. Treat each failed ansatz as a scoped obstruction, not as a no-go for Q5 as a whole.
 
 **Status:** active and promising analytical program, but no finite-time Navier–Stokes blow-up theorem has been established. Scalar Riccati comparisons, launch-time positivity, exact-rational checks, and model Hodge identities must not be presented as a PDE blow-up proof.
+
+### 2026-12-07 NS-87 exact twisted-DSS Fourier-tail operator norm
+
+- NS-87 derives the exact Hilbert-space operator norm as a singular-value series and its sharp asymptotic coefficient. Relative to NS-86, the exact finite-mode coefficient improves the truncation budget; the asymptotic prefactor is smaller by a factor of two than the elementary integral-comparison bound.
+- The checker tests finite-block extremizers, domination by the NS-86 bound, and asymptotic convergence. Floating-point regressions are not interval arithmetic.
+- Evidence: R1 Fourier-operator result only. The phase-uniform Sobolev estimate for the actual nonlinear-plus-pressure source, profile existence, finite-energy reconstruction, and unforced blow-up remain open.
