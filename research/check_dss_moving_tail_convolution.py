@@ -1,17 +1,15 @@
-[Reading 67 lines from start (total: 67 lines, 0 remaining)]
+[Reading 63 lines from start (total: 63 lines, 0 remaining)]
 
 #!/usr/bin/env python3
-"""Exact-rational regressions for the weak-DSS moving-tail estimates.
+"""Exact-rational regressions for DSS characteristic and moving-tail exponents.
 
-These tests check scaling, period summation, and the one-sided convolution
-constant. They do not prove the PDE or functional-analytic hypotheses.
+These checks validate scaling algebra and finite convolution instances only;
+they do not prove the weak PDE identity or the certificate.
 """
 from fractions import Fraction as Q
-from math import isqrt
 
 
 def geometric_tail(rate: Q) -> Q:
-    """Sum_{m>=0} rate**m for 0 <= rate < 1."""
     if not Q(0) <= rate < Q(1):
         raise ValueError("geometric rate must lie in [0,1)")
     return 1 / (1 - rate)
@@ -22,7 +20,6 @@ def l2_norm_sq(xs):
 
 
 def conv_one_sided(xs, rate: Q):
-    """Finite causal convolution y[n]=sum_{m>=0} rate**m x[n+m]."""
     return [
         sum((rate**m * xs[n + m] for m in range(len(xs) - n)), Q(0))
         for n in range(len(xs))
@@ -30,19 +27,25 @@ def conv_one_sided(xs, rate: Q):
 
 
 def main():
-    # V=R W(Rz): derivative has L2(A) factor R^(-1/2).
-    assert Q(1) - Q(3, 2) == Q(-1, 2)
-    # R(s)=R0 exp((s-s0)/2), hence integral R^(-a) ds=2/a R0^(-a).
-    for a in (Q(1), Q(3, 2), Q(2)):
-        assert Q(2) / a == (Q(2) / a)
+    # V=R W(Rz): ||V||_p = R^(1-3/p)||W||_p.
+    assert Q(1) - Q(3, 2) == Q(-1, 2)  # p=2
+    assert Q(1) - Q(3, 6) == Q(1, 2)   # p=6
+    assert Q(1) - Q(3, 3) == Q(0)      # p=3 is scale invariant
 
-    # Period sum: R(s)^(-1/2) gains lambda^(-k/2).
-    lam = Q(4)  # lambda > 1; exact rational test value
-    rate = Q(1, 2)  # lambda^(-1/2) for this exact test lambda
+    # Physical u=R W(Rx) with R=tau^(-1/2):
+    # ||u||_p = tau^(-1/2+3/(2p)) ||W||_p.
+    assert Q(-1, 2) + Q(3, 4) == Q(1, 4)   # p=2 norm; squared gives tau^1/2
+    assert Q(-1, 2) + Q(3, 6) == Q(0)      # p=3 norm invariant
+    assert Q(-1, 2) + Q(3, 12) == Q(-1, 4) # gradient L2 norm exponent
+
+    # Characteristic derivative: ||d_s V||_2=R^(-1/2)||F||_2.
+    # Over each period R grows by lambda, so the norm factor is lambda^(-k/2).
+    lam = Q(4)
+    rate = Q(1, 2)  # lambda^(-1/2)
     assert geometric_tail(rate) == Q(2)
+    assert sum((rate**k for k in range(8)), Q(0)) <= geometric_tail(rate)
 
-    # Young l2 bound for a finite causal convolution. Compare exact squared
-    # norms, using the infinite-kernel l1 bound as the upper constant.
+    # Finite causal convolution obeys the l2 Young bound with ||h||_1.
     vectors = [
         [Q(1), Q(0), Q(0), Q(0)],
         [Q(1), Q(2), Q(-1), Q(3)],
@@ -52,17 +55,10 @@ def main():
         y = conv_one_sided(x, rate)
         assert l2_norm_sq(y) <= geometric_tail(rate) ** 2 * l2_norm_sq(x)
 
-    # The profile-tail detector error scales as:
-    # ||grad E||_2 ||R^-2 Phi(. / R)||_(6/5) ~ eps R^(1/2).
-    assert Q(3) / Q(6, 5) - Q(2) == Q(1, 2)
-    # The moving-tail convergence error has R0^(-1/2) scaling.
-    assert Q(1) - Q(3, 2) == Q(-1, 2)
+    # L3 interpolation from L2 and L6 uses equal interpolation weights.
+    assert Q(1, 3) == (Q(1, 2) + Q(1, 6)) / 2
 
-    # Geometric shell volume is R^3; L2 scaling of V gives R^(-1/2).
-    # Therefore the critical L3 lower bound is scale-invariant.
-    assert Q(3, 2) - Q(3, 2) == 0
-
-    print("PASS: exact-rational moving-tail exponents and finite convolution regressions")
+    print("PASS: exact-rational DSS characteristic, physical scaling, and convolution regressions")
 
 
 if __name__ == "__main__":

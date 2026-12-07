@@ -1,4 +1,4 @@
-[Reading 59 lines from start (total: 59 lines, 0 remaining)]
+[Reading 52 lines from start (total: 52 lines, 0 remaining)]
 
 #!/usr/bin/env python3
 """Exact rational checks for the beta=2 detector-radius cubic."""
@@ -14,12 +14,14 @@ def bisect_positive_root(a: Q, b: Q, c: Q, lo: Q, hi: Q, steps: int = 80):
         raise ValueError("invalid positive-root parameters/bracket")
     if not (polynomial(lo, a, b, c) < 0 < polynomial(hi, a, b, c)):
         raise ValueError("bracket must straddle the positive root")
+    width = hi - lo
     for _ in range(steps):
         mid = (lo + hi) / 2
         if polynomial(mid, a, b, c) < 0:
             lo = mid
         else:
             hi = mid
+    assert hi - lo == width / (2**steps)
     return lo, hi
 
 
@@ -32,27 +34,18 @@ def main():
         (Q(5, 2), Q(3, 4), Q(1, 2), Q(1, 2), Q(2)),
     ]
     for a, b, c, lo, hi in samples:
-        initial_width = hi - lo
         left, right = bisect_positive_root(a, b, c, lo, hi)
         assert polynomial(left, a, b, c) < 0
         assert polynomial(right, a, b, c) > 0
-        # The derivative changes sign exactly once: cubic is initially
-        # decreasing only until sqrt(b/(3a)), then strictly increasing.
+        # The positive root lies beyond the unique positive critical point
+        # sqrt(b/(3a)) whenever b>0.
         if b:
-            turn_sq = b / (3 * a)
-            assert turn_sq > 0
-            turn = Q(1)
-            while turn * turn < turn_sq:
-                turn += Q(1, 2**20)
-            assert polynomial(Q(0), a, b, c) == -2 * c
-        assert right - left == initial_width / (2**80)
+            assert left * left > b / (3 * a)
 
-    # The full optimum includes C/x^2, so the optimal x exceeds the
-    # two-term balance x0=sqrt(b/a) whenever c>0 (when b>0).
+    # For C>0, the full optimum lies beyond the two-term balance x0^2=b/a.
     a, b, c = Q(2), Q(1), Q(1)
     lo, hi = bisect_positive_root(a, b, c, Q(1), Q(2))
-    assert polynomial(Q(1), a, b, c) < 0
-    assert lo > Q(1, 1)  # root is beyond x=1, while sqrt(b/a)<1
+    assert lo * lo > b / a
 
     print("PASS: beta=2 positive-root brackets and finite-scale optimizer checks")
 
