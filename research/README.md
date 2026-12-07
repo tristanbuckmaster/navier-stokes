@@ -289,3 +289,9 @@
 
 - `DSS_L1_PERIOD_AVERAGED_PROFILE_SOURCE_IDENTITY_20261207_GPT62.md` derives the exact period-averaged radial mode equation and full-ball momentum-defect identity. A nonzero `r^(-1-delta)` coefficient forces a source at that same order unless the combined nonlinear/pressure coefficient cancels; rapid source decay cannot be inferred from a tail bound alone.
 - `check_dss_l1_source_identity_exact.py` checks the l=1 radial Laplacian, similarity drift, averaged source identity, and borderline `r^-3` defect coefficient using exact rational arithmetic. Conditional mode identity only; no DSS profile or blow-up construction is claimed.
+
+
+### 2026-12-07 homogeneous tangential-tail degree-one source projection
+
+- `DSS_HOMOGENEOUS_TANGENTIAL_TAIL_L1_SOURCE_PROJECTION_20261207.md` derives the angular formula for the degree-one projection of the combined radial nonlinear-plus-canonical-pressure source of a homogeneous inverse-radius tail. The rigid-rotation example solves the angular pressure Poisson equation and has zero degree-one projection by antipodal parity, despite a nonzero pointwise radial source.
+- `check_dss_homogeneous_tangential_l1_source.py` checks the angular pressure equation and cancellation parity on exact-rational sphere samples. This is a conditional angular identity, not a candidate-profile evaluation or blow-up result.
