@@ -173,3 +173,10 @@
 
 - [Angle-dependent Floquet transverse-tail criterion](DSS_FLOQUET_ANGLE_DEPENDENT_TRANSVERSE_TAIL_20261207_GPT62.md) gives the exact joint criterion for a family of rotational monodromies, including the near-identity scaling threshold; its exact-rational regression is `check_dss_floquet_angle_dependent_tail_20261207.py`. This is conditional symmetry algebra, not a profile or blow-up theorem.
 - [General orthogonal-isometry Floquet defect](DSS_GENERAL_ORTHOGONAL_FLOQUET_ISOMETRY_20261207_GPT62.md) extends the moving-subspace criterion from proper rotations to the full O(3) isometry class allowed by the formal profile predicates, including reflections; exact-rational matrix checks are in `check_dss_general_orthogonal_floquet_20261207.py`. It does not establish profile existence or blow-up.
+
+
+### 2026-12-07 NS-13-S1 p-significant-bit interval reference hardening
+
+- `NS-13-S1_PBIT_DYADIC_ROUNDING_20261207.md` proves outward p-significant-bit dyadic rounding and midpoint-radius interval containment over exact rationals. It explicitly rejects float/bool endpoints and distinguishes the reference model from Arb's implementation.
+- `exact_rational_interval.py` adds `DyadicContext` and `RationalBall`; `test_exact_rational_interval.py` now runs all 34 tests in direct, module, `-O` and `-OO` modes. The test-runner guard was moved after every test class.
+- Evidence: R1 reference-arithmetic theorem and regression suite only. The Appendix B certificate remains unavailable; no certificate replay, exact DSS profile, or Navier–Stokes blow-up is established.
