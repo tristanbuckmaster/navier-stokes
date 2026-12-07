@@ -14,10 +14,11 @@ import stat
 import sys
 import tempfile
 import weakref
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from moana_kernel_loader import KernelError, KernelManager
+from moana_kernel_artifact import ArtifactError, snapshot_native_artifact
 
 
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -26,6 +27,7 @@ _MAX_CONFIG_BYTES = 256 * 1024 * 1024
 DEFAULT_ARTIFACT_BYTES = 16 * 1024 * 1024
 DEFAULT_TOTAL_BYTES = 64 * 1024 * 1024
 DEFAULT_ARTIFACT_COUNT = 8
+_DEFAULT_NATIVE_LIBRARY_LOADER = ctypes.CDLL
 
 
 @dataclass(frozen=True)
@@ -93,8 +95,11 @@ class DigestVerifiedKernelManager(KernelManager):
 
     The cache is bounded for the manager's lifetime, including authenticated
     candidates whose ABI/self-test later fails. No forced dlclose is attempted.
-    Native threads, dependencies and hostile same-UID filesystem writers are
-    outside this adapter's protection.
+    With the default ctypes loader, the final approved bytes are additionally
+    sealed in a memfd and their digest checked before dlopen. Selected-object
+    filesystem replacement cannot alter that load. Native threads, transitive
+    dependencies, and explicitly injected loader adapters remain outside this
+    protection. Sealed descriptors have separate process-wide retention caps.
     """
 
     def __init__(
@@ -105,7 +110,7 @@ class DigestVerifiedKernelManager(KernelManager):
         max_total_bytes: int = DEFAULT_TOTAL_BYTES,
         max_artifacts: int = DEFAULT_ARTIFACT_COUNT,
         staging_parent: str | Path | None = None,
-        library_loader=ctypes.CDLL,
+        library_loader=_DEFAULT_NATIVE_LIBRARY_LOADER,
         **manager_options,
     ):
         if not sys.platform.startswith("linux") or any(
@@ -151,7 +156,25 @@ class DigestVerifiedKernelManager(KernelManager):
             digest, size = _copy_and_hash(source, None, self._max_artifact_bytes)
         if digest != artifact.sha256 or size != artifact.size_bytes:
             raise KernelError("staged kernel artifact changed after verification")
-        library = self._native_library_loader(path)
+        if self._native_library_loader is _DEFAULT_NATIVE_LIBRARY_LOADER:
+            snapshot = None
+            try:
+                snapshot = snapshot_native_artifact(path, self._max_artifact_bytes)
+                identity = snapshot.identity
+                if identity.sha256 != artifact.sha256 or identity.size_bytes != artifact.size_bytes:
+                    raise KernelError("sealed kernel bytes do not match authenticated digest")
+                snapshot.retain_for_loader()
+                library = self._native_library_loader(identity.snapshot_path)
+                library._moana_native_artifact_identity = identity
+            except ArtifactError as exc:
+                raise KernelError(str(exc)) from exc
+            finally:
+                if snapshot is not None:
+                    snapshot.close_if_unloaded()
+        else:
+            # Explicit injected adapters are trusted caller code. Their file
+            # handling is not represented as immutable native loading.
+            library = self._native_library_loader(path)
         # A leased handle can outlive the manager. Keep the snapshot's temporary
         # directory alive with the actual library object, not only its manager.
         library._moana_verified_artifact = artifact
@@ -231,7 +254,9 @@ class DigestVerifiedKernelManager(KernelManager):
 
         # KernelManager.swap holds the same gate before reaching this override.
         # Its verifier now checks our already authenticated snapshot identity.
-        return super()._load_candidate(artifact.path)
+        handle = super()._load_candidate(artifact.path)
+        handle.artifact_identity = getattr(handle.library, "_moana_native_artifact_identity", None)
+        return handle
 
     @property
     def current_artifact(self):
@@ -239,7 +264,10 @@ class DigestVerifiedKernelManager(KernelManager):
         with self._lock:
             if self._current is None:
                 return None
-            return self._current.library._moana_verified_artifact.receipt()
+            receipt = self._current.library._moana_verified_artifact.receipt()
+            if self._current.artifact_identity is not None:
+                receipt["immutable_snapshot"] = asdict(self._current.artifact_identity)
+            return receipt
 
     @property
     def artifact_count(self):

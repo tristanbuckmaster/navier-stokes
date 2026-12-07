@@ -1,9 +1,12 @@
 """A leased generation owns its validated ABI table and kernel name."""
 import ctypes
 import gc
+import hashlib
+import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -157,7 +160,10 @@ static int32_t identity(const Context *ctx) {
 static int32_t failed(const Context *ctx) { (void)ctx; return -73; }
 static Api api = {1, sizeof(Api), NULL, self_test, identity};
 static char *owned_name = NULL;
-static int change_during_self_test = 0;
+#ifndef MUTATE_DURING_SELF_TEST
+#define MUTATE_DURING_SELF_TEST 0
+#endif
+static int change_during_self_test = MUTATE_DURING_SELF_TEST;
 static int32_t self_test(void) {
     if (change_during_self_test) api.run = failed;
     return 0;
@@ -182,7 +188,8 @@ void set_self_test_mutation(void) { change_during_self_test = 1; }
 """
 
 
-@unittest.skipUnless(shutil.which("cc"), "native descriptor fixture requires cc")
+@unittest.skipUnless(shutil.which("cc") and sys.platform == "linux" and hasattr(os, "memfd_create"),
+                     "native descriptor fixture requires cc and Linux memfd")
 class NativeDescriptorSnapshotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -196,6 +203,12 @@ class NativeDescriptorSnapshotTests(unittest.TestCase):
             [shutil.which("cc"), "-shared", "-fPIC", "-O2", str(source), "-o", str(cls.template)],
             check=True, capture_output=True, timeout=30,
         )
+        cls.mutating_template = cls.root / "mutating-descriptor.so"
+        subprocess.run(
+            [shutil.which("cc"), "-shared", "-fPIC", "-O2", "-DMUTATE_DURING_SELF_TEST=1",
+             str(source), "-o", str(cls.mutating_template)],
+            check=True, capture_output=True, timeout=30,
+        )
 
     def copied_library(self, name):
         path = self.root / (name + ".so")
@@ -205,12 +218,15 @@ class NativeDescriptorSnapshotTests(unittest.TestCase):
     def test_native_freed_name_and_changed_table_do_not_change_rollback(self):
         old_path = self.copied_library("old")
         new_path = self.copied_library("new")
-        manager = KernelManager(manifest_verifier=lambda path: path in (old_path, new_path))
+        approved_digest = hashlib.sha256(self.template.read_bytes()).hexdigest()
+        manager = KernelManager(native_artifact_verifier=lambda identity: identity.sha256 == approved_digest)
         manager.swap(old_path)
-        control = ctypes.CDLL(old_path)
-        control.mutate_exported_descriptor.argtypes = []
-        control.mutate_exported_descriptor.restype = None
         with manager.lease() as old:
+            # Mutate the actual sealed loaded generation, not a second mapping
+            # subsequently opened from the original pathname.
+            control = old.library
+            control.mutate_exported_descriptor.argtypes = []
+            control.mutate_exported_descriptor.restype = None
             control.mutate_exported_descriptor()
             self.assertEqual(old.api.name, b"native-original")
             self.assertEqual(old.run(b"before\0swap"), b"before\0swap")
@@ -221,12 +237,9 @@ class NativeDescriptorSnapshotTests(unittest.TestCase):
         self.assertEqual(manager.retired_count, 0)
 
     def test_native_self_test_cannot_replace_validated_run(self):
-        candidate_path = self.copied_library("mutating-self-test")
-        control = ctypes.CDLL(candidate_path)
-        control.set_self_test_mutation.argtypes = []
-        control.set_self_test_mutation.restype = None
-        control.set_self_test_mutation()
-        manager = KernelManager(manifest_verifier=lambda path: path == candidate_path)
+        candidate_path = str(self.mutating_template)
+        approved_digest = hashlib.sha256(self.mutating_template.read_bytes()).hexdigest()
+        manager = KernelManager(native_artifact_verifier=lambda identity: identity.sha256 == approved_digest)
         with self.assertRaisesRegex(KernelError, "descriptor changed"):
             manager.swap(candidate_path)
         self.assertIsNone(manager.current_name)
