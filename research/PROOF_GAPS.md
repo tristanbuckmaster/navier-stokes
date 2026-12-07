@@ -141,3 +141,17 @@ Remaining obligations before this helps the unforced DSS construction:
 5. Couple the pressure remainder to the nonlinear and viscous residual estimates and close the same-trajectory stability argument.
 
 The theorem supplies a conditional pressure interface, not the missing outer solution or a blow-up construction.
+
+## NS-11-RICCATI-AUDIT-01 — Q5 log-moment Riccati/Picone receiver
+
+The scalar normalization and conditional Picone continuation criterion are now recorded with explicit \(S_+\geq0\), \(D_-\geq0\), and \(0<\ell\leq1\) hypotheses. The signed-source lower bound is sharp under the scalar envelope relaxation only; it does not exploit time monotonicity of the actual integrating factor.
+
+Remaining obligations before this receiver applies to an actual unforced Q5 trajectory:
+
+1. Derive the exact scalar evolution \(a'=a^2+2ba+F\) from the selected Q5 PDE observable with all normalization and boundary terms checked.
+2. Prove same-trajectory lower signed-source mass \(S_+\) and negative-variation cap \(D_-\) for \(F\psi^2\); no such bounds follow from the scalar identity alone.
+3. Establish the p=365 deficit increment \(D'\geq2(p-1)b\) for the actual trajectory and bind the initial/final values to a reproducible input receipt.
+4. Verify the positive initial log-moment slope and all regularity/decay assumptions up to the first-passage time.
+5. Complete smooth divergence-free finite-energy initial-data reconstruction and the link to finite-time breakdown.
+
+This is a conditional scalar result, not an unforced Navier–Stokes blow-up theorem.

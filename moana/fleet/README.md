@@ -134,6 +134,16 @@ Each worker's route_attestation object must contain:
 
 For cross-VPC routes, also require connection_id, hub_vpc_id, worker_vpc_id, network_path, hub_region, worker_region, hub_availability_zone, worker_availability_zone, transfer_cost_review_id, route_table_sha256 and security_group_sha256. The identifiers and digests must match the manifest and the route receipt. Same-VPC paths use `network_path=vpc-private`; cross-VPC paths use `vpc-peering` or `transit-gateway`. All flags are exact Booleans; missing, string-valued, numeric, or unknown flags fail closed. The digest is only a content pin. It does not prove who signed the receipt or whether the receipt matches live AWS configuration.
 
+## Current runtime discovery
+
+Use [RUNTIME_DISCOVERY.md](RUNTIME_DISCOVERY.md) for bounded local inspection of
+current Moana/Kūkulu wrappers before treating a missing historical path as a
+runtime absence. The locator reads wrapper bytes and configuration metadata
+only. It never executes a wrapper, reads configuration secrets, contacts the
+network, verifies enrollment or returns an authenticated worker roster.
+Installed client files, configuration presence, authenticated health and
+fleet dispatch remain separate facts.
+
 ## Linux pressure preflight
 
 See [RESOURCE_PRESSURE_PREFLIGHT.md](RESOURCE_PRESSURE_PREFLIGHT.md) for strict CPU/I/O/memory PSI parsing, load normalized by the effective cgroup-v2 CPU capacity, D-state process scanning, and a two-snapshot stability gate. This is an additional fail-closed preflight only; it does not authenticate workers or authorize dispatch.

@@ -137,15 +137,11 @@ def strict_json_loads(source: str) -> Any:
 
 
 def validate_pack(pack_root: str | Path) -> dict[str, Any]:
+    """Read the manifest safely, then validate that exact byte snapshot."""
     root = Path(pack_root).resolve()
-    errors: list[str] = []
-    warnings: list[str] = []
     try:
         with open_regular_file_beneath(root, "manifest.json") as stream:
-            manifest = json.loads(
-                stream.read().decode("utf-8"),
-                object_pairs_hook=_unique_json_object,
-            )
+            raw = stream.read()
     except FileNotFoundError:
         return {
             "manifest_valid": False, "artifact_hashes_valid": False,
@@ -153,11 +149,35 @@ def validate_pack(pack_root: str | Path) -> dict[str, Any]:
             "dispatch_authorized": False, "errors": ["manifest.json is missing"],
             "warnings": [],
         }
-    except (OSError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError) as exc:
         return {
             "manifest_valid": False, "artifact_hashes_valid": False,
             "trusted": False, "execution_allowed": False,
             "dispatch_authorized": False, "errors": [f"cannot read manifest safely: {exc}"],
+            "warnings": [],
+        }
+    return validate_pack_bytes(root, raw)
+
+
+def validate_pack_bytes(pack_root: str | Path, raw: bytes) -> dict[str, Any]:
+    """Validate immutable manifest bytes and their declared artifact hashes.
+
+    The caller supplies a safely acquired byte snapshot; this function does
+    not reopen manifest.json. It does not authenticate the manifest or make
+    artifact files immutable after their hashes have been checked.
+    """
+    root = Path(pack_root).resolve()
+    errors: list[str] = []
+    warnings: list[str] = []
+    try:
+        if type(raw) is not bytes:
+            raise ValueError("manifest snapshot must be immutable bytes")
+        manifest = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_json_object)
+    except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return {
+            "manifest_valid": False, "artifact_hashes_valid": False,
+            "trusted": False, "execution_allowed": False,
+            "dispatch_authorized": False, "errors": [f"cannot parse manifest snapshot: {exc}"],
             "warnings": [],
         }
     if not isinstance(manifest, dict):
@@ -330,6 +350,7 @@ def validate_pack(pack_root: str | Path) -> dict[str, Any]:
     return {
         "manifest_valid": manifest_valid,
         "artifact_hashes_valid": hashes_valid,
+        "manifest_sha256": hashlib.sha256(raw).hexdigest(),
         "trusted": False,
         "execution_allowed": False,
         "dispatch_authorized": False,

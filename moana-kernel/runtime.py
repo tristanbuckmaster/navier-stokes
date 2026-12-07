@@ -7,6 +7,7 @@ perform network access, or dispatch remote work.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
@@ -18,7 +19,7 @@ from pathlib import Path
 from typing import Any, Callable
 from uuid import uuid4
 
-from registry import open_regular_file_beneath, validate_pack
+from registry import open_regular_file_beneath, validate_pack_bytes
 
 _SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
@@ -137,7 +138,7 @@ def _read_manifest(root: Path) -> tuple[dict[str, Any], bytes]:
             raw.decode("utf-8"),
             object_pairs_hook=_strict_object,
         )
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise AdmissionError(f"cannot read manifest safely: {exc}") from exc
     if not isinstance(manifest, dict):
         raise AdmissionError("manifest root must be an object")
@@ -174,19 +175,23 @@ class MoanaKernelRuntime:
         if not isinstance(generation_id, str) or not _ID_RE.fullmatch(generation_id):
             raise AdmissionError("generation_id must be a nonempty safe identifier")
         root = Path(pack_root).resolve(strict=True)
-        report = validate_pack(root)
+        # Bind schema validation, artifact hashes, signature verification and
+        # staged metadata to one immutable manifest snapshot. Reopening the
+        # path between those steps can validate pack A but stage pack B.
+        manifest, raw = _read_manifest(root)
+        report = validate_pack_bytes(root, raw)
         if report.get("manifest_valid") is not True:
             raise AdmissionError(f"pack manifest rejected: {report.get('errors', [])}")
         if report.get("artifact_hashes_valid") is not True:
             raise AdmissionError(f"pack artifact hashes rejected: {report.get('errors', [])}")
-
-        manifest, raw = _read_manifest(root)
         if manifest.get("trust_state") != "signed" or not isinstance(manifest.get("signature"), dict):
             raise AdmissionError("only signed packs may enter the trusted generation lifecycle")
         if self._trust_verifier is None:
             raise AdmissionError("host-supplied signature verifier is required")
         try:
-            trusted = self._trust_verifier(manifest, raw, root)
+            # Even a host callback that normalizes its input must not rewrite
+            # the metadata whose bytes were validated and authenticated.
+            trusted = self._trust_verifier(copy.deepcopy(manifest), raw, root)
         except Exception as exc:
             raise AdmissionError(f"host signature verifier failed: {exc}") from exc
         if type(trusted) is not bool or trusted is not True:

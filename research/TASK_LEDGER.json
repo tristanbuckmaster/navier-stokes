@@ -2573,6 +2573,30 @@
       "notes": "For any Q in O(3), let delta=det(Q) and R=delta*Q in SO(3). If exp(PA)=R and f,n,q1 have polar-vector monodromy Q, then exp(-sA)c(s) has Floquet parity delta. The one-period average has the unified endpoint correction 2(1-delta)*f_tilde(0)/P. This recovers NS-78 for delta=+1 and corrected NS-103 for delta=-1. Exact-rational regression must check both parity cases and the averaged equation signs; no candidate profile or blow-up result is claimed."
     },
     {
+      "id": "NS-11-RICCATI-AUDIT-01",
+      "parent": "NS-11",
+      "priority": "P1",
+      "title": "Audit Q5 logarithmic-moment Riccati normalization, Picone identity, and first-passage sign",
+      "status": "in_progress",
+      "branch": "research/NS-11-RICCATI-AUDIT-01-mainline-20261207",
+      "base_sha": "1a20f0ae12073d84f805e3367ea30b0b51ba29b9",
+      "evidence_level": "R1 conditional scalar criterion; R2 exact-rational regression",
+      "artifact": "research/NS-11_Q5_RICCATI_NORMALIZATION_FIRST_PASSAGE_AUDIT_20261207.md",
+      "checker": "research/check_ns11_q5_riccati_normalization.py",
+      "depends_on": [
+        "NS-11"
+      ],
+      "related_tasks": [
+        "NS-11-S7",
+        "NS-11-SIGNED",
+        "NS-11-INTEGRATED",
+        "NS-11-INTEGRATED-GLOBAL",
+        "NS-83"
+      ],
+      "validation": "Normal, -O, and -OO exact-rational checker runs pass; Python AST and task/proof JSON parsing pass; SHA256SUMS verification and git diff --check pass.",
+      "notes": "Audits the normalized log-moment Riccati equation, increasing-deficit first-passage orientation, optimal Picone identity, and signed-source envelope. Explicit hypotheses S_plus>=0 and D_minus>=0 are stated; the scalar bound is sharp only under the envelope relaxation. Actual same-trajectory Q5 source bounds, p365 deficit provenance, smooth finite-energy reconstruction, and PDE blow-up remain unproved."
+    },
+    {
       "id": "NS-12-S6-AFF",
       "parent": "NS-12",
       "priority": "P0",

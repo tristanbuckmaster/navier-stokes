@@ -150,3 +150,7 @@ D_\rho=\int |\eta|\,|\delta U|\,|\nabla\rho|\,dy
 cannot be bounded by the kinetic-energy norm \(\|\delta U\|_2\) alone on the full smooth divergence-free field class. A Navier–Stokes-scaled concentration sequence has \(\|\delta U_\lambda\|_2\to0\) while \(D_\rho(\lambda)\to |\nabla\rho(y_0)|C_\phi>0\). The note also records valid energy–enstrophy and critical Lorentz upper bounds.
 
 This is a field-space obstruction to an energy-only estimate. It does not prove a positive lower bound for the signed transport term on an actual trajectory, close the same-trajectory damping gap, construct the reference profile, or establish finite-time blow-up.
+
+## NS-11-RICCATI-AUDIT-01
+
+The Q5 Riccati/Picone receiver is a conditional scalar criterion (R1) with exact-rational regression (R2). It does not prove a same-trajectory source bound or finite-time blow-up for unforced 3D Navier–Stokes.

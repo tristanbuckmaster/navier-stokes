@@ -124,18 +124,22 @@ Among absolutely continuous tests with \(\psi(s)=1\), \(\psi(T)=0\),
 by Cauchy–Schwarz, with equality for the linear test
 \(\psi(t)=1-(t-s)/(T-s)\).
 
-Write \(G=F\psi^2\). Suppose its signed mass and negative variation satisfy
+Write \(G=F\psi^2\), \(P=\int_s^T G_+\,dt\), and \(N=\int_s^T G_-\,dt\). Assume \(S_+\geq0\), \(D_-\geq0\), and
 \[
-\int_s^T G\,dt\geq S_+,\qquad
-\int_s^T G_-\,dt\leq D_-,
+P-N=\int_s^T G\,dt\geq S_+,
+\qquad 0\leq N\leq D_-,
 \]
-and \(\ell\leq\omega\leq1\). The sharp scalar lower bound is
+together with \(0<\ell\leq\omega\leq1\). Then
 \[
+\begin{aligned}
 \int_s^T\omega G\,dt
-\geq \ell\max(0,S_++D_-)-D_-.
+&\geq \ell P-N\\
+&\geq \ell\max(0,S_++N)-N\\
+&\geq \ell\max(0,S_++D_-)-D_-.
+\end{aligned}
 \tag{8}
 \]
-Thus a sufficient contradiction to (4) is
+The last step uses that \(N\mapsto\ell\max(0,S_++N)-N\) is nonincreasing for \(0<\ell\leq1\). This is sharp under only the scalar envelope information \(\ell\leq\omega\leq1\); it does not exploit the additional time-monotonicity of the actual integrating factor. Thus a sufficient contradiction to (4) is
 \[
 a(s)+\ell\max(0,S_++D_-)-D_->\frac1{T-s}.
 \tag{9}
