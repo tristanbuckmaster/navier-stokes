@@ -266,3 +266,9 @@ The Q5 quartic Riccati identity contains the combined viscous contribution (\nu 
 ## NS-11-SIGNED: signed variable-coefficient Picone receiver
 
 [Conditional theorem](NS-11-SIGNED_VARIABLE_COEFFICIENT_PICONE_20261207.md) and exact rational P1 witnesses retain favorable source credit. Positive-pivot tridiagonal minimization refuses indefinite matrices; explicit witnesses remain valid. The scalar two-cell fixture gives cost 343/528 and strict margin 53/528. Actual same-trajectory Q5 source envelopes remain unproved.
+
+### 2026-12-07 NS-11-S3 co-moving Q5 quartic-mean barrier
+
+- NS-11-S3-Q5-CO-MOVING-QUARTIC-MEAN-BARRIER-20261207.md derives the conditional b=m+d criterion. Its key identity is integral (A+m+d) eta^4 = d Z, giving Jensen's bound M2 >= Z/d^2. Under global pressure/swirl, quartic-debt, variance-surplus and positive-L4-mass hypotheses, M3 must reach zero by M3(0)d^2/(3 Z_*); the quartic mean also obeys an explicit Riccati comparison time.
+- Includes an initial feasibility window for d. Same-trajectory hypotheses and an admissible finite-energy seed remain open; this is R1 conditional analysis, not a blow-up theorem.
+- Exact-rational checker: check_ns11_s3_co_moving_barrier.py (normal, -O and -OO Python modes).
