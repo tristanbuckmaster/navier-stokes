@@ -283,3 +283,9 @@
 - NS32_LOGPERIODIC_MEAN_PRESSURE_SOURCE_IDENTITY_20261207.md proves that, for a smooth periodic degree-(-1) leading DSS tail satisfying the stated divergence, radial-pressure, and canonical pressure-Poisson equations, the period/sphere means obey 2∫Q=-∫|A_t|² and ∫g=∫|A_t|². Thus the scalar mean pressure is nonpositive (strictly negative for nonzero tangential tail) and the mean scalar pressure source is nonnegative. This is a compatibility identity, not a pointwise sign estimate, profile construction, certificate verification, or blow-up theorem.
 - Regression: check_ns32_logperiodic_mean_pressure_source_20261207.py; exact-rational algebra checks cover the periodic radial cancellation, radial-energy cancellation, scalar Fourier multiplier factorization/resolvent bound, and mean-pressure normalization.
 - Evidence: R1 conditional identity. The exact profile, pressure normalization against the full candidate equations, Appendix B certificate, and profile-to-smooth-data bridge remain open.
+
+
+### 2026-12-07 DSS l=1 poloidal source-coefficient audit
+
+- `DSS_L1_PERIOD_AVERAGED_PROFILE_SOURCE_IDENTITY_20261207_GPT62.md` derives the exact period-averaged radial mode equation and full-ball momentum-defect identity. A nonzero `r^(-1-delta)` coefficient forces a source at that same order unless the combined nonlinear/pressure coefficient cancels; rapid source decay cannot be inferred from a tail bound alone.
+- `check_dss_l1_source_identity_exact.py` checks the l=1 radial Laplacian, similarity drift, averaged source identity, and borderline `r^-3` defect coefficient using exact rational arithmetic. Conditional mode identity only; no DSS profile or blow-up construction is claimed.
