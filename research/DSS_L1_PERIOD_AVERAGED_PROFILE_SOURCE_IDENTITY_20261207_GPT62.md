@@ -59,6 +59,20 @@ Then the viscous term in (1) is \(O(r^{-3-\delta})\). If
 If instead \(\bar n_1+\bar q_1'=c r^{-3}+o(r^{-3})\), then
 \(\bar M_R^{(1p)}\to(4\pi/3)c\,a\). A nonzero borderline source leaves a constant defect; slower decay can produce growth.
 
+## Nonzero power-tail compatibility
+
+For the explicit ansatz \(f=a r^{-1-\delta}\), \(\delta>0\), the averaged equation gives
+\[
+\bar n_1+\bar q_1'
+=\nu a(-1-\delta)(2-\delta)r^{-3-\delta}
++\frac{\delta a}{2}r^{-1-\delta}.
+\]
+Thus a nonzero leading coefficient at order \(r^{-1-\delta}\) necessarily carries a source at that same order. It is invalid to infer rapid source decay from the pointwise tail bound alone. The displayed identity already includes the combined nonlinear-plus-pressure source; any cancellation must be proved in that combined coefficient, not assumed by estimating the two pieces separately.
+
+The earlier conditional implication remains valid in its stated direction: if the source is independently shown to decay faster than \(r^{-3}\), and the differentiated tail bounds make the viscous term \(O(r^{-3-\delta})\), then the equation forces \((r\bar f)'\) to decay faster than \(r^{-3}\). Such a profile cannot simultaneously have a nonzero pure \(a r^{-1-\delta}\) leading coefficient. This is a compatibility restriction, not a contradiction to profile existence.
+
 This derivation assumes ordinary periodicity. A profile periodic up to an orthogonal action requires a co-rotating l=1 coefficient before averaging. The actual source decay has not been established, and the pressure's possible harmonic l=1 tail must be audited. This is a conditional mode identity, not a profile construction or blow-up proof.
 
 Next task: compute the period-averaged r^-3 coefficient of the projected nonlinear-plus-pressure source for the candidate tail. Prove cancellation or exhibit admissible tail data for which it is nonzero.
+
+Regression: `check_dss_l1_source_identity_exact.py` verifies the radial operator coefficients, averaged equation, drift-order source for a nonzero power tail, and the \\(4\\pi c/3\\) borderline defect coefficient using exact rational arithmetic.
