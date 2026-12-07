@@ -1380,6 +1380,24 @@
         "NS-61"
       ],
       "notes": "Corrects the delta=2 endpoint in open PR #1359. For a divergence-free homogeneous E=r^(-1-delta)B, the vector angular mean b=(2-delta)c for delta!=2 and b=0 is forced at delta=2. The exterior volume-minus-drift-sphere remainder is finite at delta=2; the sharp unconditional threshold for convergence among delta>0 is delta>=2. Adds an exact nonhomogeneous radial degree-one moment identity and an explicit curl-generated witness showing divergence for every 0<delta<2. Nine unittest checks pass in normal, -O, and -OO modes. The exterior tail remainder converges at delta=2, but the full-ball defect can retain a nonzero smooth-core constant. Conditional exterior-tail result only; no candidate profile or blow-up theorem."
+    },
+    {
+      "id": "NS-69",
+      "priority": "P1",
+      "title": "Derive the exact degreewise Floquet-gap criterion for the DSS pressure-value resolvent under arbitrary unitary monodromy",
+      "status": "in_progress",
+      "branch": "research/NS-69-unitary-monodromy-gap-profile-20261207",
+      "base_sha": "9a55ce77c00c523e34ab98cde6a100c6e833269d",
+      "evidence_level": "R1 exact operator-norm theorem / R2 exact-rational regression",
+      "artifact": "research/NS-69_UNITARY_MONODROMY_GAP_PROFILE_20261207.md",
+      "checker": "research/test_ns69_unitary_monodromy_gap_profile.py",
+      "related_tasks": [
+        "NS-57",
+        "NS-58",
+        "NS-59",
+        "NS-62"
+      ],
+      "notes": "For arbitrary unitary monodromy U_l on spherical-harmonic blocks, define delta_l as the smallest retained nonzero Floquet frequency after compatibility removes exact zero modes. Derives exact pressure-value operator norm and necessary-and-sufficient angular Sobolev gain criterion; recovers periodic, rational and irrational rotation cases and makes degree-zero phase dependence explicit. Does not establish the candidate gap sequence, nonlinear source compatibility, profile existence, or blow-up."
     }
   ],
   "evidence_levels": [
@@ -1391,5 +1409,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:53:06Z"
+  "last_updated": "2026-12-07T02:58:00Z"
 }

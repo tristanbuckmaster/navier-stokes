@@ -1010,6 +1010,90 @@
           "logarithmic_window_shadowing_under_compression_budget"
         ]
       ]
+    },
+    {
+      "id": "DSS-unitary-Floquet-pressure-value-gap-NS69",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "DSS_candidate_profile_exists",
+          "status": "unproved"
+        },
+        {
+          "id": "candidate_unitary_monodromy_eigenphase_spectrum",
+          "status": "unproved"
+        },
+        {
+          "id": "degreewise_nonzero_Floquet_gap_profile",
+          "status": "defined_exact_NS-69"
+        },
+        {
+          "id": "scalar_pressure_value_resolvent_exact_norm",
+          "status": "proved_R1_NS-69"
+        },
+        {
+          "id": "periodic_rational_irrational_reductions",
+          "status": "proved_R1_NS-69"
+        },
+        {
+          "id": "invariant_zero_frequency_source_compatibility",
+          "status": "unproved"
+        },
+        {
+          "id": "nonlinear_pressure_source_Sobolev_control",
+          "status": "unproved"
+        },
+        {
+          "id": "global_pressure_Riesz_and_core_outer_matching",
+          "status": "unproved"
+        },
+        {
+          "id": "smooth_finite_energy_profile_reconstruction",
+          "status": "unproved"
+        },
+        {
+          "id": "unforced_finite_time_blowup",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "DSS_candidate_profile_exists",
+          "candidate_unitary_monodromy_eigenphase_spectrum"
+        ],
+        [
+          "candidate_unitary_monodromy_eigenphase_spectrum",
+          "degreewise_nonzero_Floquet_gap_profile"
+        ],
+        [
+          "degreewise_nonzero_Floquet_gap_profile",
+          "scalar_pressure_value_resolvent_exact_norm"
+        ],
+        [
+          "scalar_pressure_value_resolvent_exact_norm",
+          "periodic_rational_irrational_reductions"
+        ],
+        [
+          "scalar_pressure_value_resolvent_exact_norm",
+          "invariant_zero_frequency_source_compatibility"
+        ],
+        [
+          "invariant_zero_frequency_source_compatibility",
+          "nonlinear_pressure_source_Sobolev_control"
+        ],
+        [
+          "nonlinear_pressure_source_Sobolev_control",
+          "global_pressure_Riesz_and_core_outer_matching"
+        ],
+        [
+          "global_pressure_Riesz_and_core_outer_matching",
+          "smooth_finite_energy_profile_reconstruction"
+        ],
+        [
+          "smooth_finite_energy_profile_reconstruction",
+          "unforced_finite_time_blowup"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."

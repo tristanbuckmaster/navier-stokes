@@ -145,3 +145,10 @@
 - Corrects the homogeneous DSS momentum-flux endpoint: for divergence-free E=r^(-1-delta)B, the vector angular mean obeys b=(2-delta)c for delta != 2, while b=0 is forced at delta=2. Thus the sharp unconditional threshold for convergence of the exterior tail remainder among delta>0 is delta >= 2, not strictly delta > 2. The full-ball defect can still retain a nonzero smooth-core constant at delta=2.
 - Adds the exact nonhomogeneous radial degree-one moment identity and an optimization-safe exact-rational regression for the endpoint, subcritical witness, supercritical convergence, and energy-class compatibility.
 - Validation: python3 -B -W error -m unittest research.test_ns60_s1_divergence_free_endpoint -v in normal, -O, and -OO modes. This remains a conditional homogeneous-tail result; it does not establish an actual DSS profile or blow-up.
+
+
+### 2026-12-07 NS-69 exact unitary-Floquet gap profile
+
+- NS-69 derives the exact degreewise pressure-value resolvent norm for arbitrary unitary monodromy. Boundedness is equivalent to the degreewise gap condition sup_l (1+l)^(sigma-1)/delta_l < infinity.
+- The theorem recovers periodic, rational-rotation and irrational-rotation cases, and explicitly handles nontrivial degree-zero phases.
+- Regression: test_ns69_unitary_monodromy_gap_profile.py uses exact rational arithmetic for modewise bounds, sharpness, rational rotations and the degree-zero counterexample. This is an abstract scalar resolvent theorem, not a profile or blow-up construction.
