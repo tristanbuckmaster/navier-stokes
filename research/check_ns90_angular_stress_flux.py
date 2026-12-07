@@ -14,6 +14,8 @@ grad = F(8, 3)     # integral grad_S a = integral(c-a*n)
 direct = 2*b + 2*an - grad
 reduced = 2*b
 assert direct == reduced == F(8, 3)
+assert b == an  # integral(b) = integral(a*n) from div_S b = -a
+assert an + b == 2*b  # symmetric and nonsymmetric viscous fluxes agree
 assert F(1, 2) * F(-2, 1) == -1  # div_S b = -a
 assert grad == 2*an
 

@@ -59,7 +59,7 @@ Therefore the radius-independent stress flux is exactly
 }
 \tag{1}
 \]
-All powers of r cancel. The formula is valid for any smooth degree -1 divergence-free exterior field; it does not require axisymmetry or a particular DSS phase.
+All powers of r cancel. Moreover, div_S b=-a implies componentwise \(\int_{S^2}b_i=\int_{S^2}b\cdot\nabla_S n_i=-\int_{S^2}n_i\operatorname{div}_Sb=\int_{S^2}a n_i\). Thus \(\int A=2\int b\), and (1) is exactly equivalent after integration to the nonsymmetric-stress formula \(\mathcal F=\int_{S^2}(aA+qn+\nu A)\,d\omega\). This reconciles the symmetric Newtonian stress used here with the equally valid conservative tensor \(U\otimes U+PI-\nu\nabla U\). The formula is valid for any smooth degree -1 divergence-free exterior field; it does not require axisymmetry or a particular DSS phase.
 
 ## 3. Consequences for matching
 
