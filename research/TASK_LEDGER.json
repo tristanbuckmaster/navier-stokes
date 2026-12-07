@@ -1618,7 +1618,7 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Bridge characteristic DSS Laplacian tails to annular L2 control and isolate the pressure logarithm barrier",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-07-S34-annular-laplacian-pressure-log-obstruction-20261207-r2",
       "base_sha": "e26b86148ab9460d19493ae7f8c45429d9d3ede5",
       "evidence_level": "R1 exact rescaling and functional obstruction / R2 exact-rational regression",
@@ -1634,7 +1634,9 @@
       "pr": 1458,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1458",
       "submitted_math_sha": "4ddabce",
-      "validation": "7 exact-rational checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check against current main passes."
+      "validation": "7 exact-rational checks pass in normal, -O and -OO; TASK_LEDGER JSON parses; git diff --check against current main passes.",
+      "merge_sha": "09069eb08986ada2f8a6c2bea8c38327e30ed2c3",
+      "merged_at": "2026-12-07T04:15:41Z"
     }
   ],
   "evidence_levels": [
@@ -1646,5 +1648,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:15:00Z"
+  "last_updated": "2026-12-07T04:16:00Z"
 }
