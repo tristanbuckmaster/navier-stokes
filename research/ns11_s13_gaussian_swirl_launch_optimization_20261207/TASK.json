@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "task_id": "NS-11-S13",
+  "parent": "NS-11",
+  "priority": "P1",
+  "title": "Optimize the explicit Gaussian Q5 Riccati launch over swirl amplitude",
+  "status": "in_review",
+  "base_sha": "9a26de176d02084333c592380456c6b23a6eb36d",
+  "branch": "research/NS-11-S13-gaussian-swirl-launch-optimization-20261207",
+  "dependencies": [
+    {
+      "pr": 1630,
+      "merge_sha": "1e4e64c424c7edeb0d1678af175ac9dd579f98fa",
+      "artifact": "research/NS-11_GAUSSIAN_MERIDIONAL_POSITIVE_LAUNCH_20261207.md"
+    }
+  ],
+  "artifacts": [
+    "research/NS-11-S13_GAUSSIAN_SWIRL_LAUNCH_OPTIMIZATION_20261207.md",
+    "research/check_ns11_s13_gaussian_swirl_launch_optimization_20261207.py",
+    "research/ns11_s13_gaussian_swirl_launch_optimization_20261207/RESULT.json",
+    "research/ns11_s13_gaussian_swirl_launch_optimization_20261207/VALIDATION.md"
+  ],
+  "evidence_level": "R1 exact parameter optimization; R2 directed-rational regression",
+  "validation_commands": [
+    "python3 -B research/check_ns11_s13_gaussian_swirl_launch_optimization_20261207.py",
+    "python3 -B -O research/check_ns11_s13_gaussian_swirl_launch_optimization_20261207.py",
+    "python3 -B -OO research/check_ns11_s13_gaussian_swirl_launch_optimization_20261207.py"
+  ],
+  "limitations": [
+    "No positive-time lower bound on the complete pressure/strain/viscous Riccati excess",
+    "No verified persistence through the conditional 1/120 horizon",
+    "No finite-time Navier-Stokes blow-up or global regularity result"
+  ]
+}

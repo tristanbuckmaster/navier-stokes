@@ -1,0 +1,4 @@
+kind	ref	sha256_or_commit	path_or_note
+base_main	main	9a26de176d02084333c592380456c6b23a6eb36d	GitHub main at task creation
+dependency_merge	PR-1630	1e4e64c424c7edeb0d1678af175ac9dd579f98fa	research/NS-11_GAUSSIAN_MERIDIONAL_POSITIVE_LAUNCH_20261207.md
+canonical_receipt	main	9a26de176d02084333c592380456c6b23a6eb36d	research/q5_gaussian_meridional_launch.py
