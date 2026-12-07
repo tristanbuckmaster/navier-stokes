@@ -131,3 +131,34 @@ Before applying this lemma to the paper, check the exact norm in which its stabi
 6. Keep certificate existence, exact profile regularity, stability, localization and the physical blowup conclusion as separate proof gates.
 
 **Conclusion.** This is a conditional implication from global \(\dot H^1\)-tracking to finite-time gradient blowup. It removes the unnecessary \(C^1_{\mathrm{loc}}\) hypothesis for that conclusion. It neither constructs the profile nor verifies the missing numerical certificate, and it is not an independent proof of the Navier–Stokes blowup claim.
+
+
+## 8. Sobolev consequence: global L6 velocity blowup
+
+The same global homogeneous-\dot H^1 tracking hypothesis yields a second norm conclusion, without requiring \(W\in L^2\).
+
+Use the homogeneous Sobolev inequality in three dimensions,
+\[
+\|F\|_{L^6(\mathbb R^3)}\le C_S\|\nabla F\|_{L^2(\mathbb R^3)},
+\]
+for the canonical decaying representative of \(\dot H^1\). Thus
+\[
+\|E(s)\|_6\le C_S\|\nabla E(s)\|_2\longrightarrow0.
+\]
+If the recurrent profile phase \(s_*\) is nonzero and \(W(s_*)\in\dot H^1\), then its \(L^6\) norm is finite and strictly positive. Orthogonal DSS recurrence preserves this norm, so with \(s_n=s_*+nP\),
+\[
+\|W(s_n)\|_6=\|W(s_*)\|_6=:m_6>0.
+\]
+The reverse triangle inequality gives \(\|U(s_n)\|_6\ge m_6/2\) for all sufficiently large \(n\). Since
+\[
+\|u(t)\|_6=\tau^{-1/2+3/(2\cdot6)}\|U(s)\|_6
+=\tau^{-1/4}\|U(s)\|_6,
+\]
+we obtain
+\[
+\boxed{\|u(t_n)\|_6\ge (m_6/2)(T-t_n)^{-1/4}\to\infty.}
+\]
+
+This is a genuine global-norm consequence of homogeneous-\dot H^1 tracking. It does **not** imply an \(L^3\) bound or contradict the Escauriaza–Seregin–Šverák endpoint theorem: \(L^6\) is not the critical velocity space. In particular, do not infer that the profile is in \(L^3\) from its \(\dot H^1\) membership.
+
+The new conclusion uses the same global tracking assumption as the gradient lemma and the standard Sobolev embedding; it adds no independent profile construction. The canonical representative and the global \(\dot H^1\) convergence must be checked in the actual stability theorem.
