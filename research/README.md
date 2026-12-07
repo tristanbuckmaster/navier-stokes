@@ -254,3 +254,9 @@
 
 - `DSS_RESIDUAL_TAIL_ACTIVE_PHASE_CONSTRAINTS_20261207.md` records the exact three-dimensional annular pairing threshold: an O(r^-beta) residual is time-integrable for beta>1 and negligible relative to an R0^-1/2 signal only for beta>3/2. It also qualifies the leading phase relation: (k-4*pi*zeta) dot alpha=0 is forced on active directions, while zeta=k/(4*pi) follows only if those directions span the full parameter space. The candidate O(r^-2) tail remains conditional on full residual, phase, pressure, join and parameter-uniform checks against the actual certificate.
 - Regression: `check_dss_tail_scaling_exact.py`; five exact-rational tests pass. These tests verify scaling and linear-algebra consequences only, not the unpublished certificate or profile existence.
+
+
+### 2026-12-07 DSS logarithmic-decay strong critical endpoint
+
+- `DSS_LOG_DECAY_STRONG_CRITICAL_ENDPOINT_20261207.md` gives the sharp power/logarithmic decay threshold for strong critical gradient integrability and an approximate recurrent-cell divergence criterion. Conditional only; no profile or blow-up solution is constructed.
+- Regression: `check_dss_log_decay_endpoint.py` uses exact rational arithmetic for the critical exponents and threshold cases.
