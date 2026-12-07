@@ -2803,8 +2803,8 @@
       "checker": "research/test_ns105_floquet_inverse_domain_obstruction.py",
       "notes": "Explicit diagonal unitary on ell2 with eigenphases 2^-j and forcing coefficients h_j=lambda_j: H is L2 but the coefficientwise solution Q is not L2, while Q-prime and Q-double-prime are L2. Exact-rational finite truncation tests pass normal/-O/-OO. This proves the inverse-integrability condition is necessary in general; it does not identify a Navier-Stokes nonlinear source or construct a profile/blow-up.",
       "pr": 1639,
-      "head_sha": "e92bf1d5b386a320c16e9012a00637783b8ce3c0",
-      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1639"
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1639",
+      "submitted_math_sha": "08c062ed87d3b2666a02c8dabaf7ab2fe3f7c091"
     }
   ],
   "evidence_levels": [
