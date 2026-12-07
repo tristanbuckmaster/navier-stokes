@@ -858,13 +858,16 @@
       "parent": "NS-37",
       "priority": "P1",
       "title": "Derive the sharp second log-radius derivative estimate for all-degree periodic DSS pressure resolvents",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-37-S2-dss-second-time-derivative-resolvent-20261207-r2",
       "base_sha": "9b1e861f21fe94aa22394d126af07cd0575165fe",
       "evidence_level": "R1",
       "artifact": "research/DSS_PERIODIC_PRESSURE_SECOND_LOG_DERIVATIVE_20261207_GPT62.md",
       "checker": "research/test_dss_periodic_pressure_second_log_derivative.py",
-      "notes": "Exact Fourier-multiplier theorem: Q double-prime gains one angular Sobolev derivative from one log-time derivative of H, with sharp fixed-period constant C_D(P)=max{(1+omega_1^2)^(-1/2),1/2}; uniform over all periods the best constant is 1. Conditional on periodic zero-mean source and Sobolev hypotheses; no nonlinear profile or blow-up result."
+      "notes": "Exact Fourier-multiplier theorem: Q double-prime gains one angular Sobolev derivative from one log-time derivative of H, with sharp fixed-period constant C_D(P)=max{(1+omega_1^2)^(-1/2),1/2}; uniform over all periods the best constant is 1. Conditional on periodic zero-mean source and Sobolev hypotheses; no nonlinear profile or blow-up result.",
+      "merge_sha": "c92f28bc67d2bceaf8f4069dfa85453dc0876c79",
+      "pr": 1259,
+      "merged_at": "2026-12-07T01:56:00Z"
     },
     {
       "id": "NS-42",
@@ -877,6 +880,24 @@
       "artifact": "research/NS-42_ALL_DEGREE_RADIAL_PRESSURE_RESOLVENT_20261207.md",
       "checker": "research/check_ns42_all_degree_radial_pressure_resolvent.py",
       "notes": "Conditional homogeneous pressure theorem: factorizes the radial denominator, identifies delta=ell-1 resonance ladder, proves H^s(S2)->H^(s+2)(S2) away from resonance, and derives logarithmic resonant particular solution. Exact-rational regression passes. Actual nonlinear source bounds, global harmonic pressure, core matching, profile existence and blow-up remain open."
+    },
+    {
+      "id": "NS-43",
+      "priority": "P1",
+      "title": "Remove the separate suitability hypothesis for smooth energy-class DSS realizations in the ESS zero-tail branch",
+      "status": "in_review",
+      "branch": "research/NS-43-classical-energy-solution-suitable-ESS-bridge-20261207",
+      "base_sha": "d43ee780e690b69a48f972a3f63d237969b138ad",
+      "evidence_level": "R1",
+      "artifact": "research/NS-43_SMOOTH_ENERGY_CLASS_SUITABILITY_ESS_BRIDGE_20261207.md",
+      "checker": "research/test_dss_smooth_energy_suitability_exponents.py",
+      "related_prs": [
+        1204,
+        1208,
+        1216,
+        1229
+      ],
+      "notes": "Conditional suitability bridge for the smooth classical profile class: if W is smooth, the physical similarity realization solves NS classically, and the zero-tail branch supplies uniform L2, L6 and gradient-L2 bounds plus an H1 good slice/mild matching, then physical scaling gives u in L-infinity L2 intersect L2 H1 and bounded L-infinity L3. Energy-class interpolation yields u in space-time L10/3; canonical Riesz pressure lies in L5/3 and all local-energy fluxes are integrable. Classical local energy equality on compact subintervals therefore makes u suitable, so ESS applies and contradicts nontrivial DSS recurrence. R1 conditional theorem/R2 exponent consistency test only; it does not prove the actual certificate profile is smooth or that the zero-tail branch occurs."
     }
   ],
   "evidence_levels": [
@@ -888,5 +909,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:02:00Z"
+  "last_updated": "2026-12-07T02:00:00Z"
 }
