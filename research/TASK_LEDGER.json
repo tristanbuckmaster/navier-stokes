@@ -1110,7 +1110,7 @@
       "priority": "P1",
       "title": "Characterize the exact axisymmetric toroidal pressure-resonance functional and cancellation kernel",
       "status": "in_progress",
-      "base_sha": "b30125444c40ca931fecad901b89bf9c1c9437db",
+      "base_sha": "881b6712d1a5ab39ab4ae85902828228f6a35d6a",
       "branch": "research/NS-56-axisymmetric-resonance-functional-20261207",
       "evidence_level": "R1",
       "artifact": "research/NS-56_AXISYMMETRIC_TOROIDAL_RESONANCE_FUNCTIONAL_20261207.md",

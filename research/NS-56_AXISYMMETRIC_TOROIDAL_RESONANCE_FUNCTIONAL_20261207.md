@@ -1,6 +1,6 @@
 # NS-56 — Exact resonance functional for axisymmetric toroidal tails
 
-Publication base: canonical `main` at `b30125444c40ca931fecad901b89bf9c1c9437db`. The earlier scratch draft was renumbered after task ID NS-51 was assigned to the merged finite-energy pressure-quadrupole result.
+Publication base: canonical `main` at `881b6712d1a5ab39ab4ae85902828228f6a35d6a`. The earlier scratch draft was renumbered after task ID NS-51 was assigned to the merged finite-energy pressure-quadrupole result.
 Evidence: R1 analytic functional identity; exact-rational polynomial regression.  
 Scope: one axisymmetric toroidal cross-stress channel; not a DSS profile or blow-up construction.
 
