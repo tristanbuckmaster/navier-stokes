@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "record_type": "historical_operator_observation_not_admission",
+  "task_id": "NS-MOANA-FLEET-OBSERVATION-20261207-0557",
+  "repository": "MatthewUtzig/navier-stokes",
+  "base_revision": "da7d1ed3d02162be60f40d2a3ec99fa5e8667b91",
+  "source": "Remote Desktop Commander tool responses copied into this record; not a signed worker receipt",
+  "scientific_evidence_level": "not_applicable_operational_observation",
+  "dispatch_authorized": false,
+  "admitted_workers": [],
+  "inventory": {
+    "time_precision": "session inventory before 2026-12-07T06:03:39Z; exact inventory timestamp not retained",
+    "requested_topology": "X48 coordinator and four X24 endpoints; physical mapping and compute capabilities require authentication",
+    "observed_endpoints": [
+      {
+        "registered_label": "gary-i8g48",
+        "remote_desktop_device_id": "5e786bdf-9f22-4019-83f1-0df05caa0f55",
+        "online_when_observed": true,
+        "logical_cpu_count_observed": 192,
+        "claimed_use": "X48 integration hub",
+        "signed_moana_identity_verified": false,
+        "canonical_worker_slot": null
+      },
+      {
+        "registered_label": "ip-10-74-16-72",
+        "remote_desktop_device_id": "f5ddb279-0888-4d7c-b4b9-6027a8226ea8",
+        "online_when_observed": true,
+        "logical_cpu_count_observed": 96,
+        "claimed_use": "candidate X24 endpoint only",
+        "signed_moana_identity_verified": false,
+        "canonical_worker_slot": null
+      },
+      {
+        "registered_label": "ip-10-75-48-97",
+        "remote_desktop_device_id": "2c3917ff-0198-41ec-b4a7-65212d34f2ff",
+        "online_when_observed": true,
+        "logical_cpu_count_observed": 64,
+        "claimed_use": "candidate research endpoint only; no X24 size or slot inferred",
+        "signed_moana_identity_verified": false,
+        "canonical_worker_slot": null
+      }
+    ],
+    "offline_labels_when_observed": [
+      "ip-10-74-16-152",
+      "ip-10-74-16-24",
+      "sparking-dev-spare-secondary-x24-01",
+      "sparking-dev-spare-secondary-x24-02",
+      "sparking-x24-spares"
+    ],
+    "four_authenticated_x24_workers_established": false
+  },
+  "candidate_pressure_observations": [
+    {
+      "registered_label": "ip-10-74-16-72",
+      "observed_utc": "2026-12-07T06:03:41Z",
+      "time_precision": "one second",
+      "load_average_1m_5m_15m": [26.03, 27.25, 32.56],
+      "cpu_some_psi_avg10_pct": 0.0,
+      "io_full_psi_avg10_avg60_avg300_pct": [3.36, 1.51, 1.25],
+      "resource_denial_observed": "io_full_psi_exceeded",
+      "complete_admission_performed": false
+    },
+    {
+      "registered_label": "ip-10-75-48-97",
+      "observed_utc": "2026-12-07T06:03:39Z",
+      "time_precision": "one second",
+      "load_average_1m_5m_15m": [35.35, 173.25, 1263.87],
+      "cpu_some_psi_avg10_avg60_avg300_pct": [0.0, 0.0, 3.33],
+      "io_full_psi_avg10_avg60_avg300_pct": [15.57, 11.07, 8.88],
+      "resource_denial_observed": "io_full_psi_exceeded",
+      "complete_admission_performed": false
+    }
+  ],
+  "worker_readiness_observation": {
+    "exact_observation_timestamp_retained": false,
+    "scope": "hub and the two online candidate endpoints during this session",
+    "presence_only_paths_not_found": ["/etc/moana", "/etc/kukulu", "/run/moana", "/run/kukulu", "/srv/moana", "/var/lib/moana"],
+    "candidate_systemd_service_names_matching_moana_kukulu_worker": [],
+    "limitations": "These bounded name/path checks do not establish that no worker configuration exists elsewhere. No credential contents were read.",
+    "signed_enrollment_observed": false,
+    "signed_role_roster_observed": false,
+    "attested_private_route_observed": false,
+    "fenced_task_lease_observed": false,
+    "worker_service_readiness_verified": false
+  },
+  "hub_git_observation": {
+    "observed_utc": "2026-12-07T06:13:16Z",
+    "time_precision": "one second",
+    "method": "navier-research-merge --check; separate GraphQL main-ref read",
+    "pull_request": 1593,
+    "reviewed_head": "a196eb747391337ac8ff8a6e1ce443b101ab3c01",
+    "base_ref": "main",
+    "observed_state": "merged",
+    "merge_commit": "9d95b8039cc5a652fb766241410211f9d3cfe4c9",
+    "main_ref_observed": "06caf16f333955de4093850b92609e154bbc2596",
+    "helper_exit_code": 0,
+    "github_mergeable": null,
+    "github_mergeable_state": "unknown",
+    "hub_receipt_path": "/srv/x48/home/x48-agent/scratch/NS-MOANA-HUB-OBS-20261207T0613Z.json",
+    "merge_performed_by_this_observer": false
+  },
+  "hub_storage_observation": {
+    "observed_utc": "2026-12-07T06:24:52.462674Z",
+    "method": "Python shutil.disk_usage; display percentages rounded to two decimals",
+    "filesystems": [
+      {"path": "/", "total_bytes": 32162967552, "available_bytes": 24610066432, "used_pct": 23.43},
+      {"path": "/srv/x48", "total_bytes": 7319896195072, "available_bytes": 241500291072, "used_pct": 96.7},
+      {"path": "/srv/x48/home/x48-agent", "total_bytes": 7319896195072, "available_bytes": 241500291072, "used_pct": 96.7},
+      {"path": "/dev/shm", "total_bytes": 797320028160, "available_bytes": 793282244608, "used_pct": 0.51}
+    ],
+    "signed_storage_floors_observed": false,
+    "distinct_scratch_device_verified": false,
+    "storage_admission_established": false
+  },
+  "hub_official_pressure_pair": {
+    "observed_utc_before_first_sample": "2026-12-07T06:25:15.983159Z",
+    "wall_clock_note": "Only this wall-clock anchor was captured; both acquisition intervals below use exact host monotonic nanoseconds.",
+    "source_revision": "a465e37848003796ec71ab22927437535fcc8db0",
+    "source_path": "moana/fleet/resource_pressure.py",
+    "source_sha256": "9a22c4c8e89628328716a55b8c68edf6fa208e12a34ea632298d97faf25c1499",
+    "source_method": "git show of the exact already-present object, evaluated in memory; no checkout update or fetch",
+    "hub_receipt_path": "/srv/x48/home/x48-agent/scratch/NS-MOANA-HUB-PRESSURE-20261207T0626Z.json",
+    "filename_time_note": "The filename is a task label; the captured wall-clock anchor above is the observation time.",
+    "boot_id": "eb1c1ae1-26f5-4dab-b2bb-bbc5fa9d0722",
+    "first": {
+      "schema_version": 3,
+      "boot_id": "eb1c1ae1-26f5-4dab-b2bb-bbc5fa9d0722",
+      "sampled_monotonic_ns": 205270297820624,
+      "sample_completed_monotonic_ns": 205270579032339,
+      "psi_read_windows_ns": {
+        "cpu": {"started": 205270299117156, "finished": 205270299189567},
+        "io": {"started": 205270299207937, "finished": 205270299250124},
+        "memory": {"started": 205270299257742, "finished": 205270299296554}
+      },
+      "effective_cpu_capacity": 192.0,
+      "load_1m": 194.78,
+      "runnable_tasks": 92,
+      "total_tasks": 56847,
+      "process_count": 6960,
+      "git_process_count": 312,
+      "d_state_process_count": 60,
+      "process_scan_complete": true,
+      "process_scan_truncated": false,
+      "d_state_scan_complete": true,
+      "psi": {
+        "cpu": {
+          "some": {"avg10": 0.36, "avg60": 0.82, "avg300": 0.7, "total": 1190002154},
+          "full": {"avg10": 0.0, "avg60": 0.0, "avg300": 0.0, "total": 0}
+        },
+        "io": {
+          "some": {"avg10": 3.23, "avg60": 3.41, "avg300": 3.49, "total": 10515060510},
+          "full": {"avg10": 1.72, "avg60": 2.08, "avg300": 2.2, "total": 8914835723}
+        },
+        "memory": {
+          "some": {"avg10": 0.0, "avg60": 0.0, "avg300": 0.04, "total": 133775501},
+          "full": {"avg10": 0.0, "avg60": 0.0, "avg300": 0.03, "total": 130660621}
+        }
+      }
+    },
+    "second": {
+      "schema_version": 3,
+      "boot_id": "eb1c1ae1-26f5-4dab-b2bb-bbc5fa9d0722",
+      "sampled_monotonic_ns": 205275779140910,
+      "sample_completed_monotonic_ns": 205276069896358,
+      "psi_read_windows_ns": {
+        "cpu": {"started": 205275780486193, "finished": 205275780544528},
+        "io": {"started": 205275780561135, "finished": 205275780604100},
+        "memory": {"started": 205275780610787, "finished": 205275780650480}
+      },
+      "effective_cpu_capacity": 192.0,
+      "load_1m": 191.35,
+      "runnable_tasks": 126,
+      "total_tasks": 56915,
+      "process_count": 6980,
+      "git_process_count": 306,
+      "d_state_process_count": 63,
+      "process_scan_complete": true,
+      "process_scan_truncated": false,
+      "d_state_scan_complete": true,
+      "psi": {
+        "cpu": {
+          "some": {"avg10": 0.67, "avg60": 0.84, "avg300": 0.71, "total": 1190113704},
+          "full": {"avg10": 0.0, "avg60": 0.0, "avg300": 0.0, "total": 0}
+        },
+        "io": {
+          "some": {"avg10": 3.45, "avg60": 3.43, "avg300": 3.5, "total": 10515300096},
+          "full": {"avg10": 2.17, "avg60": 2.14, "avg300": 2.21, "total": 8915001368}
+        },
+        "memory": {
+          "some": {"avg10": 0.0, "avg60": 0.0, "avg300": 0.04, "total": 133775526},
+          "full": {"avg10": 0.0, "avg60": 0.0, "avg300": 0.03, "total": 130660633}
+        }
+      }
+    },
+    "assessment": {
+      "passed": false,
+      "reasons": [
+        "first:d_state_process_count_exceeded",
+        "first:git_process_count_exceeded",
+        "first:io_full_psi_exceeded",
+        "first:load_per_cpu_exceeded",
+        "io_full_psi_interval_exceeded",
+        "second:d_state_process_count_exceeded",
+        "second:git_process_count_exceeded",
+        "second:io_full_psi_exceeded"
+      ],
+      "first": {
+        "passed": false,
+        "reasons": ["d_state_process_count_exceeded", "git_process_count_exceeded", "io_full_psi_exceeded", "load_per_cpu_exceeded"]
+      },
+      "second": {
+        "passed": false,
+        "reasons": ["d_state_process_count_exceeded", "git_process_count_exceeded", "io_full_psi_exceeded"]
+      }
+    }
+  },
+  "session_actions": {
+    "worker_dispatches": 0,
+    "inter_instance_research_artifact_transfers": 0,
+    "new_hub_mathematical_replays": 0,
+    "service_mutations": 0,
+    "network_or_security_mutations": 0,
+    "paid_resource_provisioning": 0,
+    "shared_remote_checkout_edits": 0,
+    "remote_reads_stopped_after_denial": true,
+    "scope_note": "Counts describe this coordinated session's actions, not unrelated operators or existing workloads. Small task-owned observation receipts were written in the authorized hub scratch directory."
+  }
+}
