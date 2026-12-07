@@ -75,3 +75,28 @@ together with the pressure/swirl average \(\langle\Pi-\eta^2\rangle_4\). One acc
 with a nonnegative, integrable or otherwise Picone-admissible debt \(D(t)\), and with all constants tied to the same smooth finite-energy solution. Static moment data alone are insufficient.
 
 **Conclusion:** NS-11-S5 identifies a precise failure mode of a tempting pointwise sign argument and narrows the Q5 closure problem to a genuinely dynamical gradient-coupling estimate. It does not close that estimate or prove blow-up.
+
+
+## 5. Sharp coercive remainder when a positive barrier is available
+
+Although the quadratic form is indefinite, for \(a>0\) it has the exact completed-square decomposition
+\[
+\boxed{
+Q_a(X,Y)=12a\left|Y+\frac{X}{3a}\right|^2-\frac{4}{3a}|X|^2.
+}
+\tag{4}
+\]
+This identity is valid in every spatial dimension and is sharp: equality in the lower bound is attained at \(Y=-X/(3a)\). Therefore, if a genuine trajectory estimate supplies \(a(t,x)=A(t,x)+m(t)\ge a_0>0\), then
+\[
+Q_a(X,Y)\ge-\frac{4}{3a_0}|X|^2
+=-\frac{4}{3a_0}\eta^4|\nabla A|^2.
+\tag{5}
+\]
+After integration, the viscous debt is bounded below by
+\[
+\mathcal V(t)\ge-\frac{4\nu}{3a_0 Z(t)}\int\eta^4|\nabla A|^2\,d\mu_5.
+\tag{6}
+\]
+Thus a positive lower barrier does not make the viscous term nonnegative; it converts the indefinite mixed term into a precise weighted strain-gradient debt. The remaining PDE task is to prove both the barrier \(A+m\ge a_0\) and a same-trajectory bound on \(Z^{-1}\int\eta^4|\nabla A|^2\), with the pressure/swirl term included in the same Riccati ledger. If the barrier approaches zero, the coefficient \(1/a_0\) degenerates and this receiver gives no useful uniform bound.
+
+The exact checker now also verifies the completed-square identity and the sharp equality case over rational samples. This strengthens the algebraic diagnosis but does not supply either PDE estimate.

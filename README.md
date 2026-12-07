@@ -256,3 +256,8 @@ Evidence boundary: Q5 has useful analytic and exact-rational subresults, but no 
 - Therefore a pointwise nonnegativity argument cannot be obtained from a lower bound on (A+m) alone. This is a local algebraic obstruction only; it does not assert independent realizability of these gradients on an NS trajectory and does not rule out integrated PDE cancellations.
 - The Q5 closure target is sharpened to a same-trajectory estimate for the full mixed viscous term together with the pressure/swirl debt. Four exact-rational regression tests pass in normal, `-O`, and `-OO` modes.
 - Evidence R1/R2 algebraic only; no blow-up conclusion.
+
+
+### NS-11-S5 Q5 viscous debt receiver refinement (2026-12-07)
+
+The combined quartic Riccati viscous quadratic form is indefinite pointwise, with determinant -16. A sharp completion of the square gives, when a=A+m>0, (Q_a=12a|Y+X/(3a)|^2-4|X|^2/(3a)). If the actual trajectory supplies a uniform barrier a>=a0>0, the residual is bounded below by (-4|X|^2/(3a0)), where (X=\eta^2\nabla A). This converts the sign problem into a weighted strain-gradient debt, but does not prove the barrier or its integral bound. Six exact-rational tests pass in normal, -O and -OO modes. No blow-up result follows.
