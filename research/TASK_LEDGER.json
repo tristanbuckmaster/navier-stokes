@@ -1762,7 +1762,8 @@
       "pr": 1482,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1482",
       "validation": "Seven exact-rational tests pass in normal, -O and -OO Python modes; Python byte-compilation and task-ledger JSON parsing pass; git diff --check passes.",
-      "notes": "For jointly measurable time-dependent observation sets A_s with positive finite volume, rho(s)=|A_s|^{-1/2}, derives the weighted finite-window BKM inequality and long-time tracking floor alpha^2/beta, where alpha is the lower mean of rho*||curl W||_{L2(A_s)} and beta is the upper mean of rho^2. Fixed and volume-preserving moving sets recover the original a^2 floor; uniformly varying volumes give (m_-/m_+)a^2. No time derivative or boundary regularity of A_s is needed for the inequality. Does not establish the positive profile mean, actual same-trajectory tracking estimate, or blow-up. This is a distinct task ID and does not reuse NS-07-S29, which the current ledger assigns to PR #1437."
+      "notes": "For jointly measurable time-dependent observation sets A_s with positive finite volume, rho(s)=|A_s|^{-1/2}, derives the weighted finite-window BKM inequality and long-time tracking floor alpha^2/beta, where alpha is the lower mean of rho*||curl W||_{L2(A_s)} and beta is the upper mean of rho^2. Fixed and volume-preserving moving sets recover the original a^2 floor; uniformly varying volumes give (m_-/m_+)a^2. No time derivative or boundary regularity of A_s is needed for the inequality. Does not establish the positive profile mean, actual same-trajectory tracking estimate, or blow-up. This is a distinct task ID and does not reuse NS-07-S29, which the current ledger assigns to PR #1437.",
+      "submitted_math_sha": "4703383c706a038620dc876944a0020fb4bcdbcb"
     }
   ],
   "evidence_levels": [
