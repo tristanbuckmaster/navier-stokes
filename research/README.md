@@ -132,6 +132,13 @@
 - `NS-63_GENERAL_TOROIDAL_RESONANCE_FUNCTIONAL_20261207.md` derives the exact two-Legendre-coefficient formula for every axisymmetric toroidal cross-stress radial resonance. It recovers NS-56, subsumes the NS-62 parity selection rule, and exposes the only two angular product coefficients that can participate in mixed-parity cancellation.
 - `NS-64_RADIAL_PROFILE_RESONANCE_SCOPE_20261207.md` clarifies the scope of NS-61. The Parseval obstruction requires one shared angular profile across all radial resonance indices; an independently chosen profile at each shell has only one two-coefficient constraint and an infinite-dimensional smooth kernel. Explicit nonzero polynomial witnesses are provided.
 - `NS-65_TOROIDAL_RESONANCE_COMPATIBLE_FIELD_20261207.md` gives a nonzero divergence-free exterior toroidal field `u=a r^-2 + a P3(z/r)r^-3` for which all three quadratic stress channels (base/base, base/correction, correction/correction) have zero radial-resonant pressure projection. It constructs the exact finite power-law pressure for every nonresonant harmonic. This is a pressure-Poisson compatibility witness, not a solution of the Navier–Stokes momentum equation.
+- `NS-66_TOROIDAL_MOMENTUM_RESIDUAL_AUDIT_20261207.md` audits the NS-65 resonance-compatible test field against the full momentum equation. Its vector Laplacian is nonzero in the azimuthal direction, while pure-swirl convection and axisymmetric pressure have no azimuthal component; it is therefore not a steady unforced NS solution. Its energy also diverges at the origin and infinity. This explicitly prevents treating pressure compatibility as a blow-up construction.
+
+### 2026-12-07 NS-07-S24 exact integrated energy envelope for a DSS inner tail
+
+- NS-07-S24_EXACT_DSS_INNER_TAIL_ENERGY_ENVELOPE_20261207.md sharpens the coarse threshold estimate for a nonzero r^-1 A(omega) inner tail with a uniform angular L2 remainder. The exact annular energy floor is ||A||_2^2 integral_b^L (1-(rc/r)^delta)^2 dr, with rc=(C/||A||_2)^(1/delta) and b=max(R0,rc). It gives explicit formulas for delta=1/2, delta=1, and delta=2, a monotone inverse energy-budget radius, and the phasewise physical similarity cap.
+- The exact envelope is sharp even for an annular solenoidal model when A is tangential and surface-divergence-free. The rational cubic corollary is ||A||_2^2 min(1,delta)^2 (L-b)^3/(3L^2).
+- Twelve tests pass in normal, -O, and -OO modes. Evidence R1 with exact-rational regression only; no independent R2 review is claimed. The transition PDE, actual profile tail, stable-manifold persistence, and blow-up remain open.
 
 
 

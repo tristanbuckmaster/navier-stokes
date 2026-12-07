@@ -628,6 +628,14 @@
           "status": "in_progress_NS-07-S5"
         },
         {
+          "id": "inverse_radius_inner_tail_uniform_angular_remainder_NS07S24",
+          "status": "conditional_hypothesis"
+        },
+        {
+          "id": "exact_integrated_inner_tail_energy_envelope_NS07S24",
+          "status": "R1_NS-07-S24_exact_integrated_envelope; exact-rational regression only"
+        },
+        {
           "id": "actual_solution_weighted_local_stress_tail_bounds",
           "status": "unproved_NS-54-S1_counterexample_shows_energy_plus_first_moment_insufficient"
         },
@@ -680,6 +688,18 @@
         [
           "profile_equation_Bogovskii_time_decay",
           "Bogovskii_corrector_time_derivative"
+        ],
+        [
+          "inverse_radius_inner_tail_uniform_angular_remainder_NS07S24",
+          "exact_integrated_inner_tail_energy_envelope_NS07S24"
+        ],
+        [
+          "exact_integrated_inner_tail_energy_envelope_NS07S24",
+          "transition_annulus_nonlinear_matching"
+        ],
+        [
+          "exact_integrated_inner_tail_energy_envelope_NS07S24",
+          "smooth_finite_energy_reconstruction"
         ],
         [
           "actual_solution_weighted_local_stress_tail_bounds",

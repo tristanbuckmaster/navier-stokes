@@ -1313,7 +1313,7 @@
       "id": "NS-65",
       "priority": "P1",
       "title": "Construct a nontrivial divergence-free toroidal field satisfying all quadratic pressure resonance compatibility conditions",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-65-nontrivial-toroidal-resonance-compatible-field-20261207",
       "base_sha": "50c27900cf5d5bc59f734f65dd0f62c6f897089d",
       "evidence_level": "R1 exact exterior pressure construction / R2 exact-rational polynomial regression",
@@ -1326,7 +1326,47 @@
         "NS-63",
         "NS-64"
       ],
-      "notes": "Explicitly take u=a r^-2 + a P3(z/r) r^-3. It is divergence-free on R3\\{0}; the V-V, V-U and U-U quadratic stress terms have resonant pressure projections at degrees 1,2,3 respectively, all zero by parity/orthogonality. Every nonresonant angular coefficient admits an exact power-law pressure solution, giving a finite no-log exterior pressure. This is a Poisson/resonance witness, not a Navier-Stokes solution."
+      "notes": "Explicitly take u=a r^-2 + a P3(z/r) r^-3. It is divergence-free on R3\\{0}; the V-V, V-U and U-U quadratic stress terms have resonant pressure projections at degrees 1,2,3 respectively, all zero by parity/orthogonality. Every nonresonant angular coefficient admits an exact power-law pressure solution, giving a finite no-log exterior pressure. This is a Poisson/resonance witness, not a Navier-Stokes solution.",
+      "pr": 1370,
+      "merge_sha": "aa2a9d8f4152489e878194fc32fa6c9fc9d9ea73",
+      "merged_at": "2026-12-07T02:48:45Z"
+    },
+    {
+      "id": "NS-66",
+      "priority": "P1",
+      "title": "Audit the full momentum residual and energy class of the NS-65 pressure-compatible toroidal test field",
+      "status": "in_progress",
+      "branch": "research/NS-66-toroidal-momentum-residual-audit-20261207",
+      "base_sha": "aa2a9d8f4152489e878194fc32fa6c9fc9d9ea73",
+      "evidence_level": "R1 exact residual identity / R2 exact-rational regression",
+      "artifact": "research/NS-66_TOROIDAL_MOMENTUM_RESIDUAL_AUDIT_20261207.md",
+      "checker": "research/test_ns66_toroidal_momentum_residual_audit.py",
+      "related_tasks": [
+        "NS-65",
+        "NS-63"
+      ],
+      "notes": "The NS-65 field has nonzero azimuthal vector Laplacian \u0394u=a[-2r^-4-r^-5(45c^3-21c)] while its convective acceleration is purely cylindrical-radial. Therefore it is not a steady unforced NS solution with axisymmetric pressure. Its energy also diverges at infinity and at the origin. This audits the test field and identifies missing dynamical/core conditions."
+    },
+    {
+      "id": "NS-07-S24",
+      "priority": "P0",
+      "title": "Derive the exact integrated finite-energy cost of a DSS inverse-radius inner tail",
+      "status": "in_review",
+      "branch": "research/NS-07-S24-exact-dss-tail-energy-envelope-20261207",
+      "base_sha": "cd9e80cff232d0adfb1f5d606ff02c59a8d41b99",
+      "evidence_level": "R1 sharp annular lower-envelope theorem; exact-rational regression, not independently reviewed",
+      "artifact": "research/NS-07-S24_EXACT_DSS_INNER_TAIL_ENERGY_ENVELOPE_20261207.md",
+      "checker": "research/test_ns07_s24_exact_dss_inner_tail_energy_envelope.py",
+      "related_tasks": [
+        "NS-04",
+        "NS-07",
+        "NS-50"
+      ],
+      "related_prs": [
+        1348
+      ],
+      "pr": 1368,
+      "notes": "Sharpens the coarse threshold estimate for W=r^-1 A+R with ||R(r)||L2(S2)<=C r^(-1-delta): the exact annular mass floor is a^2 integral_b^L(1-(rc/r)^delta)^2 dr, rc=(C/a)^(1/delta), b=max(R0,rc). Gives explicit delta=1/2, delta=1, and delta=2 formulas, an exact-rational atanh enclosure for the logarithm, the cubic lower corollary, and the type-I energy-scaling exponent. Equality is attained by a tangential surface-divergence-free angular mode on an annulus. This constrains but does not construct the transition solution or prove blow-up. PR #1348 contains the coarser threshold version but currently collides with the already-merged NS-57 task ID; that separate ledger issue must be reconciled before merging PR #1348. The earlier global NS-62 PR #1366 was closed after a concurrent task claimed NS-62."
     },
     {
       "id": "NS-54-S1",
@@ -1349,8 +1389,7 @@
       ],
       "notes": "For symmetric C2 stress T, a finite first moment plus |tr T(x)|=O(r^-4) and |D2 T(x)|=O(r^-6) imply p=3 omega^T S\u00b0 omega/(4 pi r^3)+O(r^-4); no full-tensor pointwise tail or first-derivative tail bound is needed. A smooth locally finite sum of separated shrinking divergence-free pure-swirl bumps has finite energy and finite first weighted energy moment but pressure bounded away from zero at bump centers, proving these local controls cannot be removed. Normal/-O/-OO exact-rational structural checks pass. The r^-1 DSS velocity tail fails the outer-tail hypotheses; actual-solution propagation, transition matching and blow-up remain open.",
       "pr": 1374,
-      "pr_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1374",
-      "review_head_sha": "cc3d6d5d98f2cffa320ac10344e0ada27c1dd72a"
+      "pr_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1374"
     }
   ],
   "evidence_levels": [
@@ -1362,5 +1401,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:41:34Z"
+  "last_updated": "2026-12-07T02:52:07Z"
 }
