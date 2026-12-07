@@ -296,3 +296,11 @@ See [the integrated session report](SESSION_619e243688be_RESEARCH_PROGRESS_20261
 ## 2026-12-07 — Research session beginning 05:21 UTC
 
 [Session record](NS_MASTER_SESSION_20261207_0521.md) links thirteen reviewed and merged contributions: overlapping source-budget certificates, full-curvature spatial estimates and zero-set extensions, Fisher-action and optimal-witness receivers, normalizer bridges, and Moana CPU/native-artifact fixes. It records exact revisions, independent checks, X48 observations, and the still-open same-trajectory positive-time estimates. No unforced blowup proof or worker dispatch is claimed.
+
+
+### 2026-12-07 NS-07-S22 — Theorem 1.1 tracking dependency audit
+
+- `NS-07-S22_THEOREM11_TRACKING_DEPENDENCY_AUDIT_20261207.md` cross-checks Alpoge–Buckmaster Theorem 1.1, equation (1.6), and derives the exact similarity-variable conversion: physical homogeneous-H1 error O(tau^(kappa-1/4)) becomes similarity-variable tracking norm ||grad_y(U-W)||_2 = O(exp(-kappa*s)).
+- This discharges the qualitative same-trajectory tracking hypothesis used by NS-07-S21, conditional on the exact profile. The missing Appendix B certificate and profile-existence verification remain the primary gate.
+- Regression: `python3 -B research/check_ns07_s22_theorem11_tracking.py`; normal, `-O`, and `-OO` runs check only the exact scaling exponents.
+- Evidence: R2 source/scale dependency audit, not an independent proof of the stable-manifold theorem or profile existence.

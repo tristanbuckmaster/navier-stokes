@@ -109,8 +109,8 @@ The conditional shell estimate now has a positive analytic lower bound, but its 
 3. Independently review the divergence-form Calderón--Zygmund decomposition and the time-averaged harmonic pressure-gauge identity for the actual profile function spaces.
 4. Verify the precise weak-L3 norm convention in Barker--Prange Corollary 1.1, establish the profile solution's C_t L6 property, and select a certified admissible M.
 5. Extract a certified C_tail and R_tail from the log-cylinder C1 interpolation; evaluate the fixed radius R_0=max(R_tail,2 C_tail/m_BP) with outward-rounded arithmetic.
-6. Extract the exact tracking constants C_tr, kappa, and s_0 from the profile-to-solution theorem; evaluate s_* and the physical-shell constants.
-7. Independently verify that the paper's profile-to-solution tracking theorem applies to the same exact profile and that all time/space normalizations match.
+6. Theorem 1.1, equation (1.6), already supplies the qualitative and exponential same-trajectory tracking estimate conditional on the exact profile. Its similarity-variable conversion is recorded in NS-07-S22. Extract outward-certified numerical values of C_tr, kappa, and s_0 only if an explicit numerical time threshold and shell coefficient are required.
+7. Verify that the exact certificate-backed profile satisfies Theorem 1.1's hypotheses and reconcile the paper's time/space and relative-isometry conventions. This is a profile/certificate application audit, not a missing qualitative tracking theorem.
 
 The 10 regression tests check only algebra, exponents, and scaling. They do not certify any of these analytic or numerical inputs. The missing profile certificate remains the primary existence gate.
 
@@ -121,7 +121,7 @@ To turn the symbolic coefficient c_q into a numerical certificate, still obtain 
 
 1. The D19 leading curl floor m_D19 and the profile constants C_W, S and admissible Barker--Prange parameter M.
 2. The C1 tail constants C_tail and R_tail and the resulting fixed shell radius R_0.
-3. The profile-to-solution tracking constants C_tr, kappa and s_0, which determine the time threshold t_0.
+3. Theorem 1.1 supplies existence of C_tr and kappa in (0,1/4); extract certified numerical values and the onset s_0 from its proof only if an explicit numerical threshold t_0 is needed. The qualitative same-trajectory tracking estimate is not an open implication.
 4. The exact shell volume factor V_A R_0^3 and the coefficient c_q for the desired critical pair.
 5. The exact D^Gamma symmetry and the missing interval certificate.
 
