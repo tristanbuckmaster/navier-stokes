@@ -1543,6 +1543,20 @@
       ],
       "validation": "Six exact-rational tests pass in normal, -O and -OO modes; task ledger and proof graph parse as JSON.",
       "notes": "For U=r^-1 V(omega), radial integration gives local Lp iff p<3 at zero and exterior Lp iff p>3 at infinity; strong L3 diverges logarithmically and L2 diverges linearly at infinity. Exact distribution function is |{|U|>lambda}|=M3/(3lambda^3), so the weak-L3 quasi-norm cubed is M3/3. This classifies the Landau base, not an unforced blow-up solution."
+    },
+    {
+      "id": "NS-07-S29",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Build curl-based certificate for the projected Bogovskii phase derivative",
+      "status": "in_progress",
+      "branch": "research/NS-07-S29-curl-certificate-for-projected-phase-derivative-20261207",
+      "base_sha": "d3215e16aa6828b27b3a7471fcf498bb1d1ccb16",
+      "evidence_level": "R1",
+      "artifact": "research/NS07_S29_CURL_CERTIFICATE_PROJECTED_BOGOVSKII_PHASE_20261207.md",
+      "checker": "research/check_ns07_s29_curl_certificate.py",
+      "validation": "8 Fourier-mode and dual-witness checks pass in normal, -O and -OO modes; py_compile; git diff --check.",
+      "notes": "Use the exact identity ||P F||_2 = ||curl F||_{dot H^-1} to replace the nonlocal Leray projection of F=partial_s b_tilde by a curl norm. A compactly supported H1 dual witness gives a rigorous positive lower bound from one interval-certified pairing. For the S28 leading term, the pressure-only case is equivalent to phase-independent curl of the rescaled Bogovskii corrector. This is a certificate method; actual profile/corrector data are not yet evaluated."
     }
   ],
   "evidence_levels": [
@@ -1554,5 +1568,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:51:00Z"
+  "last_updated": "2026-12-07T03:50:01Z"
 }
