@@ -888,7 +888,7 @@
       "id": "NS-43",
       "priority": "P1",
       "title": "Remove the separate suitability hypothesis for smooth energy-class DSS realizations in the ESS zero-tail branch",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-43-classical-energy-solution-suitable-ESS-bridge-20261207",
       "base_sha": "d43ee780e690b69a48f972a3f63d237969b138ad",
       "evidence_level": "R1",
@@ -900,7 +900,10 @@
         1216,
         1229
       ],
-      "notes": "Conditional suitability bridge for the smooth classical profile class: if W is smooth, the physical similarity realization solves NS classically, and the zero-tail branch supplies uniform L2, L6 and gradient-L2 bounds plus an H1 good slice/mild matching, then physical scaling gives u in L-infinity L2 intersect L2 H1 and bounded L-infinity L3. Energy-class interpolation yields u in space-time L10/3; canonical Riesz pressure lies in L5/3 and all local-energy fluxes are integrable. Classical local energy equality on compact subintervals therefore makes u suitable, so ESS applies and contradicts nontrivial DSS recurrence. R1 conditional theorem/R2 exponent consistency test only; it does not prove the actual certificate profile is smooth or that the zero-tail branch occurs."
+      "notes": "Conditional suitability bridge for the smooth classical profile class: if W is smooth, the physical similarity realization solves NS classically, and the zero-tail branch supplies uniform L2, L6 and gradient-L2 bounds plus an H1 good slice/mild matching, then physical scaling gives u in L-infinity L2 intersect L2 H1 and bounded L-infinity L3. Energy-class interpolation yields u in space-time L10/3; canonical Riesz pressure lies in L5/3 and all local-energy fluxes are integrable. Classical local energy equality on compact subintervals therefore makes u suitable, so ESS applies and contradicts nontrivial DSS recurrence. R1 conditional theorem/R2 exponent consistency test only; it does not prove the actual certificate profile is smooth or that the zero-tail branch occurs.",
+      "merge_sha": "5c622db43283870461838e9deef673b69e855780",
+      "pr": 1272,
+      "merged_at": "2026-12-07T01:59:57Z"
     },
     {
       "id": "NS-44",
@@ -925,6 +928,23 @@
       "artifact": "research/NS-45_HIGHER_RESONANT_SOLENOIDAL_CROSS_STRESS_20261207.md",
       "checker": "research/test_ns45_quadrupole_resonance.py",
       "notes": "Exact exterior model: a divergence-free degree -1 swirl tail V=a/r^2 and degree -2 correction U=a/r^3 have a cross-stress source with nonzero degree-two coefficient h2=-20/3 at radial exponent delta=1, exactly the ell=2 resonance. The induced resonant pressure is -(4/3)r^-3 log(r)P2(z/r). Exact-rational pointwise regression passes normal/-O/-OO. R1 model calculation only: fields are singular at the origin and do not form a smooth finite-energy DSS profile; actual candidate-profile coefficient, core matching and blow-up remain open."
+    },
+    {
+      "id": "NS-46",
+      "priority": "P1",
+      "title": "Derive a certificate-level fixed-space criterion for eliminating the Stokeslet equality mode",
+      "status": "in_review",
+      "branch": "research/NS-46-stokeslet-fixed-space-symmetry-test-20261207",
+      "base_sha": "31f84e448caa9bd4255a67c56e5f79a33dea215b",
+      "evidence_level": "R1",
+      "artifact": "research/NS-46_STOKESLET_SYMMETRY_FIXED_SPACE_AUDIT_20261207.md",
+      "checker": "research/test_dss_stokeslet_symmetry_fixed_space.py",
+      "related_prs": [
+        14,
+        1241,
+        1248
+      ],
+      "notes": "Representation-theoretic criterion for eliminating the ell=1,k=0 Stokeslet equality mode in the sharp 4/3 curl/gradient quotient. The Stokeslet angular field is V_a=(a+(a\u00b7omega)omega)/2, with projection coefficient a_i=<V_i+(V\u00b7omega)omega_i>. Under polar-vector equivariance T_R V=V, this coefficient lies in the common fixed space of all certified orthogonal generators. A nontrivial k-fold rotation fixes only its axis; a second generator removes the equality mode iff it moves that axis. A vertical reflection or same-axis rotation does not. The Stokeslet is antipodally even and its nonlinear global pressure dipole is identically zero, so the NS-38/39 dipole cannot detect it; a separate linear projection or symmetry check is required. Exact Fraction regression verifies projection, zero dipole, and fixed-space ranks. R1 theorem/R2 sample matrices only; actual Appendix B generators and equivariance must be checked before applying to the candidate."
     }
   ],
   "evidence_levels": [
@@ -936,5 +956,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:18:00Z"
+  "last_updated": "2026-12-07T02:04:00Z"
 }
