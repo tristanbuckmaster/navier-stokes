@@ -865,6 +865,18 @@
       "artifact": "research/DSS_PERIODIC_PRESSURE_SECOND_LOG_DERIVATIVE_20261207_GPT62.md",
       "checker": "research/test_dss_periodic_pressure_second_log_derivative.py",
       "notes": "Exact Fourier-multiplier theorem: Q double-prime gains one angular Sobolev derivative from one log-time derivative of H, with sharp fixed-period constant C_D(P)=max{(1+omega_1^2)^(-1/2),1/2}; uniform over all periods the best constant is 1. Conditional on periodic zero-mean source and Sobolev hypotheses; no nonlinear profile or blow-up result."
+    },
+    {
+      "id": "NS-42",
+      "priority": "P1",
+      "title": "Establish all-degree radial pressure resolvent and resonance-ladder bounds",
+      "status": "in_review",
+      "base_sha": "c92f28bc67d2bceaf8f4069dfa85453dc0876c79",
+      "branch": "research/NS-42-all-degree-radial-pressure-resolvent-20261207",
+      "evidence_level": "R1",
+      "artifact": "research/NS-42_ALL_DEGREE_RADIAL_PRESSURE_RESOLVENT_20261207.md",
+      "checker": "research/check_ns42_all_degree_radial_pressure_resolvent.py",
+      "notes": "Conditional homogeneous pressure theorem: factorizes the radial denominator, identifies delta=ell-1 resonance ladder, proves H^s(S2)->H^(s+2)(S2) away from resonance, and derives logarithmic resonant particular solution. Exact-rational regression passes. Actual nonlinear source bounds, global harmonic pressure, core matching, profile existence and blow-up remain open."
     }
   ],
   "evidence_levels": [
@@ -876,5 +888,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T01:55:00Z"
+  "last_updated": "2026-12-07T02:02:00Z"
 }

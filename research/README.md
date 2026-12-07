@@ -46,3 +46,9 @@
 
 - DSS_LANDAU_PRESSURE_SIGN_AND_FORCE_FLUX_AUDIT_20261207.md derives the pressure sign from Šverák's intrinsic stationary sphere equations and checks the full Landau force flux at A=2. It identifies an apparent sign conflict between the printed pressure formula in Korolev–Šverák (2011) Eq. (3.1) and the stated PDE/force conventions; no author-issued erratum is asserted.
 - check_landau_pressure_sign_and_flux_A2.py uses exact rational Laurent integration with a formal log(3) coefficient to verify the pressure mean, each stress-flux channel, beta(2), and the opposite-sign radial residual. This is a normalization audit, not a blow-up result.
+
+### 2026-12-07 NS-42 all-degree radial pressure resolvent
+
+- `NS-42_ALL_DEGREE_RADIAL_PRESSURE_RESOLVENT_20261207.md` factors the homogeneous pressure denominator as `(delta+1-ell)(delta+ell+2)`, identifies the complete nonnegative resonance ladder `delta=ell-1`, and proves a uniform two-angular-derivative `H^s(S2) -> H^(s+2)(S2)` estimate on compact radial-exponent sets separated from that ladder. At resonance it gives the exact logarithmic particular solution.
+- Regression: `check_ns41_all_degree_radial_pressure_resolvent.py`; exact-rational factorization, resonance, low/high spectral split and logarithmic coefficient checks.
+- Evidence: R1 conditional scalar/spectral theorem. The actual nonlinear pressure coefficients, global harmonic pressure, core matching, DSS profile and smooth-data blow-up remain unproved.
