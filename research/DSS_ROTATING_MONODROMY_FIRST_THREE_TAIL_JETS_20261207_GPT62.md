@@ -7,15 +7,15 @@ Status: exact conditional asymptotic consequence of the one-period Floquet ident
 
 Let Q be a fixed orthogonal 3x3 matrix, P>0, and let f(s,r) be the degree-one poloidal radial coefficient of a smooth profile satisfying the twisted recurrence f(s+P,r)=Q f(s,r). Its exact one-period identity is
 
-[
+$$
 (r\bar f)'=2\nu(\bar f''+4r^{-1}\bar f')-2(\bar n+\bar q_1')-\frac{2}{P}(Q-I)f(0,r).
-]
+$$
 
 The corresponding full-ball momentum defect contains the monodromy contribution
 
-[
+$$
 M_R^{\rm mon}=\frac{4\pi}{3P}R^3(Q-I)f(0,R).
-]
+$$
 
 This term is not controlled by the decay of the averaged nonlinear-pressure source.
 
@@ -23,18 +23,18 @@ This term is not controlled by the decay of the averaged nonlinear-pressure sour
 
 Assume a finite asymptotic expansion
 
-[
+$$
 f(0,R)=\sum_{j=1}^{N}c_jR^{-j}+\rho_N(R),
 \qquad \rho_N(R)=O(R^{-N-1}),
-]
+$$
 
 where the coefficient vectors c_j are independent of R. Then
 
-[
+$$
 R^3(Q-I)f(0,R)
 =\sum_{j=1}^{N}(Q-I)c_jR^{3-j}
 +O(R^{2-N}).
-]
+$$
 
 Consequently:
 
@@ -48,10 +48,10 @@ The proof of necessity is successive comparison of the distinct powers R^2, R^1 
 
 If only f(0,R)=R^{-1}c+O(R^{-1-\delta}) is known, then
 
-[
+$$
 R^3(Q-I)f(0,R)
 =R^2(Q-I)c+O(R^{2-\delta}).
-]
+$$
 
 Thus boundedness first requires Qc=c. After this cancellation the remaining bound is only O(R^{2-delta}); it proves decay only when delta>2. A value-level O(R^{-1-delta}) remainder with 0<delta<=2 is not enough to close the monodromy defect. Further tail coefficients or an independent cancellation estimate are required.
 
