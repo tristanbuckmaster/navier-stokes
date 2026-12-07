@@ -248,3 +248,9 @@
 
 - `MOANA_PINNED_FOUR_X24_ADMISSION_20261206_GPT62.md` records the current role-specific roster and fail-closed deployment gates. Only x24-01 is conditional compute; x24-02 is observer-only, x24-i8g is repository observation, and x24-original is a control-plane witness. lanai2 is auxiliary, not a substitute X24. The staging package is not deployed; no identity/route/resource/lease/reservation gates were opened, and no worker dispatch, build, transfer, or VPC change was performed.
 - Moana Kernel remains a user-space modular runtime: Python orchestration, versioned C ABI, optional Zig compute plugins, task-boundary switching, canary and rollback. No privileged OS kernel module or live hot patch is planned.
+
+
+### 2026-12-07 DSS residual-tail threshold and active-parameter phase constraints
+
+- `DSS_RESIDUAL_TAIL_ACTIVE_PHASE_CONSTRAINTS_20261207.md` records the exact three-dimensional annular pairing threshold: an O(r^-beta) residual is time-integrable for beta>1 and negligible relative to an R0^-1/2 signal only for beta>3/2. It also qualifies the leading phase relation: (k-4*pi*zeta) dot alpha=0 is forced on active directions, while zeta=k/(4*pi) follows only if those directions span the full parameter space. The candidate O(r^-2) tail remains conditional on full residual, phase, pressure, join and parameter-uniform checks against the actual certificate.
+- Regression: `check_dss_tail_scaling_exact.py`; five exact-rational tests pass. These tests verify scaling and linear-algebra consequences only, not the unpublished certificate or profile existence.
