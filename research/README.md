@@ -269,3 +269,10 @@
 
 
 - [Summable DSS recurrence defects at the critical gradient endpoint](DSS_SUMMABLE_RECURRENCE_CRITICAL_ENDPOINT_20261207.md) — derives strong cellwise convergence from summable successive recurrence defects and a nonzero limit; distinguishes this from approximate recurrence without summability and records the zero-limit counterexample. Exact-rational regression included.
+
+
+### 2026-12-07 NS-32 log-periodic scalar pressure identity
+
+- NS32_LOGPERIODIC_MEAN_PRESSURE_SOURCE_IDENTITY_20261207.md proves that, for a smooth periodic degree-(-1) leading DSS tail satisfying the stated divergence, radial-pressure, and canonical pressure-Poisson equations, the period/sphere means obey 2∫Q=-∫|A_t|² and ∫g=∫|A_t|². Thus the scalar mean pressure is nonpositive (strictly negative for nonzero tangential tail) and the mean scalar pressure source is nonnegative. This is a compatibility identity, not a pointwise sign estimate, profile construction, certificate verification, or blow-up theorem.
+- Regression: check_ns32_logperiodic_mean_pressure_source_20261207.py; exact-rational algebra checks cover the periodic radial cancellation, radial-energy cancellation, scalar Fourier multiplier factorization/resolvent bound, and mean-pressure normalization.
+- Evidence: R1 conditional identity. The exact profile, pressure normalization against the full candidate equations, Appendix B certificate, and profile-to-smooth-data bridge remain open.
