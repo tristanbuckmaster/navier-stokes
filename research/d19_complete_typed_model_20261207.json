@@ -1,0 +1,98 @@
+{
+  "actual_profile_coefficients_used": false,
+  "blowup_claim": false,
+  "cases": {
+    "exact_cancellation": {
+      "amplitudes": {
+        "P19": "1",
+        "P20": "663600/337",
+        "P21": "29337/25631",
+        "T19": "1",
+        "T20": "1",
+        "T21": "1"
+      },
+      "certificate_sha256": "b3bd6e1101b655c9b51fe480d77e85c3a0adee4220b508f6217c56f9d055c8b1",
+      "finite_pair_coverage_verified": true,
+      "inventory_sha256": "d755870329c218cba1aef3ad9a4ad6ae33f6223cb4db7ec6e30396a342037ece",
+      "modulus_squared": "0",
+      "pair_count": 8,
+      "sum": {
+        "imag": "0",
+        "real": "0"
+      }
+    },
+    "unit_amplitudes": {
+      "amplitudes": {
+        "P19": "1",
+        "P20": "1",
+        "P21": "1",
+        "T19": "1",
+        "T20": "1",
+        "T21": "1"
+      },
+      "certificate_sha256": "479b4ae5107a17cd4a7960a22f4867b5bd1c5be4879469bfe4de2600dcc7346a",
+      "finite_pair_coverage_verified": true,
+      "inventory_sha256": "84426c20914c001907354d583c9bb7bfad0c2ebd217afc399cd75c62cebcfa58",
+      "modulus_squared": "19252989874014689/5336100",
+      "pair_count": 8,
+      "sum": {
+        "imag": "-607784/231",
+        "real": "-12601997/210"
+      }
+    }
+  },
+  "couplings": [
+    {
+      "imag": "0",
+      "mode_a": "P19",
+      "mode_b": "P20",
+      "real": "6403/210"
+    },
+    {
+      "imag": "0",
+      "mode_a": "P19",
+      "mode_b": "T20",
+      "real": "0"
+    },
+    {
+      "imag": "0",
+      "mode_a": "P19",
+      "mode_b": "P21",
+      "real": "0"
+    },
+    {
+      "imag": "-20828",
+      "mode_a": "P19",
+      "mode_b": "T21",
+      "real": "0"
+    },
+    {
+      "imag": "0",
+      "mode_a": "T19",
+      "mode_b": "P20",
+      "real": "0"
+    },
+    {
+      "imag": "0",
+      "mode_a": "T19",
+      "mode_b": "T20",
+      "real": "-60040"
+    },
+    {
+      "imag": "4203484/231",
+      "mode_a": "T19",
+      "mode_b": "P21",
+      "real": "0"
+    },
+    {
+      "imag": "0",
+      "mode_a": "T19",
+      "mode_b": "T21",
+      "real": "0"
+    }
+  ],
+  "derivative_routes_agree": true,
+  "model": "six-complex-fixed-phase-homogeneous-PT-modes",
+  "real_finite_energy_initial_data": false,
+  "source_sha256": "e7470071c18663886a839382abfbebe4436666fccb85f3e68fd6f595e8ec8e1d"
+}
