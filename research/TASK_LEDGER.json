@@ -1465,6 +1465,27 @@
       "pr": 1396,
       "submitted_math_sha": "03d6fbf7fda50ee1b2e3218cea848b4e5b885274",
       "validation": "7 exact-rational NS-70 tests pass in normal, -O, -OO; 15 Moana pinned-roster tests pass in normal, -O, -OO; py_compile, JSON validation and git diff checks pass."
+    },
+    {
+      "id": "NS-71",
+      "priority": "P1",
+      "title": "Harden Moana Kernel plugin provenance and lease-aware module swaps",
+      "status": "in_review",
+      "branch": "research/NS-71-moana-kernel-lease-aware-swap-20261207",
+      "base_sha": "63f22892811b632061967b7cc0b343a3f5086d46",
+      "evidence_level": "R1 runtime safety invariants / R2 Zig unit tests",
+      "artifact": "moana/kernel/src/core.zig",
+      "checker": "zig test moana/kernel/src/core.zig",
+      "related_tasks": [
+        "NS-12-S1",
+        "NS-33",
+        "NS-44",
+        "NS-12-S2"
+      ],
+      "pr": 1418,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1418",
+      "validation": "Zig 0.16.0: 4/4 tests pass in Debug, ReleaseSafe and ReleaseFast; 110 Moana fleet Python tests pass; JSON parse, zig fmt --check and git diff --check pass.",
+      "notes": "Adds active-lease gates to drain/retire/rollback, content-addressed SHA-256 artifact verification, source Git revision and schema metadata, and host-supplied CPU/memory ceilings. Zig core remains a preflight/state-machine scaffold: no Ed25519 trust-anchor verification, dynamic loader, signed worker lease, AWS route verification or live X24 dispatch is implemented."
     }
   ],
   "evidence_levels": [
@@ -1476,5 +1497,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:28:08Z"
+  "last_updated": "2026-12-07T03:31:04Z"
 }

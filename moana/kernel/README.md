@@ -1,38 +1,45 @@
 # Moana Kernel (Zig) — safe runtime core
 
-This directory starts the user-space Zig kernel/supervisor requested for Moana. It is deliberately not a privileged operating-system kernel and does not patch live machine code.
+This is a user-space research runtime component, not an operating-system kernel. It does not patch privileged kernel memory or load arbitrary code.
 
-## Implemented scaffold
+## Implemented policy core
 
-`src/core.zig` contains a pure state machine for versioned module replacement:
+`src/core.zig` provides a pure, testable module lifecycle:
 
 `active → quiescing → drained → candidate_loaded → verified → smoke_tested → switched → rollback_window → retired`
 
-It refuses to load/retire across active calls, supports rollback to the prior known-good module at a safe point, and validates:
-- ABI version;
-- target architecture;
-- capability allowlist;
-- CPU quota at or below 60%;
-- memory limit at or below 70%;
-- one concurrent job per worker;
-- wall-clock budget at or below one hour.
+The current implementation:
 
-It is a policy/state-machine core, not yet a dynamic-library loader or worker scheduler. A worker task must not reach this module lifecycle until the separate Moana admission layer has verified same-VPC/same-AZ private routing, zero-egress-cost receipt provenance, a fenced lease, and the resource budgets; the pure preflight report is never a dispatch token. The runtime must not enable arbitrary plugin loading until the repository pins a Zig compiler version, defines a stable C ABI, verifies module signatures/hashes, and adds an integration test for load/swap/rollback.
+- Tracks both active calls and outstanding task leases.
+- Refuses to drain, retire or roll back while either count is nonzero.
+- Validates plugin name/version, ABI, architecture, source Git revision, input/output schema versions and capability allowlist.
+- Binds each manifest to a nonzero SHA-256 module digest and verifies the actual artifact bytes.
+- Applies host-supplied CPU and memory ceilings rather than trusting plugin-declared budgets.
+- Supports a deterministic-only policy for proof-critical modules.
+- Limits each plugin to one concurrent job and at most one hour.
+
+## Security boundary
+
+SHA-256 verifies artifact identity, not publisher authenticity. The trusted control plane must still verify the signed manifest, signer/key epoch, worker identity, private-VPC route, task-manifest binding, fenced lease and fresh resource telemetry.
+
+The Zig core is not a signature authority, worker scheduler or dynamic-library loader. A successful preflight check is not a dispatch token. Dynamic loading and fleet dispatch remain disabled until those external trust and integration layers exist and are independently tested.
+
+## Toolchain
+
+Pinned compiler: Zig 0.16.0 (`zig-version.txt`).
 
 ## Test
 
 ```sh
 zig test moana/kernel/src/core.zig
+zig fmt --check moana/kernel/src/core.zig
 ```
 
-## Next implementation stages
+## Next stages
 
-1. Pin the Zig toolchain and target triple.
-2. Add a signed plugin manifest and SHA-256 verification.
-3. Implement a narrow C ABI and versioned registry.
-4. Add quiescent task-boundary swapping and rollback.
-5. Connect the worker admission validator and cgroup budgets.
-6. Add a Graviton ARM64 build/test job.
-7. Add Python interop only for profiled hot paths; keep a Python reference implementation for cross-checking.
-
-Custom AArch64 assembly is not justified until a benchmark identifies a bottleneck after Zig SIMD/vectorization. The initial objective is safe, reproducible research execution, not maximum CPU utilization.
+1. Implement a pinned Ed25519 trust-anchor verifier in the trusted control plane.
+2. Bind signed, fenced leases to task ID, manifest digest, source revision, input digests, worker identity and resource budget.
+3. Verify AWS private routes independently before admission.
+4. Add a narrow versioned C ABI and actual load/swap/rollback integration tests.
+5. Add Graviton ARM64 build and deterministic reference-equivalence benchmarks.
+6. Convert measured Python hot paths to Zig only after profiling; use custom AArch64 assembly only if SIMD profiling justifies it.
