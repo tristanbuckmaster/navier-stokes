@@ -10,8 +10,13 @@ def main():
         assert m * (m + 3) == coefficient
     c = Q(7, 5)
     assert -Q(2, 3) * (-2*c) == Q(4, 3) * c
-    for eps in (Q(1, 4), Q(1), Q(3, 2)):
-        assert Q(4)**(-eps) < 1
+
+    # 256=4^4, so the fractional powers are represented by integer powers.
+    base = Q(4)
+    assert base**4 == 256
+    assert base**-1 == Q(1, 4)       # 256^(-1/4)
+    assert base**-4 == Q(1, 256)     # 256^(-1)
+    assert base**-6 == Q(1, 4096)    # 256^(-3/2)
     print("PASS: l=1 radial Laplacian and averaged source/defect coefficients")
 
 

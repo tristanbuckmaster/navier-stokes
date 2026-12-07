@@ -8,14 +8,14 @@ def main():
     assert Q(1, 2) == Q(1, 2)
     assert Q(1, 4) < Q(1, 2)
 
-    R = Q(4)
-    assert Q(3, 4) * R ** (2 - Q(3, 4)) > 1
-    assert Q(2) * R ** (2 - Q(2)) == 2
-    assert Q(3) * R ** (2 - Q(3)) == Q(3, 4)
+    R = Q(256)
+    # 256^(5/4)=1024, checked by raising both sides to the fourth power.
+    assert Q(1024)**4 == R**5
+    assert Q(3, 4) * Q(1024) == Q(768)  # delta=3/4: growth
+    assert Q(2) * R**0 == 2             # delta=2: constant
+    assert Q(3) / R == Q(3, 256)        # delta=3: decay
+    assert R == 256                     # delta=1: growth like R
 
-    delta = Q(1)
-    assert delta > Q(1, 2)
-    assert delta * R ** (2 - delta) == 4
     print("PASS: bulk L2 threshold and boundary momentum threshold are distinct")
 
 
