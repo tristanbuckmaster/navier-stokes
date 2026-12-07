@@ -183,3 +183,9 @@
 - NS-13-S1_PBIT_DYADIC_ROUNDING_20261207.md proves outward p-significant-bit dyadic rounding and midpoint-radius interval containment over exact rationals. It explicitly rejects float/bool endpoints and distinguishes the reference model from Arb's implementation.
 - exact_rational_interval.py adds DyadicContext and RationalBall; test_exact_rational_interval.py runs all 34 tests in direct, module, -O and -OO modes. The test-runner guard follows every test class.
 - Evidence: R1 reference-arithmetic theorem and regression suite only. The Appendix B certificate remains unavailable; no certificate replay, exact DSS profile, or Navier–Stokes blow-up is established.
+
+### 2026-12-07 NS-07-S25 joint finite-energy/Bogovskii matching window
+
+- `NS-07-S25_JOINT_ENERGY_BOGOVSKII_MATCHING_20261207.md` combines the exact NS-07-S24 tail-energy envelope with the NS-07-S4 moving-cutoff residual. Under uniform phase bounds and a strict margin `a_max^2 * ell < 2 E0`, a fixed physical matching annulus is eventually nonempty and the Bogovskii correction tends to zero in similarity L2.
+- It also tracks the physical scaling: the existing `O(R^-3/2 log R)` similarity residual gives only an `O(log(1/tau))` physical L2 upper bound. Thus the current estimate does not close physical L2 gluing; an `o(R^-3/2)` similarity residual (or a rigorously specified weaker physical dual norm) is still needed.
+- Regression: `test_ns07_s25_joint_energy_bogovskii_scaling.py`; exact-rational checks pass in normal, `-O`, and `-OO` modes. This is a conditional compatibility theorem, not a profile construction or blow-up result.
