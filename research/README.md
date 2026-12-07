@@ -69,6 +69,8 @@
 
 ### 2026-12-07 NS-33 exact X48/four-X24 brokered role contract
 
+Historical hypothetical four-compute contract. This schema is not a live role allocation: current checked-in pinned-role policy distinguishes one conditional compute role and three observer/repository/witness roles, and any revised physical allocation still requires authenticated identities, routes and fenced leases.
+
 - `moana/fleet/brokered_admission.py` pins the exact four logical worker IDs and their research roles, requires explicit X24/ARM64/compute-enabled declarations, and forbids compute on the X48 hub. It caps each worker at four CPU slots and the aggregate fleet at twelve slots, with one task per worker.
 - The brokered transport remains metadata/preflight only: `dispatch_permitted=false`, `max_active_jobs=0`, and no host-to-host or public fallback. This is fail-closed schema hardening, not live enrollment, route attestation, lease, deployment, or dispatch.
 - Regression: `python3 -m unittest moana.tests.test_brokered_admission -v`; 17 tests pass.
@@ -260,8 +262,10 @@ Q5 is an independent primary research route. The Alpöge–Buckmaster DSS constr
 
 ## 2026-12-07 — NS-11-S5 quartic viscous debt sign audit
 
-The Q5 quartic Riccati identity contains the combined viscous contribution (\nu Z^{-1}\int(8\eta^3\nabla A\cdot\nabla\eta+12(A+m)\eta^2|\nabla\eta|^2)\). The new NS-11-S5 note proves its pointwise quadratic form is indefinite for every value of (A+m): the aligned matrix determinant is exactly (-16), and an exact rational witness gives a negative value (-8) for every real coefficient. Thus positivity of (A+m) alone cannot close this term pointwise. The result is only an algebraic diagnostic; a coupled PDE integration-by-parts identity or same-trajectory gradient estimate may still close it. See `NS-11-S5_QUARTIC_VISCOUS_COVARIANCE_POINTWISE_OBSTRUCTION_20261207.md`; checker: `test_ns11_s5_quartic_viscous_covariance_obstruction.py` (4 tests, normal/-O/-OO). No blow-up theorem is established.
+The Q5 quartic Riccati identity contains the combined viscous contribution (\nu Z^{-1}\int(8\eta^3\nabla A\cdot\nabla\eta+12(A+m)\eta^2|\nabla\eta|^2)\). The new NS-11-S5 note proves its pointwise quadratic form is indefinite for every value of (A+m): the aligned matrix determinant is exactly (-16), and an exact rational witness gives a negative value (-8) for every real coefficient. Thus positivity of (A+m) alone cannot close this term pointwise. The result is only an algebraic diagnostic; a coupled PDE integration-by-parts identity or same-trajectory gradient estimate may still close it. See `NS-11-S5_QUARTIC_VISCOUS_COVARIANCE_POINTWISE_OBSTRUCTION_20261207.md`; checker: `test_ns11_s5_quartic_viscous_covariance_obstruction.py` (6 tests, normal/-O/-OO). No blow-up theorem is established.
 
+
+The global centered barrier is impossible when Z>0 because <A+m>_4=0. The pointwise square remains a local identity; global closure uses the conditional whole-viscosity curvature receiver instead. See `NS-11_CENTERED_CURVATURE_RECEIVER_20261207.md` and the equivalent concurrent `NS-11-CURVATURE_WHOLE_VISCOUS_VARIANCE_DEBT_20261207.md`.
 
 ## NS-11-SIGNED: signed variable-coefficient Picone receiver
 
@@ -277,3 +281,7 @@ The Q5 quartic Riccati identity contains the combined viscous contribution (\nu 
 - `NS-102_COVARIANT_VECTOR_HARMONIC_ROTATION_20261207.md` proves that the covariant axial-rotation action (rotating both the sphere argument and vector components) gives the same `exp(-i*m*phi)` character on radial, poloidal, and toroidal vector spherical harmonics. Rotationally equivariant divergence-free restrictions preserve that character.
 - `test_ns102_vector_harmonic_rotation.py` checks 3,856 finite-mode cases for `-ell <= m <= ell <= 8` across three vector families, four sphere points, and four rotation angles. This is a regression, not a replacement for the geometric proof.
 - Scope is representation theory and the angular Floquet phase convention only; no DSS profile, nonlinear source-to-receiver closure, or blow-up is established. Evidence R1 pending independent review.
+
+## Session 619e243688be — reviewed Navier–Stokes and Moana progress
+
+See [the integrated session report](SESSION_619e243688be_RESEARCH_PROGRESS_20261207.md) for exact publication receipts, the compatible Picone/curvature/enstrophy input chain, actual radial initial-acceleration benchmark, D19 finite cancellation scope, scalar heat initial-layer control, and actual X48/candidate-host admission limits. All mathematical source budgets remain conditional; infrastructure tests do not establish a PDE certificate.
