@@ -1068,7 +1068,7 @@
       "id": "NS-53",
       "priority": "P1",
       "title": "Derive sharp energy-controlled far-field pressure-quadrupole gradient bound",
-      "status": "local_validated_unpublished",
+      "status": "merged_R1",
       "branch": "research/NS-53-pressure-quadrupole-gradient-energy-bound-20261207",
       "base_sha": "0792cc3b6c5a9a015e1e3fe59924fecc284b5e49",
       "evidence_level": "R1",
@@ -1079,7 +1079,10 @@
         "NS-51",
         "NS-52"
       ],
-      "notes": "For S=int u tensor u PSD and E=trS/2, derive |p2|<=E/(pi r^3) and sharp |grad p2|<=3E/(pi r^4) for the leading compact-stress quadrupole. Differentiated far-field remainder is O(R||T||1/r^5) only under compact support. Four exact-rational tests pass. This is far-field only and does not control the singular core/vortex stretching."
+      "notes": "For S=int u tensor u PSD and E=trS/2, derive |p2|<=E/(pi r^3) and sharp |grad p2|<=3E/(pi r^4) for the leading compact-stress quadrupole. Differentiated far-field remainder is O(R||T||1/r^5) only under compact support. Four exact-rational tests pass. This is far-field only and does not control the singular core/vortex stretching.",
+      "pr": 1324,
+      "merge_sha": "a885cd813d92125a8cf2b14d939a5bd40d5ee59e",
+      "merged_at": "2026-12-07T02:18:04Z"
     }
   ],
   "evidence_levels": [
@@ -1091,5 +1094,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T03:20:00Z"
+  "last_updated": "2026-12-07T02:19:00Z"
 }
