@@ -217,3 +217,7 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - research/NS-07-S21_ASYMPTOTIC_BKM_TRACKING_LIMIT_20261206.md sharpens the NS-07-S20 compact-core BKM estimate: strong homogeneous-H1 tracking yields the full profile vorticity mass in the liminf, doubling the optimized asymptotic coefficient. research/check_ns07_s21_asymptotic_bkm_tracking.py checks optimizer identities and tracking-loss ratios with explicit exceptions active under optimized Python. This remains conditional on the unproved DSS profile and same-trajectory tracking theorem; it is not an unconditional blow-up proof.
+
+## 2026-12-07 research continuation — derivative-free pressure dipole
+
+- `research/NS-55_LOG_PERIODIC_DEGREE_ONE_PRESSURE_VALUE_RESOLVENT_20261207.md` derives a value-only half-line resolvent for the resonant degree-one pressure dipole of a log-periodic divergence-free tail. It integrates the renormalized stress-flux primitive by parts, proves the bound `5 A^2 + B^2 + 2 A B` and `16 R delta` stability, and transfers the existing `O(r^-7/5)` velocity-tail convergence to an `O(r^-12/5)` particular-pressure remainder without assuming derivative convergence. Exact-rational regression: `research/check_ns55_log_periodic_degree_one_pressure_value_resolvent.py`. Combined with NS-50, the global finite-energy dipole must cancel between profile core and outer gluing under the stated C2 hypotheses; constructing that gluing and proving blow-up remain open.
