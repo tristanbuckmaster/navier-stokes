@@ -1726,6 +1726,23 @@
       "merge_sha": "67b5268b458c138207c4aef940a2046d9f17e5a1",
       "merged_at": "2026-12-07T04:30:12Z",
       "reviewed_head_sha": "9ddacf282cc31f615af5c491b17ea6de70a8645d"
+    },
+    {
+      "id": "NS-85",
+      "priority": "P1",
+      "title": "Bound laboratory averages of rotation-twisted DSS coefficients",
+      "status": "in_review",
+      "branch": "research/NS-85-twisted-dss-fourier-average-multiplier-20261207-r2",
+      "base_sha": "790bdda72e8f0d26017dea84a0c2b4750e7add37",
+      "evidence_level": "R1 exact conditional Fourier identity; finite-mode floating-point regression",
+      "artifact": "research/NS-85_TWISTED_DSS_FOURIER_AVERAGE_MULTIPLIER_20261207.md",
+      "checker": "research/check_ns85_twisted_dss_fourier_average_20261207.py",
+      "related_tasks": [
+        "NS-78",
+        "NS-04"
+      ],
+      "notes": "Derives the exact laboratory one-period average as a sum of rotation-twisted Fourier multipliers, proves absolute convergence for periodic L2 co-rotating coefficients and an explicit O(N^-1/2) transverse tail bound, and gives a real zero-mode counterexample. Repeated-period Cesaro averaging projects onto the rotation axis, but the one-period transverse mean need not vanish. This prevents an invalid zero-mode-only source closure in the DSS route. Conditional coefficient identity only; profile-specific source Fourier-tail bounds remain unproved.",
+      "validation": "Nine finite-mode floating-point regression tests pass in normal, -O and -OO Python; byte-compilation, JSON parsing and git diff --check pass. Not an interval certificate or PDE computation."
     }
   ],
   "evidence_levels": [

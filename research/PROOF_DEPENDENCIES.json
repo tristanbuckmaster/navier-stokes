@@ -238,6 +238,18 @@
         {
           "id": "axisymmetric_toroidal_resonance_cancellation_functional",
           "status": "conditional_R1_NS-56; actual_candidate_angular_coefficients_unverified"
+        },
+        {
+          "id": "rotation_twisted_periodicity_NS85",
+          "status": "conditional_assumption_from_merged_NS78"
+        },
+        {
+          "id": "laboratory_average_fourier_multiplier_NS85",
+          "status": "proved_R1_NS85"
+        },
+        {
+          "id": "candidate_profile_source_Fourier_tail_bounds_NS85",
+          "status": "unproved"
         }
       ],
       "edges": [
@@ -327,6 +339,22 @@
         ],
         [
           "axisymmetric_toroidal_resonance_cancellation_functional",
+          "pressure_reconstruction"
+        ],
+        [
+          "nonzero_exact_profile_existence",
+          "rotation_twisted_periodicity_NS85"
+        ],
+        [
+          "rotation_twisted_periodicity_NS85",
+          "laboratory_average_fourier_multiplier_NS85"
+        ],
+        [
+          "laboratory_average_fourier_multiplier_NS85",
+          "candidate_profile_source_Fourier_tail_bounds_NS85"
+        ],
+        [
+          "candidate_profile_source_Fourier_tail_bounds_NS85",
           "pressure_reconstruction"
         ]
       ]

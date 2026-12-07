@@ -217,3 +217,9 @@
 - The exact dilation coefficient is bounded by 315/128. The checker verifies the polynomial, fourth-order endpoint matching, monotonicity, midpoint values and moving-symbol bound with exact rational arithmetic.
 - Validation: the NS-84 unittest passes five tests in normal, -O, and -OO modes.
 - This closes the multiplier-regularity/approximate-identity obligation for the moving-shell local-energy-defect route, conditional on the separate NS-81 argument. It does not produce a positive defect, an actual suitable weak solution from smooth data, or blow-up.
+
+### 2026-12-07 NS-85 twisted DSS laboratory Fourier average multipliers
+
+- `NS-85_TWISTED_DSS_FOURIER_AVERAGE_MULTIPLIER_20261207.md` derives the exact Fourier-multiplier map from every co-rotating harmonic to the one-period laboratory mean for rotation-twisted DSS coefficients. It proves absolute convergence for periodic L2 coefficients, an explicit O(N^-1/2) transverse truncation bound, and gives a real zero-co-rotating-mean/nonzero-laboratory-mean counterexample. The repeated-period Cesaro mean projects onto the rotation axis, but the one-period transverse mean need not vanish.
+- `check_ns85_twisted_dss_fourier_average_20261207.py` supplies nine finite-mode regression tests. These are floating-point formula checks, not an interval certificate or PDE computation.
+- Evidence: R1 conditional Fourier identity. Candidate-profile source Fourier-tail bounds, nonzero profile existence, finite-energy core matching and blow-up remain unproved.
