@@ -434,6 +434,18 @@
         {
           "id": "quartic_mixed_viscous_material_pressure_rewrite_NS11S6",
           "status": "proved_R1_exact_identity_R2_rational_regression; material_derivative_pressure_debt_unclosed"
+        },
+        {
+          "id": "conditional_log_moment_riccati_picone_criterion_NS11_AUDIT01",
+          "status": "R1_conditional_scalar_criterion; R2_exact_rational_regression; PDE_source_unproved"
+        },
+        {
+          "id": "same_trajectory_Q5_signed_source_F_bound_NS11_AUDIT01",
+          "status": "unproved_same_trajectory_signed_source_lower_bound_and_negative_variation_cap"
+        },
+        {
+          "id": "p365_deficit_first_passage_provenance_NS11_AUDIT01",
+          "status": "unproved_actual_Q5_deficit_increment_and_input_hash_provenance"
         }
       ],
       "edges": [
@@ -488,6 +500,22 @@
         [
           "quartic_mixed_viscous_material_pressure_rewrite_NS11S6",
           "coupled_Riccati_Fisher_feedback"
+        ],
+        [
+          "coupled_Riccati_Fisher_feedback",
+          "conditional_log_moment_riccati_picone_criterion_NS11_AUDIT01"
+        ],
+        [
+          "same_trajectory_Q5_signed_source_F_bound_NS11_AUDIT01",
+          "conditional_log_moment_riccati_picone_criterion_NS11_AUDIT01"
+        ],
+        [
+          "p365_deficit_first_passage_provenance_NS11_AUDIT01",
+          "conditional_log_moment_riccati_picone_criterion_NS11_AUDIT01"
+        ],
+        [
+          "conditional_log_moment_riccati_picone_criterion_NS11_AUDIT01",
+          "actual_PDE_blowup"
         ]
       ]
     },

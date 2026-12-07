@@ -80,6 +80,46 @@ def main():
     require(F(4, 5) + weighted_lower > F(1),
             "synthetic E=1 threshold")
 
+    # Signed-source envelope edge cases.  S_plus and D_minus are
+    # nonnegative by hypothesis; the boundary strictness depends on this.
+    def signed_source_lower(ell, signed_mass_lower, negative_mass_upper):
+        return (ell * max(F(0), signed_mass_lower + negative_mass_upper)
+                - negative_mass_upper)
+
+    ell = F(7279747, 7280000)
+    S_plus = F(0)
+    D_minus = F(1, 10)
+    boundary_energy = F(10)
+    boundary_a = boundary_energy + D_minus
+    boundary_lower = signed_source_lower(ell, S_plus, D_minus)
+    require(boundary_a - D_minus == boundary_energy,
+            "boundary baseline equality")
+    require(boundary_a + boundary_lower > boundary_energy,
+            "Dminus-positive equality case is strict when Splus is nonnegative")
+
+    # With no negative budget and no positive signed-mass credit, equality
+    # is not strict; any positive S_plus restores strictness.
+    require(signed_source_lower(ell, F(0), F(0)) == F(0),
+            "zero-source boundary is non-strict")
+    require(signed_source_lower(ell, F(1, 5), F(0)) > F(0),
+            "positive signed mass gives strictness at zero negative budget")
+
+    # The scalar lower bound is attained by the relaxed extremal allocation
+    # P=S_plus+D_minus, N=D_minus, omega=ell on positive mass and 1 on negative.
+    P = S_plus + D_minus
+    N = D_minus
+    relaxed_extremum = ell * P - N
+    require(relaxed_extremum == signed_source_lower(ell, S_plus, D_minus),
+            "signed-source envelope extremizer")
+    for ell_test in (F(1, 3), F(1, 2), F(3, 4), F(1)):
+        for s_test in (F(0), F(1, 7), F(2, 5)):
+            for d_test in (F(0), F(1, 9), F(2, 3)):
+                p_test = s_test + d_test
+                n_test = d_test
+                weighted = ell_test * p_test - n_test
+                require(weighted == signed_source_lower(ell_test, s_test, d_test),
+                        "exact signed-source scalar extremum")
+
     print("PASS: Riccati normalization, first-passage orientation, "
           "p365 exact threshold, Picone identity and signed-source bound")
 

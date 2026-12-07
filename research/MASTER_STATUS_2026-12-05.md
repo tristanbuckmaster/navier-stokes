@@ -225,3 +225,11 @@ X48 is the coordinator. The four connected X24 hosts were inspected read-only. A
 - Added strict zero exclusion (the complete hull must lie strictly above or below zero) and exact endpoint-pair equality that returns true only when all four Arb endpoint balls are singleton exact values. Identical non-point enclosures do not establish equality.
 - Added deterministic exact-dyadic fake-Arb regressions, including touching/overlapping endpoint enclosures, zero-containing intervals, uncertain but positive intervals, and the binary64 collision at (1+2^{-100}).
 - Validation: 39 tests pass in normal, `-O`, and `-OO` modes; byte-compilation, JSON parsing and `git diff --check` pass. python-flint is not installed on X48, so no live Arb differential test is claimed. This reference-kernel work does not patch the external verifier, replay the missing Appendix B certificate, or establish a Navier–Stokes profile or blow-up.
+
+## 2026-12-07 addendum — NS-11-RICCATI-AUDIT-01
+
+- Fresh-mainline audit branch: `research/NS-11-RICCATI-AUDIT-01-mainline-20261207`, based on `1a20f0ae12073d84f805e3367ea30b0b51ba29b9`.
+- Reconciles the earlier closed, unmerged PR #1583, whose master review found the scalar Riccati/Picone derivation consistent but required a task-ledger entry and proof-dependency node.
+- Makes \(S_+\geq0\) and \(D_-\geq0\) explicit in the signed-source receiver and records that sharpness is for the scalar envelope relaxation, not the monotone integrating-factor class.
+- Adds exact-rational edge-case regressions. Evidence remains R1 conditional analysis / R2 algebraic regression; the same-trajectory source estimate, p=365 deficit provenance, smooth finite-energy reconstruction, and actual unforced blow-up remain open.
+- Fleet admission remains fail-closed: no authenticated four-worker roster, signed private-route attestation, or worker configuration was available; no X24 compute was dispatched.
