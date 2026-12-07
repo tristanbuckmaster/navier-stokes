@@ -909,13 +909,16 @@
       "id": "NS-44",
       "priority": "P1",
       "title": "Add a fail-closed Moana Kernel pack for the conditional DSS C2 pressure-tail bound",
-      "status": "in_review",
+      "status": "merged_R2",
       "branch": "research/NS-42-moana-c2-pressure-tail-pack-20261207",
       "base_sha": "5c622db43283870461838e9deef673b69e855780",
       "evidence_level": "R2",
       "artifact": "moana-kernel/packs/navier_stokes/c2_pressure_tail/verify.py",
       "checker": "moana-kernel/tests/test_c2_pressure_tail.py",
-      "notes": "Exact-rational scalar pack for C1=2K1M1+K2M0+K0M2+M1^2+M0M2 and rational upper (21/4)C1 > 3sqrt(3)C1. Validates canonical rational input syntax and delta>0, R0>=1; explicitly marks input seminorms, profile, orthogonal recurrence and PDE residual unverified and blowup_claim=false. One-thread low-priority preflight-only manifest, network/native build/remote dispatch disabled. Focused 12/12 and full Moana 190/190 tests pass in normal, -O, -OO. Does not enable fleet dispatch."
+      "notes": "Exact-rational scalar pack for C1=2K1M1+K2M0+K0M2+M1^2+M0M2 and rational upper (21/4)C1 > 3sqrt(3)C1. Validates canonical rational input syntax and delta>0, R0>=1; explicitly marks input seminorms, profile, orthogonal recurrence and PDE residual unverified and blowup_claim=false. One-thread low-priority preflight-only manifest, network/native build/remote dispatch disabled. Focused 12/12 and full Moana 190/190 tests pass in normal, -O, -OO. Does not enable fleet dispatch.",
+      "merge_sha": "0444a15ad1aeeee8b65edf413ea220bcdf4bc4e6",
+      "pr": 1273,
+      "merged_at": "2026-12-07T02:01:13Z"
     },
     {
       "id": "NS-45",
@@ -973,6 +976,18 @@
       "artifact": "research/NS-49_OCTUPOLE_FAMILY_RECONCILIATION_20261207.md",
       "checker": "research/test_ns49_octupole_family_reconciliation.py",
       "notes": "Exact identity: NS-48 is the rotated ell=3 NS-47 family with subleading amplitude 1/3; its P3 source and log-pressure coefficients follow by |b|^3/3 scaling. Prevents double-counting an independent resonance mechanism. The actual DSS profile coefficient, cancellations, global pressure/core matching, finite-energy gluing and blow-up remain open."
+    },
+    {
+      "id": "NS-48",
+      "priority": "P1",
+      "title": "Derive a second solenoidal swirl family with exact three-mode pressure coupling at every higher resonance",
+      "status": "in_review",
+      "branch": "research/NS-48-independent-solenoidal-swirl-three-mode-coupling-20261207",
+      "base_sha": "226c4d451c0b41db21b7edba1168d4f1f472b98d",
+      "evidence_level": "R1",
+      "artifact": "research/NS-48_INDEPENDENT_SOLENOIDAL_SWIRL_THREE_MODE_RESONANCES_20261207.md",
+      "checker": "research/test_ns48_independent_swirl_three_mode_resonances.py",
+      "notes": "Independent exterior model family V=r^-2 a, U_l=r^(-l-1)P_l(z/r)a. Exact source decomposes into P_(l+2), P_l, P_(l-2) with coefficients -2(l+1)(l+2)/(2l+1), 2l(l-1)/(2l-1), -4l(l-1)/((2l-1)(2l+1)). The resonant P_l coefficient is nonzero for every l>=2. Exact-rational Legendre recurrence/projection checks l=1..16 in normal/-O/-OO. This complements NS-47 derivative-Legendre family but does not establish actual profile coefficients, smoothness, finite energy, core matching, or blow-up."
     }
   ],
   "evidence_levels": [
@@ -984,5 +999,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:10:00Z"
+  "last_updated": "2026-12-07T02:17:00Z"
 }
