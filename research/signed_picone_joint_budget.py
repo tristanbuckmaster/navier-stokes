@@ -108,6 +108,10 @@ def check_joint_source_bound(weight_lower, weight_upper, signed_mass_lower,
         raise ValueError("one nonnegative multiplier required per budget")
     prices = [F(0)] * n
     for (weights, _), multiplier in zip(rows, lam):
+        # Every row was validated above and still constrains an optional
+        # primal allocation below. Only its zero dual contribution is skipped.
+        if not multiplier:
+            continue
         for i, value in weights:
             prices[i] += multiplier * value
     if any(d < hi - lo for d, hi, lo in zip(prices, upper, lower)):
