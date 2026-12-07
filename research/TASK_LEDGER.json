@@ -1144,6 +1144,23 @@
         "NS-51"
       ],
       "notes": "For a divergence-free log-periodic tail W=r^-1 Phi, the l=1 double-stress source is the derivative of an explicit renormalized moment. Integrating the bounded half-line pressure resolvent by parts gives a value-only formula, the L-infinity bound 5A^2+B^2+2AB and 16R delta stability. This transfers the existing O(r^-7/5) velocity-tail convergence to an O(r^-12/5) particular-pressure remainder without derivative convergence. Exact Fraction regression passes normal/-O/-OO. NS-50 supplies the separate global finite-energy dipole matching constraint; candidate outer gluing remains open. Conditional on the smooth-profile/log-periodic-tail hypotheses; no candidate certificate verification or blow-up theorem."
+    },
+    {
+      "id": "NS-57",
+      "priority": "P1",
+      "title": "Derive the sharp fractional angular Sobolev gain for unitary-Floquet DSS pressure resolvents",
+      "status": "in_progress",
+      "branch": "research/NS-57-fractional-floquet-angular-gain-20261207-r4",
+      "base_sha": "c7d6d8108428e73cbb76a09e410ca0cc0ab326c6",
+      "evidence_level": "R1 theorem / R2 exact-rational regression",
+      "artifact": "research/NS-57_FRACTIONAL_UNITARY_FLOQUET_ANGULAR_GAIN_20261207.md",
+      "checker": "research/test_ns57_fractional_floquet_angular_gain.py",
+      "related_tasks": [
+        "NS-37",
+        "NS-40",
+        "NS-53"
+      ],
+      "notes": "For every theta in [0,1], proves the sharp uniform unitary-Floquet estimate H^s -> H^(s+theta) for Q-prime with C_theta=max((1+omega_1^2)^(-1/2),3^(theta/2-1)); records the obstruction above one derivative. Abstract scalar resolvent only; pressure reduction, nonlinear source bounds, profile existence and blow-up remain open."
     }
   ],
   "evidence_levels": [
