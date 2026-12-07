@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from moana.fleet.resource_pressure import (
     assess_snapshot,
@@ -112,9 +113,10 @@ class ResourcePressureTests(unittest.TestCase):
             (root / "101/stat").write_text("101 (blocked task) D 1 0 0\n")
             (root / "102/stat").write_text("102 (running task) S 1 0 0\n")
 
-            result = sample_local_resources(
-                root, cgroup_root=cgroup, cgroup_path="/task", monotonic_ns=2_000_000_000
-            )
+            with patch("moana.fleet.resource_pressure.os.sched_getaffinity", return_value={0, 1, 2, 3}):
+                result = sample_local_resources(
+                    root, cgroup_root=cgroup, cgroup_path="/task", monotonic_ns=2_000_000_000
+                )
             self.assertEqual(result["boot_id"], "boot-fixture")
             self.assertEqual(result["effective_cpu_capacity"], 2.0)
             self.assertEqual(result["schema_version"], 2)

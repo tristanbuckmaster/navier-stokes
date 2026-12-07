@@ -17,9 +17,21 @@ authorize dispatch. A passing report must never be treated as a dispatch token.
 The collector samples Linux /proc/pressure/{cpu,io,memory}, /proc/loadavg,
 the effective CPU capacity, the boot ID and process states under /proc.
 Effective capacity is computed for a caller-selected absolute cgroup path
-(default /, the cgroup mount root) as the intersection of that cgroup's
-effective cpuset and every ancestor cpu.max quota. The path must come from
-trusted control-plane configuration, never worker-controlled JSON.
+(default /, the cgroup mount root) by intersecting that cgroup's effective
+cpuset with the collecting thread's `sched_getaffinity(0)` mask, then capping
+the resulting count by every ancestor `cpu.max` quota. The CPU identities are
+intersected, not just the two counts. Missing affinity or an empty intersection
+fails closed. If the cpuset controller file is absent, affinity supplies the
+CPU set and ancestor quotas still apply. The path must come from trusted
+control-plane configuration, never worker-controlled JSON.
+
+This is the collecting thread's execution capacity. The trusted launcher must
+sample in the intended task execution context, use the task's actual cgroup,
+and enforce its final affinity and resource limits. A broad collector mask
+does not establish the capacity of a separately pinned child, and a thread's
+mask does not describe every thread in an existing multithreaded process.
+This snapshot neither reserves CPUs nor proves that their capacity is idle;
+the independent host pressure checks and lease requirements remain necessary.
 
 | Signal | Conservative limit |
 | --- | ---: |
@@ -122,6 +134,10 @@ The additional process-burst regressions run with:
 
     python3 -B -m unittest moana.tests.test_resource_process_pressure -v
 
+The CPU-affinity regressions run with:
+
+    python3 -B -m unittest moana.tests.test_resource_cpu_affinity -v
+
 ## Linux interface references
 
 - [Linux procfs documentation](https://docs.kernel.org/filesystems/proc.html)
@@ -130,3 +146,7 @@ The additional process-burst regressions run with:
 - [Linux pressure stall documentation](https://docs.kernel.org/accounting/psi.html)
   distinguishes averaged stall percentages from accumulated stall time and
   notes that short spikes may not significantly affect the averages.
+- [Linux cgroup-v2 documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+  specifies `cpuset.cpus.effective` and ancestor CPU quota constraints.
+- [Linux sched_setaffinity/sched_getaffinity manual](https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html)
+  describes per-thread affinity and its interaction with cpuset restrictions.
