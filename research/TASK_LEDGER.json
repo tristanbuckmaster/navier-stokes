@@ -805,16 +805,14 @@
     {
       "id": "NS-37",
       "priority": "P1",
-      "title": "Strengthen Hodge residual control with a Hilbert-space pairing lemma and periodic mean qualification",
-      "status": "in_review",
-      "branch": "research/hodge-mean-correction-20261207",
-      "base_sha": "6baf0b100d4dc862594da583395d2d6f18fa8fc7",
+      "title": "Close the infinite angular-mode sum for periodic DSS pressure resolvents with a sharp one-derivative Sobolev gain",
+      "status": "in_progress",
+      "branch": "research/NS-37-angular-sobolev-correction-20261207",
+      "base_sha": "4b03a940fa8cd4dac9e1df35e7e30f9ee7763eb9",
       "evidence_level": "R1",
-      "artifact": "research/HILBERT_HODGE_RESIDUAL_PAIRING_LEMMA.md",
-      "checker": "research/check_hodge_mode_decomposition.py",
-      "pr": 1167,
-      "head_sha": "2acbaf9ab8a86f1e07732eada936ea9461273d4c",
-      "notes": "For divergence-free W in L2_t H2_x and F in L2_t L2_x on R3 or T3, Omega=curl W lies in L2_t H1_x and curl Omega=-Delta W. Distributional curl duality and Leray orthogonality give integral <Omega,curl F>=integral (-Delta W).P F, hence the bound by ||grad Omega||_2 ||P F||_2 without requiring curl F in L2. The periodic harmonic mean is retained by P but is orthogonal to curl Omega; it must still be included in the separate norm identity. Exact-rational finite-mode regression covers the algebraic identity and zero-mode correction. This is an R1 functional-analytic lemma plus finite-dimensional regression, not a profile construction or blow-up theorem."
+      "artifact": "research/DSS_ALL_DEGREE_ANGULAR_SOBOLEV_RESOLVENT_20261207_GPT62.md",
+      "checker": "research/test_dss_all_degree_angular_sobolev_resolvent.py",
+      "notes": "Exact Fourier-multiplier theorem: for every spherical degree l, zero-time-mean periodic pressure source, Q and Q-prime gain one angular Sobolev derivative with sharp period-explicit norms. Correction audit: C_Q(P)~P/(2*pi), not P^2, and C_D(P)->1, not O(P); exact-rational large-period regression added. R1 linear conditional result only; nonlinear source mean-zero, angular Sobolev regularity, co-rotating frame, global harmonic pressure/core matching remain open. No profile or blow-up is constructed."
     }
   ],
   "evidence_levels": [
@@ -826,5 +824,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T01:45:00Z"
+  "last_updated": "2026-12-07T01:46:00Z"
 }
