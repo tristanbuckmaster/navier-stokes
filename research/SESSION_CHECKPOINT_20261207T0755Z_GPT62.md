@@ -40,3 +40,9 @@ Apply the resonance ladder to the candidate's actual degree-one tail and canonic
 3. Test the exact matching relation at every resonance.
 4. Separately test the full-ball momentum trace and rotating-Floquet endpoint defect.
 Do not infer profile existence from an algebraic coefficient recurrence.
+
+
+## Moana admission regression at 07:58 UTC
+- Ran `infra/moana-kernel/preflight.py --manifest infra/moana-kernel/workers.template.json`: returned `BLOCKED` (exit 2), with no work dispatched. The template correctly lacks authenticated worker IDs, private addresses/VPC/region, routes, signed identity references, fresh heartbeats and resource telemetry; coordinator PSI/D-state gates also fail.
+- Ran `PYTHONPATH=infra/moana-kernel python3 -B -m unittest discover -s infra/moana-kernel -p 'test_*.py' -q`: 85 tests passed.
+- The positive schema/unit tests are synthetic only and do not authorize a live worker lease. No subagent dispatch or cross-VPC artifact transfer occurred.
