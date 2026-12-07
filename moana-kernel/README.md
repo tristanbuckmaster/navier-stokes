@@ -33,6 +33,16 @@ currently active generation unchanged. A replacement is selected atomically
 only after the old generation has drained. The old generation remains a
 rollback candidate until it is finalized.
 
+The signed resource profile bounds the total CPU-thread and memory reservations
+of all live local leases in the active generation. Increasing
+`max_inflight_leases` cannot exceed those budgets. Admission sums existing
+reservations and inserts the new lease under the same lock. Released or expired
+leases release their accounting reservation; lease expiry does not terminate a
+process. Generation snapshots expose `active_cpu_threads` and
+`active_memory_mib` alongside the active lease count. Runtime duration remains a
+per-lease limit, since overlapping durations are not additive resource usage.
+See [NS-12-S4-AGG](../research/NS-12-S4-AGG_RUNTIME_RESOURCE_BUDGETS_20261207.md).
+
 ## API sketch
 
     import sys
