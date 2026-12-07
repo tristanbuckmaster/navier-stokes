@@ -1448,13 +1448,53 @@
       "notes": "Structural role/capability contract only: x24-01 conditional compute; x24-02 observer-only; x24-i8g repository observation; x24-original/sparking-x24-spares control-plane witness; lanai2 auxiliary outside the pinned X24 roster. Role labels never grant admission. Validator always leaves dispatch/subagent dispatch false and admitted_workers empty. Parent NS-12 remains blocked pending authenticated physical identities, signed heartbeats, private route/transfer-cost evidence, telemetry, operator approval and fenced lease."
     },
     {
+      "id": "NS-70",
+      "priority": "P1",
+      "title": "Characterize log-periodic radial-moment obstruction for critical degree-minus-three DSS tails",
+      "status": "in_review",
+      "branch": "research/NS-70-logperiodic-critical-tail-moment-20261207",
+      "base_sha": "d9e975f1d8c6c2277833aa3551480e7f50f05bb7",
+      "evidence_level": "R1 exact radial-moment identity and Fourier multiplier criterion / R2 exact-rational regression",
+      "artifact": "research/NS-70_LOGPERIODIC_CRITICAL_TAIL_MOMENT_OBSTRUCTION_20261207.md",
+      "checker": "research/test_ns70_logperiodic_critical_tail_moment.py",
+      "related_tasks": [
+        "NS-60-S1",
+        "NS-07-S24"
+      ],
+      "notes": "For an exact L-periodic critical tail E=r^-3 B(log r,omega), the solenoidal identity gives b(s)=c\u2032(s) and the exterior momentum defect is c(s)-c\u2032(s)/2-c(s0). Periodicity implies this defect converges iff c(s) is constant. A curl-generated solenoidal field A=r^-3 phi(log r)(a cross x) realizes c(s)=(8pi/3)phi(s), so nonconstant periodic moments yield a nonconvergent oscillatory defect. This is an exterior compatibility criterion only; profile equations, core cancellation, and blow-up remain open. Published in PR #1396; exact-head master review and merge pending.",
+      "pr": 1396,
+      "submitted_math_sha": "03d6fbf7fda50ee1b2e3218cea848b4e5b885274",
+      "validation": "7 exact-rational NS-70 tests pass in normal, -O, -OO; 15 Moana pinned-roster tests pass in normal, -O, -OO; py_compile, JSON validation and git diff checks pass."
+    },
+    {
+      "id": "NS-71",
+      "priority": "P1",
+      "title": "Harden Moana Kernel plugin provenance and lease-aware module swaps",
+      "status": "in_review",
+      "branch": "research/NS-71-moana-kernel-lease-aware-swap-20261207",
+      "base_sha": "63f22892811b632061967b7cc0b343a3f5086d46",
+      "evidence_level": "R1 runtime safety invariants / R2 Zig unit tests",
+      "artifact": "moana/kernel/src/core.zig",
+      "checker": "zig test moana/kernel/src/core.zig",
+      "related_tasks": [
+        "NS-12-S1",
+        "NS-33",
+        "NS-44",
+        "NS-12-S2"
+      ],
+      "pr": 1418,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1418",
+      "validation": "Zig 0.16.0: 4/4 tests pass in Debug, ReleaseSafe and ReleaseFast; 110 Moana fleet Python tests pass; JSON parse, zig fmt --check and git diff --check pass.",
+      "notes": "Adds active-lease gates to drain/retire/rollback, content-addressed SHA-256 artifact verification, source Git revision and schema metadata, and host-supplied CPU/memory ceilings. Zig core remains a preflight/state-machine scaffold: no Ed25519 trust-anchor verification, dynamic loader, signed worker lease, AWS route verification or live X24 dispatch is implemented."
+    },
+    {
       "id": "NS-60-S2",
       "parent": "NS-60",
       "priority": "P1",
       "title": "Characterize nonperiodic critical radial-moment convergence and derivative obstruction",
       "status": "in_review",
       "branch": "research/NS-60-S2-nonhomogeneous-radial-moment-criterion-20261207",
-      "base_sha": "762af0911a85e087d3f1477d15ad37e89c33184e",
+      "base_sha": "06d08f8da7ce28081cd0809ed78b0d11878aa9ff",
       "evidence_level": "R1 analytic theorem / R2 exact structural regression",
       "artifact": "research/NS-60_S2_NONPERIODIC_RADIAL_MOMENT_CRITERION_20261207.md",
       "checker": "research/test_ns60_s2_nonperiodic_radial_moment_criterion.py",
