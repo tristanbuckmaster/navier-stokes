@@ -141,3 +141,8 @@ See [RESOURCE_PRESSURE_PREFLIGHT.md](RESOURCE_PRESSURE_PREFLIGHT.md) for strict 
 ## Validation
 
 See [VALIDATION.md](VALIDATION.md) for the normal, `-O`, and `-OO` test results and the limits of the preflight checks.
+
+
+## Live resource recheck — 2026-12-07 05:52 UTC
+
+See [LIVE_RESOURCE_RECHECK_20261207T0552Z.md](LIVE_RESOURCE_RECHECK_20261207T0552Z.md) for the latest read-only X48/X24 resource snapshot and fail-closed admission decision. It is observational evidence only; it does not authenticate workers or authorize dispatch.
