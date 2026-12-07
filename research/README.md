@@ -285,3 +285,7 @@ The global centered barrier is impossible when Z>0 because <A+m>_4=0. The pointw
 ## Session 619e243688be — reviewed Navier–Stokes and Moana progress
 
 See [the integrated session report](SESSION_619e243688be_RESEARCH_PROGRESS_20261207.md) for exact publication receipts, the compatible Picone/curvature/enstrophy input chain, actual radial initial-acceleration benchmark, D19 finite cancellation scope, scalar heat initial-layer control, and actual X48/candidate-host admission limits. All mathematical source budgets remain conditional; infrastructure tests do not establish a PDE certificate.
+
+## 2026-12-07 — Research session beginning 05:21 UTC
+
+[Session record](NS_MASTER_SESSION_20261207_0521.md) links thirteen reviewed and merged contributions: overlapping source-budget certificates, full-curvature spatial estimates and zero-set extensions, Fisher-action and optimal-witness receivers, normalizer bridges, and Moana CPU/native-artifact fixes. It records exact revisions, independent checks, X48 observations, and the still-open same-trajectory positive-time estimates. No unforced blowup proof or worker dispatch is claimed.
