@@ -8,4 +8,6 @@
 - [Independent verifier audit](INDEPENDENT_VERIFIER_AUDIT.md) — static audit of the proposed external certificate verifier.
 - [Floquet transverse-tail obstruction](DSS_FLOQUET_TRANSVERSE_TAIL_OBSTRUCTION_20261207_GPT62.md) — exact conditional cubic-tail necessity from the Floquet-corrected momentum defect.
 
+- [Compact-core and core-tail pressure dipole cancellation](COMPACT_CORE_TAIL_PRESSURE_DIPOLE_CANCELLATION_20261207_GPT62.md) — corrects the support argument: core-tail products remain compactly supported, so their pressure-source monopole and dipole moments vanish exactly; the noncompact tail-tail term remains open.
+
 Research notes are evidence-led. They do not replace the source paper, formal code, numerical certificate, or an independent mathematical review.
