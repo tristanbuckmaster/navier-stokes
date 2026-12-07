@@ -426,6 +426,10 @@
         {
           "id": "sharp_mass_moment_lp_normalizer",
           "status": "derived_R1_sharp_global_KKT; p365_observer_and_same_trajectory_Q_pending"
+        },
+        {
+          "id": "quartic_mixed_viscous_material_pressure_rewrite_NS11S6",
+          "status": "proved_R1_exact_identity_R2_rational_regression; material_derivative_pressure_debt_unclosed"
         }
       ],
       "edges": [
@@ -471,6 +475,10 @@
         ],
         [
           "sharp_mass_moment_lp_normalizer",
+          "coupled_Riccati_Fisher_feedback"
+        ],
+        [
+          "quartic_mixed_viscous_material_pressure_rewrite_NS11S6",
           "coupled_Riccati_Fisher_feedback"
         ]
       ]
