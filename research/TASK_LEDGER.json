@@ -1423,7 +1423,7 @@
       "id": "NS-70",
       "priority": "P1",
       "title": "Characterize log-periodic radial-moment obstruction for critical degree-minus-three DSS tails",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-70-logperiodic-critical-tail-moment-20261207",
       "base_sha": "d9e975f1d8c6c2277833aa3551480e7f50f05bb7",
       "evidence_level": "R1 exact radial-moment identity and Fourier multiplier criterion / R2 exact-rational regression",
@@ -1433,7 +1433,9 @@
         "NS-60-S1",
         "NS-07-S24"
       ],
-      "notes": "For an exact L-periodic critical tail E=r^-3 B(log r,omega), the solenoidal identity gives b(s)=c\u2032(s) and the exterior momentum defect is c(s)-c\u2032(s)/2-c(s0). Periodicity implies this defect converges iff c(s) is constant. A curl-generated solenoidal field A=r^-3 phi(log r)(a cross x) realizes c(s)=(8pi/3)phi(s), so nonconstant periodic moments yield a nonconvergent oscillatory defect. This is an exterior compatibility criterion only; profile equations, core cancellation, and blow-up remain open."
+      "notes": "For an exact L-periodic critical tail E=r^-3 B(log r,omega), the solenoidal identity gives b(s)=c\u2032(s) and the exterior momentum defect is c(s)-c\u2032(s)/2-c(s0). Periodicity implies this defect converges iff c(s) is constant. A curl-generated solenoidal field A=r^-3 phi(log r)(a cross x) realizes c(s)=(8pi/3)phi(s), so nonconstant periodic moments yield a nonconvergent oscillatory defect. This is an exterior compatibility criterion only; profile equations, core cancellation, and blow-up remain open. Published in PR #1396; exact-head master review and merge pending.",
+      "pr": 1396,
+      "submitted_math_sha": "03d6fbf7fda50ee1b2e3218cea848b4e5b885274"
     }
   ],
   "evidence_levels": [
