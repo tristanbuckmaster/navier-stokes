@@ -147,6 +147,11 @@ class KernelManager:
     rollback. Rollback is single-use and fenced by a monotonic activation epoch;
     it restores the retained module, not a file subsequently found at its path.
     It does not restore plugin data or recheck publisher trust/revocation.
+
+    The validated V1 descriptor and name are copied into host-owned storage.
+    A candidate must leave its descriptor and name unchanged across self-test;
+    later exported-table edits cannot redirect a retained handle's calls.
+    Native code still shares the process and is not sandboxed by this copy.
     """
 
     def __init__(
@@ -197,23 +202,37 @@ class KernelManager:
         pointer = entry()
         if not pointer:
             raise KernelError("kernel ABI entrypoint returned a null pointer")
-        api = pointer.contents
-        if api.abi_version != ABI_VERSION:
+        exported_api = pointer.contents
+        if exported_api.abi_version != ABI_VERSION:
             raise KernelError("unsupported kernel ABI version")
-        if api.struct_size < ctypes.sizeof(KernelV1):
+        if exported_api.struct_size < ctypes.sizeof(KernelV1):
             raise KernelError("kernel ABI structure is too small")
-        if not api.name:
+        # pointer.contents aliases plugin-owned memory. Retained generations
+        # must not follow later edits to that table, even across rollback.
+        descriptor = ctypes.string_at(pointer, ctypes.sizeof(KernelV1))
+        api = KernelV1.from_buffer_copy(descriptor)
+        name_bytes = api.name
+        if not name_bytes:
             raise KernelError("kernel name is missing")
         if not bool(api.self_test) or not bool(api.run):
             raise KernelError("kernel function pointer is missing")
         try:
-            name = api.name.decode("utf-8")
+            name = name_bytes.decode("utf-8")
         except UnicodeDecodeError as exc:
             raise KernelError("kernel name is not valid UTF-8") from exc
         if not name:
             raise KernelError("kernel name is empty")
+        # Assigning Python-owned bytes retains their storage in the copied
+        # ctypes structure; no later name read uses a plugin-owned buffer.
+        api.name = name_bytes
         if int(api.self_test()) != 0:
             raise KernelError("kernel self-test failed")
+        # The self-test must exercise the descriptor that was validated. Check
+        # raw fields first, before dereferencing a potentially replaced name.
+        if ctypes.string_at(pointer, ctypes.sizeof(KernelV1)) != descriptor:
+            raise KernelError("kernel ABI descriptor changed during self-test")
+        if exported_api.name != name_bytes:
+            raise KernelError("kernel name changed during self-test")
         return KernelHandle(
             library=library,
             api=api,
