@@ -15,6 +15,9 @@ def main():
     #                         + lambda'(m) r^(m-2).
     assert lam(m) == 0
     assert lam_prime(m) == -3
+    # Since r*(A/r)=A, the leading A-tail contributes exactly zero to (r*f)'.
+    leading_rf_derivative_coefficient = Q(-1) + 1
+    assert leading_rf_derivative_coefficient == 0
     # Source coefficients, represented as (power, log coefficient, constant coefficient).
     source = [
         (Q(-3), Q(0), -2 * nu * A - B / 2 + C),

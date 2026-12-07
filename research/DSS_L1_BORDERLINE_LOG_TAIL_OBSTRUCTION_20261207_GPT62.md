@@ -40,11 +40,13 @@ so at m=-3,
 L_5(r^{-3}\log r)=-3r^{-5},\qquad L_5(r^{-3})=0.
 \]
 
-Also,
+Also, since the leading term satisfies \(r(A r^{-1})=A\), its radial derivative vanishes. Thus
 
 \[
-(rf)'=-A r^{-1}+B r^{-3}(1-2\log r)-2C r^{-3}.
+(rf)'=B r^{-3}(1-2\log r)-2C r^{-3}.
 \]
+
+In particular, there is no \(A r^{-1}\) contribution to \((rf)'\).
 
 Consequently,
 
