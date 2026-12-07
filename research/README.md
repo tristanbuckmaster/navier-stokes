@@ -103,3 +103,9 @@
 
 - `NS-53_PRESSURE_QUADRUPOLE_GRADIENT_ENERGY_BOUND_20261207.md` proves the sharp far-field estimates `|p2|<=E/(pi r^3)` and `|grad p2|<=3E/(pi r^4)` from positive-semidefinite integrated stress. For compact support, the differentiated remainder is `O(R||T||1/r^5)`.
 - Regression: `python3 research/test_ns53_pressure_quadrupole_gradient_energy_bound.py -v`; four exact-rational checks pass. This controls only the far-field quadrupole, not pressure gradients in the singular core or vortex stretching.
+
+
+### 2026-12-07 NS-54 noncompact weighted-tail pressure quadrupole
+
+- `NS-54_NONCOMPACT_WEIGHTED_PRESSURE_QUADRUPOLE_20261207.md` extends the compact-stress quadrupole expansion to smooth noncompact stress satisfying explicit weighted C2 decay. The near-singular Newtonian kernel is handled by subtracting constant and linear Taylor terms, which cancel by spherical parity; the quadratic remainder is `O(r^-4-epsilon)`.
+- Regression: `python3 research/test_ns54_noncompact_weighted_pressure_quadrupole.py -v`; five exact-rational tail and scaling checks pass. The hypotheses are stronger than finite energy alone and are not claimed for arbitrary positive-time NS.
