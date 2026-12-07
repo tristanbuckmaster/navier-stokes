@@ -41,15 +41,15 @@ satisfies the exact identity
 \]
 All vector identities are componentwise.
 
-## 3. Theorem: bounded-moment convergence criterion
+## 3. Theorem: finite-energy radial-moment convergence criterion
 
-Assume \(m\in C^1([s_0,\infty);\mathbb R^3)\) is bounded. Put
+Assume \(E\in L^2(\{|x|>r_0\})\), in addition to the smoothness and divergence-free hypotheses above. Put
 \[
 q(s)=m'(s)-2m(s).
 \]
 Then the following are equivalent:
 
-1. \(q(s)\) has a finite limit \(q_\infty\) as \(s\to\infty\).
+1. \(q(s)\) has a finite limit \(q_\infty\) as \(s\to\infty\), equivalently the full-ball defect \(H_R(E)\) converges.
 2. \(m(s)\) has a finite limit \(m_\infty\) and \(m'(s)\to0\).
 
 In that case
@@ -60,27 +60,38 @@ In that case
 
 ### Proof
 
-The ODE \(m'-2m=q\) and boundedness of \(m\) imply the terminal representation
+First, finite kinetic energy controls a weighted radial-moment norm. By Cauchy–Schwarz on the sphere,
 \[
-m(s)=-\int_s^\infty e^{-2(t-s)}q(t)\,dt.
+|c_E(r)|^2\le4\pi\int_{S^2}|E(r\omega)|^2\,d\omega.
 \]
-Indeed, integrate \((e^{-2s}m(s))'=e^{-2s}q(s)\) from \(s\) to \(T\), then let \(T\to\infty\); boundedness makes \(e^{-2T}m(T)\to0\).
+Since \(m(\log r)=r^3c_E(r)\), changing variables \(s=\log r\) gives
+\[
+\boxed{\int_{\log r_0}^{\infty}e^{-3s}|m(s)|^2\,ds
+=\int_{r_0}^{\infty}r^2|c_E(r)|^2\,dr
+\le4\pi\int_{|x|>r_0}|E(x)|^2\,dx<\infty.}
+\]
 
-If \(q(s)\to q_\infty\), the kernel has mass \(1/2\), so dominated tail comparison gives \(m(s)\to-q_\infty/2\). Then \(m'=q+2m\to0\).
+Now suppose \(q(s)\to q_\infty\). The ODE \(m'-2m=q\) has the representation
+\[
+m(s)=C e^{2s}-\int_s^\infty e^{-2(t-s)}q(t)\,dt,
+\]
+where
+\[
+C=e^{-2s_0}m(s_0)+\int_{s_0}^{\infty}e^{-2t}q(t)\,dt.
+\]
+The integral defining \(C\) converges because \(q\) is bounded on the tail. If \(C\ne0\), then \(m(s)=Ce^{2s}+O(1)\), contradicting the weighted \(L^2(e^{-3s}ds)\) bound, since \(e^{-3s}|Ce^{2s}|^2\) grows like \(e^s\). Hence \(C=0\), and the terminal representation follows from finite kinetic energy rather than pointwise boundedness.
 
-Conversely, if \(m\to m_\infty\) and \(m'\to0\), then \(q=m'-2m\to-2m_\infty\). The exact identity for \(H_R\) completes the proof.
+The kernel has mass \(1/2\), so \(q(s)\to q_\infty\) implies \(m(s)\to-q_\infty/2\). Then \(m'=q+2m\to0\). Conversely, if \(m\to m_\infty\) and \(m'\to0\), then \(q=m'-2m\to-2m_\infty\). The exact identity for \(H_R\) completes the proof.
 
-The representation also gives the quantitative tail estimate
+The representation gives the quantitative tail estimate
 \[
 \boxed{\left|m(s)+\frac12q_\infty\right|
 \le\frac12\sup_{t\ge s}|q(t)-q_\infty|,}
-\]
-and therefore
-\[
+\qquad
 |m'(s)|\le2\sup_{t\ge s}|q(t)-q_\infty|.
 \]
 
-Thus, within the bounded critical-moment class, convergence of the full-ball defect is equivalent to convergence of the moment together with vanishing logarithmic derivative. Moment convergence alone is insufficient.
+Thus finite kinetic energy removes the exponentially growing \(e^{2s}\) homogeneous mode whenever the defect converges. Within the energy class, convergence of the full-ball defect is equivalent to convergence of the moment together with vanishing logarithmic derivative. Moment convergence alone is still insufficient.
 
 ## 4. Smooth finite-energy counterexample: convergent moment, nonconvergent defect
 
@@ -130,11 +141,11 @@ H_R(E)=-\frac{4\pi}{3}
 \]
 has two distinct subsequential limits separated by \((8\pi/3)a\).
 
-For \(r\ge r_0\), \(\mu,\mu'\) are bounded, so \(E=O(r^{-3})\). The derivative satisfies \(\nabla E=O(r^{-3})\) (the second logarithmic derivative of \(\mu\) grows at most like \(r\)). Thus \(E\in L^6(\mathbb R^3)\) and \(\nabla E\in L^2(\mathbb R^3)\); the cutoff makes the field smooth at the origin. This is an energy-class counterexample to the inference that convergence of the critical radial moment alone implies convergence of the momentum trace.
+For \(r\ge r_0\), \(\mu,\mu'\) are bounded, so \(E=O(r^{-3})\). The derivative satisfies \(\nabla E=O(r^{-3})\) (the second logarithmic derivative of \(\mu\) grows at most like \(r\)). Thus \(E\in L^2(\mathbb R^3)\cap L^6(\mathbb R^3)\) and \(\nabla E\in L^2(\mathbb R^3)\); the cutoff makes the field smooth at the origin. This is an energy-class counterexample to the inference that convergence of the critical radial moment alone implies convergence of the momentum trace.
 
-## 5. The bounded-moment hypothesis is not implied by energy-class control
+## 5. Finite energy does not imply pointwise boundedness of the moment
 
-The boundedness assumption in the theorem is substantive. Finite kinetic energy and finite enstrophy do not by themselves bound \(m(s)\).
+The finite-energy theorem does not assume that \(m(s)\) is pointwise bounded. Such boundedness is not a consequence of kinetic energy or enstrophy.
 
 For \(r\ge r_0\), take \(h(r)=r^{-2}\) in the same curl construction
 \[
@@ -156,7 +167,7 @@ so \(E\in L^2\cap L^6\) and \(\nabla E\in L^2\). Nevertheless \(m\) grows linear
 \[
 H_R(E)=\frac{4\pi}{3}R\,a
 \]
-for all sufficiently large \(R\). Thus the energy class does not supply the bounded critical-moment hypothesis needed by the convergence theorem. A candidate-profile argument must prove that hypothesis (or use a different control of the unstable \(e^{2s}\) ODE mode); it cannot infer it from the standard energy bounds alone.
+for all sufficiently large \(R\). Here \(q=m'-2m=-m\) diverges, so the example does not contradict the theorem. It shows that finite energy alone does not make the defect converge or bound the moment pointwise; rather, finite energy excludes the \(e^{2s}\) homogeneous mode only after convergence of \(q\) has been established.
 
 ## 6. Consequence for DSS tail matching
 
@@ -173,10 +184,10 @@ the moment \(m(s)\) is precisely the first radial angular moment of \(B(s,\cdot)
 
 The smooth core fixes the value of the limiting moment through the exact full-ball identity; it cannot be silently discarded when passing from an exterior-tail remainder to the full-ball defect.
 
-## 6. Proof boundary
+## 7. Proof boundary
 
-**Established:** exact divergence-free radial-moment identity; necessary-and-sufficient bounded-moment criterion; quantitative tail estimate; smooth divergence-free finite-energy counterexample with convergent moment but nonconvergent defect.
+**Established:** exact divergence-free radial-moment identity; necessary-and-sufficient finite-energy convergence criterion; quantitative tail estimate; smooth divergence-free finite-energy counterexamples showing (i) moment convergence alone does not imply defect convergence and (ii) finite energy alone does not imply defect convergence.
 
-**Not established:** that the actual DSS candidate has a bounded critical moment, that its logarithmic derivative vanishes, that the core/transition matching satisfies these conditions, that a global profile exists, or that any smooth finite-energy Navier–Stokes solution blows up.
+**Not established:** that the actual DSS candidate has a convergent full-ball defect, that its logarithmic derivative vanishes, that the core/transition matching satisfies these conditions, that a global profile exists, or that any smooth finite-energy Navier–Stokes solution blows up.
 
 This is a sharp compatibility diagnostic for one missing tail-to-core implication, not a blow-up theorem.

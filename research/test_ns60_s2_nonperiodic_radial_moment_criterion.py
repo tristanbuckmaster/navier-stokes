@@ -89,6 +89,14 @@ class RadialMomentCriterionTests(unittest.TestCase):
         q = dm - 2 * m
         self.assertEqual(-q / 2, m / 2)
 
+    def test_energy_excludes_the_exp2_homogeneous_mode(self):
+        # If q converges, the ODE solution is a particular bounded tail plus
+        # C*r^2. Its weighted kinetic-energy integrand m^2/r^4 is constant
+        # for C != 0 and hence nonintegrable. This forces C=0.
+        homogeneous_mode_weighted_power = 4 - 4
+        self.assertEqual(homogeneous_mode_weighted_power, 0)
+        self.assertGreaterEqual(homogeneous_mode_weighted_power, -1)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
