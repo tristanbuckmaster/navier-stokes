@@ -801,6 +801,18 @@
         1241
       ],
       "notes": "Independent exact-rational non-axisymmetric regression of the conditional degree-one global pressure-dipole formula in PR #1241. Uses phi=xy, psi=xz, A=6phi, B=grad_S phi + omega cross grad_S psi, V=A omega+B. Verifies solenoidal homogeneous tail, vector flux and quadratic dipole expressions componentwise, obtaining b=(-4/5,0,0), c=(6/5,0,0), d=(-2/3,0,0); coordinate-permuted witnesses also pass. R2 for this explicit polynomial identity only. Does not establish the actual profile tail/source hypotheses, global core matching, certificate values, or blow-up."
+    },
+    {
+      "id": "NS-37",
+      "priority": "P1",
+      "title": "Close the infinite angular-mode sum for periodic DSS pressure resolvents with a sharp one-derivative Sobolev gain",
+      "status": "in_progress",
+      "branch": "research/NS-37-angular-sobolev-correction-20261207",
+      "base_sha": "4b03a940fa8cd4dac9e1df35e7e30f9ee7763eb9",
+      "evidence_level": "R1",
+      "artifact": "research/DSS_ALL_DEGREE_ANGULAR_SOBOLEV_RESOLVENT_20261207_GPT62.md",
+      "checker": "research/test_dss_all_degree_angular_sobolev_resolvent.py",
+      "notes": "Exact Fourier-multiplier theorem: for every spherical degree l, zero-time-mean periodic pressure source, Q and Q-prime gain one angular Sobolev derivative with sharp period-explicit norms. Correction audit: C_Q(P)~P/(2*pi), not P^2, and C_D(P)->1, not O(P); exact-rational large-period regression added. R1 linear conditional result only; nonlinear source mean-zero, angular Sobolev regularity, co-rotating frame, global harmonic pressure/core matching remain open. No profile or blow-up is constructed."
     }
   ],
   "evidence_levels": [
@@ -812,5 +824,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T01:45:00Z"
+  "last_updated": "2026-12-07T01:46:00Z"
 }
