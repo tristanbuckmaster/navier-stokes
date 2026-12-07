@@ -51,4 +51,4 @@ At \(p=6\), the exponent is \(-1/2+1/4=-1/4\). Combining this identity with the 
 
 ## Exact scaling regression
 
-`research/check_dss_dot_h1_l6_scaling.py` verifies the rational similarity exponent and the time-integrability exponents used in the surrounding (dot H^1) argument. It is an algebraic regression, not a numerical certificate for a profile.
+`research/check_dss_dot_h1_l6_scaling.py` verifies the rational similarity exponent and the time-integrability exponents used in the surrounding $\\dot H^1$ argument. It is an algebraic regression, not a numerical certificate for a profile.
