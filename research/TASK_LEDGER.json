@@ -988,6 +988,18 @@
       "artifact": "research/NS-48_INDEPENDENT_SOLENOIDAL_SWIRL_THREE_MODE_RESONANCES_20261207.md",
       "checker": "research/test_ns48_independent_swirl_three_mode_resonances.py",
       "notes": "Independent exterior model family V=r^-2 a, U_l=r^(-l-1)P_l(z/r)a. Exact source decomposes into P_(l+2), P_l, P_(l-2) with coefficients -2(l+1)(l+2)/(2l+1), 2l(l-1)/(2l-1), -4l(l-1)/((2l-1)(2l+1)). The resonant P_l coefficient is nonzero for every l>=2. Exact-rational Legendre recurrence/projection checks l=1..16 in normal/-O/-OO. This complements NS-47 derivative-Legendre family but does not establish actual profile coefficients, smoothness, finite energy, core matching, or blow-up."
+    },
+    {
+      "id": "NS-33",
+      "priority": "P0",
+      "title": "Pin X48 control-plane and exact four-X24 ARM64 worker role contract in Moana brokered preflight",
+      "status": "local_validated_unpublished",
+      "branch": "research/NS-33-x48-moana-role-contract-20261207-r4",
+      "base_sha": "3cfdf0525824a1220c7d630078aa58c3ef422fd4",
+      "evidence_level": "R2",
+      "artifact": "moana/fleet/brokered_admission.py; moana/fleet/brokered_fleet.example.json; moana/fleet/BROKERED_MULTI_VPC_TRANSPORT.md",
+      "checker": "moana/tests/test_brokered_admission.py",
+      "notes": "R2 software-contract validation: pins exactly X24-01..04 to profile/interval/proof_audit/reproducibility, requires explicit x24+arm64+compute-enabled declarations, keeps X48 compute-disabled, and caps four workers at four CPU slots each/twelve aggregate. Targeted 17-test brokered suite passes; complete Moana suite 95 and Moana Kernel suite 190 passed on the previous exact-content revision. Preflight remains non-authorizing; no live identity, private route, signed lease, operator approval, dispatch, or deployment is implemented."
     }
   ],
   "evidence_levels": [
@@ -999,5 +1011,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:17:00Z"
+  "last_updated": "2026-12-07T02:53:00Z"
 }

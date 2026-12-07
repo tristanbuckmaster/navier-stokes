@@ -21,7 +21,9 @@ def endpoint(service):
 def worker(logical_id, vpc):
     return {
         "logical_id": logical_id, "device_id": f"device-{logical_id}",
-        "research_role": {"X24-1": "profile", "X24-2": "interval", "X24-3": "proof_audit"}.get(logical_id, "reproducibility"),
+        "research_role": {"X24-01": "profile", "X24-02": "interval", "X24-03": "proof_audit", "X24-04": "reproducibility"}[logical_id],
+        "instance_family": "x24", "architecture": "arm64",
+        "compute_jobs_enabled": True, "cpu_slots": 3,
         "identity_receipt_sha256": hashlib.sha256(logical_id.encode()).hexdigest(), "status": "online",
         "region": "us-east-2", "vpc_group": vpc,
         "direct_route_to_hub": False, "public_fallback": False,
@@ -57,7 +59,7 @@ def valid_manifest():
             "memory_available_pct_min": 35, "disk_free_pct_min": 20,
             "shm_free_pct_min": 10, "cpu_quota_pct": 25, "memory_limit_pct": 35,
         },
-        "workers": [worker("X24-1", "vpc-a"), worker("X24-2", "vpc-a"), worker("X24-3", "vpc-a")],
+        "workers": [worker("X24-01", "vpc-a"), worker("X24-02", "vpc-a"), worker("X24-03", "vpc-a"), worker("X24-04", "vpc-a")],
     }
 
 class BrokeredAdmissionTests(unittest.TestCase):
@@ -73,7 +75,7 @@ class BrokeredAdmissionTests(unittest.TestCase):
         for service in ("s3", "sqs"):
             m = valid_manifest()
             del m["workers"][0]["endpoints"][service]
-            self.assertTrue(any(f"X24-1_{service}_endpoint" in e for e in validate_manifest(m)))
+            self.assertTrue(any(f"X24-01_{service}_endpoint" in e for e in validate_manifest(m)))
         m = valid_manifest()
         del m["hub"]["endpoints"]["s3"]
         self.assertTrue(any("hub_s3_endpoint" in e for e in validate_manifest(m)))
@@ -90,7 +92,7 @@ class BrokeredAdmissionTests(unittest.TestCase):
         self.assertIn("broker_region_must_match_hub", validate_manifest(m))
         m = valid_manifest()
         m["workers"][0]["region"] = "us-west-2"
-        self.assertIn("X24-1_region_mismatch", validate_manifest(m))
+        self.assertIn("X24-01_region_mismatch", validate_manifest(m))
 
     def test_endpoint_kind_and_private_dns_or_route_table_evidence_required(self):
         m = valid_manifest()
@@ -112,18 +114,18 @@ class BrokeredAdmissionTests(unittest.TestCase):
     def test_direct_cross_vpc_route_and_public_fallback_denied(self):
         m = valid_manifest()
         m["workers"][0]["direct_route_to_hub"] = True
-        self.assertIn("X24-1_direct_host_route_must_be_disabled", validate_manifest(m))
+        self.assertIn("X24-01_direct_host_route_must_be_disabled", validate_manifest(m))
         m = valid_manifest()
         m["workers"][0]["public_fallback"] = True
-        self.assertIn("X24-1_public_fallback_forbidden", validate_manifest(m))
+        self.assertIn("X24-01_public_fallback_forbidden", validate_manifest(m))
 
     def test_stale_identity_and_unverified_scratch_denied(self):
         m = valid_manifest()
         m["workers"][0]["identity_receipt_sha256"] = "bad"
         m["workers"][1]["scratch_ready"] = False
         errors = validate_manifest(m)
-        self.assertIn("X24-1_identity_receipt_invalid", errors)
-        self.assertIn("X24-2_scratch_not_ready", errors)
+        self.assertIn("X24-01_identity_receipt_invalid", errors)
+        self.assertIn("X24-02_scratch_not_ready", errors)
 
     def test_disk_cpu_and_memory_pressure_denied(self):
         m = valid_manifest()
@@ -131,9 +133,9 @@ class BrokeredAdmissionTests(unittest.TestCase):
         m["workers"][1]["cpu_busy_pct"] = 95
         m["workers"][2]["memory_available_pct"] = 10
         errors = validate_manifest(m)
-        self.assertIn("X24-1_disk_reserve_insufficient_or_unknown", errors)
-        self.assertIn("X24-2_cpu_pressure_or_unknown", errors)
-        self.assertIn("X24-3_memory_reserve_insufficient_or_unknown", errors)
+        self.assertIn("X24-01_disk_reserve_insufficient_or_unknown", errors)
+        self.assertIn("X24-02_cpu_pressure_or_unknown", errors)
+        self.assertIn("X24-03_memory_reserve_insufficient_or_unknown", errors)
 
     def test_hub_shared_memory_and_pressure_gate(self):
         m = valid_manifest()
@@ -165,6 +167,41 @@ class BrokeredAdmissionTests(unittest.TestCase):
         m = valid_manifest()
         m["workers"][1]["research_role"] = m["workers"][0]["research_role"]
         self.assertIn("worker_research_role_duplicate", validate_manifest(m))
+
+    def test_exact_four_pinned_x24_ids_and_role_map_are_required(self):
+        m = valid_manifest()
+        self.assertEqual([], validate_manifest(m))
+        m = valid_manifest()
+        m["workers"].pop()
+        self.assertIn("worker_roster_must_match_exact_four", validate_manifest(m))
+        m = valid_manifest()
+        m["workers"][0]["logical_id"] = "X24-05"
+        self.assertIn("worker_logical_id_not_in_pinned_x24_roster", validate_manifest(m))
+        self.assertIn("worker_roster_does_not_match_pinned_x24_ids", validate_manifest(m))
+        m = valid_manifest()
+        m["workers"][0]["research_role"] = "interval"
+        self.assertIn("X24-01_research_role_mismatch", validate_manifest(m))
+        m = valid_manifest()
+        m["workers"][0]["logical_id"] = []
+        self.assertIn("worker_logical_id_not_in_pinned_x24_roster", validate_manifest(m))
+        m = valid_manifest()
+        m["workers"][0]["research_role"] = []
+        self.assertIn("X24-01_research_role_invalid", validate_manifest(m))
+
+    def test_x24_architecture_and_compute_budget_are_explicit_and_bounded(self):
+        for field, value, reason in (
+            ("instance_family", "x48", "X24-01_instance_family_must_be_x24"),
+            ("architecture", "x86_64", "X24-01_architecture_must_be_arm64"),
+            ("compute_jobs_enabled", False, "X24-01_compute_not_explicitly_enabled"),
+            ("cpu_slots", 5, "X24-01_cpu_slots_outside_safe_bounds"),
+        ):
+            m = valid_manifest()
+            m["workers"][0][field] = value
+            self.assertIn(reason, validate_manifest(m))
+        m = valid_manifest()
+        m["workers"] = [worker("X24-01", "vpc-a"), worker("X24-02", "vpc-a"), worker("X24-03", "vpc-a"), worker("X24-04", "vpc-a")]
+        for w in m["workers"]: w["cpu_slots"] = 4
+        self.assertIn("worker_cpu_slot_budget_exceeds_global_cap", validate_manifest(m))
 
     def test_max_jobs_must_remain_zero(self):
         m = valid_manifest()

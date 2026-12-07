@@ -65,3 +65,10 @@
 - `test_ns47_general_resonance_family.py` verifies the Legendre-polynomial identity, two-mode decomposition, and exact projection coefficient for `ell=2,...,14` with rational arithmetic.
 - Evidence: R1 exterior model family. It proves solenoidality alone does not eliminate the higher resonance ladder; actual DSS profile coefficients, core matching and blow-up remain open.
 - `NS-48_INDEPENDENT_SOLENOIDAL_SWIRL_THREE_MODE_RESONANCES_20261207.md`: an independent solenoidal swirl family excites the `ell` resonance and its `ell-2, ell+2` companion pressure modes with exact rational coefficients; model-only.
+
+
+### 2026-12-07 NS-33 exact X48/four-X24 brokered role contract
+
+- `moana/fleet/brokered_admission.py` pins the exact four logical worker IDs and their research roles, requires explicit X24/ARM64/compute-enabled declarations, and forbids compute on the X48 hub. It caps each worker at four CPU slots and the aggregate fleet at twelve slots, with one task per worker.
+- The brokered transport remains metadata/preflight only: `dispatch_permitted=false`, `max_active_jobs=0`, and no host-to-host or public fallback. This is fail-closed schema hardening, not live enrollment, route attestation, lease, deployment, or dispatch.
+- Regression: `python3 -m unittest moana.tests.test_brokered_admission -v`; 17 tests pass.

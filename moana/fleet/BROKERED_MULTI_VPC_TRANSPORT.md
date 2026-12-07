@@ -29,7 +29,14 @@ An endpoint hash in the manifest is only a reference to evidence. The validator 
 ## Conservative initial limits
 
 - X48 is control-plane/integration-only; numerical compute is disabled.
-- Up to four workers, one active task per worker.
+- Exactly four pinned worker IDs: `X24-01` (profile), `X24-02` (interval),
+  `X24-03` (proof audit), and `X24-04` (reproducibility). Each must explicitly
+  attest `instance_family=x24`, `architecture=arm64`, and `compute_jobs_enabled=true`.
+  The X48 hub must explicitly remain `compute_jobs_enabled=false`.
+- One active task per worker, at most four CPU slots per worker and twelve
+  aggregate CPU slots across the four workers. This gives a conservative
+  initial three-slot allocation per worker; the cap is not expanded by nominal
+  vCPU count.
 - 25% CPU quota and 35% memory limit per task after admission.
 - Minimum 35% available memory and 20% free disk, with tighter local pressure gates allowed.
 - Dispatch remains disabled and max_active_jobs remains zero in this implementation.
@@ -48,5 +55,10 @@ The example manifest is intentionally unverified and must return a denial. A syn
 Private RFC1918 addresses do not prove a private route, zero AWS egress, same-region placement, or endpoint-policy isolation. The brokered mode avoids a direct host route entirely, but it is still blocked until both VPCs have verified endpoints, endpoint policies, IAM permissions, and a tested same-region path. Do not replace these requirements with SSH, rsync, a public Git remote, or an assumed VPC peering connection.
 
 ## Dispatch boundary
+
+The validator rejects partial or renamed rosters, role swaps, non-ARM64/non-X24
+worker declarations, implicit compute enablement, per-worker slot overflow, and
+aggregate slot budgets above twelve. A fully matching four-worker fixture is
+still only a schema/preflight success, not live enrollment.
 
 The result always sets dispatch_permitted=false and admitted_workers=[]. Authenticated control-plane identity, signed worker leases, operator approval, live AWS endpoint readback, and scheduler dispatch are intentionally unimplemented. A passing preflight is not a launch authorization.

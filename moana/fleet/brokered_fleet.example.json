@@ -65,7 +65,9 @@
     "disk_free_pct_min": 20,
     "cpu_quota_pct": 25,
     "memory_limit_pct": 35,
-    "shm_free_pct_min": 10
+    "shm_free_pct_min": 10,
+    "max_cpu_slots_per_worker": 4,
+    "max_total_cpu_slots": 12
   },
   "workers": [],
   "subagent_dispatch_enabled": false

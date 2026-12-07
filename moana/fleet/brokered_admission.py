@@ -12,7 +12,15 @@ from pathlib import Path
 from typing import Any
 
 MAX_WORKERS = 4
-RESEARCH_ROLES = {"profile", "interval", "proof_audit", "reproducibility"}
+EXPECTED_WORKER_ROLES = {
+    "X24-01": "profile",
+    "X24-02": "interval",
+    "X24-03": "proof_audit",
+    "X24-04": "reproducibility",
+}
+RESEARCH_ROLES = set(EXPECTED_WORKER_ROLES.values())
+MAX_CPU_SLOTS_PER_WORKER = 4
+MAX_TOTAL_CPU_SLOTS = 12
 REQUIRED_SERVICES = ("s3", "sqs")
 
 
@@ -155,10 +163,11 @@ def validate_manifest(manifest: dict[str, Any]) -> list[str]:
         return errors + ["worker_roster_exceeds_four"]
     if type(max_workers) is int and len(workers) > max_workers:
         errors.append("worker_roster_exceeds_policy")
-    if not workers:
-        errors.append("no_workers_in_roster")
+    if len(workers) != MAX_WORKERS:
+        errors.append("worker_roster_must_match_exact_four")
 
     ids: list[str] = []
+    total_cpu_slots = 0
     roles: list[str] = []
     devices: list[str] = [hub["device_id"]] if isinstance(hub.get("device_id"), str) and hub.get("device_id") else []
     identity_receipts: list[str] = [hub["identity_receipt_sha256"]] if _digest(hub.get("identity_receipt_sha256")) else []
@@ -173,6 +182,8 @@ def validate_manifest(manifest: dict[str, Any]) -> list[str]:
             errors.append("worker_logical_id_duplicate")
         else:
             ids.append(logical_id)
+        if not isinstance(logical_id, str) or logical_id not in EXPECTED_WORKER_ROLES:
+            errors.append("worker_logical_id_not_in_pinned_x24_roster")
         device = worker.get("device_id")
         if not isinstance(device, str) or not device:
             errors.append(f"{logical_id}_device_identity_missing")
@@ -190,12 +201,25 @@ def validate_manifest(manifest: dict[str, Any]) -> list[str]:
         if not isinstance(worker.get("vpc_group"), str) or not worker["vpc_group"]:
             errors.append(f"{logical_id}_vpc_group_missing")
         role = worker.get("research_role")
-        if role not in RESEARCH_ROLES:
+        if not isinstance(role, str) or role not in RESEARCH_ROLES:
             errors.append(f"{logical_id}_research_role_invalid")
         elif role in roles:
             errors.append("worker_research_role_duplicate")
         else:
             roles.append(role)
+        if isinstance(logical_id, str) and logical_id in EXPECTED_WORKER_ROLES and role != EXPECTED_WORKER_ROLES[logical_id]:
+            errors.append(f"{logical_id}_research_role_mismatch")
+        if worker.get("instance_family") != "x24":
+            errors.append(f"{logical_id}_instance_family_must_be_x24")
+        if worker.get("architecture") != "arm64":
+            errors.append(f"{logical_id}_architecture_must_be_arm64")
+        if worker.get("compute_jobs_enabled") is not True:
+            errors.append(f"{logical_id}_compute_not_explicitly_enabled")
+        slots = worker.get("cpu_slots")
+        if type(slots) is not int or not 1 <= slots <= MAX_CPU_SLOTS_PER_WORKER:
+            errors.append(f"{logical_id}_cpu_slots_outside_safe_bounds")
+        else:
+            total_cpu_slots += slots
         if worker.get("status") != "online":
             errors.append(f"{logical_id}_not_online")
         if worker.get("region") != region:
@@ -234,6 +258,11 @@ def validate_manifest(manifest: dict[str, Any]) -> list[str]:
                 f"{logical_id}_{reason}"
                 for reason in _endpoint_reasons(worker_endpoints.get(service), service, str(region))
             )
+
+    if total_cpu_slots > MAX_TOTAL_CPU_SLOTS:
+        errors.append("worker_cpu_slot_budget_exceeds_global_cap")
+    if set(ids) != set(EXPECTED_WORKER_ROLES):
+        errors.append("worker_roster_does_not_match_pinned_x24_ids")
 
     # Preflight only: even a fully self-consistent manifest cannot grant
     # control-plane authority or prove its own receipts authentic.
