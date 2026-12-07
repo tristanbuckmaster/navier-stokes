@@ -65,10 +65,11 @@ class ZigKernelAbiTests(unittest.TestCase):
         cls.host_library = cls.libraries[host_targets[machine]]
 
     def manager(self, limit=8192):
-        def test_artifact_verifier(path):
-            expected = self.digests.get(path)
-            return expected is not None and hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected
-        return KernelManager(manifest_verifier=test_artifact_verifier, max_buffer_bytes=limit)
+        def test_artifact_verifier(identity):
+            expected = self.digests.get(identity.source_path)
+            actual = hashlib.sha256(Path(identity.snapshot_path).read_bytes()).hexdigest()
+            return expected is not None and identity.sha256 == actual == expected
+        return KernelManager(native_artifact_verifier=test_artifact_verifier, max_buffer_bytes=limit)
 
     def test_elf_targets_and_native_abi_layout(self):
         for target, expected_machine in (("x86_64-linux-gnu", 62), ("aarch64-linux-gnu", 183)):

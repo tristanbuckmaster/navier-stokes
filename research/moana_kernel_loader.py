@@ -6,10 +6,22 @@ import ctypes
 import threading
 from dataclasses import dataclass, field
 
+try:
+    from .moana_kernel_artifact import (
+        ArtifactError, DEFAULT_ARTIFACT_BYTES, MAX_ARTIFACT_BYTES,
+        NativeArtifactIdentity, snapshot_native_artifact,
+    )
+except ImportError:
+    from moana_kernel_artifact import (
+        ArtifactError, DEFAULT_ARTIFACT_BYTES, MAX_ARTIFACT_BYTES,
+        NativeArtifactIdentity, snapshot_native_artifact,
+    )
+
 
 ABI_VERSION = 1
 DEFAULT_BUFFER_BYTES = 64 * 1024 * 1024
 MAX_BUFFER_BYTES = 256 * 1024 * 1024
+_NATIVE_LIBRARY_LOADER = ctypes.CDLL
 
 
 class KernelError(RuntimeError):
@@ -70,6 +82,7 @@ class KernelHandle:
     inflight: int = 0
     retired: bool = False
     max_buffer_bytes: int = DEFAULT_BUFFER_BYTES
+    artifact_identity: NativeArtifactIdentity | None = None
     _call_gate: _NativeCallGate = field(
         default_factory=_NativeCallGate, repr=False, compare=False,
     )
@@ -152,14 +165,22 @@ class KernelManager:
     A candidate must leave its descriptor and name unchanged across self-test;
     later exported-table edits cannot redirect a retained handle's calls.
     Native code still shares the process and is not sandboxed by this copy.
+
+    Default ctypes loading requires native_artifact_verifier(identity). The
+    verifier must approve the identity's sealed snapshot bytes/digest, not only
+    its original pathname. A legacy manifest_verifier(path) is accepted only
+    with an explicitly injected trusted loader; arbitrary adapters are outside
+    the immutable native-loading guarantee. No unsafe native fallback exists.
     """
 
     def __init__(
         self,
         *,
-        library_loader=ctypes.CDLL,
+        library_loader=_NATIVE_LIBRARY_LOADER,
         manifest_verifier=None,
+        native_artifact_verifier=None,
         max_buffer_bytes: int = DEFAULT_BUFFER_BYTES,
+        max_artifact_bytes: int = DEFAULT_ARTIFACT_BYTES,
     ):
         if (
             type(max_buffer_bytes) is not int
@@ -170,6 +191,13 @@ class KernelManager:
                 f"max_buffer_bytes must be an integer in [1, {MAX_BUFFER_BYTES}]"
             )
         self._library_loader = library_loader
+        self._native_loading = library_loader is _NATIVE_LIBRARY_LOADER
+        if type(max_artifact_bytes) is not int or not 1 <= max_artifact_bytes <= MAX_ARTIFACT_BYTES:
+            raise ValueError(f"max_artifact_bytes must be an integer in [1, {MAX_ARTIFACT_BYTES}]")
+        if native_artifact_verifier is not None and not callable(native_artifact_verifier):
+            raise ValueError("native_artifact_verifier must be callable or None")
+        self._native_artifact_verifier = native_artifact_verifier
+        self._native_artifact_byte_limit = max_artifact_bytes
         # Native code is never loaded unless the caller supplies a verifier.
         if manifest_verifier is not None and not callable(manifest_verifier):
             raise ValueError("manifest_verifier must be callable or None")
@@ -185,15 +213,47 @@ class KernelManager:
         self._retired: list[KernelHandle] = []
 
     def _load_candidate(self, path: str) -> KernelHandle:
+        if self._native_loading:
+            return self._load_native_candidate(path)
         try:
             verified = self._manifest_verifier(path)
         except Exception as exc:
             raise KernelError("signed manifest verifier failed") from exc
         if type(verified) is not bool or verified is not True:
             raise KernelError("signed manifest verification failed")
+        return self._load_approved_library(path)
+
+    def _load_native_candidate(self, path: str) -> KernelHandle:
+        if self._native_artifact_verifier is None:
+            raise KernelError("native manifest approval requires native_artifact_verifier; "
+                              "a path-only callback cannot bind loaded bytes")
+        snapshot = None
+        try:
+            snapshot = snapshot_native_artifact(path, self._native_artifact_byte_limit)
+            try:
+                verified = self._native_artifact_verifier(snapshot.identity)
+            except Exception as exc:
+                raise KernelError("native artifact manifest verifier failed") from exc
+            if type(verified) is not bool or verified is not True:
+                raise KernelError("native artifact manifest verification failed")
+            # Keep the exact sealed alias distinct for the lifetime of any
+            # loader mapping, even when symbol/ABI/self-test checks later fail.
+            snapshot.retain_for_loader()
+            return self._load_approved_library(snapshot.identity.snapshot_path,
+                                               snapshot.identity)
+        except ArtifactError as exc:
+            raise KernelError(str(exc)) from exc
+        finally:
+            if snapshot is not None:
+                snapshot.close_if_unloaded()
+
+    def _load_approved_library(self, path: str,
+                               identity: NativeArtifactIdentity | None = None) -> KernelHandle:
         try:
             library = self._library_loader(path)
             entry = library.moana_kernel_v1
+        except KernelError:
+            raise
         except Exception as exc:
             raise KernelError("unable to load kernel library or ABI symbol") from exc
 
@@ -238,6 +298,7 @@ class KernelManager:
             api=api,
             name=name,
             max_buffer_bytes=self._max_buffer_bytes,
+            artifact_identity=identity,
             _call_gate=self._call_gate,
         )
 
@@ -328,6 +389,12 @@ class KernelManager:
     def current_name(self) -> str | None:
         with self._lock:
             return None if self._current is None else self._current.name
+
+    @property
+    def current_artifact_identity(self) -> NativeArtifactIdentity | None:
+        """Immutable selected-object provenance; None for trusted adapter loads."""
+        with self._lock:
+            return None if self._current is None else self._current.artifact_identity
 
     @property
     def activation_epoch(self) -> int:
