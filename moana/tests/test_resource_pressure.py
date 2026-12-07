@@ -32,9 +32,14 @@ def _snapshot(
     cpu_capacity=4.0,
 ):
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "boot_id": boot,
         "sampled_monotonic_ns": when,
+        "sample_completed_monotonic_ns": when,
+        "psi_read_windows_ns": {
+            name: {"started": when, "finished": when}
+            for name in ("cpu", "io", "memory")
+        },
         "effective_cpu_capacity": cpu_capacity,
         "load_1m": load,
         "runnable_tasks": 1,
@@ -113,13 +118,14 @@ class ResourcePressureTests(unittest.TestCase):
             (root / "101/stat").write_text("101 (blocked task) D 1 0 0\n")
             (root / "102/stat").write_text("102 (running task) S 1 0 0\n")
 
-            with patch("moana.fleet.resource_pressure.os.sched_getaffinity", return_value={0, 1, 2, 3}):
+            with patch("moana.fleet.resource_pressure.os.sched_getaffinity", return_value={0, 1, 2, 3}), \
+                    patch("moana.fleet.resource_pressure.time.monotonic_ns", return_value=2_000_000_000):
                 result = sample_local_resources(
                     root, cgroup_root=cgroup, cgroup_path="/task", monotonic_ns=2_000_000_000
                 )
             self.assertEqual(result["boot_id"], "boot-fixture")
             self.assertEqual(result["effective_cpu_capacity"], 2.0)
-            self.assertEqual(result["schema_version"], 2)
+            self.assertEqual(result["schema_version"], 3)
             self.assertEqual(result["runnable_tasks"], 1)
             self.assertEqual(result["total_tasks"], 10)
             self.assertEqual(result["process_count"], 2)

@@ -73,12 +73,22 @@ The collector must run in the host PID namespace with sufficient procfs
 visibility; a passing name-based census cannot authenticate processes or
 detect hidden/renamed processes.
 
-Snapshot schema **2** requires the instantaneous counts and process census.
-Schema 1 snapshots are denied, even if their older PSI/load fields pass.
-Upgrade by recollecting both snapshots with the current trusted collector;
-changing the version number or supplying synthetic missing fields is not a
-valid upgrade. Existing public function names are unchanged. This is an
-intentional fail-closed telemetry-schema transition, not live fleet rollout.
+Snapshot schema **3** retains the instantaneous counts and process census
+and additionally requires `sample_completed_monotonic_ns` and
+`psi_read_windows_ns`. The latter maps each of `cpu`, `io`, and `memory` to
+integer `started` and `finished` monotonic nanoseconds bracketing the read of
+that pressure file. Every bracket must lie inside the initial/completed
+acquisition interval. Acquisition must have completed by the receiver's
+trusted observation age. Cumulative PSI totals must be unsigned 64-bit
+integers; booleans, floats and strings are not accepted as counters.
+
+Schema 1 and 2 snapshots are denied, even when their older fields pass.
+Upgrade by deploying the collector and validator together and recollecting
+both snapshots. Merely changing the version number or filling in synthetic
+missing times is not a valid upgrade. Public function names and parameters
+remain unchanged; `monotonic_ns`, when supplied, overrides only the initial
+acquisition timestamp, never the actual per-read clocks. This source change
+does not deploy the collector or authorize live fleet work.
 
 ## Stable sampling
 
@@ -87,7 +97,10 @@ assess_snapshot_pair requires two independently serialized snapshots:
 - both have the same boot ID and effective CPU count;
 - the second monotonic timestamp is 5–15 seconds after the first;
 - their canonical SHA-256 digests differ;
-- the trusted receiver supplies a fresh age for each snapshot.
+- the trusted receiver supplies a fresh age for each snapshot;
+- all five required cumulative PSI counters are nondecreasing;
+- each pressure-file read bracket strictly precedes its next bracket;
+- each counter's conservative interval pressure is within its policy limit.
 
 Monotonic timestamps are comparable only within the same host boot. The
 collector records its monotonic timestamp before the first acquisition.
@@ -97,6 +110,43 @@ The
 age_sec arguments must be computed by the trusted receiver/collector path;
 they must not be copied from worker-controlled JSON. The digest detects
 identical payload replay but does not authenticate the sender.
+
+## Short-window pressure from cumulative counters
+
+The kernel's `total` fields count cumulative stall microseconds. They catch
+short pressure bursts that can be concealed by the lagging `avg10`, `avg60`
+and `avg300` values. All existing average checks remain in force.
+
+For one resource, suppose the first pressure read took place within
+`[a1, b1]` and the second within `[a2, b2]`, using the same host's monotonic
+clock. Let `d` be the reported stall-counter increment in microseconds.
+Admission requires `d >= 0` and `a2 > b1`. The actual elapsed time is at least
+`a2 - b1`. The kernel floors cumulative nanoseconds to microseconds before
+reporting `total`; subtracting those floors can underestimate the kernel
+accumulated stall-counter increment by up to 999 nanoseconds. An upper bound on the interval
+pressure percentage, including that quantization, is
+
+    100 * (1000 * d + 999) / (a2 - b1)
+
+where the denominator is in nanoseconds. The validator compares this bound
+to the same CPU/I/O/memory limits by exact integer/rational cross
+multiplication. It must use the *minimum* separation for admission; using the
+maximum separation or the gap between snapshot start timestamps could hide
+a high stall rate during a slow acquisition. Equality of this upper bound
+with the limit passes. Equality of the uncorrected reported-counter rate
+with the limit denies, because the submicrosecond remainder is unknown.
+For the same reason, a literal zero-percent policy denies even a zero
+reported delta. Large cumulative counters are subtracted as integers
+without binary64 conversion.
+
+A counter decrease cannot establish low pressure: it denies the pair and
+requires a fresh, scope-consistent capture. Overlapping/touching read
+brackets also deny, even when the observed counter increment is zero. The
+trusted collector must bind the host boot and pressure-file scope to the
+same authenticated node. This arithmetic cannot authenticate those facts,
+prove zero instantaneous pressure between samples, or promise that a host
+will stay healthy after sampling. It adds a conservative observation gate;
+leases, quotas and runtime monitoring remain separate obligations.
 
 ## Integration boundary
 
@@ -134,6 +184,14 @@ The additional process-burst regressions run with:
 
     python3 -B -m unittest moana.tests.test_resource_process_pressure -v
 
+The cumulative-counter/read-window regressions run with:
+
+    python3 -B -m unittest moana.tests.test_resource_psi_windows -v
+
+They cover lagging-average bursts, every threshold boundary, large counters,
+rollback, per-resource minimum separation, missing/overlapping windows,
+old-schema rejection, actual collector clocks, and dispatch remaining disabled.
+
 The CPU-affinity regressions run with:
 
     python3 -B -m unittest moana.tests.test_resource_cpu_affinity -v
@@ -150,3 +208,7 @@ The CPU-affinity regressions run with:
   specifies `cpuset.cpus.effective` and ancestor CPU quota constraints.
 - [Linux sched_setaffinity/sched_getaffinity manual](https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html)
   describes per-thread affinity and its interaction with cpuset restrictions.
+
+The microsecond quantization follows `psi_show` in the pinned upstream
+[Linux PSI implementation](https://code.googlesource.com/linux/torvalds/linux/+/69555549cfa42e10f2fdd2699ed4e34d9d4f392b/kernel/sched/psi.c),
+which reports `div_u64(total[...], NSEC_PER_USEC)`.
