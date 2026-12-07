@@ -1,0 +1,44 @@
+{
+  "axis_rates": [
+    "1/10000",
+    "1/10000",
+    "1/10000",
+    "1/10000",
+    "1"
+  ],
+  "canonical_seed_identity_verified": false,
+  "navier_stokes_blowup_proved": false,
+  "observer_cases": {
+    "365": {
+      "canonical_seed_identity_verified": false,
+      "curvature_debt": "93025003721/405000000000",
+      "curvature_mean": "227591/12500",
+      "curvature_variance": "837225033489/1250000000",
+      "gradient_square_coefficient": "132860",
+      "mixed_gradient_coefficient": "730",
+      "navier_stokes_blowup_proved": false,
+      "observer_power": "365",
+      "same_trajectory_time_budget_verified": false,
+      "scope": "single_explicit_gaussian_snapshot",
+      "strain_variance_coefficient": "729",
+      "variance_debt_denominator": "2916"
+    },
+    "4": {
+      "canonical_seed_identity_verified": false,
+      "curvature_debt": "25000001/5600000000",
+      "curvature_mean": "7503/50000",
+      "curvature_variance": "25000001/200000000",
+      "gradient_square_coefficient": "12",
+      "mixed_gradient_coefficient": "8",
+      "navier_stokes_blowup_proved": false,
+      "observer_power": "4",
+      "same_trajectory_time_budget_verified": false,
+      "scope": "single_explicit_gaussian_snapshot",
+      "strain_variance_coefficient": "7",
+      "variance_debt_denominator": "28"
+    }
+  },
+  "same_trajectory_time_budget_verified": false,
+  "task": "NS-11-CURVATURE-P",
+  "viscosity": "1/20"
+}
