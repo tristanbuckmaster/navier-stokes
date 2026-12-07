@@ -1250,7 +1250,7 @@
       "id": "NS-62",
       "priority": "P1",
       "title": "Prove the parity selection rule eliminating self-resonant pressure logarithms in parity-matched toroidal correction interactions",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-62-toroidal-parity-resonance-selection-20261207",
       "base_sha": "e3a3e28e90a2cf07d3b83b7a370623b82b13a6b3",
       "evidence_level": "R1 analytic parity theorem / R2 exact-rational polynomial regression",
@@ -1261,7 +1261,27 @@
         "NS-58",
         "NS-61"
       ],
-      "notes": "For homogeneous toroidal corrections U_j=a F_j(c) r^(-j-1), U_k similarly, if F_j,F_k have parity (-1)^j,(-1)^k, their cross-stress source has parity (-1)^(j+k). The radial resonant harmonic degree is L=j+k-1, opposite parity, so its log-pressure coefficient vanishes. The exceptional degree -1 background V=a/r^2 has even angular factor and does produce the NS-56 resonance. Also hardens NS-57/58/59/61 tests to use explicit checks under -O/-OO."
+      "notes": "For homogeneous toroidal corrections U_j=a F_j(c) r^(-j-1), U_k similarly, if F_j,F_k have parity (-1)^j,(-1)^k, their cross-stress source has parity (-1)^(j+k). The radial resonant harmonic degree is L=j+k-1, opposite parity, so its log-pressure coefficient vanishes. The exceptional degree -1 background V=a/r^2 has even angular factor and does produce the NS-56 resonance. Also hardens NS-57/58/59/61 tests to use explicit checks under -O/-OO.",
+      "pr": 1365,
+      "merge_sha": "4815fb9c09386ff33d450f3ea7137085d5ecdb16",
+      "merged_at": "2026-12-07T02:43:50Z"
+    },
+    {
+      "id": "NS-63",
+      "priority": "P1",
+      "title": "Derive the exact Legendre coefficient formula for every toroidal cross-stress radial resonance",
+      "status": "in_progress",
+      "branch": "research/NS-63-general-toroidal-resonance-functional-20261207",
+      "base_sha": "4815fb9c09386ff33d450f3ea7137085d5ecdb16",
+      "evidence_level": "R1 exact analytic identity / R2 exact-rational polynomial regression",
+      "artifact": "research/NS-63_GENERAL_TOROIDAL_RESONANCE_FUNCTIONAL_20261207.md",
+      "checker": "research/test_ns63_general_toroidal_resonance_functional.py",
+      "related_tasks": [
+        "NS-56",
+        "NS-61",
+        "NS-62"
+      ],
+      "notes": "For toroidal modes with radial indices j,k and angular product S=F_jF_k, the resonant degree L=j+k-1 pressure coefficient is exactly 2L(L-1)/(2L-1)*(s_L-(2L+1)/(2L-3)*s_(L-2)). This generalizes NS-56 and subsumes NS-62 parity cancellation; it gives the exact compatibility functional for mixed-parity cross channels."
     }
   ],
   "evidence_levels": [
