@@ -1,59 +1,124 @@
 #!/usr/bin/env python3
-"""Exact rational matrix checks for O(3) Floquet defect decomposition."""
-from fractions import Fraction as Q
+"""Exact-rational O(3) Floquet defect checks; validations survive -O and -OO."""
+from fractions import Fraction as F
+from itertools import product
 
-def matvec(A, x):
-    return tuple(sum(A[i][j] * x[j] for j in range(3)) for i in range(3))
+Mat = tuple[tuple[F, F, F], tuple[F, F, F], tuple[F, F, F]]
+Vec = tuple[F, F, F]
 
-def sub(x, y):
-    return tuple(a - b for a, b in zip(x, y))
 
-def dot(x, y):
-    return sum(a*b for a, b in zip(x, y))
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise RuntimeError(message)
 
-def norm2(x):
-    return dot(x, x)
 
-def transpose(A):
-    return tuple(tuple(A[j][i] for j in range(3)) for i in range(3))
+def dot(a: Vec, b: Vec) -> F:
+    return sum(x*y for x, y in zip(a, b))
 
-def mm(A, B):
-    return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(3)) for j in range(3)) for i in range(3))
 
-def orthogonal(A):
-    I = tuple(tuple(Q(int(i == j)) for j in range(3)) for i in range(3))
-    return mm(transpose(A), A) == I
+def norm2(a: Vec) -> F:
+    return dot(a, a)
 
-def defect(A, f):
-    return sub(matvec(A, f), f)
 
-def main():
-    I = Q(1); Z = Q(0); N = Q(-1)
-    reflection = ((I,Z,Z),(Z,I,Z),(Z,Z,N))
-    inversion = ((N,Z,Z),(Z,N,Z),(Z,Z,N))
-    # Rational planar rotation with cos=3/5, sin=4/5, fixing e_3.
-    rotation = ((Q(3,5),Q(-4,5),Z),(Q(4,5),Q(3,5),Z),(Z,Z,I))
-    for A in (reflection, inversion, rotation):
-        assert orthogonal(A)
+def sub(a: Vec, b: Vec) -> Vec:
+    return tuple(x-y for x, y in zip(a, b))
 
-    f = (Q(2), Q(-3), Q(5))
-    # Reflection fixes the xy plane; only the z component moves, by factor 2.
-    d = defect(reflection, f)
-    assert d == (Z, Z, Q(-10))
-    assert norm2(d) == 4 * Q(25)
 
-    # Inversion moves every component, with |(R-I)f|^2 = 4|f|^2.
-    d = defect(inversion, f)
-    assert norm2(d) == 4 * norm2(f)
+def scale(k: F, a: Vec) -> Vec:
+    return tuple(k*x for x in a)
 
-    # For a planar rotation, |(R-I)f_perp|^2 = 2(1-cos(theta))|f_perp|^2.
-    d = defect(rotation, f)
-    assert norm2(d) == Q(4,5) * (f[0]**2 + f[1]**2)
 
-    # General fixed/moving splitting: fixed component contributes zero.
-    f_fixed = (Q(7), Q(11), Z)
-    assert defect(reflection, f_fixed) == (Z, Z, Z)
-    print("PASS: O(3) orthogonality, fixed/moving splitting, reflection and rotation gaps")
+def transpose(m: Mat) -> Mat:
+    return tuple(tuple(m[j][i] for j in range(3)) for i in range(3))  # type: ignore
+
+
+def matmul(a: Mat, b: Mat) -> Mat:
+    return tuple(tuple(sum(a[i][k]*b[k][j] for k in range(3)) for j in range(3))
+                 for i in range(3))  # type: ignore
+
+
+def matvec(m: Mat, v: Vec) -> Vec:
+    return tuple(sum(m[i][j]*v[j] for j in range(3)) for i in range(3))  # type: ignore
+
+
+def det(m: Mat) -> F:
+    a,b,c = m[0]
+    d,e,f = m[1]
+    g,h,i = m[2]
+    return a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g)
+
+
+def identity() -> Mat:
+    return ((F(1),F(0),F(0)), (F(0),F(1),F(0)), (F(0),F(0),F(1)))
+
+
+def quaternion_rotation(q: tuple[F,F,F,F]) -> Mat:
+    w,x,y,z=q
+    require(w*w+x*x+y*y+z*z == 1, "non-unit rational quaternion")
+    return (
+        (1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)),
+        (2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)),
+        (2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)),
+    )
+
+
+def planar_rotation(t: F) -> tuple[F,F]:
+    den=1+t*t
+    return (1-t*t)/den, 2*t/den
+
+
+def conjugated_axis_isometry(p: Mat, c: F, s: F, improper: bool) -> Mat:
+    first=F(-1) if improper else F(1)
+    base: Mat=((first,F(0),F(0)),
+               (F(0),c,-s),
+               (F(0),s,c))
+    return matmul(matmul(p,base),transpose(p))
+
+
+def verify_case(q: Mat, axis: Vec, f: Vec, c: F, improper: bool) -> None:
+    require(matmul(transpose(q),q) == identity(), "Q^T Q != I")
+    require(det(q) == (F(-1) if improper else F(1)), "wrong determinant")
+    sign=F(-1) if improper else F(1)
+    require(matvec(q,axis) == scale(sign,axis), "distinguished eigenaxis mismatch")
+
+    lhs=norm2(sub(matvec(q,f),f))
+    axial=dot(axis,f)
+    transverse2=norm2(f)-axial*axial
+    planar_gap2=2*(1-c)
+    rhs=(4*axial*axial if improper else F(0))+planar_gap2*transverse2
+    require(lhs == rhs, f"Floquet identity mismatch: {lhs} != {rhs}")
+
+
+def main() -> None:
+    params=(F(0),F(1,7),F(1,3),F(1),F(2))
+    conjugators=(
+        identity(),
+        quaternion_rotation((F(1,2),F(1,2),F(1,2),F(1,2))),
+        quaternion_rotation((F(3,5),F(4,5),F(0),F(0))),
+    )
+    vectors=tuple((F(a),F(b),F(c)) for a,b,c in product(range(-2,3),repeat=3))
+    cases=0
+    for p in conjugators:
+        axis=matvec(p,(F(1),F(0),F(0)))
+        for t in params:
+            c,s=planar_rotation(t)
+            require(c*c+s*s==1, "rational planar rotation is not orthogonal")
+            for improper in (False,True):
+                q=conjugated_axis_isometry(p,c,s,improper)
+                for f in vectors:
+                    verify_case(q,axis,f,c,improper)
+                    cases+=1
+
+    # Explicit reflection and central-inversion endpoints.
+    reflection=conjugated_axis_isometry(identity(),F(1),F(0),True)
+    inversion=conjugated_axis_isometry(identity(),F(-1),F(0),True)
+    require(det(reflection)==-1 and det(inversion)==-1, "endpoint determinant")
+    for f in vectors:
+        verify_case(reflection,(F(1),F(0),F(0)),f,F(1),True)
+        verify_case(inversion,(F(1),F(0),F(0)),f,F(-1),True)
+
+    print(f"PASS: {cases + 2*len(vectors)} exact O(3) Floquet cases (assertions active in all Python modes)")
+
 
 if __name__ == "__main__":
     main()

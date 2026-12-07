@@ -1605,5 +1605,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:05:08Z"
+  "last_updated": "2026-12-07T04:06:37Z"
 }
