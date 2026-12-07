@@ -1,7 +1,7 @@
 # NS-11-S5: pointwise obstruction in the quartic Riccati viscous debt
 
-**Date:** 2026-12-07  
-**Evidence:** R1 algebraic pointwise obstruction; R2 exact-rational regression.  
+**Date:** 2026-12-07
+**Evidence:** R1 algebraic pointwise obstruction; R2 exact-rational regression.
 **Scope:** This is a diagnostic for the quartic-moment Riccati route, not a Navier–Stokes blow-up or regularity theorem.
 
 ## 1. Starting identity
