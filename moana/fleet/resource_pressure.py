@@ -197,7 +197,8 @@ def _parse_loadavg(text: str) -> tuple[float, int, int]:
     return averages[0], runnable, total
 
 
-def _count_cpu_list(value: str) -> int:
+def _cpu_list_ranges(value: str) -> list[tuple[int, int]]:
+    """Parse disjoint ranges without expanding potentially large CPU IDs."""
     ranges: list[tuple[int, int]] = []
     for item in value.strip().split(","):
         if not item:
@@ -213,14 +214,20 @@ def _count_cpu_list(value: str) -> int:
         if any(first <= old_last and old_first <= last for old_first, old_last in ranges):
             raise ValueError("overlapping cpuset CPU ranges")
         ranges.append((first, last))
-    count = sum(last - first + 1 for first, last in ranges)
-    if count <= 0:
-        raise ValueError("empty effective cpuset")
-    return count
+    return ranges
+
+
+def _count_cpu_list(value: str) -> int:
+    return sum(last - first + 1 for first, last in _cpu_list_ranges(value))
 
 
 def _effective_cpu_capacity(cgroup_root: Path, cgroup_path: str = "/") -> float:
-    """Intersect a trusted cgroup-v2 cpuset with every ancestor CPU quota."""
+    """Intersect caller affinity, trusted cpuset, and ancestor CPU quotas.
+
+    Affinity describes this collecting thread, not an arbitrary future task.
+    The trusted launcher must collect in the task's intended execution context
+    and separately enforce its affinity and cgroup limits at launch.
+    """
     if not isinstance(cgroup_path, str) or not cgroup_path.startswith("/"):
         raise ValueError("cgroup path must be absolute")
     root = cgroup_root.resolve()
@@ -230,16 +237,25 @@ def _effective_cpu_capacity(cgroup_root: Path, cgroup_path: str = "/") -> float:
     if not current.is_dir():
         raise ValueError("current cgroup-v2 directory is missing")
 
+    try:
+        affinity = os.sched_getaffinity(0)
+    except (AttributeError, OSError) as exc:
+        raise ValueError("calling-thread CPU affinity unavailable") from exc
+    if (not isinstance(affinity, (set, frozenset)) or not affinity
+            or any(type(cpu) is not int or cpu < 0 for cpu in affinity)):
+        raise ValueError("calling-thread CPU affinity invalid")
+
     cpuset_file = current / "cpuset.cpus.effective"
     if cpuset_file.exists():
-        cpuset_count = _count_cpu_list(cpuset_file.read_text(encoding="utf-8"))
+        ranges = _cpu_list_ranges(cpuset_file.read_text(encoding="utf-8"))
+        cpuset_count = sum(
+            any(first <= cpu <= last for first, last in ranges)
+            for cpu in affinity
+        )
     else:
-        try:
-            cpuset_count = len(os.sched_getaffinity(0))
-        except (AttributeError, OSError) as exc:
-            raise ValueError("effective cpuset unavailable") from exc
+        cpuset_count = len(affinity)
     if cpuset_count <= 0:
-        raise ValueError("effective cpuset unavailable")
+        raise ValueError("calling-thread affinity and effective cpuset are disjoint")
 
     capacity = float(cpuset_count)
     node = current
