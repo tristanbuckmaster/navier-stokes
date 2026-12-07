@@ -1,0 +1,28 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"moana.kernel.certificate.ns.dss.c2-pressure-tail-constant.v1",
+ "title":"Navier-Stokes conditional C2 pressure-tail constant input",
+ "type":"object","additionalProperties":false,
+ "required":["schema_version","certificate_id","domain_id","period","radius_lower","delta","seminorm_bounds","evidence","example_only"],
+ "properties":{
+  "schema_version":{"const":"moana.kernel.certificate.v1"},
+  "certificate_id":{"const":"ns.dss.c2-pressure-tail-constant.v1"},
+  "domain_id":{"const":"pde.navier-stokes"},
+  "period":{"$ref":"#/$defs/positive_rational"},
+  "radius_lower":{"$ref":"#/$defs/positive_rational"},
+  "delta":{"$ref":"#/$defs/positive_rational"},
+  "seminorm_bounds":{"type":"object","additionalProperties":false,"required":["K0","K1","K2","M0","M1","M2"],"properties":{
+   "K0":{"$ref":"#/$defs/nonnegative_rational"},"K1":{"$ref":"#/$defs/nonnegative_rational"},"K2":{"$ref":"#/$defs/nonnegative_rational"},
+   "M0":{"$ref":"#/$defs/nonnegative_rational"},"M1":{"$ref":"#/$defs/nonnegative_rational"},"M2":{"$ref":"#/$defs/nonnegative_rational"}}},
+  "evidence":{"type":"object","additionalProperties":false,"required":["profile_sha256","remainder_sha256","bound_method","precision_bits"],"properties":{
+   "profile_sha256":{"$ref":"#/$defs/sha256"},"remainder_sha256":{"$ref":"#/$defs/sha256"},
+   "bound_method":{"enum":["arb-interval","flint-interval","exact-analytic","synthetic-example"]},"precision_bits":{"type":"integer","minimum":1}}},
+  "example_only":{"type":"boolean"}},
+ "$defs":{
+  "positive_rational":{"type":"string","pattern":"^(?:[1-9][0-9]*)(?:/[1-9][0-9]*)?$"},
+  "nonnegative_rational":{"type":"string","pattern":"^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$"},
+  "sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}},
+ "allOf":[
+  {"if":{"properties":{"example_only":{"const":true}}},"then":{"properties":{"evidence":{"properties":{"bound_method":{"const":"synthetic-example"}}}}}},
+  {"if":{"properties":{"example_only":{"const":false}}},"then":{"properties":{"evidence":{"properties":{"bound_method":{"enum":["arb-interval","flint-interval","exact-analytic"]}}}}}}
+ ]}

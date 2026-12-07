@@ -807,7 +807,7 @@
       "id": "NS-39",
       "priority": "P1",
       "title": "Derive the degree-one pressure-source remainder from a C2 differentiated homogeneous solenoidal tail",
-      "status": "merged_R1",
+      "status": "merged_R2",
       "branch": "research/NS-39-c2-tail-pressure-source-remainder-20261207",
       "base_sha": "4f0550f1c7c352211ac95695771d804bdfcf7306",
       "evidence_level": "R1",
@@ -818,9 +818,9 @@
         1248
       ],
       "notes": "Conditional analytic lemma: for W=r^-1 V+R with divergence-free homogeneous W0 and |nabla^k R|<=C_k r^(-1-delta-k), k<=2, the leading convective coefficient N0=r^-3 G has zero angular vector mean by an annular tensor-flux identity. The degree-one projection of div N0 therefore vanishes; the C2 remainder gives div(N-N0)=O(r^(-4-delta)), yielding h_a(r)=O(r^(-4-delta)) required by the global Green dipole formula. Exact-rational non-axisymmetric witnesses with nonzero radial component verify the angular mean cancellation. R1 theorem/R2 explicit regression only; the candidate profile C2 tail remains unproved. Exact sharpness regression: a divergence-free toroidal r^-2 remainder gives degree-one cross-source coefficient r^-5(0,-2,0), so the delta=1 decay rate is attained.",
-      "merge_sha": "eac1bed756998bf19679bdbd7c2f7745050a37e1",
-      "pr": 1254,
-      "merged_at": "2026-12-07T01:46:31Z"
+      "merge_sha": "85659e249ce0a8e6d6c13ad9a35db10703a824e3",
+      "pr": 1257,
+      "merged_at": "2026-12-07T01:49:00Z"
     },
     {
       "id": "NS-40",
@@ -837,21 +837,24 @@
         1254
       ],
       "notes": "Conditional relative-DSS corollary: if W(s+P,y)=QW(s,Q^T y), W0 shares the recurrence, and the C2 differentiated remainder bounds hold uniformly on one base period, orthogonal tensor isometry propagates exactly the same constants to every similarity phase. NS-39 then gives a phase-uniform h_a(s,r)=O(r^(-4-delta)) pressure-source tail; the degree-one vector coefficient has the covariance law established in PR #1246. Exact rational quarter-turn regression checks tensor Frobenius norm invariance for derivative orders 0,1,2. R1 conditional theorem/R2 algebraic regression only; the actual candidate one-period C2 tail remains unproved.",
-      "merge_sha": "4f0550f1c7c352211ac95695771d804bdfcf7306",
-      "pr": 1256,
-      "merged_at": "2026-12-07T01:48:45Z"
+      "merge_sha": "120e5c95da771abdad6116453a7b9f4042e082f1",
+      "pr": 1260,
+      "merged_at": "2026-12-07T01:51:00Z"
     },
     {
       "id": "NS-41",
       "priority": "P0",
       "title": "Independently audit soundness and coverage of the public Alpoge-Buckmaster certificate verifier",
-      "status": "in_progress",
+      "status": "merged_R2",
       "branch": "research/NS-41-independent-verifier-soundness-audit-20261207",
       "base_sha": "120e5c95da771abdad6116453a7b9f4042e082f1",
       "evidence_level": "R2",
       "artifact": "research/NS-41_INDEPENDENT_CERTIFICATE_VERIFIER_SOUNDNESS_AUDIT_20261207.md",
       "checker": "research/test_ns_cert_verifier_float_equality_audit.py",
-      "notes": "Static audit of JCMax1A1/ns-cert-verifier at upstream commit 6a7d031. Found Iv.__eq__ projects Arb endpoints through binary64 float, allowing distinct high-precision endpoints to compare equal; current implementation exposes eight grouped checks while its own transcription worksheet has 15 TODO condition rows and coverage map lists unverified fields. CI installs pytest but not python-flint although numerical checks require it. Certificate remains unavailable; no claim about underlying theorem validity."
+      "notes": "Static audit of JCMax1A1/ns-cert-verifier at upstream commit 6a7d031. Found Iv.__eq__ projects Arb endpoints through binary64 float, allowing distinct high-precision endpoints to compare equal; current implementation exposes eight grouped checks while its own transcription worksheet has 15 TODO condition rows and coverage map lists unverified fields. CI installs pytest but not python-flint although numerical checks require it. Certificate remains unavailable; no claim about underlying theorem validity.",
+      "merge_sha": "f67ebf7f5d69cce549508556109935081f19cead",
+      "pr": 1262,
+      "merged_at": "2026-12-07T01:53:36Z"
     },
     {
       "id": "NS-37-S2",
@@ -898,6 +901,18 @@
         1229
       ],
       "notes": "Conditional suitability bridge for the smooth classical profile class: if W is smooth, the physical similarity realization solves NS classically, and the zero-tail branch supplies uniform L2, L6 and gradient-L2 bounds plus an H1 good slice/mild matching, then physical scaling gives u in L-infinity L2 intersect L2 H1 and bounded L-infinity L3. Energy-class interpolation yields u in space-time L10/3; canonical Riesz pressure lies in L5/3 and all local-energy fluxes are integrable. Classical local energy equality on compact subintervals therefore makes u suitable, so ESS applies and contradicts nontrivial DSS recurrence. R1 conditional theorem/R2 exponent consistency test only; it does not prove the actual certificate profile is smooth or that the zero-tail branch occurs."
+    },
+    {
+      "id": "NS-44",
+      "priority": "P1",
+      "title": "Add a fail-closed Moana Kernel pack for the conditional DSS C2 pressure-tail bound",
+      "status": "in_review",
+      "branch": "research/NS-42-moana-c2-pressure-tail-pack-20261207",
+      "base_sha": "5c622db43283870461838e9deef673b69e855780",
+      "evidence_level": "R2",
+      "artifact": "moana-kernel/packs/navier_stokes/c2_pressure_tail/verify.py",
+      "checker": "moana-kernel/tests/test_c2_pressure_tail.py",
+      "notes": "Exact-rational scalar pack for C1=2K1M1+K2M0+K0M2+M1^2+M0M2 and rational upper (21/4)C1 > 3sqrt(3)C1. Validates canonical rational input syntax and delta>0, R0>=1; explicitly marks input seminorms, profile, orthogonal recurrence and PDE residual unverified and blowup_claim=false. One-thread low-priority preflight-only manifest, network/native build/remote dispatch disabled. Focused 12/12 and full Moana 190/190 tests pass in normal, -O, -OO. Does not enable fleet dispatch."
     }
   ],
   "evidence_levels": [
@@ -909,5 +924,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T02:00:00Z"
+  "last_updated": "2026-12-07T02:05:30Z"
 }

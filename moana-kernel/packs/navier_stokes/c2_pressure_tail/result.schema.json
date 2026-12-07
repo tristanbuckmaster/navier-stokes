@@ -1,0 +1,15 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"moana.kernel.certificate-result.ns.dss.c2-pressure-tail-constant.v1",
+ "title":"Navier-Stokes conditional C2 pressure-tail constant result",
+ "type":"object","additionalProperties":false,
+ "required":["schema_version","certificate_id","status","period","radius_lower","delta","decay_exponent","C1_exact","coefficient_upper_rational","coefficient_upper_formula","pointwise_bound","input_seminorm_bounds_independently_validated","relative_dss_orthogonality_independently_validated","profile_hypotheses_verified","pde_residual_verified","blowup_claim","notes"],
+ "properties":{
+  "schema_version":{"const":"moana.kernel.certificate-result.v1"},
+  "certificate_id":{"const":"ns.dss.c2-pressure-tail-constant.v1"},
+  "status":{"enum":["conditional-bound-computed","example-only-bound-computed"]},
+  "period":{"type":"string"},"radius_lower":{"type":"string"},"delta":{"type":"string"},"decay_exponent":{"type":"string"},
+  "C1_exact":{"type":"string"},"coefficient_upper_rational":{"type":"string"},"coefficient_upper_formula":{"type":"string"},"pointwise_bound":{"type":"string"},
+  "input_seminorm_bounds_independently_validated":{"const":false},"relative_dss_orthogonality_independently_validated":{"const":false},
+  "profile_hypotheses_verified":{"const":false},"pde_residual_verified":{"const":false},"blowup_claim":{"const":false},
+  "notes":{"type":"array","items":{"type":"string"}}}}

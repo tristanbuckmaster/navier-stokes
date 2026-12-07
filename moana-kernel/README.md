@@ -192,6 +192,10 @@ The interval-matrix pack checks both I - V B and I - B V. Either strict contract
 The Navier–Stokes interval-matrix pack accepts an optional positive rational diagonal weight vector. It verifies weighted induced-infinity contractions exactly, converts the result back to the ordinary infinity norm, and compares it with both unweighted and left/right certificates. Weight selection is a supplied witness, not a trusted optimizer.
 
 
+## Conditional DSS C2 pressure-tail pack
+
+`packs/navier_stokes/c2_pressure_tail/` computes the exact-rational scalar consequence of supplied one-period weighted derivative bounds K0..K2 and M0..M2. It checks canonical rational syntax, delta>0, and radius_lower>=1, then returns C1=2K1M1+K2M0+K0M2+M1^2+M0M2 and the rational coefficient upper bound (21/4)C1, using 3*sqrt(3)<21/4. It is conditional: input seminorms, profile regularity, orthogonal relative-DSS recurrence and PDE residual are not validated; blowup_claim is always false. The manifest is unsigned-development, preflight-only, one-thread/low-priority, with no network, native build or remote dispatch. Run tests with `python3 -B -m unittest moana-kernel/tests/test_c2_pressure_tail.py -v`, and validate the pack with `python3 -B moana-kernel/registry.py moana-kernel/packs/navier_stokes/c2_pressure_tail`.
+
 ## Appendix B.41 global conditions pack
 
 `packs/navier_stokes/b41_global_conditions` is an experimental, exact-rational
