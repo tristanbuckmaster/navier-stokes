@@ -22,3 +22,9 @@
 
 - `DSS_L1_PRESSURE_ELIMINATION_MIXED_PARITY_WITNESS_20261207.md` gives an explicit divergence-free l=1/l=2 poloidal cross interaction with `B_r=30 mu-54 mu^3`, canonical pressure `Q=(18/7)P3`, and nonzero degree-one coefficient `c1=-12/5 e3`. It independently evaluates the direct pressure projection and the pressure-eliminated vector formula, obtaining the same result.
 - `check_dss_l1_pressure_elimination_witness.py` verifies both expressions, the l=3 pressure equation, and the limiting defect coefficient with exact rational moments. The example is an angular model, not a profile solution or blow-up proof.
+
+
+### 2026-12-07 orthogonal averaging for relative-periodic DSS degree-one sources
+
+- `DSS_RELATIVE_PERIODIC_ORTHOGONAL_AVERAGING_20261207.md` derives the covariance `c(s+P)=Q c(s)` for the degree-one radial source under a twisted DSS recurrence. For finite-order twists, the full-cycle average is the exact orthogonal projector onto `Fix(Q)`; for a finite symmetry group, the Reynolds operator projects onto its common invariant subspace. This generalizes the antipodal parity selection rule to relative-periodic profiles.
+- `check_dss_relative_periodic_orthogonal_average.py` verifies a quarter-turn axis projector and a Klein-four group with zero invariant vectors using exact rational matrices. This is a symmetry reduction of an averaged coefficient, not a profile construction or blow-up proof.
