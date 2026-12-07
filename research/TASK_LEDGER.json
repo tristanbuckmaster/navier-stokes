@@ -1796,7 +1796,7 @@
       "parent": "NS-07",
       "priority": "P1",
       "title": "Extend the mean-profile BKM barrier to time-dependent observation windows",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-07-S38-moving-observation-set-bkm-20261207",
       "base_sha": "93cf5469951d71c8195b9d7a3307865b46d77c7c",
       "evidence_level": "R1 conditional analytic inequality / R2 exact-rational algebraic regression",
@@ -1806,7 +1806,11 @@
         "NS-07",
         "NS-07-S28"
       ],
-      "notes": "For jointly measurable time-dependent observation sets A_s with positive finite volume, rho(s)=|A_s|^{-1/2}, derives the weighted finite-window BKM inequality and long-time tracking floor alpha^2/beta, where alpha is the lower mean of rho*||curl W||_{L2(A_s)} and beta is the upper mean of rho^2. Fixed and volume-preserving moving sets recover the original a^2 floor; uniformly varying volumes give (m_-/m_+)a^2. No time derivative or boundary regularity of A_s is needed for the inequality. Does not establish the positive profile mean, actual same-trajectory tracking estimate, or blow-up. The prior S37 label was reassigned by main to the D19 Moana aggregator in PR #1485; this contribution is uniquely registered as NS-07-S38."
+      "notes": "For jointly measurable time-dependent observation sets A_s with positive finite volume, rho(s)=|A_s|^{-1/2}, derives the weighted finite-window BKM inequality and long-time tracking floor alpha^2/beta, where alpha is the lower mean of rho*||curl W||_{L2(A_s)} and beta is the upper mean of rho^2. Fixed and volume-preserving moving sets recover the original a^2 floor; uniformly varying volumes give (m_-/m_+)a^2. No time derivative or boundary regularity of A_s is needed for the inequality. Does not establish the positive profile mean, actual same-trajectory tracking estimate, or blow-up. The prior S37 label was reassigned by main to the D19 Moana aggregator in PR #1485; this contribution is uniquely registered as NS-07-S38.",
+      "pr": 1493,
+      "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1493",
+      "submitted_math_sha": "0052d5e28ded89879a00a02a024f6308b10a45ab",
+      "validation": "Seven exact-rational tests pass in normal, -O and -OO Python modes; Python byte-compilation and task-ledger JSON parsing pass; git diff --check passes."
     }
   ],
   "evidence_levels": [
