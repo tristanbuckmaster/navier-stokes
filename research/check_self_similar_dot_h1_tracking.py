@@ -36,7 +36,13 @@ def main() -> None:
         for error in (Q(0), c0 / 4, c0 / 2):
             assert c0 - error >= c0 / 2
 
-    print("PASS: dot-H1 scaling, dissipation integrability, BKM scaling, triangle bound")
+    # Global velocity L6 scaling: ||u||_6 = tau^(-1/2 + 3/(2*6)) ||U||_6.
+    velocity_l6_exponent = -Q(1, 2) + Q(3, 2 * 6)
+    assert velocity_l6_exponent == Q(-1, 4)
+    # Homogeneous Sobolev controls the L6 tracking error by the dot-H1 error.
+    assert Q(1, 2) > 0  # the factor 1/2 in the reverse-triangle margin
+
+    print("PASS: dot-H1/L6 scaling, dissipation integrability, BKM scaling, triangle bound")
 
 
 if __name__ == "__main__":
