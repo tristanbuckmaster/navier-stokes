@@ -58,3 +58,9 @@
 - `NS-45_HIGHER_RESONANT_SOLENOIDAL_CROSS_STRESS_20261207.md` gives an exact divergence-free degree -1/-2 exterior velocity pair whose cross-stress excites the degree-two pressure resonance at `delta=1`, with nonzero quadrupole coefficient `h2=-20/3` and resonant pressure `-(4/3) r^-3 log(r) P2(z/r)`.
 - `test_ns45_quadrupole_resonance.py` checks the double-divergence cross-stress and quadrupole decomposition at exact rational points; normal, `-O`, and `-OO` runs pass.
 - Evidence: R1 model calculation. This disproves automatic cancellation for arbitrary solenoidal leading/subleading tails, not the candidate DSS construction; the actual profile coefficient and core matching remain open.
+
+### 2026-12-07 NS-47 all-degree solenoidal resonance family
+
+- `NS-47_GENERAL_SOLENOIDAL_PRESSURE_RESONANCE_FAMILY_20261207.md` constructs, for every `ell >= 2`, divergence-free homogeneous tails of degrees -1 and -ell whose cross-stress excites the exact pressure resonance `delta=ell-1`. The degree-ell source coefficient is `h_ell=-2 ell(ell-1)(2ell+1)/(2ell-1)`, and the forced logarithmic pressure coefficient is `-2 ell(ell-1)/(2ell-1)`.
+- `test_ns47_general_resonance_family.py` verifies the Legendre-polynomial identity, two-mode decomposition, and exact projection coefficient for `ell=2,...,14` with rational arithmetic.
+- Evidence: R1 exterior model family. It proves solenoidality alone does not eliminate the higher resonance ladder; actual DSS profile coefficients, core matching and blow-up remain open.
