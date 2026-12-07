@@ -79,3 +79,9 @@
 - `NS-50_GLOBAL_FINITE_ENERGY_PRESSURE_DIPOLE_MATCHING_20261207.md` combines the global l=1 radial Green formula, stress-flux representation, and the finite-energy radial-cutoff theorem. It identifies the global pressure dipole as a core-plus-tail moment, then proves that this moment vanishes for L1 stress when the degree-one source moment is radially integrable.
 - Any nonzero DSS profile-core moment must be canceled by the exterior transition in a finite-energy gluing. The required exterior weighted-source budget is at least the absolute partial profile moment, up to matching error.
 - Regression: `python3 research/test_ns50_global_finite_energy_pressure_dipole.py -v`; seven exact-rational checks pass. Conditional necessary matching result; no actual gluing or blow-up theorem.
+
+
+### 2026-12-07 NS-51 finite-energy stress quadrupole
+
+- `NS-51_FINITE_ENERGY_PRESSURE_QUADRUPOLE_20261207.md` expands the Newtonian pressure kernel for compactly supported stress and proves that the first possible far-field term is the degree-two quadrupole `3 omega^T S° omega/(4 pi r^3)`, where `S=int(u tensor u)`. The isotropic part cancels; the coefficient is fixed by anisotropic integrated kinetic stress.
+- Regression: `python3 research/test_ns51_finite_energy_pressure_quadrupole.py -v`; four exact-rational tensor checks pass. The O(r^-4) remainder is claimed only for compactly supported stress (or future stronger weighted-tail hypotheses), not arbitrary L1 stress.
