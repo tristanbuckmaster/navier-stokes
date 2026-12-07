@@ -142,6 +142,11 @@ class KernelManager:
     through retained old handles. Contention raises KernelBusyError immediately;
     the caller must schedule a later retry. This per-manager gate does not cap
     threads spawned inside a plugin or operations in other managers/processes.
+
+    A successful swap retains exactly one previous verified generation for
+    rollback. Rollback is single-use and fenced by a monotonic activation epoch;
+    it restores the retained module, not a file subsequently found at its path.
+    It does not restore plugin data or recheck publisher trust/revocation.
     """
 
     def __init__(
@@ -170,6 +175,8 @@ class KernelManager:
         self._call_gate = _NativeCallGate()
         self._lock = threading.RLock()
         self._current: KernelHandle | None = None
+        self._rollback: KernelHandle | None = None
+        self._activation_epoch = 0
         self._retired: list[KernelHandle] = []
 
     def _load_candidate(self, path: str) -> KernelHandle:
@@ -223,12 +230,56 @@ class KernelManager:
             candidate = self._load_candidate(path)
             with self._lock:
                 old = self._current
-                self._current = candidate
-                if old is not None:
-                    old.retired = True
-                    if old.inflight:
-                        self._retired.append(old)
+                self._activate(candidate)
+                self._rollback = old
             return candidate.name
+
+    def _activate(self, candidate: KernelHandle) -> None:
+        """Publish under both manager locks; preserve every leased generation."""
+        old = self._current
+        candidate.retired = False
+        self._retired = [item for item in self._retired if item is not candidate]
+        self._current = candidate
+        self._activation_epoch += 1
+        if old is not None and old is not candidate:
+            old.retired = True
+            if old.inflight and not any(item is old for item in self._retired):
+                self._retired.append(old)
+
+    def _require_epoch(self, expected_epoch: int) -> None:
+        if type(expected_epoch) is not int or expected_epoch < 1:
+            raise KernelError("expected activation epoch must be a positive integer")
+        if expected_epoch != self._activation_epoch:
+            raise KernelError("stale kernel activation epoch")
+
+    def rollback(self, *, expected_epoch: int) -> str:
+        """Restore the previous verified module once, without loading code.
+
+        Capture activation_epoch before the task that may require rollback.
+        Any intervening successful activation makes that token stale. A module
+        name is not a fence: different artifacts may declare the same name.
+        Leases retain their original handles and are not redirected.
+        """
+        with self._call_gate.enter():
+            with self._lock:
+                self._require_epoch(expected_epoch)
+                candidate = self._rollback
+                if candidate is None:
+                    raise KernelError("no previous kernel is available for rollback")
+                self._activate(candidate)
+                # Do not retain the failed generation as the next rollback.
+                self._rollback = None
+                return candidate.name
+
+    def close_rollback_window(self, *, expected_epoch: int) -> None:
+        """Release the fallback reference after the caller's health checks.
+
+        This does not forcibly unload a library or invalidate outstanding leases.
+        """
+        with self._call_gate.enter():
+            with self._lock:
+                self._require_epoch(expected_epoch)
+                self._rollback = None
 
     @contextlib.contextmanager
     def lease(self):
@@ -258,6 +309,17 @@ class KernelManager:
     def current_name(self) -> str | None:
         with self._lock:
             return None if self._current is None else self._current.name
+
+    @property
+    def activation_epoch(self) -> int:
+        """Monotonic activation fence; zero means no module has been activated."""
+        with self._lock:
+            return self._activation_epoch
+
+    @property
+    def rollback_available(self) -> bool:
+        with self._lock:
+            return self._rollback is not None
 
     @property
     def retired_count(self) -> int:
