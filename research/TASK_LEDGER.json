@@ -1771,7 +1771,7 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Add a fail-closed Moana Kernel aggregator for the D19 order-19 pressure-resonance coefficient",
-      "status": "in_review",
+      "status": "merged_R2",
       "branch": "research/NS-07-S37-moana-d19-resonance-aggregator-20261207-r2",
       "base_sha": "c7972861a95a3631ebf9eff18f65368690c34358",
       "evidence_level": "R2 exact Gaussian-rational aggregation scaffold; synthetic model-pair fixture only",
@@ -1787,7 +1787,9 @@
       "pr": 1485,
       "review_url": "https://github.com/MatthewUtzig/navier-stokes/pull/1485",
       "submitted_math_sha": "c0d2948",
-      "validation": "13 exact-rational tests pass in normal, -O and -OO; pack self-test passes; registry manifest/artifact hashes valid; ledger JSON parses; git diff --check passes."
+      "validation": "13 exact-rational tests pass in normal, -O and -OO; pack self-test passes; registry manifest/artifact hashes valid; ledger JSON parses; git diff --check passes.",
+      "merge_sha": "ee259a3be349af4ad368e8ede0049d8b62ff2837",
+      "merged_at": "2026-12-07T04:36:01Z"
     }
   ],
   "evidence_levels": [
@@ -1799,5 +1801,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-07T04:33:00Z"
+  "last_updated": "2026-12-07T04:37:00Z"
 }
