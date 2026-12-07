@@ -1,0 +1,20 @@
+{
+  "schema": "q5.pure_swirl_positive_launch.v1",
+  "annular_coefficient": "81",
+  "positive_limit_condition": "annular_coefficient > 621/8",
+  "radial_cubic_integral_over_pi_squared": "-10/27",
+  "radial_quartic_denominator_over_pi_squared": "1023374727/16",
+  "negative_cubic_over_denominator": "160/27631117629",
+  "limiting_initial_mean_derivative": {
+    "lower": "816496580927726032732428024901/172694485181250000000000000000000000000",
+    "upper": "408248290463863016366214012451/86347242590625000000000000000000000000"
+  },
+  "positive_limiting_launch_certified": true,
+  "initial_mean_compression": "0",
+  "initial_profile_class": "smooth axisymmetric Schwartz pure-swirl velocity on R3",
+  "proof_scope": "positive initial derivative for all sufficiently large finite L when the limit is positive",
+  "finite_length_threshold_supplied": false,
+  "positive_time_duration_verified": false,
+  "whole_space_persistence_certified": false,
+  "navier_stokes_blowup_proved": false
+}
