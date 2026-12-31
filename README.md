@@ -1,7 +1,7 @@
 # Finite-time blow-up for the Navier–Stokes equations
 
 This repository holds the paper *Finite-time blow-up for the Navier–Stokes equations* by L. Alpöge and
-T. Buckmaster and the Lean 4 formalization that accompanies it.
+T. Buckmaster, the Lean 4 formalization that accompanies it, and the program that verifies the certificate.
 
 ## Contents
 
@@ -10,6 +10,8 @@ T. Buckmaster and the Lean 4 formalization that accompanies it.
   - `lean/README.md` explains how the formal statements relate to Theorem 1.1, Theorem 7.1, Corollary 7.2
     and Appendix B of the paper, and where the formal proofs differ from the proofs of the paper.
   - `lean/NOTICE` says in words what each statement file contains and what is proved.
+- `certificate/`: the program `nsorbit`, which verifies the certificate with rigorous error bounds (Python and CUDA).
+  - `certificate/README.md` explains what the program needs, how to run it and what each stage does.
 
 ## The Lean package
 
@@ -31,14 +33,31 @@ lake build
 The library is large (about 2,270 files and 600,000 lines), and a full build needs a great deal of memory and
 time.
 
-## What is and is not here
+## The verification program
 
-The formalization contains no data. The certificate whose hash the paper gives is not in this repository; the
-paper says that it will be released. That the certificate satisfies the conditions of Appendix B is verified by
-a rigorous computation, involving interval arithmetic (128 bits of precision, with the Arb library through
-FLINT), which is not part of the formalization and is not in this repository either.
+The program in `certificate/` checks the inequalities of Appendix B for the certificate whose hash the paper
+gives. It uses interval arithmetic: double precision and pairs of double precision numbers on graphics cards, and
+the Arb library through FLINT, with 200 bits in the final step. A complete run on eight NVIDIA H200 cards ended
+with PASS.
 
-The source of the paper is not in this repository.
+The version here is the one of that run. The SHA-256 of the sorted list of the SHA-256 values of its 153 source
+files, one per line, is `975a6c1bd0b6abffe03e61fcf6b7a999b6915c1561ba88f05d2eb14ae652e142`. It can be computed in
+`certificate/nsorbit`:
+
+```bash
+find . -type f \( -name '*.py' -o -name '*.cu' -o -name '*.cuh' \) | xargs shasum -a 256 | cut -c1-64 | LC_ALL=C sort | shasum -a 256
+```
+
+`certificate/README.md` also describes a separate audit program in a folder `AUDIT`, which inspects the files of a
+finished run. It is not needed to run the verification and is not included.
+
+A function-by-function audit of the program is at
+https://github.com/tristanbuckmaster/navier-stokes-certificate-audit.
+
+## What is not here
+
+The formalization contains no data. The data of the certificate (about 1.4 TB) is at {{DATA_LINK}}.
+The numerical verification is not part of the formalization. The source of the paper is not in this repository.
 
 ## State of the Lean text
 
