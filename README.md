@@ -5,7 +5,7 @@ T. Buckmaster, the Lean 4 formalization that accompanies it, and the program tha
 
 ## Contents
 
-- `paper/finite-time-blow-up-navier-stokes.pdf`: the paper (79 pages, version of 20 November 2026).
+- `paper/finite-time-blow-up-navier-stokes.pdf`: the paper (89 pages, version of 31 December 2026).
 - `lean/`: the Lean package (Lean v4.33.1 with Mathlib, at the revision pinned in `lean/lakefile.toml`).
   - `lean/README.md` explains how the formal statements relate to Theorem 1.1, Theorem 7.1, Corollary 7.2
     and Appendix B of the paper, and where the formal proofs differ from the proofs of the paper.
@@ -35,8 +35,8 @@ time.
 
 ## The verification program
 
-The program in `certificate/` checks the inequalities of Appendix B for the certificate whose hash the paper
-gives. It uses interval arithmetic: double precision and pairs of double precision numbers on graphics cards, and
+The program in `certificate/` checks the inequalities of Appendix B for the certificate of the paper. The SHA-256
+of the list of its data files is `3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5`. The program uses interval arithmetic: double precision and pairs of double precision numbers on graphics cards, and
 the Arb library through FLINT, with 200 bits in the final step. A complete run on eight NVIDIA H200 cards ended
 with PASS.
 
@@ -56,7 +56,8 @@ https://github.com/tristanbuckmaster/navier-stokes-certificate-audit.
 
 ## What is not here
 
-The formalization contains no data. The data of the certificate (about 1.4 TB) is at {{DATA_LINK}}.
+The formalization contains no data. The data of the certificate (about 1.4 TB) is at
+https://huggingface.co/datasets/tristanbuckmaster/navier-stokes-certificate.
 The numerical verification is not part of the formalization. The source of the paper is not in this repository.
 
 ## State of the Lean text
