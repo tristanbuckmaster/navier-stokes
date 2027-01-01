@@ -338,4 +338,9 @@ theorem fracCertificate_profile (α : ℝ) (hα₁ : 1 < α) (hα₂ : α < 5 / 
 
 end SteadyCert
 
+theorem fractional_certificate_breakdown (α : ℝ) (hα₁ : 1 < α) (hα₂ : α < 5 / 4)
+    (h : SteadyCert.FracCertificateHypothesis α) :
+    FractionalBreakdownOnSpace α ∧ FractionalBreakdownOnTorus α := by
+  sorry
+
 end Breakdown

@@ -219,4 +219,7 @@ def CertificateHypothesis : Prop := ∃ (k : ℕ) (d : CertificateData k), IsCer
 theorem certificate_orbit (h : CertificateHypothesis) : WeakPeriodicSimilarityProfileExists := by
   sorry
 
+theorem certificate_breakdown_on_space (h : CertificateHypothesis) : BreakdownOnSpace := by
+  sorry
+
 end Breakdown

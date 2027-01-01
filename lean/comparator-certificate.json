@@ -10,7 +10,14 @@
     "Breakdown.PieceWeights.piece_multiplier_density",
     "Breakdown.PieceWeights.multiplierInequality_of_pieceDensity",
     "Breakdown.extended_certificate_orbit",
-    "Breakdown.CoerciveWeak.extendedCoerciveClause_of_pieceData"
+    "Breakdown.CoerciveWeak.extendedCoerciveClause_of_pieceData",
+    "Breakdown.isExtendedCertificate_withUnitWeight",
+    "Breakdown.isExtendedCertificate_atProfile",
+    "Breakdown.CoerciveWeak.IsWeakSecondDerivState.secondDeriv_symm",
+    "Breakdown.CoerciveWeak.vortGradMap_secondDerivField",
+    "Breakdown.CoerciveWeak.pieceMultiplierDensityWeak",
+    "Breakdown.certificate_breakdown_on_space",
+    "Breakdown.extended_certificate_breakdown_on_space"
   ],
   "permitted_axioms": [
     "propext",
