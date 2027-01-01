@@ -171,8 +171,10 @@ class Disc:
     def __init__(self, centre, radius):
         size = centre.abs()
         monitor.disc(size)
-        self.centre = centre
-        self.radius = (radius + DISC_INFLATION * size) * (1 + DISC_INFLATION) + DISC_FLOOR
+        rad = (radius + DISC_INFLATION * size) * (1 + DISC_INFLATION) + DISC_FLOOR
+        ok = torch.isfinite(centre) & torch.isfinite(rad)
+        self.centre = torch.where(ok, centre, torch.zeros_like(centre))
+        self.radius = torch.where(ok, rad, math.inf)
 
     def __add__(self, o):
         if isinstance(o, Disc):
