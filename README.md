@@ -5,7 +5,7 @@ T. Buckmaster, the Lean 4 formalization that accompanies it, and the program tha
 
 ## Contents
 
-- `paper/finite-time-blow-up-navier-stokes.pdf`: the paper (89 pages, version of 31 December 2026).
+- `paper/finite-time-blow-up-navier-stokes.pdf`: the paper (89 pages, version of 1 January 2027).
 - `lean/`: the Lean package (Lean v4.33.1 with Mathlib, at the revision pinned in `lean/lakefile.toml`).
   - `lean/README.md` explains how the formal statements relate to Theorem 1.1, Theorem 7.1, Corollary 7.2
     and Appendix B of the paper, and where the formal proofs differ from the proofs of the paper.
