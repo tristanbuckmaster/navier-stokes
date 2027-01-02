@@ -207,8 +207,15 @@ class Disc:
         return Disc(root, torch.where(right, spread, math.inf))
 
     def cos_sin(self):
+        size = self.centre.abs()
+        monitor.disc(size, True)
         err = (self.radius + 1e-15) * torch.cosh(self.centre.imag.abs() + self.radius) * (1 + 1e-13)
-        return Disc(torch.cos(self.centre), err), Disc(torch.sin(self.centre), err)
+        c, s = torch.cos(self.centre), torch.sin(self.centre)
+        finite_in = torch.isfinite(self.centre) & torch.isfinite(self.radius) & torch.isfinite(err)
+        c_ok, s_ok = finite_in & torch.isfinite(c), finite_in & torch.isfinite(s)
+        zero = torch.zeros_like(c)
+        return (Disc(torch.where(c_ok, c, zero), torch.where(c_ok, err, math.inf)),
+                Disc(torch.where(s_ok, s, zero), torch.where(s_ok, err, math.inf)))
 
     def upper(self):
 
