@@ -266,4 +266,7 @@ theorem extended_certificate_orbit (h : ExtendedCertificateHypothesis) :
     WeakPeriodicSimilarityProfileExists := by
   sorry
 
+theorem extended_certificate_breakdown_on_space (h : ExtendedCertificateHypothesis) : BreakdownOnSpace := by
+  sorry
+
 end Breakdown
